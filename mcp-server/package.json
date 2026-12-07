@@ -1,0 +1,21 @@
+{
+  "name": "ai-system-mcp-server",
+  "version": "4.0.0",
+  "description": "MCP server exposing the ai-system framework (commands, skills, stack packs, repair seeds, evals, and health checks)",
+  "type": "module",
+  "main": "./index.js",
+  "bin": {
+    "ai-system-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/mcp-server.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

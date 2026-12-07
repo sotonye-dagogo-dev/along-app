@@ -1,7 +1,7 @@
 # Fix Build Command
 
 > **Metadata**
-> - last-updated-by: bootstrap-project
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if diagnostic processes change
 
@@ -18,7 +18,7 @@
 | Verifies the fix resolves the error | Does not skip documenting the fix in repair-system.md |
 | Logs error, root cause, fix, and prevention | Does not make assumptions about specific AI tools |
 
-**Chains to:** `sync-context.md` — mandatory if the fix touched more than one file, or a `repair-system.md` pattern was added/changed; invoke it before clearing `in-progress.md`. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
+**Chains to:** `sync-context.md` — mandatory if the fix touched more than one file, or a `repair-system.md` pattern was added/changed; invoke it before clearing `in-progress.md`. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged via the `chain:` ledger.
 
 ---
 
@@ -41,29 +41,35 @@ Directive: Next.js hydration mismatch on the dashboard page
 
 ## Execution
 
-1. **Write in-progress.md.** Record the error being diagnosed, steps planned, and files expected to touch.
+1. **Write preflight receipt and target state.** Write `## Preflight Receipt` and the error summary in `checkpoints/in-progress.md`.
+   - *Done when:* `checkpoints/in-progress.md` shows `Status: In Progress`, preflight receipt, and expected files.
 
-2. Read `repair-system.md` for known patterns matching the error.
+2. **Search repair seeds first.** Read `repair-seeds/README.md` and `repair-system.md`; load any `repair-seeds/<stack>-<symptom>.md` matching the symptom keywords before debugging from scratch.
+   - *Done when:* Matching seed(s) checked (or explicitly noted as no keyword match).
 
-3. **Diagnose** — trace the actual execution path. Do not guess. Use available tools (test runner, linter, debug output) to pinpoint root cause.
+3. **Diagnose root cause.** Use `index/repo-map.md`, `index/file-summaries.md`, test runners, linters, and logs to trace the real failure path.
+   - *Done when:* Exact root cause and failing file/line are verified from tool output.
 
-4. **Fix** — implement the minimal change. Do not refactor unrelated code.
+4. **Apply minimal fix.** Fix the root cause cleanly without refactoring unrelated code; break complex failures into sub-fixes.
+   - *Done when:* Minimal patch is applied.
 
-5. **Verify** — re-run tests or build to confirm resolution.
+5. **Verify fix.** Re-run the failing build, test suite, or reproduction command.
+   - *Done when:* Previously failing check passes with observed output.
 
-6. **Log** — update `repair-system.md` with:
-   - Error description and symptom
-   - Root cause
-   - Fix applied
-   - Prevention strategy
-   - Files affected
+6. **Log fix and assumptions.** Add the error, root cause, fix, prevention, and files to `repair-system.md`, update `testing/test-results.md`, and log any assumptions in `memory/project-decisions.md`.
+   - *Done when:* `repair-system.md` and `testing/test-results.md` record the verified fix.
 
-7. **Update** — `testing/test-results.md`, `checkpoints/session-log.md`.
+7. **Run conditional sync and record chain ledger.** If more than one file changed or `repair-system.md` changed, invoke `sync-context.md`; append `chain: fix-build.md -> sync-context.md | ran | skipped(<reason>)` to `checkpoints/session-log.md`.
+   - *Done when:* `session-log.md` includes the fix summary and `chain:` ledger line.
 
-8. **If the error is complex** — break into sub-problems, solve each one, log each fix.
+8. **Clear in-progress state.** Clear `checkpoints/in-progress.md` on clean completion.
+   - *Done when:* `checkpoints/in-progress.md` is reset to idle.
 
-9. **If the fix introduces assumptions** — log them in `memory/project-decisions.md`.
+---
 
-10. **Chain check** — if the fix touched more than one file, or a `repair-system.md` pattern was added/changed, run `sync-context.md` before clearing `in-progress.md`.
+## Before You Stop
 
-11. **Clear in-progress.md** on clean completion.
+- [ ] Searched `repair-seeds/` and `repair-system.md` before debugging from scratch
+- [ ] Root cause verified and fix confirmed by re-running the failing check
+- [ ] `repair-system.md` updated with symptom, root cause, fix, and prevention
+- [ ] `chain: fix-build.md -> sync-context.md | ran | skipped(...)` recorded in `checkpoints/session-log.md` and `in-progress.md` cleared

@@ -13,6 +13,7 @@
 
 > **Section summary:** Tests for individual functions and modules in isolation. Counts verified 2026-10-08.
 
+- [x] GA4 custom-event helper sends typed event names and parameters and handles omitted optional parameters (`app/__tests__/analytics.test.ts`)
 - [x] Service layer methods (ValidityEngine — 12 tests, DraftingCoachService — 13 tests, RewardsService — 7 tests)
 - [x] Config registry validation (navigation — 6 tests, avatar — 9 tests)
 - [x] Utility functions (metadata — 9 tests)

@@ -2,7 +2,7 @@
 
 > **Metadata**
 >
-> - last-updated-by: bootstrap-project
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if pipeline steps or quality criteria change
 
@@ -19,7 +19,7 @@
 | Logs assumptions and decisions made during execution | Does not make assumptions about specific AI tools or models |
 | Writes in-progress.md before starting risky work     | Does not proceed if the QA gate fails                       |
 
-**Chains to:** `sync-context.md` — mandatory, mid-work (Step 3) and again at close (Step 5), checkable in `session-log.md`. `update-ai-system.md` — mandatory when Step 1 finds architecture impact or the originating task-queue entry is tagged `[L]`/`[XL]`; invoke it in Step 5, not just `sync-context.md`. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged as one in `session-log.md`.
+**Chains to:** `sync-context.md` — mandatory, mid-work and again at close, checkable in `session-log.md`. `update-ai-system.md` — mandatory when planning finds architecture impact or the originating task-queue entry is tagged `[L]`/`[XL]`; invoke it at close, not just `sync-context.md`. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged in `session-log.md` via the `chain:` ledger.
 
 ---
 
@@ -39,44 +39,56 @@ Directive: Build a configurable export module supporting CSV, PDF, and JSON
 
 ---
 
-## Pipeline
+## Execution
 
-### Step 1 — Internal Planning Pass
+1. **Read index and architecture docs.** Read `index/state.md`, `planning/task-queue.md`, `system-architecture.md`, `design-system.md`, and `repair-system.md`.
+   - *Done when:* Current phase, task scope, and known pitfalls are in context.
 
-1. Read `planning/task-queue.md`, `system-architecture.md`, `design-system.md`, `repair-system.md`
-2. Decompose the feature into concrete tasks (files to create/modify, test cases, doc updates)
-3. Identify architecture impact — does the feature require structural changes?
-4. If architecture impact, run `plan-feature.md` logic first, get sign-off
-5. Write `checkpoints/in-progress.md` with the plan
+2. **Check scope and prior decisions.** Verify the feature fits `project-context.md` boundaries and does not conflict with `memory/project-decisions.md`.
+   - *Done when:* Scope and decision alignment confirmed (or stopped and flagged on conflict).
 
-### Step 2 — Self-Check Against Architecture + Scope
+3. **Decompose tasks and detect architecture impact.** Break the feature into files to create/modify, test cases, and doc updates; flag whether structural changes are required.
+   - *Done when:* Task list and architecture-impact boolean (`yes`/`no`) are stated.
 
-1. Verify the feature fits within `project-context.md` scope boundaries
-2. Verify no conflicts with `memory/project-decisions.md`
-3. If any check fails, **stop and flag** — do not proceed to implementation
-4. If all checks pass, proceed
+4. **Plan architectural changes if impacted.** If architecture impact is `yes`, run `plan-feature.md` logic first and obtain explicit sign-off.
+   - *Done when:* Sign-off obtained (or skipped because architecture impact is `no`).
 
-### Step 3 — Implementation
+5. **Write preflight receipt and plan.** Write `## Preflight Receipt` (command, tier files loaded, files read with first heading) and the step-by-step plan in `checkpoints/in-progress.md`.
+   - *Done when:* `checkpoints/in-progress.md` shows `Status: In Progress` and a complete preflight receipt.
 
-1. Implement per `agents/implementer.md` role rules
-2. Follow `design-system.md` patterns for UI work
-3. Avoid `repair-system.md` known pitfalls
-4. Write tests for the new code (per `agents/tester-qa.md`)
-5. Update `checkpoints/in-progress.md` after each major sub-step
-6. Run `sync-context.md` at internal checkpoints (not just at the end)
+6. **Locate targets via index.** Search `index/repo-map.md` and `index/file-summaries.md` before opening source files.
+   - *Done when:* Target source files are identified from the index.
 
-### Step 4 — QA Gate (mandatory)
+7. **Implement with role & skill discipline.** Write code per `agents/implementer.md`, `design-system.md`, `standards/engineering-principles.md`, matching `repair-seeds/`, and any triggered `skills/`.
+   - *Done when:* All planned code changes are implemented.
 
-1. Run `verify-work.md` — the full quality gate checklist
-2. Fix any issues found (or revert if fix is more expensive than redo)
-3. If the gate fails and cannot be resolved, write a residual risk note and do not mark complete
+8. **Write proportional tests.** Add unit, integration, and e2e tests per `agents/tester-qa.md` and `testing/test-plan.md`.
+   - *Done when:* New tests cover happy path and failure cases.
 
-### Step 5 — Documentation & Close
+9. **Run mid-work checkpoint and sync.** Update `checkpoints/in-progress.md` and invoke `sync-context.md` mid-work.
+   - *Done when:* Mid-work `sync-context.md` result is recorded.
 
-1. Update `checkpoints/session-log.md`
-2. Update `summaries/dev-history.md`
-3. Mark tasks complete in `planning/task-queue.md` (and the `last-synced` metadata marker)
-4. Update `memory/project-decisions.md` if assumptions were made
-5. **Deep sync condition:** if Step 1 found architecture impact, or the originating task-queue entry was tagged `[L]`/`[XL]`, run `update-ai-system.md` now — the full deep sync, not just `sync-context.md`.
-6. Run `sync-context.md` one final time to catch any drift
-7. Clear `checkpoints/in-progress.md`
+10. **Run mandatory QA gate.** Invoke `verify-work.md`; fix any blocking/major issues found, or write a residual risk note and stop if unresolvable.
+    - *Done when:* `verify-work.md` returns `Pass` (or `Conditional Pass` with zero blocking issues).
+
+11. **Update logs and task queue.** Update `checkpoints/session-log.md`, `summaries/dev-history.md`, `planning/task-queue.md` (`last-synced`), and `memory/project-decisions.md` (if assumptions were made).
+    - *Done when:* All four logs/trackers reflect the completed feature.
+
+12. **Run deep sync if required.** If Step 3 found architecture impact or the task is tagged `[L]`/`[XL]`, invoke `update-ai-system.md`.
+    - *Done when:* `update-ai-system.md` completed (or condition noted as not met).
+
+13. **Run final sync and record chain ledger.** Invoke `sync-context.md` one final time and append `chain: execute-feature.md -> sync-context.md | ran` and `chain: execute-feature.md -> update-ai-system.md | ran | skipped(<reason>)` to `checkpoints/session-log.md`.
+    - *Done when:* Chain ledger lines are present in `checkpoints/session-log.md`.
+
+14. **Clear in-progress state.** Clear `checkpoints/in-progress.md` back to idle template state.
+    - *Done when:* `checkpoints/in-progress.md` is clean.
+
+---
+
+## Before You Stop
+
+- [ ] Preflight receipt was written in `checkpoints/in-progress.md` before edits
+- [ ] `verify-work.md` QA gate passed with tests/checks stated
+- [ ] `chain:` ledger lines for `sync-context.md` and `update-ai-system.md` appear in `checkpoints/session-log.md`
+- [ ] `checkpoints/in-progress.md` is cleared
+- [ ] Closing-turn summary lists what ran, gate results, and recommended next command

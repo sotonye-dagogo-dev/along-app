@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Jest config must be CommonJS (package.json has no "type": "module") */
 const nextJest = require("next/jest");
 
 const createJestConfig = nextJest({
@@ -40,6 +41,8 @@ const customJestConfig = {
     "<rootDir>/.next/",
     "<rootDir>/node_modules/",
     "<rootDir>/app/conflicting/",
+    // Standalone ESM package with its own `node --test` runner (npm test inside mcp-server/)
+    "<rootDir>/mcp-server/",
   ],
 };
 

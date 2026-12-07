@@ -1,12 +1,23 @@
 # Development Task Queue
 
 > **Metadata**
->
-> - last-updated-by: update-ai-system 2026-11-25 (Sprint 92: Vercel Fluid Active CPU guardrails — visibility-aware polling + CDN cache + feed compute)
-> - last-synced: 2026-11-25 (Sprint 92)
+> - last-updated-by: update-ai-system 2026-12-05 (Sprint 93: GA4 via @next/third-parties)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
+
+## Sprint 93 — GA4 via Next.js Third Parties (2026-12-05, execute-feature) [S]
+
+> **Section summary:** Add opt-in GA4 through the official `@next/third-parties/google` App Router integration, with package-managed client route page views and a typed custom-event helper. No ID means no analytics component; event parameters exclude raw search text and user identifiers.
+
+| Size | Task | Status |
+| ---- | ---- | ------ |
+| [S] | Install `@next/third-parties`; conditionally mount `GoogleAnalytics` in `app/layout.tsx` using `NEXT_PUBLIC_GA_ID` | [x] |
+| [S] | Add typed `app/lib/analytics.ts` helper and focused event tests | [x] |
+| [S] | Document env and route tracking, sync architecture/indexes/decision/history | [x] |
+| [S] | Run targeted tests, TypeScript, and production build | [x] |
+
+---
 
 ## Sprint 92 — Vercel Fluid Active CPU guardrails (2026-11-25, execute-feature) [M]
 

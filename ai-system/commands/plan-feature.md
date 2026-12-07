@@ -1,7 +1,7 @@
 # Plan Feature Command
 
 > **Metadata**
-> - last-updated-by: bootstrap-project
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if architecture or planning process changes
 
@@ -18,7 +18,7 @@
 | Flags risks, edge cases, and conflicts with prior decisions | Does not make assumptions about specific AI tools |
 | Checks scope against project-context.md | Does not skip reading existing architecture docs |
 
-**Chains to:** `checkpoints/session-log.md` — mandatory. A `task-queue.md` mutation with zero trace is a compliance violation (per §9 of the v3 spec). Planning-only work does not need a full `in-progress.md` checkpoint; the session-log entry is the required minimum trace. Checkable by `verify-work.md` / `audit-drift.md`.
+**Chains to:** `checkpoints/session-log.md` — mandatory. A `task-queue.md` mutation with zero trace is a compliance violation (per §9 of the v3 spec). Planning-only work does not need a full `in-progress.md` checkpoint beyond the preflight receipt; the session-log entry and `chain:` ledger line are the required minimum trace.
 
 ---
 
@@ -41,18 +41,29 @@ Directive: Build a configurable export module that supports CSV, PDF, and JSON
 
 ## Execution
 
-1. Read `system-architecture.md`, `design-system.md`, `project-context.md`, `planning/task-queue.md`, `memory/project-decisions.md`.
+1. **Read core planning docs and index.** Read `index/state.md`, `index/repo-map.md`, `system-architecture.md`, `design-system.md`, `project-context.md`, `planning/task-queue.md`, and `memory/project-decisions.md`.
+   - *Done when:* Scope, architecture rules, and existing queue are loaded.
 
-2. Produce:
-   - **Feature summary** — what it does and why
-   - **Architecture impact** — which existing modules are affected and how
-   - **New modules or services required** — if any
-   - **Data flow** — how data moves through the feature
-   - **UI/UX considerations** — alignment with design-system.md
-   - **Potential risks and edge cases**
-   - **Concrete task list** — append to `planning/task-queue.md`
-   - **Architecture doc updates** — note what needs to change in `system-architecture.md`
+2. **Write preflight receipt.** Record `## Preflight Receipt` in `checkpoints/in-progress.md`.
+   - *Done when:* Preflight receipt lists command, tier files, and files read.
 
-3. Do **not** write any code. Planning only.
+3. **Analyze architecture impact and risks.** Document feature summary, affected modules, new modules/services, data flow, UI/UX alignment, risks/edge cases, and required `system-architecture.md` updates.
+   - *Done when:* Impact analysis is complete without editing source code.
 
-4. **Log the trace.** Append a `checkpoints/session-log.md` entry recording the tasks added to `planning/task-queue.md` this session and why. This is the required minimum trace for a task-queue mutation (mandatory, not optional — see the Contract above).
+4. **Append concrete tasks to queue.** Add sized tasks (`[XS]`–`[XL]`) to `planning/task-queue.md` and update its `last-synced` marker.
+   - *Done when:* Tasks are appended and `last-synced` is updated.
+
+5. **Log trace and chain ledger.** Append a `checkpoints/session-log.md` entry recording tasks added + why, plus `chain: plan-feature.md -> checkpoints/session-log.md | ran`.
+   - *Done when:* `session-log.md` has both the trace and `chain:` line.
+
+6. **Clear in-progress state.** Clear `checkpoints/in-progress.md`.
+   - *Done when:* `checkpoints/in-progress.md` is reset to idle.
+
+---
+
+## Before You Stop
+
+- [ ] Zero implementation code was modified (planning only)
+- [ ] `planning/task-queue.md` updated with sized tasks and `last-synced` marker
+- [ ] `checkpoints/session-log.md` has the mutation trace and `chain: plan-feature.md -> checkpoints/session-log.md | ran`
+- [ ] `checkpoints/in-progress.md` cleared

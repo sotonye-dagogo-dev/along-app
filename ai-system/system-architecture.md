@@ -22,6 +22,14 @@ Vercel Fluid bills **Active CPU** (actual compute time) separately from the wall
 
 ---
 
+## Google Analytics 4
+
+- The App Router root layout mounts `GoogleAnalytics` from `@next/third-parties/google` only when `NEXT_PUBLIC_GA_ID` is set.
+- The package tracks client-side route changes. Do not add a second `page_view` listener.
+- Client custom events go through `app/lib/analytics.ts`, which limits event names and payloads and excludes raw search text and user identifiers.
+
+---
+
 ## Architecture Diagram
 
 ### Database Transfer and Recovery

@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-11-25 (Sprint 92: Vercel Fluid Active CPU guardrails)
-> - last-verified-against-code: 2026-11-25 (Sprint 92 in-runner QA: tsc 0, jest 121/121 suites 1298/1298, lint no new findings, build clean)
+> - last-updated-by: update-ai-system 2026-12-05 (Sprint 93: GA4 via @next/third-parties)
+> - last-verified-against-code: 2026-12-05 (Sprint 93 in-runner QA: tsc 0, jest 122/122 suites 1301/1301, lint clean on touched files, build clean)
 > - staleness-policy: historical entries do not go stale
 
 > **Overview:** Chronological log of completed development work for Along. Each sprint ends with a summary entry. Agents add entries after completing tasks. Useful for understanding what has been built and when decisions were made.
@@ -33,6 +33,25 @@
 ---
 
 ## History
+
+## 2026-12-05 — GA4 via Official Next.js Third Parties (Sprint 93)
+
+**Summary:**
+Google Analytics 4 was integrated through the official `@next/third-parties/google` package, opt-in per environment: the App Router root layout mounts `<GoogleAnalytics />` only when `NEXT_PUBLIC_GA_ID` is set, so deployments without a Measurement ID ship no analytics at all. The package owns client-side route-change page views (no second `page_view` listener anywhere), and a small typed helper (`app/lib/analytics.ts`) constrains custom events so raw search text and user identifiers can never reach GA. The session was interrupted mid-flight and recovered via `resume-session` → `sync-context`; recovery also repaired a corrupted `node_modules` (`npm ci`) and fixed the interrupted test's use of `jest.stubEnv` (absent in this setup) to the repo's manual env save/restore convention.
+
+**Completed:**
+- `@next/third-parties@^16.5.0` installed (npm); conditional `GoogleAnalytics` mount in `app/layout.tsx` keyed on `NEXT_PUBLIC_GA_ID`.
+- NEW `app/lib/analytics.ts` — `trackAnalyticsEvent` typed over `route_shared` / `route_searched` / `pwa_install` / `sign_up` with constrained params; no-op without the env ID.
+- NEW `app/__tests__/analytics.test.ts` (3 tests); `.env.example` documents a single `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` placeholder (duplicate removed; populated `.env` untouched).
+- Root `jest.config.js` excludes the standalone ESM `mcp-server/` package (own `node --test` runner) from the app test sweep.
+- Deep sync: architecture GA4 section, GA4 project decision, task-queue/project-plan/test-results, repo-map/dependency-graph/state/file-summaries indexes, session log; checkpoint closed.
+
+**Key Changes:**
+- Analytics is configuration-driven: no env ID → no script tag → zero effect on local/missing-env builds.
+- All custom GA events must go through `trackAnalyticsEvent`; its constrained event/param map is the single place to add events (never call `sendGAEvent` directly from components).
+
+**Next Sprint Focus:**
+Wire event triggers at call sites (share composer → `route_shared`, search → `route_searched`, InstallPrompt → `pwa_install`, register → `sign_up`) — the helper is ready but not yet called from components.
 
 ## 2026-11-25 — Vercel Fluid Active CPU Guardrails (Sprint 92)
 

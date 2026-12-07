@@ -2,10 +2,17 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-11-25 (Sprint 92: Vercel Fluid Active CPU guardrails)
+> - last-updated-by: update-ai-system 2026-12-05 (Sprint 93: GA4 via @next/third-parties)
 > - staleness-policy: re-verify if project scope or phase changes
 
 > **Overview:** High-level feature checklist for Along — a social travel-intelligence platform for West African urban commuters. Phases follow the Roadmap (docs/ROADMAP.md). Agents update checkboxes as work is completed.
+
+## Sprint 93 — GA4 via Next.js Third Parties (2026-12-05, execute-feature)
+
+- [x] Integration [Sprint 93]: `@next/third-parties@^16.5.0`; `app/layout.tsx` conditionally renders `<GoogleAnalytics gaId={NEXT_PUBLIC_GA_ID} />` (no env ID → no analytics, local builds unaffected); package owns App Router route-change page views — no second `page_view` listener
+- [x] Events [Sprint 93]: NEW `app/lib/analytics.ts` — `trackAnalyticsEvent` typed over `{route_shared, route_searched, pwa_install, sign_up}` with constrained params (no raw search text / user identifiers) + no-op without the env ID; NEW `analytics.test.ts` (3 tests)
+- [x] Env/docs [Sprint 93]: single documented `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` in `.env.example` (deduplicated; `.env` untouched); architecture GA4 section, project decision, repo-map/dependency-graph/state/file-summaries indexes synced
+- [x] QA + tests [Sprint 93]: tsc 0, jest 122/122 suites 1301/1301 tests, lint clean on touched files, `prisma generate` + build clean (107 static pages); `jest.config.js` excludes standalone ESM `mcp-server/` from the root sweep
 
 ## Sprint 92 — Vercel Fluid Active CPU guardrails (2026-11-25, execute-feature)
 

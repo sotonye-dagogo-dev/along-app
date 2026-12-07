@@ -2,9 +2,13 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-11-25 (Sprint 92 closed)
-> - status: idle
+> - last-updated-by: resume-session → execute-feature 2026-12-05 (Sprint 93 closed)
+> - status: No active work
 
 ## Active Work
 
-None. Sprint 92 (Vercel Fluid Active CPU guardrails: visibility-aware polling, CDN-owned caching, compute-once feed) is complete and verified. Next work should be selected from `planning/task-queue.md` or a new directive.
+None — Sprint 93 (GA4 via `@next/third-parties`) completed and QA-gated 2026-12-05 (tsc 0, jest 122/122 suites 1301/1301, lint clean on touched files, build clean). See `checkpoints/session-log.md` for the closing entry.
+
+## Preflight Receipt
+
+(empty — populated by the next `execute-feature.md` / `plan-feature.md` run)

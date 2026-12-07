@@ -2,7 +2,7 @@
 
 > **Metadata**
 >
-> - last-updated-by: v3 upgrade (visual-review)
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if the design system or browsing capability changes
 
@@ -19,7 +19,7 @@
 | Reports drift with the same severity vocabulary as the quality gate | Does not fake a visual check that did not happen |
 | Degrades to static comparison when no browsing tool is registered | Does not make assumptions about specific AI tools |
 
-**Chains to:** `None` — read-only by contract. Findings feed `verify-work.md` or the next implementation pass as deliberate invocations. Logs a `checkpoints/session-log.md` entry on completion.
+**Chains to:** `None` — read-only by contract. Findings feed `verify-work.md` or the next implementation pass as deliberate invocations. Logs a `checkpoints/session-log.md` entry with `chain: visual-review.md -> None | ran`.
 
 ---
 
@@ -41,20 +41,26 @@ Directive: URL http://localhost:3000 — spot-check the navbar at mobile breakpo
 
 ## Execution
 
-1. **Discover the browsing tool.** Check `tools/registry.md` for the registered browsing tool (adopted backend documented in `tools/integrations/`).
+1. **Load design baseline and write preflight receipt.** Read `design-system.md`, check `design-references/`, and write `## Preflight Receipt` in `checkpoints/in-progress.md`.
+   - *Done when:* Design tokens, universal component specs, and preflight receipt are ready.
 
-2. **If no browsing tool is available:** state explicitly that browsing is not available in this session and fall back to static comparison — read the relevant component code against `design-system.md`. Do not present this as a live visual check.
+2. **Discover registered browsing tool.** Check `tools/registry.md` and active session tools; if no browsing tool is available, state so explicitly and switch to static component comparison.
+   - *Done when:* Mode (`live-browsing` or `static-fallback`) is explicitly selected.
 
-3. **Open the target URL.** Load the preview/deployment page or local dev address.
+3. **Inspect target UI.** Open the URL in the browsing tool (or read target component files via `index/repo-map.md` in static fallback) across desktop and mobile breakpoints.
+   - *Done when:* Rendered/static token usage, breakpoints, and §13 universal components are observed.
 
-4. **Compare against the design system:**
-   - Colors, typography, and spacing against `design-system.md` tokens (§5 — tokens are the source of truth)
-   - Required universal components (§13) actually rendering per spec
-   - Any pulled `design-references/*/DESIGN.md` that match the screen
-   - Responsive breakpoints (the design-system's breakpoint table)
+4. **Flag token and layout drift.** Record location, severity (`blocking`/`major`/`minor`), and exact mismatch against `design-system.md` or `design-references/*/DESIGN.md` without modifying code.
+   - *Done when:* Drift list is complete with evidence.
 
-5. **Flag drift** as a normal quality-gate finding: location, severity (blocking/major/minor), and the specific token/spec mismatch. Where showing beats describing (animation, hover, breakpoint collapse), attach a screen-recording reference via the session's registered evidence-capture tool (see `tools/registry.md`).
+5. **Log review and clear in-progress.** Append review summary + `chain: visual-review.md -> None | ran` to `checkpoints/session-log.md`, clear `checkpoints/in-progress.md`, and output the report.
+   - *Done when:* Session log updated, `in-progress.md` cleared, and report returned.
 
-6. **Report:** what was reviewed, at what URL, what matched, what drifted, and — if degraded to static — that explicit statement.
+---
 
-7. **Log** a `checkpoints/session-log.md` entry with the review result.
+## Before You Stop
+
+- [ ] Mode (`live-browsing` vs `static-fallback`) explicitly stated — no faked visual checks
+- [ ] Zero code files were modified (read-only contract preserved)
+- [ ] `chain: visual-review.md -> None | ran` logged in `checkpoints/session-log.md`
+- [ ] `checkpoints/in-progress.md` cleared

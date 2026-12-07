@@ -35,6 +35,20 @@
 
 ## Decisions
 
+## GA4 Uses the Official Next.js Integration
+
+**Decision:** Load GA4 through `@next/third-parties/google` from the App Router root layout only when `NEXT_PUBLIC_GA_ID` is configured. Use the package's route-change page-view tracking; do not add a duplicate listener. Send custom events through `app/lib/analytics.ts` with a constrained event-name and parameter map.
+**Date:** 2026-12-05
+**Made by:** AI agent (execute-feature)
+**Supersedes:** None
+**Superseded by:** None
+
+**Reason:** The official package fits the existing Next.js App Router, provides route-aware page views, and keeps analytics disabled when a deployment has no Measurement ID. A small typed wrapper limits event payloads and prevents raw search text or user identifiers from entering GA.
+
+**Alternatives Considered:** Hand-written gtag scripts and a manual pathname listener were rejected because they duplicate the official integration and risk duplicate page views. A larger analytics abstraction was unnecessary for one provider.
+
+**Implications:** Configure `NEXT_PUBLIC_GA_ID` per environment. New custom events must use the typed helper and avoid personal or sensitive route data.
+
 ## Fluid-CPU Budget: Visibility-Aware Pollers + CDN-Owned Caching + Compute-Once Feed
 
 **Decision:** Treat Vercel Fluid **Active CPU** as a first-class budget artifact. (1) All background client timers go through `useVisibilityInterval` and pause while the document is hidden (one catch-up tick on return); `CLIENT_POLLING_CONFIG` owns the policy and the heartbeat cadence is 60s. (2) No catch-all `Cache-Control` in `next.config.mjs`; public non-personalised reads opt into `s-maxage + stale-while-revalidate` through `publicReadCacheControl`, authenticated responses never do. (3) A cached response must be serve-ready: the authenticated feed cache stores the live-trust-enriched snapshot and cache hits return it directly; guest page 1 is read-through cached for 60s. (4) A missing `maintenanceMode` config row means **off**.

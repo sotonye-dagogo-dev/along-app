@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { AuthProvider } from "@/app/providers/AuthProvider";
 import { GlobalModalProvider } from "@/app/providers/GlobalModalProvider";
 import { GlobalToastProvider } from "@/app/providers/GlobalToastProvider";
@@ -162,6 +163,9 @@ export default function RootLayout({
             </AuthProvider>
           </ThemeProvider>
         </I18nProvider>
+        {process.env.NEXT_PUBLIC_GA_ID ? (
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        ) : null}
       </body>
     </html>
   );

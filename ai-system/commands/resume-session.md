@@ -1,7 +1,7 @@
 # Resume Session Command
 
 > **Metadata**
-> - last-updated-by: bootstrap-project
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if resume protocol or interruption conditions change
 
@@ -18,7 +18,7 @@
 | Produces a clear "resume from here" plan | Does not make assumptions about specific AI tools |
 | Flags any discrepancies found during drift check | Does not silently overwrite checkpoint data |
 
-**Chains to:** `sync-context.md` — mandatory; Step 2's drift check **is** a `sync-context.md` invocation, not a bespoke re-implementation. `update-ai-system.md` — mandatory if Step 3 classifies drift as "major"; invoke it before proposing the new plan, not after. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
+**Chains to:** `sync-context.md` — mandatory; Step 3's drift check **is** a `sync-context.md` invocation, not a bespoke re-implementation. `update-ai-system.md` — mandatory if drift is classified as "major"; invoke it before proposing the new plan, not after. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
 
 ---
 
@@ -40,25 +40,29 @@ Directive: The context was reset mid-implementation of the export feature
 
 ## Execution
 
-### Step 1 — Read Checkpoint State
-1. Read `checkpoints/in-progress.md` — this is the primary source.
-2. Read the last entry in `checkpoints/session-log.md` for additional context.
-3. Read `planning/task-queue.md` for task state.
+1. **Read checkpoint and live state.** Read `checkpoints/in-progress.md` (including its `## Preflight Receipt`), `index/state.md`, the latest `checkpoints/session-log.md` entry, and `planning/task-queue.md`.
+   - *Done when:* Interrupted command, completed steps, and current step are known (if `in-progress.md` is empty, jump to Step 6).
 
-### Step 2 — Drift Check
-Run `sync-context.md`, focused on the checkpoint claims (this replaces the bespoke inline drift check this command used to re-implement):
-- Do the files listed as "modified so far" still exist and contain the expected changes?
-- Has `git log` shown any commits since the checkpoint was written (other agent/human activity)?
-- Do the task queue items still match the current code state?
-- Has `system-architecture.md` changed since the checkpoint?
+2. **Update preflight receipt for resumption.** Append the resumed session's loaded files to `## Preflight Receipt` in `checkpoints/in-progress.md`.
+   - *Done when:* Resumption preflight receipt is recorded.
 
-### Step 3 — Resume or Flag
-- **If no drift detected**: Continue from the `Current Step` in in-progress.md. Re-read only the files needed for the current step.
-- **If minor drift detected** (e.g., a file was renamed but the intent is the same): Update in-progress.md with corrected state, continue.
-- **If major drift detected** (e.g., architecture changed, task was completed by someone else, files no longer exist): run `update-ai-system.md` first to reconcile the docs with reality, then write a flag in `session-log.md`, propose a new plan, and await confirmation before proceeding.
+3. **Run mandatory drift check via `sync-context.md`.** Invoke `sync-context.md` focused on checkpoint claims (modified files, `git log` commits since checkpoint, task-queue state, `system-architecture.md` changes).
+   - *Done when:* Drift severity is classified as `none`, `minor`, or `major`.
 
-### Step 4 — If No In-Progress Mark
-If `checkpoints/in-progress.md` is empty or missing:
-1. Read `checkpoints/session-log.md` last entry.
-2. Read `planning/task-queue.md` to find next incomplete task.
-3. Start a fresh `dev-cycle.md`.
+4. **Handle minor or major drift.** If `minor`, update `checkpoints/in-progress.md` with corrected paths; if `major`, invoke `update-ai-system.md`, write a flag in `session-log.md`, propose a new plan, and stop for human confirmation.
+   - *Done when:* Either minor drift is reconciled or major drift is escalated and stopped.
+
+5. **Resume from `Current Step` and record chain ledger.** Append `chain: resume-session.md -> sync-context.md | ran` and `chain: resume-session.md -> update-ai-system.md | ran | skipped(<reason>)` to `session-log.md`, then continue from `Current Step`.
+   - *Done when:* Chain ledger lines are recorded and execution resumes cleanly.
+
+6. **Fallback when `in-progress.md` is empty.** Read latest `checkpoints/session-log.md` entry and `planning/task-queue.md`, log `chain: resume-session.md -> sync-context.md | skipped(no-in-progress-checkpoint)`, and start `dev-cycle.md`.
+   - *Done when:* Fresh `dev-cycle.md` is initiated.
+
+---
+
+## Before You Stop
+
+- [ ] `checkpoints/in-progress.md` preflight receipt and `index/state.md` checked
+- [ ] `sync-context.md` ran for drift detection (and `update-ai-system.md` if drift was major)
+- [ ] `chain:` ledger lines recorded in `checkpoints/session-log.md`
+- [ ] Exact `Current Step` or new plan clearly stated

@@ -1,7 +1,7 @@
 # Dev Cycle Command
 
 > **Metadata**
-> - last-updated-by: bootstrap-project
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if workflow processes change
 
@@ -18,7 +18,7 @@
 | Updates all relevant docs after completion | Does not make assumptions about specific AI products |
 | Writes in-progress.md for interruption safety | Does not refactor unrelated code |
 
-**Chains to:** `sync-context.md` — mandatory at close (Step 7), checkable in `session-log.md`. `update-ai-system.md` — mandatory if completing this task empties `planning/task-queue.md`'s "Current Sprint" table (the sprint-end deep sync its overview already describes); invoke it before the final `sync-context.md`, not after. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
+**Chains to:** `sync-context.md` — mandatory at close, checkable in `session-log.md`. `update-ai-system.md` — mandatory if completing this task empties `planning/task-queue.md`'s "Current Sprint" table; invoke it before the final `sync-context.md`, not after. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged via the `chain:` ledger.
 
 ---
 
@@ -40,20 +40,41 @@ Directive: Prioritise fixing the broken API response formatter before new featur
 
 ## Execution
 
-1. **Read protocol tier-1.** Read `entry-protocol.md`, `quality-gate.md`, `escalation-rules.md`.
+1. **Read protocol tier-1 and live state.** Read `ai-context.md`, `protocols/entry-protocol.md`, `protocols/quality-gate.md`, `protocols/escalation-rules.md`, and `index/state.md`.
+   - *Done when:* Tier-1 core and current phase/slice are loaded.
 
-2. **Identify next task.** Read `planning/task-queue.md`. Pick the first incomplete task.
+2. **Pick next task.** Read `planning/task-queue.md` and select the first incomplete task matching the directive.
+   - *Done when:* One concrete task is selected.
 
-3. **Plan.** Read the relevant knowledge docs (`system-architecture.md`, `repair-system.md`, etc. per context-tiering). Confirm the task aligns with architecture. If it does not, flag it and stop.
+3. **Check architecture and repair docs.** Read `system-architecture.md`, `repair-system.md`, and search `index/repo-map.md` / `index/file-summaries.md` for target files.
+   - *Done when:* Task alignment with architecture is confirmed (stop and flag if misaligned).
 
-4. **Write in-progress.md.** Record the task, steps planned, and files expected to touch.
+4. **Write preflight receipt and plan.** Write `## Preflight Receipt` and the task plan in `checkpoints/in-progress.md`.
+   - *Done when:* `checkpoints/in-progress.md` records `Status: In Progress`, files read, and planned edits.
 
-5. **Implement.** Make the code changes. Follow role rules. Test as you go.
+5. **Implement and test.** Apply code changes per `agents/implementer.md` and `standards/engineering-principles.md`, and add/run tests.
+   - *Done when:* Implementation is complete and local tests pass.
 
-6. **QA gate.** Run the quality gate checklist. Fix issues. If gate fails and cannot be resolved, write residual risk and flag.
+6. **Run quality gate.** Check every criterion in `protocols/quality-gate.md`; fix issues or flag residual risk and stop if unresolvable.
+   - *Done when:* All 9 QA criteria pass.
 
-7. **Document.** Update session-log, mark task done in task queue (and the `last-synced` marker), update dev-history. **Sprint boundary check:** if this task empties the "Current Sprint" table in `planning/task-queue.md`, run `update-ai-system.md` before `sync-context.md` — the sprint-end deep sync fires here, not just the lightweight sync. Otherwise run `sync-context.md`.
+7. **Update logs and task queue.** Mark the task done in `planning/task-queue.md` (with `last-synced`), update `summaries/dev-history.md`, and append to `checkpoints/session-log.md`.
+   - *Done when:* Task status and session log are updated.
 
-8. **Clear in-progress.md.**
+8. **Run sprint-boundary deep sync if needed.** If the "Current Sprint" table in `planning/task-queue.md` is now empty, invoke `update-ai-system.md` before `sync-context.md`.
+   - *Done when:* Deep sync completed (or sprint-not-empty noted).
 
-9. **Report.** What was done, what was verified, what the next task is.
+9. **Run sync-context and record chain ledger.** Invoke `sync-context.md` and append `chain: dev-cycle.md -> sync-context.md | ran` and `chain: dev-cycle.md -> update-ai-system.md | ran | skipped(<reason>)` to `checkpoints/session-log.md`.
+   - *Done when:* Chain ledger lines are present in `checkpoints/session-log.md`.
+
+10. **Clear in-progress and report.** Clear `checkpoints/in-progress.md`. If a vertical slice finished, suggest running `update-program.md` in the closing report.
+    - *Done when:* `checkpoints/in-progress.md` is cleared and summary is output.
+
+---
+
+## Before You Stop
+
+- [ ] Preflight receipt written before edits and cleared after completion
+- [ ] All 9 quality-gate criteria verified with real test/check output
+- [ ] `chain:` ledger lines for `sync-context.md` and `update-ai-system.md` recorded in `checkpoints/session-log.md`
+- [ ] Closing report recommends `update-program.md` if a slice finished

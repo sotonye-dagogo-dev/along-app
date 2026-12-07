@@ -2,7 +2,7 @@
 
 > **Metadata**
 >
-> - last-updated-by: v3 upgrade (generate-design-md)
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if the DESIGN.md convention or extraction skill changes
 
@@ -17,9 +17,9 @@
 | Produces a self-contained `design-references/<name>/DESIGN.md` tagged with source + date | Does not overwrite `design-system.md` — promotion is a human decision |
 | Extracts honestly, labeling whether tokens come from rendered output or markup | Does not invent tokens the source does not show |
 | Uses the registered browsing tool when available; degrades otherwise | Does not make assumptions about specific AI tools |
-| Keep the file Tier 4 (reference only) | Does not add the reference to Tier 1/2 context |
+| Keeps the file Tier 4 (reference only) | Does not add the reference to Tier 1/2 context |
 
-**Chains to:** `None` mandatory. Logs a `checkpoints/session-log.md` entry on completion. (If the reference is a new external resource never audited, run `audit-sources.md` first.)
+**Chains to:** `None` mandatory. Logs a `checkpoints/session-log.md` entry with `chain: generate-design-md.md -> None | ran`.
 
 ---
 
@@ -39,14 +39,23 @@ Directive: Existing markup at assets/reference.html — capture as "inspiration-
 
 ## Execution
 
-1. **Carry the token extraction skill.** Load `skills/design-token-extraction/SKILL.md` — this command is its invocation shell.
+1. **Load extraction skill and template.** Read `skills/design-token-extraction/SKILL.md` and `design-references/TEMPLATE/DESIGN.md`, and write `## Preflight Receipt` in `checkpoints/in-progress.md`.
+   - *Done when:* Extraction skill, template, and preflight receipt are ready.
 
-2. **Discover the browsing tool.** Check `tools/registry.md`. If available, fetch the rendered page. If not, work from supplied markup (state which basis you used — rendered output or markup).
+2. **Fetch source via browsing tool or markup.** Check `tools/registry.md` for a browsing tool to fetch the URL, or read the supplied markup path; label the basis (`rendered` or `markup`).
+   - *Done when:* Source palette, typography, spacing, and component markup are inspected.
 
-3. **Extract** palette (with usage), typography scale, spacing scale, and component patterns per the skill.
+3. **Write `design-references/<name>/DESIGN.md`.** Populate tokens and patterns observed (no invented values), tag with source URL/path + date pulled, and list promotion candidates without editing `design-system.md`.
+   - *Done when:* New `DESIGN.md` file is saved and `design-system.md` is untouched.
 
-4. **Write** `design-references/<name>/DESIGN.md` using the template (`design-references/TEMPLATE/DESIGN.md`), tagged with the source URL and the date pulled.
+4. **Log extraction and clear in-progress.** Append source, output path, promotion candidates, and `chain: generate-design-md.md -> None | ran` to `checkpoints/session-log.md`, then clear `checkpoints/in-progress.md`.
+   - *Done when:* Session log updated and `in-progress.md` cleared.
 
-5. **Never edit `design-system.md`.** Note any promotion candidates inside the DESIGN.md file itself, for a human to decide later. References are inputs to be reconciled — the token tables in `design-system.md` remain the project's actual source of truth.
+---
 
-6. **Log** a `checkpoints/session-log.md` entry: what was pulled, from where, and any promotion candidates flagged.
+## Before You Stop
+
+- [ ] Extraction basis (`rendered` vs `markup`) explicitly labeled; no invented tokens
+- [ ] `design-system.md` was NOT modified
+- [ ] `chain: generate-design-md.md -> None | ran` logged in `checkpoints/session-log.md`
+- [ ] `checkpoints/in-progress.md` cleared

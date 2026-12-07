@@ -2,7 +2,7 @@
 
 > **Metadata**
 >
-> - last-updated-by: bootstrap-project
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on completion)
 > - staleness-policy: run once per project — re-run only if project structure fundamentally changes
 
@@ -20,7 +20,7 @@
 | Produces architecture docs that reflect actual code                   | Does not invent structure that isn't there                |
 | Records the installed template version for later update propagation   | Does not pull template updates itself                     |
 
-**Chains to:** `None` — terminal, first-run only. It records the installed kit version in `ai-context.md` metadata so a later `pull-template-update.md` comparison is possible.
+**Chains to:** `None` — terminal, first-run only. Records `installed-ai-system-version` in `ai-context.md` and logs a `checkpoints/session-log.md` `chain:` entry (`chain: bootstrap-project.md -> None | ran`).
 
 ---
 
@@ -44,35 +44,38 @@ Directive: This is greenfield — suggest an ideal architecture for a REST API
 
 ## Execution
 
-1. **Scan the repository.** Detect languages, frameworks, entry points, folder structure, dependencies, architectural patterns (MVC, service layer, monorepo, etc.).
+1. **Scan the repository.** Detect languages, frameworks, entry points, folder structure, dependencies, and architectural patterns.
+   - *Done when:* Stack, entry points, and directory tree are identified from actual files.
 
-2. **For each file in `ai-system/`**, produce project-specific content:
-   - `ai-context.md` — project overview with actual stack, key modules
-   - `protocols/` — populate freshness metadata (these files are pre-written, just update the metadata header)
-   - `standards/engineering-principles.md` — stamp the metadata header (static doctrine file, no project-specific content needed)
-   - `system-architecture.md` — architecture diagram, module breakdown, data flow, config points
-   - `project-context.md` — goals, users, constraints, tech decisions
-   - `design-system.md` — detected UI patterns or templates to fill
-   - `repair-system.md` — pre-populate with known patterns for the detected tech stack
-   - `planning/project-plan.md` — feature checklist inferred from codebase
-   - `planning/task-queue.md` — immediate actionable tasks
-   - `index/repo-map.md` — folder structure with purpose of each directory
-   - `index/dependency-graph.md` — module relationships as text diagram
-   - `checkpoints/session-log.md` — first entry: "initial project scan and ai-system setup"
-   - `checkpoints/in-progress.md` — clear/empty state
-   - `memory/project-decisions.md` — empty, ready for entries
-   - `memory/lessons-learned.md` — empty, ready for entries
-   - `memory/architecture-history.md` — initial entry
-   - `summaries/dev-history.md` — first entry
-   - `testing/test-plan.md` — template filled for detected stack
-   - `testing/test-results.md` — empty
+2. **Ask stack pack and Program Hub preferences.** Ask the owner which optional stack packs from `skills/packs/` to install (or `none`) and whether to set a Program Hub link (`program-hub-kit/README.md`).
+   - *Done when:* Pack list and Program link are confirmed (or explicitly marked `none`).
 
-3. **Record the installed template version.** Read `ai-system-kit/VERSION` (or the kit's `VERSION` file at its install location) and write it to `ai-context.md`'s metadata as `installed-ai-system-version: [semver]`. Without this, `pull-template-update.md` has no baseline to compare against.
+3. **Write preflight receipt.** Record command, tier files loaded, and scanned root files in `checkpoints/in-progress.md`.
+   - *Done when:* `checkpoints/in-progress.md` has `## Preflight Receipt`.
 
-4. **Update freshness metadata** on every file: set `last-updated-by: bootstrap-project` and `last-verified-against-code: [current date]`.
+4. **Populate `ai-context.md`.** Fill Quick Reference (including `Stack Packs`), Key Modules, `Program link`, and Active Development Focus, and record `installed-ai-system-version: [semver from kit VERSION]`.
+   - *Done when:* `ai-context.md` has zero leftover `[placeholder]` fields for detected stack items and includes the installed version.
 
-5. **Report.** List:
-   - What was generated
-   - Key architecture findings
-   - Recommended first tasks
-   - Any detected issues (missing config, inconsistent patterns, etc.)
+5. **Populate index files.** Generate `index/repo-map.md` (1 line per dir/key file), `index/file-summaries.md` (1–3 lines per source file with date), `index/dependency-graph.md`, and `index/state.md` (<30 lines).
+   - *Done when:* All four `index/` files reflect the scanned codebase.
+
+6. **Populate core knowledge docs.** Fill `system-architecture.md`, `project-context.md`, `design-system.md`, `repair-system.md` (linking relevant `repair-seeds/` for the detected stack), and `testing/test-plan.md`.
+   - *Done when:* Core knowledge docs reflect actual repo structure and stack.
+
+7. **Seed planning, memory, and logs.** Populate `planning/project-plan.md`, `planning/task-queue.md` (`last-synced`), `memory/architecture-history.md`, `summaries/dev-history.md`, and `checkpoints/session-log.md` (with `chain: bootstrap-project.md -> None | ran`).
+   - *Done when:* Initial task queue and session log entry exist.
+
+8. **Stamp freshness metadata and clear in-progress.** Set `last-updated-by: bootstrap-project` and `last-verified-against-code: [YYYY-MM-DD]` on modified `ai-system/` files, then clear `checkpoints/in-progress.md`.
+   - *Done when:* Metadata dates are set and `checkpoints/in-progress.md` is clear.
+
+9. **Report findings.** Output what was generated, selected stack packs, key architecture findings, recommended first tasks, and any detected issues.
+   - *Done when:* Summary report is delivered.
+
+---
+
+## Before You Stop
+
+- [ ] `installed-ai-system-version` and `Stack Packs` are recorded in `ai-context.md`
+- [ ] `index/state.md` (<30 lines), `index/repo-map.md`, and `index/file-summaries.md` are populated
+- [ ] Matching `repair-seeds/` for the detected stack are referenced in `repair-system.md`
+- [ ] `checkpoints/session-log.md` logs bootstrap completion + `chain: bootstrap-project.md -> None | ran`, and `in-progress.md` is cleared

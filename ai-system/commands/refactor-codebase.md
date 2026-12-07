@@ -2,7 +2,7 @@
 
 > **Metadata**
 >
-> - last-updated-by: bootstrap-project
+> - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if refactoring conventions change
 
@@ -19,7 +19,7 @@
 | Moves one module at a time with verification steps | Does not add new features during refactor         |
 | Writes in-progress.md before starting              | Does not make assumptions about specific AI tools |
 
-**Chains to:** `update-ai-system.md` — mandatory, unconditionally, on completion (Step 8). Refactors are architecture-affecting by this command's own definition, so the deep sync always runs — no conditional logic needed. `verify-work.md` also runs (Step 8). A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
+**Chains to:** `update-ai-system.md` — mandatory, unconditionally, on completion. Refactors are architecture-affecting by this command's own definition, so the deep sync always runs — no conditional logic needed. `verify-work.md` also runs before close. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
 
 ---
 
@@ -42,20 +42,32 @@ Directive: Standardise all API responses through a single response formatter uti
 
 ## Execution
 
-1. Read `system-architecture.md`, `index/repo-map.md`, `index/dependency-graph.md`, `memory/project-decisions.md`.
+1. **Read architecture and index files.** Read `index/state.md`, `index/repo-map.md`, `index/file-summaries.md`, `index/dependency-graph.md`, `system-architecture.md`, and `memory/project-decisions.md`.
+   - *Done when:* Current module boundaries and dependencies are mapped.
 
-2. **Analyze** — identify problems: tight coupling, repeated logic, missing abstractions, hardcoded config, modules doing too many things.
+2. **Write preflight receipt and refactor plan.** Write `## Preflight Receipt` and the module-by-module refactor plan in `checkpoints/in-progress.md`.
+   - *Done when:* `checkpoints/in-progress.md` shows `Status: In Progress` and preflight receipt.
 
-3. **Propose** — describe the refactored structure, new module boundaries, and what moves where.
+3. **Analyze and propose new structure.** Identify coupling/duplication issues, define new module boundaries, and update `system-architecture.md` and `planning/task-queue.md` before touching code.
+   - *Done when:* Target structure is documented in `system-architecture.md`.
 
-4. **Update architecture doc** — `system-architecture.md` with proposed changes before touching code.
+4. **Refactor one module at a time.** Move/restructure one module per sub-step, verifying imports resolve and existing tests pass after each move.
+   - *Done when:* All targeted modules are refactored with zero behavioural regressions.
 
-5. **Add tasks** — append refactoring tasks to `planning/task-queue.md`.
+5. **Run mandatory QA gate.** Invoke `verify-work.md` to confirm behaviour is preserved and standards are met.
+   - *Done when:* `verify-work.md` returns `Pass`.
 
-6. **Implement** — one module at a time. After each move: verify imports resolve, verify behaviour unchanged.
+6. **Run mandatory unconditional deep sync.** Invoke `update-ai-system.md` to regenerate indexes, update `summaries/dev-history.md`, and reconcile docs.
+   - *Done when:* `update-ai-system.md` completes.
 
-7. **After completion** — update `index/repo-map.md`, `index/dependency-graph.md`, log in `summaries/dev-history.md`.
+7. **Record chain ledger and clear in-progress.** Append `chain: refactor-codebase.md -> verify-work.md | ran` and `chain: refactor-codebase.md -> update-ai-system.md | ran` to `checkpoints/session-log.md`, then clear `checkpoints/in-progress.md`.
+   - *Done when:* Chain ledger lines recorded and `in-progress.md` cleared.
 
-8. **Quality gate** — run `verify-work.md` to confirm behaviour is preserved.
+---
 
-9. **Deep sync (mandatory, unconditional)** — run `update-ai-system.md`. A refactor is structural change by definition; the full deep sync always runs here, never skipped. Ran without it? That is a compliance violation, logged in `session-log.md`.
+## Before You Stop
+
+- [ ] Preflight receipt was written before refactoring edits
+- [ ] `verify-work.md` passed confirming behaviour preserved
+- [ ] `update-ai-system.md` ran unconditionally and `chain:` ledger lines appear in `session-log.md`
+- [ ] `checkpoints/in-progress.md` is cleared
