@@ -1,11 +1,25 @@
 # Test Results
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-10 (Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
-> - last-verified-against-code: 2026-12-10 (Sprint 94 QA: tsc 0, jest 122/122 suites 1301/1301, mcp-server suite + stdio smoke)
+> - last-updated-by: cloud-session 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 wiring)
+> - last-verified-against-code: 2026-12-10 (Sprint 95 QA: tsc 0, jest 122/122 suites 1303/1303, touched-file lint clean, build clean)
 > - staleness-policy: overwritten on every test run - always current
 
-> **Overview:** Latest test run results for Along. Updated by agents after running the test suite. Gives a quick snapshot of current project health. 1301 tests currently exist across 122 suites (verified by a real `npx jest --ci --maxWorkers=2 --silent` run on 2026-12-10).
+> **Overview:** Latest test run results for Along. Updated by agents after running the test suite. Gives a quick snapshot of current project health. 1303 tests currently exist across 122 suites (verified by a real `npx jest --runInBand` run on 2026-12-10).
+
+---
+
+## Sprint 95 QA (Session integrity, prompt persistence, navigation speed, GA4 call sites)
+
+**Date:** 2026-12-10
+**Run by:** AI agent (opencode - cloud-session)
+
+- `npx tsc --noEmit` - PASS, zero errors.
+- `npx jest --runInBand` - 1303/1303 passing, 122/122 suites. Two focused regression assertions were added (30-day snapshot TTL; prompt keys preserved by safe refresh).
+- `npm run lint` - exit 1 from repo-wide pre-existing findings only (`app/__tests__/utils/metadata.test.ts` require imports, `app/api/suggestions/route.ts` explicit `any`). Every touched file is clean; the QA profile keeps repo-wide findings out of scope and CI lint non-blocking.
+- `DATABASE_URL=... DIRECT_URL=... npm run build` - PASS, `prisma generate` plus `next build` completed. Fake CI URLs were required because the headless runner has no database URL configured.
+- `node --check public/sw.js` - PASS.
+- Zero application test failures introduced.
 
 ---
 

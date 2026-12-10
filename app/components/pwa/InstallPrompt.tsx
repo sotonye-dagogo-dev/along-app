@@ -14,6 +14,7 @@ import { FLOATING_UI_CONFIG, laneBottom } from "@/app/lib/config/floatingUi";
 import { useOnlineStatus } from "@/app/providers/OnlineStatusProvider";
 import { isLikelyIos } from "@/app/lib/config/pushPrompt";
 import { PWA_INSTALL_NOTICE_EVENT } from "@/app/lib/config/guestTourNotice";
+import { trackAnalyticsEvent } from "@/app/lib/analytics";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -43,6 +44,19 @@ function notifyInstallNoticeChanged(): void {
   } catch {
     /* non-critical */
   }
+}
+
+function detectInstallPlatform(): "ios" | "android" | "desktop" | "unknown" {
+  try {
+    const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+    if (!ua) return "unknown";
+    if (isLikelyIos(ua)) return "ios";
+    if (/android/i.test(ua)) return "android";
+    if (/windows|macintosh|mac os x|linux|cros/i.test(ua)) return "desktop";
+  } catch {
+    /* UA unavailable, report unknown rather than guessing */
+  }
+  return "unknown";
 }
 
 /**
@@ -75,6 +89,15 @@ export function InstallPrompt() {
   // once on mount, long before installed/dismissed state may flip).
   const installedRef = useRef(false);
   const dismissedRef = useRef(false);
+  // `appinstalled` and the accepted prompt often both fire. Count the install
+  // once per session.
+  const installTrackedRef = useRef(false);
+
+  const trackInstall = useCallback(() => {
+    if (installTrackedRef.current) return;
+    installTrackedRef.current = true;
+    trackAnalyticsEvent("pwa_install", { platform: detectInstallPlatform() });
+  }, []);
 
   const copy = PWA_INSTALL_CONFIG.copy;
   const tt = useCallback(
@@ -145,6 +168,7 @@ export function InstallPrompt() {
       deferredRef.current = null;
       writeLocal(PWA_INSTALL_CONFIG.storage.installedKey, "1");
       notifyInstallNoticeChanged();
+      trackInstall();
       try {
         toastService.success(copy.installedToast);
       } catch {
@@ -194,6 +218,7 @@ export function InstallPrompt() {
         setInstalled(true);
         writeLocal(PWA_INSTALL_CONFIG.storage.installedKey, "1");
         notifyInstallNoticeChanged();
+        trackInstall();
         try {
           toastService.success(copy.installedToast);
         } catch {
@@ -209,7 +234,7 @@ export function InstallPrompt() {
       setDeferred(null);
       setBusy(false);
     }
-  }, [busy, copy.installedToast, deferred, dismiss]);
+  }, [busy, copy.installedToast, deferred, dismiss, trackInstall]);
 
   if (installed || dismissed) return null;
 

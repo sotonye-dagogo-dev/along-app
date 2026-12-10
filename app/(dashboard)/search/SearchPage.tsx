@@ -9,6 +9,7 @@ import { EMPTY_STATES } from "@/app/lib/config";
 import { PAGINATION_CONFIG } from "@/app/lib/config"
 import { FollowButton } from "@/app/components/features/suggestions/FollowButton";
 import { ProfilePostCard } from "@/app/components/features/profile/ProfilePostCard";
+import { trackAnalyticsEvent } from "@/app/lib/analytics";
 
 type Tab = "all" | "posts" | "users";
 
@@ -52,6 +53,9 @@ function SearchContent() {
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Only report a committed search once per (query, tab) pair. Re-renders and
+  // tab/state churn must not inflate search analytics.
+  const lastTrackedSearchRef = useRef<string | null>(null);
 
   // Debounce typing → committed query (300ms)
   useEffect(() => {
@@ -68,6 +72,7 @@ function SearchContent() {
       setData(null);
       setError(null);
       setLoading(false);
+      lastTrackedSearchRef.current = null;
       return;
     }
     const controller = new AbortController();
@@ -100,6 +105,31 @@ function SearchContent() {
         tags: payload?.tags ?? [],
         nextCursor: payload?.nextCursor ?? null,
       });
+      if (!controller.signal.aborted) {
+        const trackedKey = `${t}:${q}`;
+        if (lastTrackedSearchRef.current !== trackedKey) {
+          lastTrackedSearchRef.current = trackedKey;
+          const resultCount =
+            t === "users"
+              ? (payload?.users?.length ?? 0)
+              : t === "posts"
+                ? (payload?.posts?.length ?? 0)
+                : (payload?.posts?.length ?? 0) + (payload?.users?.length ?? 0);
+          if (t === "users") {
+            trackAnalyticsEvent("route_searched", {
+              result_count: resultCount,
+              search_type: "users",
+            });
+          } else if (t === "posts") {
+            trackAnalyticsEvent("route_searched", {
+              result_count: resultCount,
+              search_type: "routes",
+            });
+          } else {
+            trackAnalyticsEvent("route_searched", { result_count: resultCount });
+          }
+        }
+      }
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return;
       setError("Network error. Please check your connection and try again.");

@@ -27,6 +27,17 @@ Vercel Fluid bills **Active CPU** (actual compute time) separately from the wall
 - The App Router root layout mounts `GoogleAnalytics` from `@next/third-parties/google` only when `NEXT_PUBLIC_GA_ID` is set.
 - The package tracks client-side route changes. Do not add a second `page_view` listener.
 - Client custom events go through `app/lib/analytics.ts`, which limits event names and payloads and excludes raw search text and user identifiers.
+- Sprint 95 wired the four typed events at their real call sites: `route_shared` in `usePostShare`, `route_searched` in `SearchPage` (deduped per query/tab), `pwa_install` in `InstallPrompt` (deduped across the accepted prompt and `appinstalled`), and `sign_up` for email registration. The helper still no-ops without `NEXT_PUBLIC_GA_ID`.
+
+---
+
+## Session Integrity and Client Navigation (Sprint 95)
+
+- **Probe grace:** `middleware.ts` applies the refresh grace to `/api/auth/me` because it is a read-only probe. Login, refresh, logout, register, OTP, and Google stay excluded (`isAuthRepairEndpoint`) so they still observe and repair the raw cookie state. This prevents an expired access token from sending a valid session into the rate-limited refresh bucket.
+- **Resolved guest state:** `AuthProvider` exposes `sessionResolved`. Only a 200 user response, a 200 guest response, a refresh 401, or a terminal 4xx resolves it. `isGuest` requires it, so a 429, 5xx, or network failure keeps the last-known session and never shows the guest banner. `useRequireAuth` also redirects only after resolution.
+- **Offline identity:** the `along-auth-snapshot` TTL is 30 days, matching the remembered-session refresh window, so a remembered user is not treated as a guest after 7 days.
+- **Prompt persistence:** the PlatformTour resume dismissal writes a terminal `dismissedAt`. Safe refresh preserves `along-tour-state-v1`, `along-guest-tour-notice-dismissed-at`, announcement and review dismissals, the offline queue, and the chunk reload guard.
+- **Service worker:** version v7 bypasses `/_next/` and RSC/prefetch requests so client navigations are not routed through the SW. Navigations race the network against a 4.5s timeout and fall back to the cached shell or `offline.html`. The cache version stays in sync with `PWA_CACHE_VERSION` in `app/lib/config/pwa.ts`.
 
 ---
 
@@ -174,6 +185,10 @@ Login → POST /api/auth/login
     request → handler sees a valid session, no redirect (PWA relaunch fix)
   → [Sprint 80] Refresh rate-limited by its own `authRefresh` bucket (45/15min);
     AuthProvider retries 429 with exponential backoff instead of clearing the session
+  → [Sprint 95] The grace also covers the `/api/auth/me` probe, while repair
+    endpoints stay excluded; AuthProvider resolves guest state only on a
+    definitive server answer (`sessionResolved`) so transient failures keep
+    the last-known session
 ```
 
 ### Data Persistence Flow

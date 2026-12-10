@@ -27,7 +27,7 @@
  * - Push mirrors every in-app notification; click focuses/opens the URL.
  */
 
-const CACHE_VERSION = "v6";
+const CACHE_VERSION = "v7";
 const STATIC_CACHE = `along-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `along-dynamic-${CACHE_VERSION}`;
 const API_CACHE = `along-api-${CACHE_VERSION}`;
@@ -85,6 +85,9 @@ const MAP_HOSTS = [
 
 const LIMITS = { dynamic: 60, api: 80, images: 120, maps: 200 };
 const SYNC_TAG = "along-offline-queue";
+// Never let a slow network hold a navigation hostage: race the fetch against
+// this deadline and fall back to the cached shell when it wins.
+const NAV_TIMEOUT_MS = 4500;
 
 const PUSH_DEFAULTS = {
   title: "Along",
@@ -196,6 +199,21 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.protocol === "chrome-extension:") return;
+
+  // Never intercept Next.js internals. Client-side navigations fetch RSC
+  // payloads (`?_rsc=`, `Next-Router-*` headers) and build assets under
+  // `/_next/`; routing them through the SW added a cache round-trip (and
+  // occasionally a stalled wait) in front of every in-app tap. The browser
+  // cache handles immutable build assets correctly on its own.
+  if (url.pathname.startsWith("/_next/")) return;
+  if (
+    url.searchParams.has("_rsc") ||
+    request.headers.get("RSC") === "1" ||
+    request.headers.has("Next-Router-Prefetch") ||
+    request.headers.has("Next-Router-State-Tree")
+  ) {
+    return;
+  }
 
   const sameOrigin = url.origin === self.location.origin;
   const isNavigate = request.mode === "navigate";
@@ -341,23 +359,53 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Pages / navigations: network-first (with preload), cache fallback,
-  // offline.html fallback for uncached navigations.
+  // offline.html fallback for uncached navigations. The cache lookup starts
+  // in parallel with the network and the network is bounded by a timeout so
+  // a stalled request degrades to the cached shell instead of hanging.
   event.respondWith(
     (async () => {
-      const cached = await caches.match(request);
-      try {
-        const preload = isNavigate
+      const cachedPromise = caches.match(request);
+      const networkPromise = (async () => {
+        const preload = isNavigate && event.preloadResponse
           ? await event.preloadResponse.catch(() => null)
           : null;
-        const res = preload || (await fetch(request));
+        return preload || (await fetch(request));
+      })().then((res) => {
         if (res && res.ok) {
-          const cache = await caches.open(DYNAMIC_CACHE);
-          cache.put(request, res.clone()).catch(() => {});
-          trimCache(DYNAMIC_CACHE, LIMITS.dynamic);
+          caches
+            .open(DYNAMIC_CACHE)
+            .then((cache) => {
+              cache.put(request, res.clone()).catch(() => {});
+              trimCache(DYNAMIC_CACHE, LIMITS.dynamic);
+            })
+            .catch(() => {});
         }
         return res;
+      });
+      // The timeout branch may return before the network settles; keep its
+      // rejection handled so it never surfaces as an unhandled promise.
+      networkPromise.catch(() => {});
+      let timedOut = false;
+      const timeoutPromise = new Promise((_, reject) => {
+        setTimeout(() => {
+          timedOut = true;
+          reject(new Error("navigation timeout"));
+        }, NAV_TIMEOUT_MS);
+      });
+      try {
+        return await Promise.race([networkPromise, timeoutPromise]);
       } catch (_) {
+        const cached = await cachedPromise;
         if (cached) return cached;
+        // Only a genuine navigation gets the offline page; a hung request
+        // with no cache is still better served by the live network.
+        if (timedOut && !isNavigate) {
+          try {
+            return await networkPromise;
+          } catch (__) {
+            return new Response("Offline", { status: 503 });
+          }
+        }
         if (isNavigate) {
           const fallback =
             (await caches.match(OFFLINE_FALLBACK)) ||

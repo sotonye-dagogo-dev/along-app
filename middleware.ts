@@ -19,6 +19,18 @@ function isExactPath(pathname: string, route: string): boolean {
   return pathname === route || pathname.startsWith(route + "/");
 }
 
+/**
+ * Auth endpoints that must observe the raw cookie state (they are the code
+ * that repairs a session) and therefore opt OUT of the silent refresh grace.
+ * `/api/auth/me` is the exception: it is a read-only session probe, so an
+ * expired access token there used to 401 the client into `/api/auth/refresh`,
+ * where a rate-limited refresh (429) degraded a signed-in user to guest.
+ */
+function isAuthRepairEndpoint(pathname: string): boolean {
+  if (!pathname.startsWith("/api/auth")) return false;
+  return !isExactPath(pathname, "/api/auth/me");
+}
+
 function resolveJwtSecret(): Uint8Array {
   const raw = process.env.JWT_SECRET || process.env.JWT_ACCESS_SECRET;
   if (!raw) {
@@ -226,9 +238,11 @@ export async function middleware(request: NextRequest) {
     // Session grace for API traffic: an expired access cookie silently
     // re-issues before the route handler runs (routes stay the source of
     // truth — they still 401 on their own when BOTH tokens are dead).
-    // The auth surface itself is excluded: refresh/login must see the raw
-    // cookie state it is trying to repair.
-    if (!pathname.startsWith("/api/auth") && AUTH_SESSION_CONFIG.middleware.refreshGraceEnabled) {
+    // Repair endpoints are excluded: refresh/login must see the raw cookie
+    // state they are fixing. `/api/auth/me` keeps the grace so the probe
+    // returns 200 for a valid refresh session instead of bouncing the client
+    // through a rate-limited refresh.
+    if (!isAuthRepairEndpoint(pathname) && AUTH_SESSION_CONFIG.middleware.refreshGraceEnabled) {
       const accessValid = accessToken ? await verifyToken(accessToken) : false;
       if (!accessValid) {
         const grace = await refreshAccessGrace(request);

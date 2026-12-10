@@ -1257,3 +1257,21 @@ Sprint 85's share-route composer: Details, Map, Score and Drafts were stacked as
 **Apply When:** Redesigning dense forms/modals with 3+ peer sections; fixing mobile overlap/clipping caused by stacked collapsibles; preserving guided-tour anchors through layout changes.
 **Supersedes:** None
 **Superseded by:** None
+
+## Model a tri-state session, never a boolean guest
+
+**Context:**
+Sprint 95: a signed-in user with an expired access token hit `/api/auth/me`, got a 401, the client called `/api/auth/refresh`, that hit a 429, and the app rendered the guest banner and an empty profile. The same session was also redirected away from `/login` by middleware because the refresh cookie was still valid.
+**What We Learned:** Authentication has at least three client states: loading, authenticated, and definitively signed out. "Not authenticated yet" is not "guest". Model an explicit resolved flag, flip guest only on a definitive server answer, and keep transient failures in the unresolved state. Pair this with middleware grace for read-only session probes so a repairable session is repaired before the probe runs. Any redirect or destructive UI (guest banner, logout, snapshot clear) must be gated on the resolved state.
+**Apply When:** Building or debugging client auth, offline identity, session refresh, or any UI that changes based on a network-derived identity.
+**Supersedes:** None
+**Superseded by:** None
+
+## Do not put the service worker in front of framework navigation
+
+**Context:**
+Sprint 95: in-app taps felt slow. The service worker intercepted every GET, including Next.js RSC payload requests (`?_rsc=`, `Next-Router-*`) and `/_next/` assets, and awaited a cache lookup before the network. Navigations also awaited the cache before starting the fetch and had no deadline.
+**What We Learned:** A service worker should only own requests whose caching policy the app defines. Framework-internal navigation payloads and immutable build assets already have the browser/Next cache. Intercepting them adds latency and can hang on a slow request. For the requests the SW does own, start cache and network in parallel and bound the network with a timeout.
+**Apply When:** Writing or auditing a service worker for a Next.js (or similar RSC) app; investigating "taps feel slow" reports that are not explained by client rendering.
+**Supersedes:** None
+**Superseded by:** None

@@ -16,6 +16,8 @@ import { SAFE_REFRESH_CONFIG } from "@/app/lib/config/safeRefresh";
 import { ROUTE_TAG_CONFIG, parseTagInput } from "@/app/lib/config/routeTags";
 import { CREATE_POST_SCHEMA } from "@/app/lib/schemas/post";
 import { ROUTE_DRAFTS_CONFIG } from "@/app/lib/config/routeDrafts";
+import { DEFAULT_PLATFORM_TOUR_CONFIG } from "@/app/lib/config/platformTour";
+import { GUEST_TOUR_NOTICE_CONFIG } from "@/app/lib/config/guestTourNotice";
 
 describe("normalizeMaintenanceFlag", () => {
   it("accepts boolean true and the string 'true' only", () => {
@@ -202,6 +204,15 @@ describe("safe refresh preservation contract", () => {
   it("preserves the refresh once-flag so a completed refresh stays recorded", () => {
     expect(SAFE_REFRESH_CONFIG.preserveLocalStorageKeys).toContain(
       SITE_NOTICE_CONFIG.refresh.completedAtKey,
+    );
+  });
+
+  it("preserves prompt progress so a refresh never re-nags a dismissed tour", () => {
+    expect(SAFE_REFRESH_CONFIG.preserveLocalStorageKeys).toContain(
+      DEFAULT_PLATFORM_TOUR_CONFIG.storage.stateKey,
+    );
+    expect(SAFE_REFRESH_CONFIG.preserveLocalStorageKeys).toContain(
+      GUEST_TOUR_NOTICE_CONFIG.storageKey,
     );
   });
 });
