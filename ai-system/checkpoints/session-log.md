@@ -3816,3 +3816,70 @@ Sprint 94 complete. Select the next directive from `planning/task-queue.md`. Opt
 - chain: resume-session.md -> sync-context.md | ran
 - chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
 - chain: sync-context.md -> checkpoints/in-progress.md | ran
+
+---
+
+## Session 2026-12-10 - Sprint 95: Session integrity, prompt persistence, navigation speed, GA4 call sites
+
+**Attempted:**
+Unattended cloud-session directive: restore packages, fix the reported auth session bugs (valid users shown as guests and bounced from /login), persist dismissed prompts (tour and install), reduce perceived tap latency, and wire the prepared typed GA4 events. Then run sync-context and update-ai-system and leave a handoff.
+
+**Completed:**
+- `npm ci` finished from the committed lockfile; no dependency, schema, or migration change.
+- Auth: `middleware.ts` now grants refresh grace to the read-only `/api/auth/me` probe while login/refresh/logout/register/OTP/Google stay raw (`isAuthRepairEndpoint`). `AuthProvider` adds `sessionResolved`; `isGuest` and `useRequireAuth` redirects require it, so 429/5xx/network failures keep the last-known session. Offline snapshot TTL raised 7 -> 30 days.
+- Prompts: `PlatformTour` resume dismiss writes a terminal `dismissedAt`. `SAFE_REFRESH_CONFIG` now preserves `along-tour-state-v1`, `along-guest-tour-notice-dismissed-at`, announcement and review dismissals, the offline queue, the chunk reload guard, and geo bias.
+- Performance: service worker v7 bypasses `/_next/` and RSC/prefetch requests, races navigations against a 4.5s timeout with cache fallback, and stays in sync with `PWA_CACHE_VERSION` v7.
+- Analytics: `route_shared` (post share, mapped native/clipboard/link), `route_searched` (SearchPage, deduped per query/tab, aborted requests skipped), `pwa_install` (InstallPrompt, deduped across accepted prompt and `appinstalled`), `sign_up` (email register).
+- Tests: added assertions for the 30-day snapshot TTL and the prompt keys preserved by safe refresh.
+- Deep sync: task queue, state, repo map, file summaries, architecture, project plan, decisions, lessons, dev history, test results, session log, in-progress reset.
+
+**QA:**
+- `npx tsc --noEmit`: 0 errors.
+- `npx jest --runInBand`: 122/122 suites, 1303/1303 tests passing.
+- `npm run lint`: exit 1 from repo-wide pre-existing findings only (`app/__tests__/utils/metadata.test.ts` require imports, `app/api/suggestions/route.ts` explicit `any`). Every touched file is clean, per the QA profile's "repo-wide findings are out of scope" rule; CI lint stays non-blocking.
+- `DATABASE_URL=... DIRECT_URL=... npm run build`: PASS (`prisma generate` + `next build`). Fake CI URLs were required because the headless runner has no DB URL.
+- `node --check public/sw.js`: PASS.
+
+**Stopped:**
+Nothing. No hard-stop condition was hit.
+
+**Remaining work:**
+None for this directive. Optional future cleanup: the two pre-existing lint error files above.
+
+**Decisions to review:**
+- Guest only on a definitive server answer (`sessionResolved`).
+- Refresh grace covers `/api/auth/me` while repair endpoints stay excluded.
+- Snapshot TTL 30 days to match remember-me.
+- Tour resume dismissal is terminal; replay remains via the launcher.
+- Service worker does not intercept `/_next/` or RSC/prefetch and bounds navigation with a timeout.
+
+**Assumptions Made:**
+- The reported "menu bar slow" and "buttons need repeated taps" were dominated by the service-worker interception of client navigation payloads; the SW bypass is the direct fix. No additional render-level blocker was found.
+- `npm run build` with fake CI DB URLs is a valid build gate because static generation does not require a live database in this repo.
+
+**Notes / Blockers:**
+- Pre-existing and unchanged: Sentry `onRouterTransitionStart` ACTION-REQUIRED notice, Redis `siteConfig` SSG timeouts, browserslist age warning, repo-wide lint findings.
+- Google `sign_up` is not emitted because the OAuth callback is a server redirect with no client completion hook; email registration emits `method: "email"`.
+
+**Files Modified:**
+- `middleware.ts`
+- `app/providers/AuthProvider.tsx`
+- `app/hooks/useRequireAuth.ts`
+- `app/lib/config/{authOffline,safeRefresh,pwa}.ts`
+- `app/components/features/tour/PlatformTour.tsx`
+- `app/components/pwa/InstallPrompt.tsx`
+- `app/hooks/usePostShare.ts`
+- `app/(dashboard)/search/SearchPage.tsx`
+- `app/(auth)/register/page.tsx`
+- `public/sw.js`
+- `app/__tests__/config/{authOffline,siteNotice}.test.ts`
+- `ai-system/{checkpoints,index,planning,memory,summaries,testing}` docs
+
+**Next Task:**
+Pick the next directive from `planning/task-queue.md`.
+
+**Chain Ledger:**
+- chain: cloud-session.md -> sync-context.md | ran
+- chain: cloud-session.md -> update-ai-system.md | ran
+- chain: sync-context.md -> checkpoints/in-progress.md | ran
+- chain: update-ai-system.md -> None | ran

@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Mail, Lock, User, Eye, EyeOff, AlertCircle } from "lucide-react"
 import { AppButton, AppInput, AppCard, AppDivider, AppAlert } from "@/app/components/ui"
 import { toastService } from "@/app/lib/services/toastService"
+import { trackAnalyticsEvent } from "@/app/lib/analytics"
 
 /** Invite code from the URL (?ref=…), if the user arrived via an invite link. */
 function useInviteRef(): string | null {
@@ -100,6 +101,7 @@ export default function RegisterPage() {
       } else {
         toastService.success("Account created! Check your email for the verification code.")
       }
+      trackAnalyticsEvent("sign_up", { method: "email" })
       const cooldownSuffix =
         successData && typeof successData.cooldown === "number"
           ? `&cooldown=${successData.cooldown}`

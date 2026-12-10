@@ -2,11 +2,37 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-10 (Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
-> - last-verified-against-code: 2026-12-10 (kit diffed against upstream default-template 4.2.0; mcp-server 4.2.0 suite run)
+> - last-updated-by: cloud-session 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 call sites)
+> - last-verified-against-code: 2026-12-10 (tsc 0, jest 122/122 suites 1303/1303, build clean with CI fake DB URLs)
 > - staleness-policy: historical entries do not go stale
 
 > **Overview:** Chronological log of completed development work for Along. Each sprint ends with a summary entry. Agents add entries after completing tasks. Useful for understanding what has been built and when decisions were made.
+
+---
+
+## 2026-12-10 - Sprint 95: Session integrity, prompt persistence, navigation speed, GA4 call sites
+
+**Summary:**
+Fixed the reported false guest state and login bounce, made dismissed prompts stay dismissed across reloads and safe refreshes, removed the service-worker stall in front of client navigation, and wired the four typed GA4 events at their real completion points. No schema, dependency, or API-shape change.
+
+**Completed:**
+- Auth: refresh grace now covers the read-only `/api/auth/me` probe; `sessionResolved` gates `isGuest` and `useRequireAuth` redirects; offline snapshot TTL raised to 30 days.
+- Prompts: PlatformTour resume dismiss persists `dismissedAt`; safe refresh preserves tour, guest-tour, announcement, review, offline-queue, and reload-guard keys.
+- Performance: service worker v7 bypasses `/_next/` and RSC/prefetch, races navigations against a 4.5s timeout, and stays in sync with `PWA_CACHE_VERSION` v7.
+- Analytics: `route_shared` in `usePostShare`, `route_searched` in `SearchPage` (deduped), `pwa_install` in `InstallPrompt` (deduped), `sign_up` in email registration.
+- Tests and docs: two regression assertions, task queue, state, repo map, file summaries, architecture, decisions, lessons, test results, session log.
+
+**Key Changes:**
+- Guest is now a server-confirmed state, not the default when a request has not resolved.
+- The SW owns only app-defined caching; framework navigation payloads pass straight through.
+- Prompt dismissal is terminal and storage is preserved across safe refresh.
+
+**Files:**
+- Created: none.
+- Edited: `middleware.ts`, `app/providers/AuthProvider.tsx`, `app/hooks/useRequireAuth.ts`, `app/lib/config/{authOffline,safeRefresh,pwa}.ts`, `app/components/features/tour/PlatformTour.tsx`, `app/components/pwa/InstallPrompt.tsx`, `app/hooks/usePostShare.ts`, `app/(dashboard)/search/SearchPage.tsx`, `app/(auth)/register/page.tsx`, `public/sw.js`, `app/__tests__/config/{authOffline,siteNotice}.test.ts`.
+
+**Next Sprint Focus:**
+Pick the next directive from `planning/task-queue.md`. Optional cleanup: the repo-wide pre-existing lint findings in `app/__tests__/utils/metadata.test.ts` and `app/api/suggestions/route.ts`.
 
 ---
 

@@ -7,7 +7,7 @@
  * two in sync and bump PWA_CACHE_VERSION when the precache list changes.
  */
 
-export const PWA_CACHE_VERSION = "v6";
+export const PWA_CACHE_VERSION = "v7";
 
 export const PWA_CACHE_NAMES = {
   static: `along-static-${PWA_CACHE_VERSION}`,

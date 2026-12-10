@@ -42,6 +42,8 @@ type AuthContextValue = {
   isLoading: boolean;
   isAuthenticated: boolean;
   isGuest: boolean;
+  /** True once the server gave a definitive answer (session or guest). */
+  sessionResolved: boolean;
   refresh: () => Promise<void>;
   logout: () => Promise<void>;
   requireAuth: (action: string) => boolean;
@@ -59,6 +61,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Booting from a snapshot means we are *not* loading the identity — only
   // revalidating it. Starting unblocked keeps offline first paint signed-in.
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  // A transient network/5xx/429 failure is NOT proof the user is a guest.
+  // Only a definitive server answer flips this; until then `isGuest` stays
+  // false so the guest banner and login redirects never fire on a blip.
+  const [sessionResolved, setSessionResolved] = useState(false);
   const router = useRouter();
   const fetchingRef = useRef(false);
   // One scheduled 429 retry at a time; last online/visibility revalidation
@@ -94,6 +100,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           ) as User | null;
           if (next && typeof next === "object" && "id" in next) {
             setUser(next);
+            setSessionResolved(true);
             // Server-confirmed — refresh the offline snapshot.
             writeAuthSnapshot({
               id: next.id,
@@ -108,6 +115,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           } else {
             // Server-confirmed signed-out (guest) — drop any stale snapshot.
             setUser(null);
+            setSessionResolved(true);
             clearAuthSnapshot();
           }
         } catch {
@@ -125,6 +133,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           // Refresh explicitly rejected (401) — session genuinely invalid.
           if (refreshRes.status === 401) {
             setUser(null);
+            setSessionResolved(true);
             clearAuthSnapshot();
           } else if (refreshRes.status === 429 && !refreshRetryScheduledRef.current) {
             // Rate-limited (PWA resume / flapping network): the session is
@@ -160,6 +169,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } else if (res.status === 401) {
         // Second 401 (already retried) — genuinely unauthenticated.
         setUser(null);
+        setSessionResolved(true);
         clearAuthSnapshot();
       } else if (res.status === 504 || res.status === 502 || res.status === 503) {
         // Transient server error — don't clear user aggressively, keep guest state quiet
@@ -169,6 +179,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.warn(`[AuthProvider] /api/auth/me ${res.status} — transient, session kept`);
       } else {
         setUser(null);
+        setSessionResolved(true);
         clearAuthSnapshot();
       }
     } catch {
@@ -239,6 +250,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
     } finally {
       setUser(null);
+      setSessionResolved(true);
       router.push("/login");
     }
   }, [router]);
@@ -249,7 +261,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         isLoading,
         isAuthenticated: !!user,
-        isGuest: !isLoading && !user,
+        // Only a definitive server answer can mark the viewer a guest.
+        isGuest: !isLoading && !user && sessionResolved,
+        sessionResolved,
         refresh,
         logout,
         requireAuth,

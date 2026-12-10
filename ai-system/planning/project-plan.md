@@ -2,10 +2,18 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-10 (Sprint 94: kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
+> - last-updated-by: cloud-session 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 call sites)
 > - staleness-policy: re-verify if project scope or phase changes
 
 > **Overview:** High-level feature checklist for Along — a social travel-intelligence platform for West African urban commuters. Phases follow the Roadmap (docs/ROADMAP.md). Agents update checkboxes as work is completed.
+
+## Sprint 95 - Session integrity, prompt persistence, navigation speed, GA4 call sites (2026-12-10, cloud-session)
+
+- [x] Auth [Sprint 95]: `/api/auth/me` gets refresh grace while repair endpoints stay raw; `sessionResolved` gates `isGuest` and redirects; offline snapshot TTL 30 days
+- [x] Prompts [Sprint 95]: PlatformTour resume dismissal persists; safe refresh preserves tour, guest-tour, announcement, review, offline-queue, and reload-guard keys
+- [x] Navigation [Sprint 95]: service worker v7 bypasses `/_next/` and RSC/prefetch, races navigations against a 4.5s timeout; `PWA_CACHE_VERSION` v7
+- [x] Analytics [Sprint 95]: `route_shared`, `route_searched`, `pwa_install`, `sign_up` wired at completion points with dedupe
+- [x] QA + docs [Sprint 95]: tsc 0, jest 122/122 suites 1303/1303, touched-file lint clean, build clean; task queue, state, repo map, file summaries, architecture, decisions, lessons, history, test results, session log synced
 
 ## Sprint 94 - ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0 (2026-12-10, execute-feature)
 

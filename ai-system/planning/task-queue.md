@@ -1,10 +1,25 @@
 # Development Task Queue
 
 > **Metadata**
-> - last-updated-by: update-ai-system 2026-12-05 (Sprint 93: GA4 via @next/third-parties)
+> - last-updated-by: update-ai-system 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 wiring)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
+
+## Sprint 95 - Session integrity, prompt persistence, navigation speed, GA4 call sites (2026-12-10, cloud-session) [M]
+
+> **Section summary:** Unattended session against reported bugs. Signed-in users were shown the guest banner and bounced from /login. Dismissed tour/install prompts reappeared, in-app taps felt slow, and the Sprint 93 typed GA4 helper had no call sites. Non-breaking, config-driven fixes: refresh grace now covers the read-only `/api/auth/me` probe; AuthProvider tracks a definitive `sessionResolved` state so transient failures cannot fabricate a guest and the offline snapshot TTL matches the 30-day remembered session; the tour resume dismissal is persisted and prompt keys survive a safe refresh; the service worker stops intercepting RSC/`_next` requests and bounds navigations with a timeout; and `route_shared`, `route_searched`, `pwa_install`, and `sign_up` are wired at their real call sites. QA in-runner: tsc 0, jest 122/122 suites 1303/1303, touched files lint-clean, production build clean with CI fake DB URLs.
+
+| Size | Task | Status |
+| ---- | ---- | ------ |
+| [S] | Auth: apply refresh grace to `/api/auth/me` while keeping login/refresh/logout excluded; add `sessionResolved` to AuthProvider and only flag guests on a definitive server answer; gate redirects on it; raise the offline snapshot TTL to 30 days | [x] |
+| [S] | Prompts: persist the PlatformTour resume dismissal (`dismissedAt`); preserve `along-tour-state-v1`, guest-tour, announcement, review, offline-queue, and reload-guard keys through safe refresh | [x] |
+| [S] | Performance: service worker bypasses `/_next/` and RSC/prefetch requests, races navigations against a 4.5s timeout, and bumps cache version v6 -> v7 in `public/sw.js` and `app/lib/config/pwa.ts` | [x] |
+| [S] | Analytics: wire `route_shared` (post share), `route_searched` (SearchPage, deduped per query/tab), `pwa_install` (InstallPrompt, deduped), `sign_up` (email register) | [x] |
+| [S] | Tests + QA: config assertions for the 30-day snapshot and prompt preservation; tsc, full jest, touched-file lint, production build | [x] |
+| [S] | Deep sync: task queue, state, file summaries, architecture, decisions, lessons, history, test results, session log, in-progress reset | [x] |
+
+---
 
 ## Sprint 94 — ai-system kit 4.0.0 → 4.2.0 + MCP server 4.2.0 (2026-12-10, execute-feature) [M]
 

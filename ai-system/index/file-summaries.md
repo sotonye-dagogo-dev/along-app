@@ -1,11 +1,32 @@
 # File Summaries
 
 > **Metadata**
-> - last-updated-by: sync-context 2026-12-10 (Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
-> - last-verified-against-code: 2026-12-10 (kit diffed against upstream default-template 4.2.0)
+> - last-updated-by: sync-context 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 wiring)
+> - last-verified-against-code: 2026-12-10 (tsc 0, jest 122/122 suites 1303/1303, build clean with CI fake DB URLs)
 > - staleness-policy: refresh 1–3 lines per changed file on every sync; flag entries older than the file's last git commit
 
 > **Overview:** Compact per-file summaries for recently changed files (v4 index). Auto-derivable from git — prefer `git log -1 --format=%ad -- <file>` for ground truth.
+
+---
+
+## Sprint 95 - Session integrity, prompt persistence, navigation speed, GA4 call sites (2026-12-10, cloud-session)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `middleware.ts` | Refresh grace now also covers the read-only `/api/auth/me` probe via `isAuthRepairEndpoint`; login/refresh/logout/register/OTP/Google keep the raw cookie state. Stops an expired access token from pushing a valid session into a rate-limited refresh. | 2026-12-10 |
+| `app/providers/AuthProvider.tsx` | Adds `sessionResolved`; only a 200, a guest 200, a refresh 401, or a terminal 4xx resolves it. `isGuest` requires it, so 429/5xx/network blips keep the last-known session instead of showing the guest banner. | 2026-12-10 |
+| `app/hooks/useRequireAuth.ts` | Returns the context `isGuest` and redirects only after `sessionResolved`, so a transient failure cannot bounce a signed-in user to `/login`. | 2026-12-10 |
+| `app/lib/config/authOffline.ts` | Snapshot TTL raised from 7 to 30 days to match the remembered-session refresh window. | 2026-12-10 |
+| `app/lib/config/safeRefresh.ts` | Preserves tour state, guest-tour/announcement/review dismissals, the offline queue, the chunk reload guard, and geo bias through a safe refresh. | 2026-12-10 |
+| `app/components/features/tour/PlatformTour.tsx` | The resume prompt's dismiss button now writes a terminal `dismissedAt` so it does not reappear on every reload; replay stays available. | 2026-12-10 |
+| `public/sw.js` | Cache version v7. Bypasses `/_next/` and RSC/prefetch requests; navigations race the network against a 4.5s timeout with the cached shell as fallback. Removes the per-tap service-worker stall. | 2026-12-10 |
+| `app/lib/config/pwa.ts` | `PWA_CACHE_VERSION` v6 -> v7 in sync with the service worker. | 2026-12-10 |
+| `app/hooks/usePostShare.ts` | Emits `route_shared` with `native_share`, `clipboard`, or `link` after a successful share. | 2026-12-10 |
+| `app/(dashboard)/search/SearchPage.tsx` | Emits `route_searched` with `result_count` and `search_type`, deduped per query/tab and skipped for aborted requests. | 2026-12-10 |
+| `app/components/pwa/InstallPrompt.tsx` | Emits `pwa_install` with a detected `platform` once per session, deduping the accepted prompt and `appinstalled`. | 2026-12-10 |
+| `app/(auth)/register/page.tsx` | Emits `sign_up` with `method: "email"` after a successful registration. | 2026-12-10 |
+| `app/__tests__/config/authOffline.test.ts` | Locks the 30-day snapshot TTL. | 2026-12-10 |
+| `app/__tests__/config/siteNotice.test.ts` | Safe-refresh contract now asserts the tour state and guest-tour dismissal keys survive. | 2026-12-10 |
 
 ---
 
