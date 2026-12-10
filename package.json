@@ -31,6 +31,7 @@
     "@ant-design/icons": "^6.1.0",
     "@ant-design/nextjs-registry": "^1.1.0",
     "@mapbox/polyline": "^1.2.1",
+    "@next/third-parties": "^16.5.0",
     "@prisma/adapter-pg": "^7.2.0",
     "@prisma/client": "^7.2.0",
     "@sentry/nextjs": "^10.51.0",

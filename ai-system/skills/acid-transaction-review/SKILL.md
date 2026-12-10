@@ -5,7 +5,7 @@ trigger: A change touches multi-step writes to persistent storage
 
 # ACID Transaction Review
 
-> **Overview:** Reviews any multi-step persist operation for an explicit atomicity guarantee. A transaction (or a documented saga/compensation pattern where one transaction is impossible) is required — "it usually works" is not a guarantee. Grounded in engineering principle §12.
+> **Overview:** Reviews any multi-step persist operation for an explicit atomicity guarantee. A transaction (or a documented saga/compensation pattern where one transaction is impossible) is required - "it usually works" is not a guarantee. Grounded in engineering principle §12.
 
 ---
 

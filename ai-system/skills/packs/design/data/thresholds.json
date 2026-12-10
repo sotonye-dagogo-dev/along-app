@@ -1,0 +1,52 @@
+{
+  "schema": "ai-system/design-data@1",
+  "file": "thresholds.json",
+  "purpose": "Numeric pass and fail values for UI quality checks. Provenance resolves through the sources map.",
+  "sources": {
+    "hallmark": {
+      "repo": "https://github.com/Nutlope/hallmark",
+      "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "path": "skills/hallmark/references/gates.md"
+    },
+    "jakubkrehel-skills": {
+      "repo": "https://github.com/jakubkrehel/skills",
+      "sha": "185cb53a3035d48212cb9b553770400c89e249f3",
+      "license": "MIT",
+      "path": "skills/better-colors/contrast.md, skills/better-accessibility/SKILL.md"
+    },
+    "ui-ux-pro-max": {
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "sha": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+      "license": "MIT",
+      "path": "src/ui-ux-pro-max/data/ux-guidelines.csv"
+    }
+  },
+  "records": [
+    { "id": "contrast-text-aa", "kind": "contrast", "value": "4.5:1", "note": "Body and small text against its computed background. WCAG 2.2 AA.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-text-aaa", "kind": "contrast", "value": "7:1", "note": "Body text at WCAG 2.2 AAA.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-large-aa", "kind": "contrast", "value": "3:1", "note": "Large text: 24px or larger, or 18.67px and bold.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-large-aaa", "kind": "contrast", "value": "4.5:1", "note": "Large text at WCAG 2.2 AAA.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-ui-component", "kind": "contrast", "value": "3:1", "note": "UI component boundaries, icons and graphics. Disabled controls and logos are exempt.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-apca-body", "kind": "contrast", "value": "Lc 75", "note": "APCA body text target. Lc 90 is preferred for long reading.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-apca-nonbody", "kind": "contrast", "value": "Lc 60", "note": "APCA non-body text.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-apca-large", "kind": "contrast", "value": "Lc 45", "note": "APCA large text (36px regular, 24px bold) and fine-detail icons.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-apca-solid", "kind": "contrast", "value": "Lc 30", "note": "APCA solid icons and UI shapes. Also the aim for disabled and placeholder text.", "src": "jakubkrehel-skills" },
+    { "id": "contrast-static-floor", "kind": "contrast", "value": "4.5:1 text, 3:1 large and UI", "note": "Static floor: compare computed or declared colors. If the background is unknown, mark blocked instead of guessing.", "src": "hallmark" },
+    { "id": "contrast-button-ink", "kind": "contrast", "value": "5% lightness and 0.05 chroma", "note": "Button label within this distance of its fill fails. Define a dedicated ink token for text on accent fills.", "src": "hallmark" },
+    { "id": "focus-ring-contrast", "kind": "focus", "value": "3:1", "note": "Focus ring against whatever it is drawn over. WCAG 1.4.11.", "src": "jakubkrehel-skills" },
+    { "id": "focus-ring-instant", "kind": "focus", "value": "no transition", "note": "The focus ring appears instantly. It never fades in.", "src": "hallmark" },
+    { "id": "focus-coverage", "kind": "focus", "value": "every interactive element", "note": "Each link, button, input, tab and menu item shows a :focus-visible style.", "src": "hallmark" },
+    { "id": "focus-tooltip-delay", "kind": "focus", "value": "0ms", "note": "Tooltip opens on focus with no delay. Hover may wait 800 to 1000ms.", "src": "hallmark" },
+    { "id": "target-minimum", "kind": "target", "value": "24x24 CSS px", "note": "Minimum pointer target. WCAG 2.5.8 AA.", "src": "jakubkrehel-skills" },
+    { "id": "target-touch-aim", "kind": "target", "value": "44x44 px", "note": "Aim for touch. Keep 8px of spacing between targets.", "src": "ui-ux-pro-max" },
+    { "id": "target-desktop-aim", "kind": "target", "value": "40x40 px", "note": "Desktop pointer aim. Treat as a heuristic, not a success criterion.", "src": "jakubkrehel-skills" },
+    { "id": "target-height-marketing", "kind": "target", "value": "44 to 52px", "note": "Control height on marketing pages.", "src": "hallmark" },
+    { "id": "target-height-app", "kind": "target", "value": "32 to 40px", "note": "Control height inside dense application UI.", "src": "hallmark" },
+    { "id": "responsive-reflow", "kind": "responsive", "value": "320px", "note": "No horizontal scrollbar and no clipped content down to 320px width. WCAG 1.4.10.", "src": "jakubkrehel-skills" },
+    { "id": "responsive-zoom", "kind": "responsive", "value": "200%", "note": "Text and controls survive a 200% text-only zoom. WCAG 1.4.4.", "src": "jakubkrehel-skills" },
+    { "id": "responsive-no-hscroll", "kind": "responsive", "value": "320 to 1920px", "note": "No horizontal scroll at any width in this range. Never use 100vw for layout width.", "src": "hallmark" },
+    { "id": "responsive-hero-fold", "kind": "responsive", "value": "1280x800", "note": "Headline, one sentence and the primary action are all visible without scrolling.", "src": "hallmark" },
+    { "id": "responsive-no-wrap", "kind": "responsive", "value": "320 to 1920px", "note": "Button labels and primary nav links must not wrap anywhere in this range.", "src": "hallmark" }
+  ]
+}

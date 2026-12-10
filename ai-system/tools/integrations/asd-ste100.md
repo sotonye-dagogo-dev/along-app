@@ -1,11 +1,11 @@
-# Integration: ASD-STE100 — Simplified Technical English style rule
+# Integration: ASD-STE100 - Simplified Technical English style rule
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
 > - last-verified-against-code: (set on first run)
-> - staleness-policy: stable — a style standard, not a moving dependency
+> - staleness-policy: stable - a style standard, not a moving dependency
 
-> **Overview:** Aviation's Simplified Technical English standard adopted as a documentation style rule: short sentences, one action per verb, one meaning per word. No repo — it is a standard, not a tool. Recorded here so the provenance of the style addendum to engineering principles §9 is traceable.
+> **Overview:** Aviation's Simplified Technical English standard adopted as a documentation style rule: short sentences, one action per verb, one meaning per word. No repo - it is a standard, not a tool. Recorded here so the provenance of the style addendum to engineering principles §9 is traceable.
 
 ---
 

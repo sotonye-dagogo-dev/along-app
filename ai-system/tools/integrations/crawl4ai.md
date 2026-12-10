@@ -1,11 +1,11 @@
-# Integration: crawl4ai — browsing / scraping backend
+# Integration: crawl4ai - browsing / scraping backend
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify before first production use
 
-> **Overview:** The registered browsing/scraping backend for live-preview verification and design-token extraction. LLM-friendly extraction — not a screenshot-only tool. Name appears here and in `tools/registry.md` only; commands describe this as "the registered browsing tool."
+> **Overview:** The registered browsing/scraping backend for live-preview verification and design-token extraction. LLM-friendly extraction - not a screenshot-only tool. Name appears here and in `tools/registry.md` only; commands describe this as "the registered browsing tool."
 
 ---
 
@@ -22,7 +22,7 @@
 
 ## Cost / context notes
 
-- Crawls are external network calls — respect the session's network policy and site terms.
+- Crawls are external network calls - respect the session's network policy and site terms.
 - Prefer extraction over screenshots when tokens matter; screenshots are evidence, not primary input.
 
 ## Install or reference-only

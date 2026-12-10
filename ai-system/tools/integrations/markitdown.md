@@ -1,4 +1,4 @@
-# Integration: markitdown — multi-format → Markdown converter
+# Integration: markitdown - multi-format → Markdown converter
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
@@ -16,7 +16,7 @@
 
 ## Cost / notes
 
-- Convert only when extraction is actually needed — don't convert an asset just because it exists.
+- Convert only when extraction is actually needed - don't convert an asset just because it exists.
 - OCR of scanned images is approximate; flag any extracted text confidence issues rather than silently trusting it.
 
 ## Install or reference-only

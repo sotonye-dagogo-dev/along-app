@@ -1,11 +1,11 @@
 ---
 name: gh-stack
-trigger: (DORMANT) — stacked/dependent branch management adopted as a real workflow
+trigger: (DORMANT) - stacked/dependent branch management adopted as a real workflow
 ---
 
 # gh-stack (DORMANT STUB)
 
-> **Overview:** Held for a stacked/dependent-PR workflow. This skill is intentionally not built out. Per YAGNI, full content is created only when the use-case arrives — do not develop it speculatively.
+> **Overview:** Held for a stacked/dependent-PR workflow. This skill is intentionally not built out. Per YAGNI, full content is created only when the use-case arrives - do not develop it speculatively.
 
 ---
 

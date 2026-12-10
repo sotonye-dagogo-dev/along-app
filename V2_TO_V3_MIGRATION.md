@@ -1,6 +1,6 @@
 # Migration Guide: `ai-system` v2 → v3
 
-> For projects already bootstrapped from the v2 kit. If you are setting up a new project, ignore this file — copy the `ai-system-kit/` directory and run `bootstrap-project.md`. This document is also the first real test case for `pull-template-update.md` (see "Update propagation" below).
+> For projects already bootstrapped from the v2 kit. If you are setting up a new project, ignore this file - copy the `ai-system-kit/` directory and run `bootstrap-project.md`. This document is also the first real test case for `pull-template-update.md` (see "Update propagation" below).
 
 ---
 
@@ -8,18 +8,18 @@
 
 | Area | v2 (your current state) | v3 (what's new) |
 | ---- | ----------------------- | --------------- |
-| Skill layer | Everything is a role or a command | `skills/` — self-invoking, on-demand expertise units (`SKILL.md` + `trigger`), 9 skills, swap without touching core role files |
-| External resource history | Nothing recorded; each session re-litigates tools | `tools/registry.md` + `tools/integrations/*.md` — every evaluated resource, verdict, and why; `commands/audit-sources.md` is the append mechanism |
+| Skill layer | Everything is a role or a command | `skills/` - self-invoking, on-demand expertise units (`SKILL.md` + `trigger`), 9 skills, swap without touching core role files |
+| External resource history | Nothing recorded; each session re-litigates tools | `tools/registry.md` + `tools/integrations/*.md` - every evaluated resource, verdict, and why; `commands/audit-sources.md` is the append mechanism |
 | Live browsing | Static-file reasoning only | `visual-review.md` + `tester-qa.md` browsing capability when a browsing tool is registered; graceful static fallback otherwise |
 | Design references | `design-system.md` blank template, no way to populate | `design-references/<name>/DESIGN.md` library + `generate-design-md.md`; DESIGN.md convention |
 | Engineering principles | 10 principles | 14 new (§11–§24) + enforcement table §10→§25; doc-style addendum |
-| Compliance enforcement | Task-queue edits untraced; chains advisory prose | Checkpoint/task-queue coupling (§9) mandatory `Chains to` contract rows (§10) — mechanically checked by `verification-rules.md` / `audit-drift.md` |
+| Compliance enforcement | Task-queue edits untraced; chains advisory prose | Checkpoint/task-queue coupling (§9) mandatory `Chains to` contract rows (§10) - mechanically checked by `verification-rules.md` / `audit-drift.md` |
 | Versioning | None | Root `VERSION` + `CHANGELOG.md`; bootstrap records installed version |
-| Update propagation | Manual copy-paste only | `pull-template-update.md` — diff-based proposal, never silent overwrite |
+| Update propagation | Manual copy-paste only | `pull-template-update.md` - diff-based proposal, never silent overwrite |
 
 ---
 
-## What Changed — File by File
+## What Changed - File by File
 
 ### New top-level folders in the kit
 
@@ -82,24 +82,24 @@
    - Root additions in the template repo: `VERSION`, `CHANGELOG.md`
 
 3. **Apply the edits** in the table above to your existing files. Pay special attention to:
-   - `engineering-principles.md` — append §11–§24, renumber enforcement §10→§25
-   - Every command's `Contract` table — add its `Chains to` row (required for the §10 enforcement checks)
-   - `planning/task-queue.md` — add the `last-synced` marker to metadata
-   - `ai-context.md` — add `installed-ai-system-version` and set it to your final kit version
+   - `engineering-principles.md` - append §11–§24, renumber enforcement §10→§25
+   - Every command's `Contract` table - add its `Chains to` row (required for the §10 enforcement checks)
+   - `planning/task-queue.md` - add the `last-synced` marker to metadata
+   - `ai-context.md` - add `installed-ai-system-version` and set it to your final kit version
 
 4. **Migrate content, keep your data:**
-   - Your `planning/task-queue.md`, `memory/`, `checkpoints/session-log.md`, `summaries/dev-history.md`, `testing/`, `index/`, `system-architecture.md`, `design-system.md`, `repair-system.md`, `project-context.md` content is preserved — only the metadata/marker additions above are needed.
+   - Your `planning/task-queue.md`, `memory/`, `checkpoints/session-log.md`, `summaries/dev-history.md`, `testing/`, `index/`, `system-architecture.md`, `design-system.md`, `repair-system.md`, `project-context.md` content is preserved - only the metadata/marker additions above are needed.
    - Never copy the template's placeholder versions of those files over yours.
 
 5. **Record the version.** Set `installed-ai-system-version: 3.0.0` in `ai-context.md` so `pull-template-update.md` has a baseline.
 
-6. **Run `sync-context.md`** to refresh freshness metadata on all migrating files, then stop — the review pass is not you; verify with `audit-drift.md`.
+6. **Run `sync-context.md`** to refresh freshness metadata on all migrating files, then stop - the review pass is not you; verify with `audit-drift.md`.
 
 ---
 
-## Update propagation — status
+## Update propagation - status
 
-`pull-template-update.md` **exists in v3** and is functional (comparison + diff proposal; human applies). The more ambitious *packaged* distribution (npm / GitHub Releases, plus an optional `integrations/opencode/` adapter) is flagged in `planning/task-queue.md` backlog as a stretch goal — it explicitly exists for stacks that can't do "clone the template repo."
+`pull-template-update.md` **exists in v3** and is functional (comparison + diff proposal; human applies). The more ambitious *packaged* distribution (npm / GitHub Releases, plus an optional `integrations/opencode/` adapter) is flagged in `planning/task-queue.md` backlog as a stretch goal - it explicitly exists for stacks that can't do "clone the template repo."
 
 ---
 
@@ -109,4 +109,4 @@
 - **Mandatory chains are checkable.** A command whose contract names a `Chains to` target must show that target's entry immediately after its own in `session-log.md`. Skipped chains were silently tolerated in v2; they are compliance violations now.
 - **Skills self-invoke.** Read `skills/README.md` after upgrading. When a skill's trigger matches mid-task, apply the skill without waiting to be told.
 - **Registry-first.** Before doing by hand what a registered tool does (browsing, PDF extraction, design-reference check), consult `tools/registry.md` first.
-- **Live previews are opt-in.** `visual-review.md` degrades to static comparison when no browsing tool is registered — it never fakes a visual check.
+- **Live previews are opt-in.** `visual-review.md` degrades to static comparison when no browsing tool is registered - it never fakes a visual check.

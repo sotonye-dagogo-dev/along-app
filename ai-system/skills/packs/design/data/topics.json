@@ -1,0 +1,87 @@
+{
+  "schema": "ai-system/design-topics@1",
+  "purpose": "Topic manifest for the get_design_guidance MCP tool. Paths are relative to the ai-system directory. Add a topic here to expose new guidance; no code change needed.",
+  "provenance": "tools/integrations/design-sources.md",
+  "topics": {
+    "quality-gates": {
+      "title": "UI quality tiers",
+      "summary": "Floor, Reflex, Finish and Ledger tiers, and when each applies.",
+      "files": ["skills/packs/design/ui-quality-gates/SKILL.md", "skills/packs/design/ui-quality-gates/references/tiers.md"]
+    },
+    "static-checks": {
+      "title": "Static UI checks without a browser",
+      "summary": "Contrast math, token use, focus order in markup, reduced motion and responsive rules.",
+      "files": ["skills/packs/design/ui-quality-gates/references/static-checks.md"]
+    },
+    "gate-checklist": {
+      "title": "UI gate run order",
+      "summary": "The order to run UI checks in and how to report each one.",
+      "files": ["skills/packs/design/ui-quality-gates/references/checklist.md"]
+    },
+    "accessibility": {
+      "title": "Accessibility review",
+      "summary": "Names, focus, targets, reflow, zoom and the escalation list.",
+      "files": ["skills/packs/design/interface-review/references/accessibility.md"]
+    },
+    "layout": {
+      "title": "Layout review",
+      "summary": "Gaps, nesting, grid behavior, viewport units and section structure.",
+      "files": ["skills/packs/design/interface-review/references/layout.md"]
+    },
+    "writing": {
+      "title": "Interface writing review",
+      "summary": "Labels, errors, empty states, banned copy and honesty rules.",
+      "files": ["skills/packs/design/interface-review/references/writing.md"]
+    },
+    "typography": {
+      "title": "Typography review",
+      "summary": "Scale, line-height, tracking, measure and numeric text.",
+      "files": ["skills/packs/design/interface-review/references/typography.md"]
+    },
+    "color": {
+      "title": "Color and contrast review",
+      "summary": "Contrast thresholds, one-color-one-meaning, ramps and fix order.",
+      "files": ["skills/packs/design/interface-review/references/color.md"]
+    },
+    "motion": {
+      "title": "Motion review",
+      "summary": "Durations, easing, scale, distance, reduced motion and banned patterns.",
+      "files": ["skills/packs/design/interface-review/references/motion.md"]
+    },
+    "escalation": {
+      "title": "Review severity and escalation",
+      "summary": "Finding severity, always-high triggers, the fix ladder and the finding cap.",
+      "files": ["skills/packs/design/interface-review/references/escalation.md"]
+    },
+    "design-md": {
+      "title": "DESIGN.md synthesis",
+      "summary": "Write a DESIGN.md in the classic or the Stitch-compatible format.",
+      "files": ["skills/packs/design/design-md-synthesis/SKILL.md", "skills/packs/design/design-md-synthesis/references/stitch-format.md", "skills/packs/design/design-md-synthesis/references/synthesis-steps.md"]
+    },
+    "cloning": {
+      "title": "Extracting a design from a live site",
+      "summary": "The observe, build, compare workflow and the permission rule.",
+      "files": ["skills/packs/design/design-md-synthesis/references/clone-with-permission.md"]
+    },
+    "diagrams": {
+      "title": "Diagram authoring",
+      "summary": "Complexity budget, connector rules, diagram types and output contract.",
+      "files": ["skills/packs/design/diagram-authoring/SKILL.md", "skills/packs/design/diagram-authoring/references/budget-and-connectors.md", "skills/packs/design/diagram-authoring/references/types.md", "skills/packs/design/diagram-authoring/references/output-spec.md"]
+    },
+    "landing": {
+      "title": "Landing page judgment",
+      "summary": "Page kinds, budgets, hover values, honesty bans and motion continuity.",
+      "files": ["skills/packs/design/landing-and-slides/SKILL.md", "skills/packs/design/landing-and-slides/references/landing.md"]
+    },
+    "slides": {
+      "title": "Slide deck rules",
+      "summary": "Fixed stage, overflow handling, density budgets and preview authenticity.",
+      "files": ["skills/packs/design/landing-and-slides/references/slides.md"]
+    },
+    "ui-quality-gate": {
+      "title": "Core UI quality gate protocol",
+      "summary": "The always-present protocol: modes, status words and static fallback.",
+      "files": ["protocols/ui-quality-gate.md"]
+    }
+  }
+}

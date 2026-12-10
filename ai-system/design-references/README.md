@@ -4,9 +4,9 @@
 >
 > - last-updated-by: v3 upgrade (generate-design-md)
 > - last-verified-against-code: (set on first pull)
-> - staleness-policy: each entry states its own pull date — re-pull when a reference site visibly changes
+> - staleness-policy: each entry states its own pull date - re-pull when a reference site visibly changes
 
-> **Overview:** Pulled or hand-authored reference docs of external design languages (a competitor or inspiration site's extracted tokens/patterns). One folder per reference, a `DESIGN.md` at its root. **Tier 4 — reference only, read when explicitly relevant.** These are inputs to be reconciled against the project, never the project's source of truth (that stays in `design-system.md`, per engineering principles §5). The `generate-design-md` command creates new entries; `visual-review` can compare rendered output against them.
+> **Overview:** Pulled or hand-authored reference docs of external design languages (a competitor or inspiration site's extracted tokens/patterns). One folder per reference, a `DESIGN.md` at its root. **Tier 4 - reference only, read when explicitly relevant.** These are inputs to be reconciled against the project, never the project's source of truth (that stays in `design-system.md`, per engineering principles §5). The `generate-design-md` command creates new entries; `visual-review` can compare rendered output against them.
 
 ---
 
@@ -19,15 +19,16 @@ design-references/
 ```
 
 Each `DESIGN.md` carries, in its metadata header:
-- `source:` — the URL or origin doc the design was pulled from
-- `pulled-date:` — when it was captured
+- `source:` - the URL or origin doc the design was pulled from
+- `pulled-date:` - when it was captured
+- `format:` - which body format the file uses: `classic` (default) or `stitch`
 
 ## Template
 
-See `design-references/TEMPLATE/DESIGN.md` for the blank shape `generate-design-md` fills.
+See `design-references/TEMPLATE/DESIGN.md` for the blank shape `generate-design-md` fills. The template declares both formats and carries the section mapping table. The same table lives in `skills/design-token-extraction/references/design-md-convention.md`.
 
 ## Rules
 
-- A reference is a competitor/inspiration/reference language — an input to reconcile. It does not override `design-system.md`.
+- A reference is a competitor/inspiration/reference language - an input to reconcile. It does not override `design-system.md`.
 - Promotion into the project's actual tokens is a human decision, flagged by the agent in the DESIGN.md file, never done by the agent.
 - Keep names vendor-neutral; the registry (`tools/registry.md`) holds the concrete product/repo names for tools and references.

@@ -14,6 +14,7 @@ jobs:
   opencode-design:
     if: |
       github.event.comment.body != '' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
       (
         contains(github.event.comment.body, '/oc design') ||
         contains(github.event.comment.body, '/opencode design')
@@ -27,6 +28,7 @@ jobs:
   opencode-dev:
     if: |
       github.event.comment.body != '' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
       (
         contains(github.event.comment.body, ' /oc') ||
         startsWith(github.event.comment.body, '/oc') ||

@@ -5,7 +5,7 @@ trigger: A new page/route is being created in a project with roles/permissions
 
 # RBAC Page Scaffold
 
-> **Overview:** Scaffolds a new page so role controls the composition — one route rendered per role via a role-permission config, never a `PageForAdmin` / `PageForUser` fork. Grounded in engineering principle §11.
+> **Overview:** Scaffolds a new page so role controls the composition - one route rendered per role via a role-permission config, never a `PageForAdmin` / `PageForUser` fork. Grounded in engineering principle §11.
 
 ---
 

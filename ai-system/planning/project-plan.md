@@ -2,10 +2,24 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-11-25 (Sprint 92: Vercel Fluid Active CPU guardrails)
+> - last-updated-by: execute-feature 2026-12-10 (Sprint 94: kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
 > - staleness-policy: re-verify if project scope or phase changes
 
 > **Overview:** High-level feature checklist for Along — a social travel-intelligence platform for West African urban commuters. Phases follow the Roadmap (docs/ROADMAP.md). Agents update checkboxes as work is completed.
+
+## Sprint 94 - ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0 (2026-12-10, execute-feature)
+
+- [x] Compare + classify [Sprint 94]: `installed-ai-system-version: 4.0.0` vs upstream `VERSION 4.2.0`; every content-differing kit file diffed against each upstream commit (ancestor match = merge-clean); proposal produced and approved before any copy
+- [x] Merge [Sprint 94]: 183 kit files copied (55 new, ~95 merge-clean) incl. `protocols/ui-quality-gate.md`, `protocols/environment-readiness.md`, `standards/writing-standard.md`, `testing/qa-profile.md`, `tools/integrations/design-sources.*`, `skills/packs/design/**`; `design-system.md` preserved local; zero deletions
+- [x] Root + workflows [Sprint 94]: `VERSION`/`CHANGELOG`/`MIGRATION`/`V2_TO_V3_MIGRATION` advanced, `V3_TO_V4_MIGRATION.md` + `LICENSE` added; `opencode.yml` collaborator-gated; `antigravity/cline/kilo` workflows added; project `ci.yml` kept
+- [x] MCP server [Sprint 94]: `mcp-server` 4.0.0 -> 4.2.0 from `Sotonye0808/ai-system-template`; `npm ci`, 18-test suite, stdio smoke (15 tools, health ok)
+- [x] QA + docs [Sprint 94]: tsc 0, jest 122/122 suites 1301/1301, mcp suite + smoke; repo-map/file-summaries/state/task-queue/dev-history/decision/qa-profile/test-results/session-log synced; checkpoint closed
+## Sprint 93 — GA4 via Next.js Third Parties (2026-12-05, execute-feature)
+
+- [x] Integration [Sprint 93]: `@next/third-parties@^16.5.0`; `app/layout.tsx` conditionally renders `<GoogleAnalytics gaId={NEXT_PUBLIC_GA_ID} />` (no env ID → no analytics, local builds unaffected); package owns App Router route-change page views — no second `page_view` listener
+- [x] Events [Sprint 93]: NEW `app/lib/analytics.ts` — `trackAnalyticsEvent` typed over `{route_shared, route_searched, pwa_install, sign_up}` with constrained params (no raw search text / user identifiers) + no-op without the env ID; NEW `analytics.test.ts` (3 tests)
+- [x] Env/docs [Sprint 93]: single documented `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` in `.env.example` (deduplicated; `.env` untouched); architecture GA4 section, project decision, repo-map/dependency-graph/state/file-summaries indexes synced
+- [x] QA + tests [Sprint 93]: tsc 0, jest 122/122 suites 1301/1301 tests, lint clean on touched files, `prisma generate` + build clean (107 static pages); `jest.config.js` excludes standalone ESM `mcp-server/` from the root sweep
 
 ## Sprint 92 — Vercel Fluid Active CPU guardrails (2026-11-25, execute-feature)
 

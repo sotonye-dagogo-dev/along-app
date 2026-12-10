@@ -1,9 +1,9 @@
-# Evals — acid-transaction-review
+# Evals - acid-transaction-review
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (skill authoring)
 > - last-verified-against-code: (set on first use)
-> - staleness-policy: Tier 4 reference — re-verify before relying on anything in a specific audit
+> - staleness-policy: Tier 4 reference - re-verify before relying on anything in a specific audit
 
 ## Pass case
 - Two-DB-tables change → single transaction with isolation stated; failure of second write rolls back the first. Pass.

@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-11-25 (Sprint 92: Vercel Fluid Active CPU guardrails)
-> - last-verified-against-code: 2026-11-25 (Sprint 92 in-runner QA: tsc 0, jest 121/121 suites 1298/1298, build clean; 97 config / 36 services / 14 migrations / 21 models / 349 locale keys re-verified)
+> - last-updated-by: execute-feature 2026-12-10 (Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
+> - last-verified-against-code: 2026-12-10 (kit tree diffed against upstream `default-template` 4.2.0: 183 files copied, 0 deletions; `mcp-server` 4.2.0 smoke-tested over stdio)
 > - staleness-policy: auto-regenerable — can be derived from `Get-ChildItem -Recurse` or `tree` command. Manual content only where intent cannot be derived from structure.
 
 > **Overview:** Complete folder structure of the Along monorepo with purpose descriptions for each directory. This file is **auto-regenerable** — use tool-based discovery (filesystem MCP, git ls-tree) for ground truth, and treat manual entries here as supplementary context, not primary navigation.
@@ -25,13 +25,15 @@ along-app/
 │   ├── memory/              → Decisions, lessons, architecture history
 │   ├── operations/          → Operations guide
 │   ├── planning/            → Project plan and task queue
-│   ├── protocols/           → Entry, tiering, quality gate, escalation, verification
-│   ├── standards/           → Engineering principles
+│   ├── protocols/           → Entry, tiering, quality gate, escalation, verification, environment readiness, UI quality gate
+│   ├── standards/           → Engineering principles, writing standard (ASD-STE100 style)
 │   ├── summaries/           → Development history
-│   └── testing/             → Test plan and results
+│   └── testing/             → Test plan, test results, QA profile
+│
+├── mcp-server/              → Standalone ESM package: stdio MCP server (v4.2.0, own `node --test` runner; excluded from root jest)
 │
 ├── .github/                 → GitHub configuration
-│   ├── workflows/           → CI pipeline (build, type-check, test, lint)
+│   ├── workflows/           → CI pipeline (ci.yml) + comment triggers (opencode, antigravity, cline, kilo)
 │   └── summaries/           → Previous development phase summaries
 │
 ├── prisma/                  → Database layer
@@ -47,7 +49,7 @@ along-app/
 │   └── images/              → OG image, favicon, logos
 │
 ├── app/                     → Application root (Next.js App Router)
-│   ├── layout.tsx           → Root layout with 6 context providers + root-mounted PlatformTour (guest/auth) [Sprint 83] + ReviewNotice; GuestTourNotice retired/unmounted [Sprint 87]
+│   ├── layout.tsx           → Root layout with 6 context providers + root-mounted PlatformTour (guest/auth) [Sprint 83] + ReviewNotice + conditional GoogleAnalytics (NEXT_PUBLIC_GA_ID opt-in) [Sprint 93]; GuestTourNotice retired/unmounted [Sprint 87]
 │   ├── globals.css          → Global styles with Tailwind v4
 │   ├── robots.ts            → Robots.txt config
 │   ├── sitemap.ts           → Sitemap generation
@@ -143,11 +145,12 @@ along-app/
 | `app/lib/config/pwa.ts`          | PWA policy registry (caches, precache, push mirror, heartbeat, install registry)                                                                 | versioned cache names, predicates, PWA_PUSH_MIRROR, toast copy, PWA_INSTALL_CONFIG, isStandaloneDisplay                    |
 | `app/lib/config/performance.ts`  | Runtime cost policy registry (Sprint 92)                                                                                                         | CLIENT_POLLING_CONFIG (pauseWhenHidden/refreshOnVisible/resumeDelayMs), PUBLIC_READ_CACHE_CONFIG, publicReadCacheControl   |
 | `app/lib/hooks/useVisibilityInterval.ts` | Shared visibility-aware interval hook (Sprint 92)                                                                                        | ref-held callback, pause on hidden, one catch-up tick on visible, SSR-safe                                                 |
+| `app/lib/analytics.ts`        | Typed GA4 custom-event helper (Sprint 93)                                                                                                  | trackAnalyticsEvent (constrained event-name/param map, no-search-text/no-PII guard, no-op without NEXT_PUBLIC_GA_ID)       |
 | `app/components/pwa/`            | Offline/push/install/update UI (banner, cached notice, push opt-in inline+floating, install prompt, SW update prompt, notices hub, SW registrar) | OfflineBanner, CachedDataNotice, PushManager, InstallPrompt, ServiceWorkerUpdatePrompt, PwaNotices, ServiceWorkerRegistrar |
 | `app/lib/services/pushSender.ts` | Web Push fan-out mirrored from in-app notifications                                                                                              | fanOutPush (VAPID direct, 410 prune, never throws)                                                                         |
 | `app/lib/utils/offlineGuard.ts`  | Offline gating + sanitized network-error copy                                                                                                    | requireOnline, isOfflineError, offlineFriendlyError                                                                        |
 | `app/lib/pwa/`                   | PWA client runtime helpers                                                                                                                        | safeClientRefresh (Sprint 75: SAFE_REFRESH_CONFIG storage clear + Cache Storage wipe + SW unregister + cache-busted reload; fail-open, cookies untouched; Sprint 76: self-records the `along-safe-refresh-done-at` once-flag at sequence start, preserve-whitelisted so it survives the storage sweep) |
-| `app/`                           | Next.js App Router pages, API routes, components, providers, config registries                                                                   | `layout.tsx`, `globals.css`, `providers/`, `api/`, `components/ui/`, `lib/config/`                                         |
+| `app/`                           | Next.js App Router pages, API routes, components, providers, config registries                                                                   | `layout.tsx` (conditional `GoogleAnalytics` [Sprint 93]), `globals.css`, `providers/`, `api/`, `components/ui/`, `lib/config/`, `lib/analytics.ts` |
 | `node_modules/`                  | NPM dependencies                                                                                                                                 | —                                                                                                                          |
 
 ---

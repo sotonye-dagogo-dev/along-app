@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-11-25 (Sprint 92: Vercel Fluid Active CPU guardrails; no new external deps)
-> - last-verified-against-code: 2026-11-25 (Sprint 92 in-runner QA: tsc 0, jest 121/121 suites 1298/1298, build clean; config count 97 re-verified)
+> - last-updated-by: update-ai-system 2026-12-05 (Sprint 93: GA4 via @next/third-parties; new external dep `@next/third-parties`)
+> - last-verified-against-code: 2026-12-05 (Sprint 93 in-runner QA: tsc 0, jest 122/122 suites 1301/1301, build clean)
 > - staleness-policy: auto-regenerable — can be derived from import analysis tools. Manual content only for conventions and rules that cannot be inferred from code.
 
 > **Overview:** Maps how modules depend on each other in the Along application. Agents use this to understand the impact of changes before modifying a module. This file is **auto-regenerable** — prefer tool-based import analysis for ground truth, and treat manual entries as supplementary.
@@ -305,6 +305,7 @@ siteConfig Utility
 | Package                      | Purpose                                                                               | Used In                                                     |
 | ---------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | next                         | Framework (App Router)                                                                | All pages, API routes                                       |
+| @next/third-parties          | Official GA4 integration (route-change page views + sendGAEvent) [Sprint 93]         | `app/layout.tsx` (conditional mount), `app/lib/analytics.ts` |
 | react / react-dom            | UI library                                                                            | All components                                              |
 | antd / @ant-design/icons     | UI component library                                                                  | App\* wrappers in `app/components/ui/`                      |
 | @ant-design/charts           | Analytics charts                                                                      | Admin dashboard                                             |

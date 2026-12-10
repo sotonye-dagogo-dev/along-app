@@ -1,4 +1,4 @@
-# Integration: recordly — visual-QA evidence capture
+# Integration: recordly - visual-QA evidence capture
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
@@ -16,7 +16,7 @@
 ## How an agent invokes it
 
 - When a `visual-review` finding is hard to express in words (an animation glitch, a hover-state bug, a breakpoint collapse), capture a short recording of the failing behavior and cite it in the QA finding.
-- Used sparingly — recordings are heavy. Describe first, record only when description is insufficient.
+- Used sparingly - recordings are heavy. Describe first, record only when description is insufficient.
 
 ## Cost / notes
 

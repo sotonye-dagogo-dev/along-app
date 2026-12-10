@@ -5,7 +5,7 @@ trigger: A reference URL or markup is supplied and design tokens/patterns (color
 
 # Design Token Extraction
 
-> **Overview:** Captures a reference site's design language into a plain-markdown `DESIGN.md` so agents can reason about it without re-browsing. Never writes `design-system.md` — a human decides what gets promoted.
+> **Overview:** Captures a reference site's design language into a plain-markdown `DESIGN.md` so agents can reason about it without re-browsing. Never writes `design-system.md` - a human decides what gets promoted.
 
 ---
 
@@ -21,7 +21,7 @@ trigger: A reference URL or markup is supplied and design tokens/patterns (color
    - Color palette (with usage, not just hex values)
    - Typography scale (font, size, weight, role)
    - Spacing scale (base unit + derived values)
-   - Component patterns (buttons, forms, nav, cards, dialogs — how they actually render)
+   - Component patterns (buttons, forms, nav, cards, dialogs - how they actually render)
 3. Write `design-references/<name>/DESIGN.md` tagged with source and date pulled (template: `design-references/TEMPLATE/DESIGN.md`).
 4. Do **not** edit `design-system.md`. Note promotion suggestions in the DESIGN.md file or the session log.
 

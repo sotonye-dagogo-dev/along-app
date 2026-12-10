@@ -1,0 +1,63 @@
+{
+  "schema": "ai-system/design-data@1",
+  "file": "motion.json",
+  "purpose": "Durations, easing and distance values for interface motion. Provenance resolves through the sources map.",
+  "sources": {
+    "jakubkrehel-skills": {
+      "repo": "https://github.com/jakubkrehel/skills",
+      "sha": "185cb53a3035d48212cb9b553770400c89e249f3",
+      "license": "MIT",
+      "path": "skills/better-motion/SKILL.md"
+    },
+    "ui-ux-pro-max": {
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "sha": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+      "license": "MIT",
+      "path": "src/ui-ux-pro-max/data/motion.csv"
+    },
+    "hallmark": {
+      "repo": "https://github.com/Nutlope/hallmark",
+      "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "path": "skills/hallmark/references/gates.md"
+    },
+    "frontend-slides": {
+      "repo": "https://github.com/zarazhangrui/frontend-slides",
+      "sha": "9906a34d640d2111f724544cbc50f7f130569ae1",
+      "license": "MIT",
+      "path": "animation-patterns.md"
+    },
+    "taste-skill": {
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT",
+      "path": "skills/taste-skill/SKILL.md"
+    }
+  },
+  "records": [
+    { "id": "motion-high-frequency", "kind": "motion", "value": "150ms or less", "note": "Keystrokes, row hover and tab content switch on opacity or background only.", "src": "jakubkrehel-skills" },
+    { "id": "motion-enter-small", "kind": "motion", "value": "150ms", "note": "Enter duration for tooltips and small popovers.", "src": "jakubkrehel-skills" },
+    { "id": "motion-enter-menu", "kind": "motion", "value": "250ms", "note": "Enter duration for dropdowns and menus. Exit is 150ms.", "src": "jakubkrehel-skills" },
+    { "id": "motion-enter-panel", "kind": "motion", "value": "350 to 450ms", "note": "Enter duration for modals, drawers and side panels. Exit is shorter than enter.", "src": "jakubkrehel-skills" },
+    { "id": "motion-easing-enter", "kind": "motion", "value": "ease-out", "note": "Enter, exit and state changes. Loops use linear. Physical objects may use a spring.", "src": "jakubkrehel-skills" },
+    { "id": "motion-spring-stand-in", "kind": "motion", "value": "cubic-bezier(0.2, 0, 0, 1)", "note": "CSS stand-in for a spring at the same duration. Color and opacity never spring.", "src": "jakubkrehel-skills" },
+    { "id": "motion-spring-bounce", "kind": "motion", "value": "0", "note": "Spring bounce stays 0. Durations: 0.3s small swaps, 0.4s tab indicator, 0.45s drawer.", "src": "jakubkrehel-skills" },
+    { "id": "motion-press-scale", "kind": "motion", "value": "0.96 over 150ms ease-out", "note": "Press feedback on buttons. Disabled controls never scale.", "src": "jakubkrehel-skills" },
+    { "id": "motion-scale-enter", "kind": "motion", "value": "0.98 to 0.99", "note": "Modal and panel enter scale. Tooltip and dropdown enter at 0.96 to 0.97.", "src": "jakubkrehel-skills" },
+    { "id": "motion-distance", "kind": "motion", "value": "4px text, 8px page, 8 to 32px overlays", "note": "Text swap moves 4px, page transition 8px, dropdowns and tooltips 8 to 32px.", "src": "jakubkrehel-skills" },
+    { "id": "motion-stagger", "kind": "motion", "value": "100ms apart, 300ms ease-out", "note": "List items enter with 4px blur and 12px rise. Exit is 150ms with a fixed -12px offset.", "src": "jakubkrehel-skills" },
+    { "id": "motion-ban-transition-all", "kind": "motion", "value": "never", "note": "Never write transition: all. Never animate width, height, top or left.", "src": "hallmark" },
+    { "id": "motion-reduced-motion", "kind": "motion", "value": "required", "note": "Every keyframe and transform transition needs a prefers-reduced-motion: reduce fallback.", "src": "hallmark" },
+    { "id": "motion-focus-no-fade", "kind": "motion", "value": "instant", "note": "The focus ring must not fade in.", "src": "hallmark" },
+    { "id": "motion-pause-required", "kind": "motion", "value": "5 seconds", "note": "Anything moving past 5 seconds shows a visible pause control. Auto-rotation pauses on hover and focus.", "src": "hallmark" },
+    { "id": "motion-hover-subtle", "kind": "motion", "value": "150 to 200ms power1.out", "note": "Subtle hover micro-interaction. Keep displacement under 2px so it reads as feedback.", "src": "ui-ux-pro-max" },
+    { "id": "motion-hover-standard", "kind": "motion", "value": "200 to 300ms power2.out", "note": "Standard hover micro-interaction.", "src": "ui-ux-pro-max" },
+    { "id": "motion-scroll-reveal", "kind": "motion", "value": "300 to 600ms power1.out or power2.out", "note": "Viewport enter reveal. Subtle 300 to 400ms, standard 400 to 600ms. Never scroll-jack.", "src": "ui-ux-pro-max" },
+    { "id": "motion-page-transition", "kind": "motion", "value": "200 to 600ms", "note": "Page transition. Subtle 200 to 300ms inOut, standard 400 to 600ms inOut.", "src": "ui-ux-pro-max" },
+    { "id": "motion-skeleton-loop", "kind": "motion", "value": "800 to 1600ms loop", "note": "Loading skeleton pulse. Subtle 1200 to 1600ms sine, standard 800 to 1200ms.", "src": "ui-ux-pro-max" },
+    { "id": "motion-deck-entrance", "kind": "motion", "value": "0.6s ease-out-expo", "note": "Slide entrance: fade plus 30px rise. Blur-in takes 0.8s.", "src": "frontend-slides" },
+    { "id": "motion-deck-stagger", "kind": "motion", "value": "0.1s to 0.4s", "note": "Per-child transition delay for staggered slide elements.", "src": "frontend-slides" },
+    { "id": "motion-deck-feel", "kind": "motion", "value": "200 to 300ms", "note": "Professional feel uses subtle short transitions. Cinematic uses 1 to 1.5s fades.", "src": "frontend-slides" },
+    { "id": "motion-hover-card-lift", "kind": "motion", "value": "2px lift, 1.02 to 1.03 zoom", "note": "Linked cards lift 2px. Photos zoom 1.02 to 1.03. No tilt, no carousels.", "src": "taste-skill" }
+  ]
+}

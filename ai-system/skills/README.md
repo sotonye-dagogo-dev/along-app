@@ -6,7 +6,7 @@
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify when skills are added, removed, or retiered
 
-> **Overview:** Catalog of narrow, reusable, on-demand expertise units. A skill differs from a command: commands are explicitly invoked (`Execute command: x.md`), skills are **recognized as relevant mid-task** and self-invoked when their `trigger` matches. Skills are Tier 3 (on-demand) — only the one line per skill in this catalog sits in context; the `SKILL.md` files load when a trigger fires.
+> **Overview:** Catalog of narrow, reusable, on-demand expertise units. A skill differs from a command: commands are explicitly invoked (`Execute command: x.md`), skills are **recognized as relevant mid-task** and self-invoked when their `trigger` matches. Skills are Tier 3 (on-demand) - only the one line per skill in this catalog sits in context; the `SKILL.md` files load when a trigger fires.
 
 ---
 
@@ -22,7 +22,7 @@
 | `integration-wrapper-scaffold` | A new third-party service is being wired in | 3 |
 | `pdf-html-asset-inspection` | An uploaded/linked asset is a PDF or complex HTML doc needing structured extraction | 3 |
 | `research` | External information needs gathering (design refs, tool evaluation, competitive checks) | 3 |
-| `gh-stack` | **Dormant** — stacked/dependent PR workflow actually adopted | 3 |
+| `gh-stack` | **Dormant** - stacked/dependent PR workflow actually adopted | 3 |
 
 ---
 
@@ -30,9 +30,17 @@
 
 Each skill folder contains:
 
-- `SKILL.md` — what it is, when to self-invoke, how to apply it (short, Tier 3-sized).
-- `references/` — deeper material, loaded only if `SKILL.md` is not enough (Tier 4).
-- `evals/` — optional concrete before/after or pass/fail cases (Tier 4).
+- `SKILL.md` - what it is, when to self-invoke, how to apply it (short, Tier 3-sized).
+- `references/` - deeper material, loaded only if `SKILL.md` is not enough (Tier 4).
+- `evals/` - optional concrete before/after or pass/fail cases (Tier 4).
+
+---
+
+## Optional Stack Packs (`skills/packs/`)
+
+Add-on skill packs per language, framework, or platform. **Completely optional:** with no pack installed, the core kit works identically. `bootstrap-project.md` asks which packs to install and records them in `ai-context.md`.
+
+See `skills/packs/README.md` for the 12 initial packs (`python-data`, `angular`, `spring-boot`, `laravel`, `dotnet`, `docker-k8s`, `aws`, `github-actions`, `django`, `rag-llm`, `security-owasp`, `design`).
 
 ---
 

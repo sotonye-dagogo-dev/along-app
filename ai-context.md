@@ -2,9 +2,9 @@
 
 > **Metadata**
 >
-> - last-updated-by: bootstrap-project
-> - last-verified-against-code: 2026-07-01
-> - installed-ai-system-version: 3.0.0
+> - last-updated-by: pull-template-update + execute-feature 2026-12-10 (kit 4.0.0 -> 4.2.0)
+> - last-verified-against-code: 2026-12-10 (framework files byte-matched against upstream `sotonye-dagogo-dev/default-template` 4.2.0)
+> - installed-ai-system-version: 4.2.0
 > - staleness-policy: re-verify before trusting if project structure has changed
 
 > **Overview:** Along is a social travel-intelligence platform — "Twitter x Google Maps" — for sharing, verifying, and discovering transport routes. It targets Nigerian/West African urban commuters, providing real-time route info, user-generated route reports, and community-driven transit intelligence. Built with Next.js 15 (App Router), TypeScript, Ant Design 5, and Tailwind CSS 4, backed by PostgreSQL via Prisma 7, Upstash Redis, and MapLibre GL.

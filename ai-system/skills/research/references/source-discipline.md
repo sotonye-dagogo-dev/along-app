@@ -3,9 +3,9 @@
 > **Metadata**
 > - last-updated-by: v3 upgrade (skill authoring)
 > - last-verified-against-code: (set on first use)
-> - staleness-policy: Tier 4 reference — re-verify before relying on anything in a specific audit
+> - staleness-policy: Tier 4 reference - re-verify before relying on anything in a specific audit
 
-The rules that made the v3 audit reliable — reuse them verbatim:
+The rules that made the v3 audit reliable - reuse them verbatim:
 
 - Registry first: check `tools/registry.md` before re-researching a subject already evaluated.
 - Primary over secondary: vendor repo / official docs / the standard's own text first.

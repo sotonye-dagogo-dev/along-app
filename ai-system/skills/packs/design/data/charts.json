@@ -1,0 +1,27 @@
+{
+  "schema": "ai-system/design-data@1",
+  "file": "charts.json",
+  "purpose": "Chart selection and volume thresholds. Provenance resolves through the sources map.",
+  "sources": {
+    "ui-ux-pro-max": {
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "sha": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+      "license": "MIT",
+      "path": "src/ui-ux-pro-max/data/charts.csv"
+    }
+  },
+  "records": [
+    { "id": "chart-trend", "kind": "chart", "value": "line chart", "note": "Trend over time. Avoid with fewer than 4 data points (use a stat card) or more than 6 series.", "src": "ui-ux-pro-max" },
+    { "id": "chart-trend-volume", "kind": "chart", "value": "under 1000 points: SVG; 1000 and above: Canvas with downsampling; over 10000: aggregate", "note": "Rendering strategy by volume for time series.", "src": "ui-ux-pro-max" },
+    { "id": "chart-compare", "kind": "chart", "value": "bar chart", "note": "Compare categories. Under 20 categories vertical, 20 to 50 horizontal, over 50 a paginated table. Sort bars descending by value.", "src": "ui-ux-pro-max" },
+    { "id": "chart-compare-avoid", "kind": "chart", "value": "over 15 categories", "note": "Do not use a bar chart past 15 categories when a table or search will do. Never use bars for a time dimension.", "src": "ui-ux-pro-max" },
+    { "id": "chart-part-to-whole", "kind": "chart", "value": "pie or donut, 6 slices max", "note": "Use for 5 categories or fewer. Past 6 slices, switch to a 100% stacked bar. Label every slice with its percentage.", "src": "ui-ux-pro-max" },
+    { "id": "chart-part-to-whole-skip", "kind": "chart", "value": "slice difference under 5%", "note": "Do not use a pie when slices are within 5% of each other or categories exceed 5.", "src": "ui-ux-pro-max" },
+    { "id": "chart-correlation", "kind": "chart", "value": "scatter or bubble", "note": "Correlation and distribution. Avoid with fewer than 20 points.", "src": "ui-ux-pro-max" },
+    { "id": "chart-correlation-volume", "kind": "chart", "value": "under 500 points: SVG; 500 to 5000: Canvas at 0.6 to 0.8 opacity; over 5000: hexbin or aggregate first", "note": "Rendering strategy by volume for scatter plots.", "src": "ui-ux-pro-max" },
+    { "id": "chart-color-series", "kind": "chart", "value": "distinct color and line style", "note": "Multiple series need both a distinct color and a distinct line style. Fill areas at 20% opacity.", "src": "ui-ux-pro-max" },
+    { "id": "chart-accessibility", "kind": "chart", "value": "never color alone", "note": "Encode category with pattern, label or position as well as color. Provide a table fallback for screen readers.", "src": "ui-ux-pro-max" },
+    { "id": "chart-empty-state", "kind": "chart", "value": "not-applicable", "note": "A chart with no data shows an empty state, not an axis with zero-height marks.", "src": "ui-ux-pro-max" },
+    { "id": "chart-number-format", "kind": "chart", "value": "tabular-nums", "note": "Axis labels and value readouts use tabular numerals so digits stay aligned.", "src": "ui-ux-pro-max" }
+  ]
+}

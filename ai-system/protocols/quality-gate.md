@@ -1,17 +1,17 @@
-# Quality Gate — Anti-Slop Verification Protocol
+# Quality Gate - Anti-Slop Verification Protocol
 
 > **Metadata**
-> - last-updated-by: bootstrap-project
+> - last-updated-by: v4.2.0 (design integration)
 > - last-verified-against-code: (set on first run)
-> - staleness-policy: this file changes rarely — trust unless explicitly flagged
+> - staleness-policy: this file changes rarely - trust unless explicitly flagged
 
-> **Overview:** The mandatory QA checklist that every command must run before declaring work complete. This is the most important protocol in the system — it prevents overconfident output, premature completion, scope-padding, hallucinated file references, and solutions overfit to one example rather than the actual requirement.
+> **Overview:** The mandatory QA checklist that every command must run before declaring work complete. This is the most important protocol in the system - it prevents overconfident output, premature completion, scope-padding, hallucinated file references, and solutions overfit to one example rather than the actual requirement.
 
 ---
 
 ## Mandatory Checklist
 
-Before closing any piece of work (feature, fix, refactor, or doc update), verify each item. If any check fails, do not mark the work complete — either fix the issue or flag it explicitly as a residual risk.
+Before closing any piece of work (feature, fix, refactor, or doc update), verify each item. If any check fails, do not mark the work complete - either fix the issue or flag it explicitly as a residual risk.
 
 ### 1. Requirement Match
 
@@ -55,7 +55,8 @@ State **how** you verified the work:
 - Manual trace or reasoning (describe the trace)
 - Lint/type checks passed
 - "Should work" is **not** an acceptable closing statement
-- If verification was not possible, state that explicitly as a residual risk
+- Missing packages do not make verification impossible. Follow `protocols/environment-readiness.md`: restore the packages, then run the checks. Report each gate as passed, failed, not-applicable (reason), or blocked (cause and what you tried)
+- Only after a real attempt failed: state the blocked gate explicitly as a residual risk
 
 ### 8. No Re-Prompt Debt
 
@@ -65,15 +66,17 @@ Before ending the turn, ask yourself: "Is there an obvious follow-up question or
 
 ### 9. Pattern Adherence
 
-Does the implementation follow `standards/engineering-principles.md`? The new v3 principles (§11–§24) are enforced at the points the §25 enforcement map routes them to — cross-check your work against that table, not just the principle list:
+Does the implementation follow `standards/engineering-principles.md`? The new v3 principles (§11–§24) are enforced at the points the §25 enforcement map routes them to - cross-check your work against that table, not just the principle list:
 - Are values that should be config-driven actually configurable (not hardcoded)?
 - Are existing type/interface/styling definitions reused rather than duplicated?
-- Is modularization appropriate — is each module responsible for one thing?
+- Is modularization appropriate - is each module responsible for one thing?
 - Are third-party SDKs wrapped behind a stable internal interface?
 - Is there a documented fallback for every config-driven value?
 - RBAC via universal pages, not page variants (§11)? Transaction/saga choice stated (§12)?
 - Universal catalog baseline used, raw tokens not leaking (§13, §5)? Data loaded paginated, not fetch-all (§21)?
 - Destructive actions confirmed with undo path (§22)? Audit trails written (§23)?
+- Is new text written to `standards/writing-standard.md` (short sentences, no em dashes)?
+- When the change set includes UI files (styles, markup, components), run `protocols/ui-quality-gate.md` and report each check as passed, failed, not-applicable (reason), or blocked (cause and attempts). The gate falls back to static checks when no browser tool exists.
 
 ---
 

@@ -1,0 +1,51 @@
+{
+  "schema": "ai-system/design-data@1",
+  "file": "typography.json",
+  "purpose": "Type scale, spacing and measure values. Provenance resolves through the sources map.",
+  "sources": {
+    "jakubkrehel-skills": {
+      "repo": "https://github.com/jakubkrehel/skills",
+      "sha": "185cb53a3035d48212cb9b553770400c89e249f3",
+      "license": "MIT",
+      "path": "skills/better-typography/SKILL.md"
+    },
+    "hallmark": {
+      "repo": "https://github.com/Nutlope/hallmark",
+      "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "path": "skills/hallmark/references/gates.md"
+    },
+    "ui-ux-pro-max": {
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "sha": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+      "license": "MIT",
+      "path": "src/ui-ux-pro-max/data/typography.csv"
+    },
+    "stitch-skills": {
+      "repo": "https://github.com/google-labs-code/stitch-skills",
+      "sha": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "license": "Apache-2.0",
+      "path": "plugins/stitch-utilities/skills/taste-design/SKILL.md"
+    }
+  },
+  "records": [
+    { "id": "type-line-height-display", "kind": "typography", "value": "1.1", "note": "Display line-height. Use unitless values everywhere.", "src": "jakubkrehel-skills" },
+    { "id": "type-line-height-heading", "kind": "typography", "value": "1.2 to 1.3", "note": "Heading line-height.", "src": "jakubkrehel-skills" },
+    { "id": "type-line-height-body", "kind": "typography", "value": "1.5 to 1.6", "note": "Body line-height. Any block of 3 lines or more stays at 1.4 or above.", "src": "jakubkrehel-skills" },
+    { "id": "type-tracking-heading", "kind": "typography", "value": "-0.01em to -0.02em", "note": "Headings at 24px and above. Always em, never px.", "src": "jakubkrehel-skills" },
+    { "id": "type-tracking-label", "kind": "typography", "value": "0.05em", "note": "Uppercase labels at 14px and below. Body tracking is 0.", "src": "jakubkrehel-skills" },
+    { "id": "type-tracking-cap", "kind": "typography", "value": "0.03em", "note": "Tracking past this on text at 15px or smaller, uppercased or small-caps, fails the floor. Wordmarks and controls on an uppercase display head are the exception at 0.04em.", "src": "hallmark" },
+    { "id": "type-size-body", "kind": "typography", "value": "16px", "note": "Body floor, in rem. Inputs and menus 14px, captions 13px, never below 12px.", "src": "jakubkrehel-skills" },
+    { "id": "type-weight-light", "kind": "typography", "value": "28px and above", "note": "Weights 100 to 300 only at this size or larger. Weight 400 and above below 18px.", "src": "jakubkrehel-skills" },
+    { "id": "type-measure", "kind": "typography", "value": "60 to 75 characters", "note": "Line length for reading text. 65 is the ideal center.", "src": "jakubkrehel-skills" },
+    { "id": "type-measure-prose", "kind": "typography", "value": "45 to 75ch", "note": "Prose max-width. Ideal 65ch. Lede and caption lines may drop to 28ch.", "src": "hallmark" },
+    { "id": "type-min-running", "kind": "typography", "value": "12px", "note": "Running text floor. Functional labels 11px. Multi-line prose leading stays at 1.3 or above.", "src": "hallmark" },
+    { "id": "type-tabular", "kind": "typography", "value": "tabular-nums", "note": "Apply to timers, counters and prices so digits do not shift.", "src": "jakubkrehel-skills" },
+    { "id": "type-mobile-input", "kind": "typography", "value": "16px", "note": "Input font size on mobile. Smaller values trigger zoom and break the layout.", "src": "jakubkrehel-skills" },
+    { "id": "type-font-count", "kind": "typography", "value": "3 families", "note": "Maximum font families in running use. Keep to 3 weights as well.", "src": "jakubkrehel-skills" },
+    { "id": "type-uppercase-head", "kind": "typography", "value": "1.0 or above", "note": "Line-height for an uppercase display heading that can wrap. 1.02 to 1.08 is the target.", "src": "hallmark" },
+    { "id": "type-base-default", "kind": "typography", "value": "16px at 1.5", "note": "Default base size and line-height when a project has no type scale yet.", "src": "ui-ux-pro-max" },
+    { "id": "type-display-taste", "kind": "typography", "value": "-0.025em, 1.1, 700 to 900", "note": "Display tracking, leading and weight for a strong hero. Body leading 1.65, body max 65 characters.", "src": "stitch-skills" },
+    { "id": "type-pairing-tech", "kind": "typography", "value": "Space Grotesk with DM Sans", "note": "One of 74 reviewed pairings: tech, startup, bold. Alternatives: Poppins with Open Sans (corporate), Playfair Display with Inter (luxury).", "src": "ui-ux-pro-max" }
+  ]
+}
