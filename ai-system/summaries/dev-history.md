@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-12-05 (Sprint 93: GA4 via @next/third-parties)
-> - last-verified-against-code: 2026-12-05 (Sprint 93 in-runner QA: tsc 0, jest 122/122 suites 1301/1301, lint clean on touched files, build clean)
+> - last-updated-by: execute-feature 2026-12-10 (Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
+> - last-verified-against-code: 2026-12-10 (kit diffed against upstream default-template 4.2.0; mcp-server 4.2.0 suite run)
 > - staleness-policy: historical entries do not go stale
 
 > **Overview:** Chronological log of completed development work for Along. Each sprint ends with a summary entry. Agents add entries after completing tasks. Useful for understanding what has been built and when decisions were made.
@@ -33,6 +33,26 @@
 ---
 
 ## History
+
+## 2026-12-10 — ai-system Kit 4.0.0 → 4.2.0 and MCP Server 4.2.0 (Sprint 94)
+
+**Summary:**
+`pull-template-update.md` compared `installed-ai-system-version: 4.0.0` against the upstream `sotonye-dagogo-dev/default-template` at `VERSION 4.2.0` (delta 4.0.1 + 4.1.0 + 4.2.0) and produced a per-file proposal. The operator approved it, and `execute-feature.md` applied it. Classification was mechanical rather than eyeballed: every content-differing kit file was diffed against each upstream commit that touched the path, and an ancestor match meant merge-clean. 183 files were copied with zero deletions, project-owned docs were preserved, the GitHub workflows were updated, and the MCP server moved 4.0.0 → 4.2.0.
+
+**Completed:**
+- Proposal produced from `CHANGELOG.md` plus a full `ai-system/` tree diff: 55 new files, ~95 merge-clean, 1 divergent (`design-system.md`, preserved local), ~60 project-owned untouched.
+- Copied 183 kit files: new `protocols/{environment-readiness,small-model-profile,ui-quality-gate}.md`, `standards/writing-standard.md`, `testing/qa-profile.md`, `tools/integrations/design-sources.{md,json}`, `skills/packs/design/**` (38 files), plus the merge-clean commands, agents, protocols, evals, repair-seeds, skills, tools, and standards.
+- Root template files advanced: `VERSION`, `CHANGELOG.md`, `MIGRATION.md`, `V2_TO_V3_MIGRATION.md`, new `V3_TO_V4_MIGRATION.md`, new `LICENSE`; `ai-context.md` now records `4.2.0`.
+- Workflows: `opencode.yml` gained the OWNER/MEMBER/COLLABORATOR guard, `antigravity.yml` / `cline.yml` / `kilo.yml` added, project `ci.yml` untouched.
+- `mcp-server/` upgraded to 4.2.0 from `Sotonye0808/ai-system-template` (`default-template` ships no `mcp-server/`); `npm ci`, `node --test` suite, and an stdio smoke against the project root (15 tools, `check_system_health` ok).
+
+**Key Changes:**
+- The kit now has an always-present UI quality gate and an environment-readiness protocol; `verify-work.md` and `plan-feature.md` link to them without renumbering.
+- The MCP server answers `available: false` for design tools when the optional `design` pack is absent, and this project has the pack, so both design tools are live.
+- Template updates are classified by ancestor match from now on (see the project decision logged this sprint).
+
+**Next Sprint Focus:**
+Fill `testing/qa-profile.md` with this project's gate commands, and decide whether the ~3005 em dashes in project-owned docs should be swept mechanically (the template-owned kit files are already at zero).
 
 ## 2026-12-05 — GA4 via Official Next.js Third Parties (Sprint 93)
 

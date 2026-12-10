@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-11-25 (Sprint 92: Vercel Fluid Active CPU guardrails)
-> - last-verified-against-code: 2026-11-25 (Sprint 92 in-runner QA: tsc 0, jest 121/121 suites 1298/1298, lint no new findings, build clean)
+> - last-updated-by: update-ai-system 2026-12-10 (Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
+> - last-verified-against-code: 2026-12-10 (kit diffed against upstream default-template 4.2.0: 183 files copied, 0 deletions; project-owned docs preserved)
 > - staleness-policy: each entry has its own staleness — check supersedes links
 
 > **Overview:** Log of significant architectural, technical, and product decisions made during Along development. Agents consult this before proposing changes to avoid contradicting prior reasoning. Each entry records what was decided, why, and what the alternatives were. Uses supersedes/superseded-by links so contradictory entries are explicitly resolved rather than both appearing equally valid.
@@ -34,6 +34,25 @@
 ---
 
 ## Decisions
+
+## Template Kit 4.2.0 Merge Is Diff-Classified; MCP Server Comes From the Release Repo
+
+**Decision:** Template updates are applied per file after a mechanical classification: local bytes are diffed against every upstream commit that touched the path, an ancestor match means merge-clean (take upstream), and no match means divergent or project-owned (keep local). `ai-system/design-system.md` stays local because it holds Along's real tokens. The MCP server is upgraded from `Sotonye0808/ai-system-template` at `VERSION 4.2.0`, which is the repo that ships `mcp-server/`.
+**Date:** 2026-12-10
+**Made by:** AI agent (pull-template-update + execute-feature)
+**Supersedes:** None
+**Superseded by:** None
+
+**Reason:**
+`sotonye-dagogo-dev/default-template` at `4.2.0` contains no `mcp-server/` path in any commit and publishes no GitHub releases, so the MCP server cannot be pulled from the designated upstream. The sibling template repo (the `template` git remote already configured in this repository) carries `VERSION 4.2.0` and `mcp-server/package.json` `4.2.0`, and it is where the local `mcp-server/` test suite came from originally. Classifying by ancestor match avoids both silent overwrites of project content and needless hand-merges of files that are strictly older copies.
+
+**Alternatives Considered:**
+- Overwriting every differing file with upstream content: rejected, it would have replaced the filled-in `design-system.md` tables with the blank `[#hex]` scaffold and other project-filled docs with template placeholders.
+- Reconstructing a 4.0.0 baseline by hand and diffing three releases: rejected, upstream history has no 4.0.0 tag, and per-file ancestor matching answers the same question directly.
+- Leaving `mcp-server/` at 4.0.0: rejected, the 4.1.0 and 4.2.0 tools (`detect_environment`, `check_writing_standard`, `get_design_guidance`, `search_design_data`) would be missing while the kit files that describe them were merged.
+
+**Implications:**
+Future `pull-template-update.md` runs should reuse the ancestor-match classification instead of eyeballing diffs. Any kit file with no ancestor match is treated as project-owned until a human says otherwise. If the MCP server ever moves into `default-template`, this decision's source repo changes and this entry should be superseded.
 
 ## GA4 Uses the Official Next.js Integration
 

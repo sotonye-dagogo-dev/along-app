@@ -6,7 +6,7 @@
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if audit criteria change
 
-> **Overview:** Periodic deep consistency check. Compares `ai-system/` claims against actual repo state — architecture doc vs. real code structure, task-queue claims vs. git history, repair-system entries vs. whether the bug actually recurred, preflight receipts, index staleness, and adapter shims. Produces a discrepancy report. Does not fix drift — only detects and reports it.
+> **Overview:** Periodic deep consistency check. Compares `ai-system/` claims against actual repo state - architecture doc vs. real code structure, task-queue claims vs. git history, repair-system entries vs. whether the bug actually recurred, preflight receipts, index staleness, and adapter shims. Produces a discrepancy report. Does not fix drift - only detects and reports it.
 
 ---
 
@@ -14,19 +14,19 @@
 
 | Guarantees                                            | Does NOT                                            |
 | ----------------------------------------------------- | --------------------------------------------------- |
-| Detects all categories of drift between docs and code | Does not fix the drift — only reports it            |
+| Detects all categories of drift between docs and code | Does not fix the drift - only reports it            |
 | Produces a structured discrepancy report              | Does not make assumptions about specific AI tools   |
 | Recommends which command to run for each discrepancy  | Does not modify any files                           |
 | Tracks freshness metadata and index staleness         | Does not skip discrepancies that are hard to detect |
-| Detects missing preflight receipts, chain/coupling, and adapter-shim violations | Does not silently fix them — only reports |
+| Detects missing preflight receipts, chain/coupling, and adapter-shim violations | Does not silently fix them - only reports |
 
-**Chains to:** `None` — read-only by contract ("does not modify any files"), the deliberately-manual escalation point. Logs `chain: audit-drift.md -> None | ran` only in its report output (does not mutate files).
+**Chains to:** `None` - read-only by contract ("does not modify any files"), the deliberately-manual escalation point. Logs `chain: audit-drift.md -> None | ran` only in its report output (does not mutate files).
 
 ---
 
 ## Required Inputs
 
-None — operates on the full `ai-system/` directory and the repo.
+None - operates on the full `ai-system/` directory and the repo.
 
 ## Optional Directives
 
@@ -48,7 +48,7 @@ Directive: Verify repair-system entries and adapter shims
 2. **Check architecture and dependency drift.** Compare `system-architecture.md`, `index/repo-map.md`, and `index/dependency-graph.md` against actual folders and imports.
    - *Done when:* Missing or undocumented modules/dependencies are listed.
 
-3. **Check index staleness and size.** Verify `index/state.md` is under 30 lines and compare each `last-changed` date in `index/file-summaries.md` against the file's latest git commit date.
+3. **Check index staleness and size.** Verify `index/state.md` is under 30 lines and compare each `last-changed` date in `index/file-summaries.md` against the file's latest git commit date. Also run `check_writing_standard` (or search `ai-system/` for the em dash character) and list the findings.
    - *Done when:* Stale summaries or oversized state files are flagged.
 
 4. **Check task queue vs. git history.** Compare `planning/task-queue.md` completion claims against `git log`.

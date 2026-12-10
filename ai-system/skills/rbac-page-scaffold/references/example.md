@@ -1,9 +1,9 @@
-# RBAC scaffold — worked example (skill reference)
+# RBAC scaffold - worked example (skill reference)
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (skill authoring)
 > - last-verified-against-code: (set on first use)
-> - staleness-policy: Tier 4 reference — re-verify before relying on anything in a specific audit
+> - staleness-policy: Tier 4 reference - re-verify before relying on anything in a specific audit
 
 ```python
 # route registered once

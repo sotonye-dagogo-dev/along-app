@@ -6,7 +6,22 @@
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
 
-## Sprint 93 — GA4 via Next.js Third Parties (2026-12-05, execute-feature) [S]
+## Sprint 94 — ai-system kit 4.0.0 → 4.2.0 + MCP server 4.2.0 (2026-12-10, execute-feature) [M]
+
+> **Section summary:** Pull-based template update against `sotonye-dagogo-dev/default-template` at `VERSION 4.2.0` (delta 4.0.1 + 4.1.0 + 4.2.0), approved and executed. Framework files were classified mechanically (local bytes diffed against every upstream commit touching the path): 183 files copied, 0 deletions, project-owned docs and `design-system.md` preserved. GitHub workflows updated (opencode guard + antigravity/cline/kilo added, project `ci.yml` kept). MCP server upgraded 4.0.0 → 4.2.0 from the release repo that ships it.
+
+| Size | Task | Status |
+| ---- | ---- | ------ |
+| [S] | Compare `installed-ai-system-version: 4.0.0` vs upstream `VERSION 4.2.0`; classify every changed file (merge-clean / divergent / new / project-owned) and produce the reviewable proposal | [x] |
+| [M] | Copy 183 merge-clean + new kit files (`protocols/`, `standards/`, `testing/qa-profile.md`, `tools/integrations/design-sources.*`, `skills/packs/design/**`, commands, agents, evals, repair-seeds, skills, registry) | [x] |
+| [S] | Advance root template files (`VERSION`, `CHANGELOG`, `MIGRATION`, `V2_TO_V3_MIGRATION`, new `V3_TO_V4_MIGRATION`, new `LICENSE`); set `installed-ai-system-version: 4.2.0` | [x] |
+| [S] | Workflows: update `opencode.yml` (collaborator guard), add `antigravity.yml` / `cline.yml` / `kilo.yml`, keep project `ci.yml` | [x] |
+| [M] | Upgrade `mcp-server/` 4.0.0 → 4.2.0 (`npm ci`, 18 tests, stdio smoke against the project root: 15 tools, `check_system_health` ok) | [x] |
+| [S] | QA gate + sync: tsc, jest, mcp tests, index/task-queue/decision/history/checkpoint updates | [x] |
+
+---
+
+
 
 > **Section summary:** Add opt-in GA4 through the official `@next/third-parties/google` App Router integration, with package-managed client route page views and a typed custom-event helper. No ID means no analytics component; event parameters exclude raw search text and user identifiers.
 

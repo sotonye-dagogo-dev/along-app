@@ -18,7 +18,7 @@
 | Verifies the fix resolves the error | Does not skip documenting the fix in repair-system.md |
 | Logs error, root cause, fix, and prevention | Does not make assumptions about specific AI tools |
 
-**Chains to:** `sync-context.md` — mandatory if the fix touched more than one file, or a `repair-system.md` pattern was added/changed; invoke it before clearing `in-progress.md`. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged via the `chain:` ledger.
+**Chains to:** `sync-context.md` - mandatory if the fix touched more than one file, or a `repair-system.md` pattern was added/changed; invoke it before clearing `in-progress.md`. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged via the `chain:` ledger.
 
 ---
 
@@ -33,7 +33,7 @@ Execute command: fix-build.md
 Directive: [error description]
 
 Directive: TypeError: Cannot read properties of undefined reading 'map' in UserList component
-Directive: Database connection pool exhausted under load — fix and add connection limit config
+Directive: Database connection pool exhausted under load - fix and add connection limit config
 Directive: Next.js hydration mismatch on the dashboard page
 ```
 
@@ -53,7 +53,7 @@ Directive: Next.js hydration mismatch on the dashboard page
 4. **Apply minimal fix.** Fix the root cause cleanly without refactoring unrelated code; break complex failures into sub-fixes.
    - *Done when:* Minimal patch is applied.
 
-5. **Verify fix.** Re-run the failing build, test suite, or reproduction command.
+5. **Verify fix.** Re-run the failing build, test suite, or reproduction command. If it cannot run because packages are missing, restore them first (`protocols/environment-readiness.md`).
    - *Done when:* Previously failing check passes with observed output.
 
 6. **Log fix and assumptions.** Add the error, root cause, fix, prevention, and files to `repair-system.md`, update `testing/test-results.md`, and log any assumptions in `memory/project-decisions.md`.

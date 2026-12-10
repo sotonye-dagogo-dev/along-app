@@ -1,6 +1,6 @@
 # Optional Stack Packs (`skills/packs/`)
 
-> **Overview:** Add-on skill packs for specific stacks, frameworks, and infra targets. Packs are optional — core `ai-system` works identically with zero packs enabled. `bootstrap-project.md` records enabled packs in `ai-context.md` (`Stack Packs:`).
+> **Overview:** Add-on skill packs for specific stacks, frameworks, and infra targets. Packs are optional - core `ai-system` works identically with zero packs enabled. `bootstrap-project.md` records enabled packs in `ai-context.md` (`Stack Packs:`).
 
 ## Available Packs (in order)
 
@@ -17,3 +17,4 @@
 | 9 | `django` | `select_related`/`prefetch_related` query audit, zero-downtime migrations | Python / Django backends |
 | 10 | `rag-llm` | Prompt-injection/PII guards, chunking/retrieval evals, BYOK caching | LLM, RAG, and agent features |
 | 11 | `security-owasp` | Auth/session boundaries, webhook HMAC/idempotency, input/SSRF checks | Any internet-facing service |
+| 12 | `design` | UI quality tiers, interface review values, DESIGN.md synthesis (two formats), diagram authoring, landing/slides judgment, provenance-tagged design data | Any project that builds or reviews UI |

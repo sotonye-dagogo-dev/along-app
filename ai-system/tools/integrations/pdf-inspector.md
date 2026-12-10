@@ -1,4 +1,4 @@
-# Integration: pdf-inspector — PDF classify-then-extract
+# Integration: pdf-inspector - PDF classify-then-extract
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
@@ -17,7 +17,7 @@
 ## How an agent invokes it
 
 - Via the design-asset viewer's extraction utility, or directly when an agent (`skills/pdf-html-asset-inspection`) must turn a design PDF spec into Markdown it can read.
-- Implement as a small internal utility or thin wrapper if a suitable package exists in the project's language — not a hard dependency on the Rust crate.
+- Implement as a small internal utility or thin wrapper if a suitable package exists in the project's language - not a hard dependency on the Rust crate.
 
 ## Cost / notes
 

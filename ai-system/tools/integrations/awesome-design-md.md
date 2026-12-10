@@ -1,4 +1,4 @@
-# Integration: awesome-design-md — the DESIGN.md convention
+# Integration: awesome-design-md - the DESIGN.md convention
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
@@ -18,7 +18,7 @@
 
 - `commands/generate-design-md.md` produces a new `design-references/<name>/DESIGN.md` using `skills/design-token-extraction`.
 - `commands/visual-review.md` compares rendered output against pulled `design-references/*/DESIGN.md`.
-- References are Tier 4 — read only when explicitly relevant. They are inputs to be reconciled, never the project's source of truth (that stays in `design-system.md`).
+- References are Tier 4 - read only when explicitly relevant. They are inputs to be reconciled, never the project's source of truth (that stays in `design-system.md`).
 
 ## Install or reference-only
 

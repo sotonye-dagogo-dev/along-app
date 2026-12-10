@@ -12,7 +12,7 @@ trigger: Writing or reviewing Kubernetes Deployments, Services, or Helm/Kustomiz
 
 ## How to Apply
 1. Define both `readinessProbe` (checks critical dependencies / `/api/health`) and `livenessProbe` (checks process responsiveness without cascading dependency restarts).
-2. Set `resources.requests` and `resources.limits` for CPU and memory; avoid `:latest` image tags — pin digest or immutable version tag.
+2. Set `resources.requests` and `resources.limits` for CPU and memory; avoid `:latest` image tags - pin digest or immutable version tag.
 3. Handle `SIGTERM` gracefully with `terminationGracePeriodSeconds` and drop Linux capabilities (`runAsNonRoot: true`, `allowPrivilegeEscalation: false`).
 
 ## Contract

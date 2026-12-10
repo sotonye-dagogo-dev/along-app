@@ -1,6 +1,7 @@
 # Sync Context Command
 
 > **Metadata**
+>
 > - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if sync triggers change
@@ -17,13 +18,13 @@
 | Updates freshness metadata and regenerates `index/` files      | Does not rewrite architecture from scratch                |
 | Logs what was updated and why                                  | Does not make assumptions about specific AI tools         |
 
-**Chains to:** `checkpoints/in-progress.md` — when this sync coincides with or is triggered by a `task-queue.md` mutation. A task-queue edit without a checkpoint update (or, for planning-only commands, a session-log entry) is a compliance violation. Standalone syncs with no task-queue mutation log `chain: sync-context.md -> None | ran`.
+**Chains to:** `checkpoints/in-progress.md` - when this sync coincides with or is triggered by a `task-queue.md` mutation. A task-queue edit without a checkpoint update (or, for planning-only commands, a session-log entry) is a compliance violation. Standalone syncs with no task-queue mutation log `chain: sync-context.md -> None | ran`.
 
 ---
 
 ## Required Inputs
 
-None — operates on the current session state.
+None - operates on the current session state.
 
 ## Optional Directives
 

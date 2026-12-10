@@ -1,11 +1,11 @@
-# Integration: hyperframes — HTML→video for stakeholder review
+# Integration: hyperframes - HTML→video for stakeholder review
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify before first use; lowest-priority adoption of the §5 set
 
-> **Overview:** Turns a static HTML mock into a walkthrough video. Optional, agent-oriented way to present a design mock to stakeholders. Newest and least proven of the four §5 tools — treat as optional, not required.
+> **Overview:** Turns a static HTML mock into a walkthrough video. Optional, agent-oriented way to present a design mock to stakeholders. Newest and least proven of the four §5 tools - treat as optional, not required.
 
 ---
 
@@ -16,7 +16,7 @@
 ## How an agent uses it
 
 - Optional step in visual review: when a stakeholder wants a narrated walkthrough of a static design mock, render it to video instead of sending a screenshot.
-- Same capability contract as recordly — binary evidence/artifact, referenced by path, never inline.
+- Same capability contract as recordly - binary evidence/artifact, referenced by path, never inline.
 
 ## Cost / notes
 

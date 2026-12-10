@@ -1,9 +1,9 @@
-# Repair System — Error Knowledge Base
+# Repair System - Error Knowledge Base
 
 > **Metadata**
 > - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set after fix verification)
-> - staleness-policy: individual entries may be stale if the code has changed around them — verify fix still applies before reusing
+> - staleness-policy: individual entries may be stale if the code has changed around them - verify fix still applies before reusing
 
 > **Overview:** Living knowledge base of errors encountered during development, their root causes, and how they were fixed. Agents must search `repair-seeds/README.md` and this file **before** diagnosing new errors, and log every fixed bug to prevent recurrence.
 
@@ -80,7 +80,7 @@ Pre-seeded from production and CI incidents across prior projects (Along, Crella
 **Missing Key Prop**
 - Symptom: `Each child in a list should have a unique "key" prop`
 - Cause: `.map()` rendering without a stable unique key
-- Fix: Use `key={item.id}` — a stable unique ID, never the array index
+- Fix: Use `key={item.id}` - a stable unique ID, never the array index
 
 **Non-Serializable Props or Node APIs Crossing Boundaries**
 - Symptom: `Event handlers cannot be passed to Client Component props` or Edge Runtime fails importing `bcryptjs`/`jsonwebtoken`

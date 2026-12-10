@@ -12,10 +12,10 @@
 ## Inputs
 
 - The code or doc changes to review
-- `system-architecture.md` — to check architecture consistency
-- `design-system.md` — to check UI/UX conformance
-- `protocols/quality-gate.md` — the full QA checklist
-- `index/dependency-graph.md` — to assess impact
+- `system-architecture.md` - to check architecture consistency
+- `design-system.md` - to check UI/UX conformance
+- `protocols/quality-gate.md` - the full QA checklist
+- `index/dependency-graph.md` - to assess impact
 
 ## Outputs
 
@@ -26,7 +26,7 @@
 
 ## Explicitly NOT Allowed
 
-- Fixing issues directly — flag and hand off to Implementer
+- Fixing issues directly - flag and hand off to Implementer
 - Making implementation suggestions that change the architecture without Architect sign-off
 - Rejecting valid solutions because they are not how the reviewer would have written them (personal style preference is not a quality criterion)
 - Leaving review comments that say "this should be better" without explaining what "better" means
@@ -37,3 +37,4 @@
 - Every recommended change must include a specific, actionable suggestion
 - Review must be completed before the work is marked done, not after
 - If no issues found, the reviewer must still run the generalization and error-path checks from the quality gate
+- For UI changes, run `protocols/ui-quality-gate.md` (live mode when a browser tool exists, static mode otherwise). Every UI finding cites `file:line` and the exact value that fails (the color and its ratio, the duration, the raw value). Findings use the four status words; a check that could not run is `blocked` with the cause, never a silent pass

@@ -13,7 +13,7 @@ trigger: Building configurable data cleaning, mapping, or transform pipelines
 ## How to Apply
 1. Version every saved pipeline config (`schema_version`) and validate strictly with typed schemas before executing steps.
 2. Make transforms pure and idempotent where possible; reject unknown step types explicitly.
-3. Treat dataset cell values and column headers as untrusted input — never `eval()` expressions or interpolate them into raw SQL.
+3. Treat dataset cell values and column headers as untrusted input - never `eval()` expressions or interpolate them into raw SQL.
 4. Add property/fixture tests verifying empty, duplicate-column, and malformed-row inputs.
 
 ## Contract

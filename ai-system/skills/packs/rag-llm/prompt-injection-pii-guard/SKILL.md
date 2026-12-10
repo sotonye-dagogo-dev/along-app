@@ -12,7 +12,7 @@ trigger: Sending user files, dataset rows, retrieved chunks, or web content to a
 
 ## How to Apply
 1. Keep AI calls opt-in (disabled by default, bring-your-own-key) and warn/redact PII before any data leaves the machine.
-2. Clearly delimit untrusted data (`<untrusted_document>`) in prompts and validate every LLM response against a strict JSON Schema / Pydantic model before acting on it — never pass raw LLM text to `eval()`, SQL, or shell execution.
+2. Clearly delimit untrusted data (`<untrusted_document>`) in prompts and validate every LLM response against a strict JSON Schema / Pydantic model before acting on it - never pass raw LLM text to `eval()`, SQL, or shell execution.
 3. Cache validated AI-generated configurations locally as reusable static config so repeated runs avoid redundant LLM calls.
 
 ## Contract

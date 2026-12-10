@@ -1,9 +1,9 @@
-# Evals — lean-debt-audit
+# Evals - lean-debt-audit
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (skill authoring)
 > - last-verified-against-code: (set on first use)
-> - staleness-policy: Tier 4 reference — re-verify before relying on anything in a specific audit
+> - staleness-policy: Tier 4 reference - re-verify before relying on anything in a specific audit
 
 ## Pass case
 - Change adds a wrapper around a real third-party dependency used by a real requirement → verdict lean, pass.

@@ -3,7 +3,7 @@
 > **Metadata**
 > - last-updated-by: bootstrap-project
 > - last-verified-against-code: (set on first run)
-> - staleness-policy: this file changes rarely — trust unless explicitly flagged
+> - staleness-policy: this file changes rarely - trust unless explicitly flagged
 
 > **Overview:** Defines when the active agent should ask a human for input vs. proceed autonomously. Reduces unnecessary interruptions while preventing costly wrong turns.
 
@@ -44,7 +44,7 @@
 | Task changes the data schema of a shared/production database | Stop, flag, await confirmation |
 | Task modifies authentication, authorization, or security boundaries | Flag for human review |
 | You detect a security vulnerability in existing code | Flag immediately, do not patch without confirmation |
-| Task requires API keys, secrets, or credentials to be committed | Flag — this must never happen |
+| Task requires API keys, secrets, or credentials to be committed | Flag - this must never happen |
 | The cost/time estimate for a task exceeds reasonable bounds for a single session | Flag, ask if it should be broken down |
 
 ---
@@ -53,4 +53,4 @@
 
 For unattended sessions (`cloud-session.md`), escalation rules are stricter:
 - **Never proceed** on destructive ops, dependency changes, schema migrations, or security changes without pre-authorization
-- Hard stop-and-flag conditions are absolute — the agent must stop and write a human-handoff summary rather than proceeding with uncertainty
+- Hard stop-and-flag conditions are absolute - the agent must stop and write a human-handoff summary rather than proceeding with uncertainty

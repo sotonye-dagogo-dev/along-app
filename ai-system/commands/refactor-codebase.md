@@ -14,12 +14,12 @@
 
 | Guarantees                                         | Does NOT                                          |
 | -------------------------------------------------- | ------------------------------------------------- |
-| Preserves all existing behaviour                   | Does not change logic — only structure            |
+| Preserves all existing behaviour                   | Does not change logic - only structure            |
 | Updates all relevant ai-system docs                | Does not skip the quality gate                    |
 | Moves one module at a time with verification steps | Does not add new features during refactor         |
 | Writes in-progress.md before starting              | Does not make assumptions about specific AI tools |
 
-**Chains to:** `update-ai-system.md` — mandatory, unconditionally, on completion. Refactors are architecture-affecting by this command's own definition, so the deep sync always runs — no conditional logic needed. `verify-work.md` also runs before close. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
+**Chains to:** `update-ai-system.md` - mandatory, unconditionally, on completion. Refactors are architecture-affecting by this command's own definition, so the deep sync always runs - no conditional logic needed. `verify-work.md` also runs before close. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
 
 ---
 

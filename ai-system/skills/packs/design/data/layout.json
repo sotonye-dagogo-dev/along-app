@@ -1,0 +1,57 @@
+{
+  "schema": "ai-system/design-data@1",
+  "file": "layout.json",
+  "purpose": "Spacing, container and content-density values. Provenance resolves through the sources map.",
+  "sources": {
+    "hallmark": {
+      "repo": "https://github.com/Nutlope/hallmark",
+      "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "path": "skills/hallmark/references/gates.md"
+    },
+    "jakubkrehel-skills": {
+      "repo": "https://github.com/jakubkrehel/skills",
+      "sha": "185cb53a3035d48212cb9b553770400c89e249f3",
+      "license": "MIT",
+      "path": "skills/better-layout/SKILL.md"
+    },
+    "stitch-skills": {
+      "repo": "https://github.com/google-labs-code/stitch-skills",
+      "sha": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "license": "Apache-2.0",
+      "path": "plugins/stitch-utilities/skills/taste-design/SKILL.md"
+    },
+    "taste-skill": {
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT",
+      "path": "skills/taste-skill/SKILL.md"
+    },
+    "diagram-design": {
+      "repo": "https://github.com/cathrynlavery/diagram-design",
+      "sha": "28471cd234817497e551aac4bbbdd4120ea800ef",
+      "license": "MIT",
+      "path": "skills/diagram-design/references/layout-budget.md"
+    }
+  },
+  "records": [
+    { "id": "layout-container-cap", "kind": "layout", "value": "1360 to 1520px", "note": "Container max-width at 1920. It is capped and centered; gutters grow, measure and column counts do not.", "src": "hallmark" },
+    { "id": "layout-gutter-wide", "kind": "layout", "value": "120px or more", "note": "Side gutter at 1920 width.", "src": "hallmark" },
+    { "id": "layout-section-gap", "kind": "layout", "value": "120px at 1440", "note": "Gap between major sections. 64px where the background color changes.", "src": "hallmark" },
+    { "id": "layout-dead-band", "kind": "layout", "value": "160px", "note": "A blank band larger than this with no content or transition is a finding.", "src": "hallmark" },
+    { "id": "layout-sticky-count", "kind": "layout", "value": "1", "note": "Only one position: sticky; top: 0 element per page.", "src": "hallmark" },
+    { "id": "layout-accent-share", "kind": "layout", "value": "5% of viewport", "note": "Accent color share. Fails at 8% in render tier. Atmospheric backgrounds count at 30%.", "src": "hallmark" },
+    { "id": "layout-words-per-screen", "kind": "layout", "value": "about 80 words", "note": "Words per 900px window at 1440 width. A hero holds headline, one sentence and actions.", "src": "hallmark" },
+    { "id": "layout-group-gap", "kind": "layout", "value": "2x the inner gap", "note": "Spacing between groups is at least double the spacing inside a group. 8px inner means 16px or more between groups.", "src": "jakubkrehel-skills" },
+    { "id": "layout-nesting-step", "kind": "layout", "value": "16px", "note": "Default nesting step for indented layout levels.", "src": "jakubkrehel-skills" },
+    { "id": "layout-adjacent-controls", "kind": "layout", "value": "12px", "note": "Gap between adjacent bordered controls. Borderless glyph edges need 24px.", "src": "jakubkrehel-skills" },
+    { "id": "layout-secondary-actions", "kind": "layout", "value": "more than 3", "note": "More than three secondary actions means move them into a menu.", "src": "jakubkrehel-skills" },
+    { "id": "layout-min-width", "kind": "layout", "value": "min-width: 0", "note": "Set on grid and flex children. Use minmax(0, 1fr) for image-bearing tracks.", "src": "jakubkrehel-skills" },
+    { "id": "layout-viewport-unit", "kind": "layout", "value": "100dvh", "note": "Use dvh instead of 100vh for full-height sections so mobile browser chrome does not clip them.", "src": "jakubkrehel-skills" },
+    { "id": "layout-section-band", "kind": "layout", "value": "clamp(3rem, 8vw, 6rem)", "note": "Section gap band for landing pages. Page max-width containment 1400px.", "src": "stitch-skills" },
+    { "id": "layout-mobile-collapse", "kind": "layout", "value": "below 768px", "note": "Multi-column layouts collapse to one column below this breakpoint.", "src": "stitch-skills" },
+    { "id": "layout-one-section-per-screen", "kind": "layout", "value": "1 to 2 screens at 1440x900", "note": "One idea per section. The hero owns the first screen alone and no neighbor heading peeks in.", "src": "taste-skill" },
+    { "id": "layout-equal-edges", "kind": "layout", "value": "left equals right", "note": "Content edges stay equal on both sides of the page.", "src": "taste-skill" },
+    { "id": "layout-diagram-grid", "kind": "layout", "value": "4px", "note": "Structural geometry for diagrams sits on a 4px grid.", "src": "diagram-design" }
+  ]
+}

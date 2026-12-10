@@ -19,7 +19,7 @@
 | Logs assumptions and decisions made during execution | Does not make assumptions about specific AI tools or models |
 | Writes in-progress.md before starting risky work     | Does not proceed if the QA gate fails                       |
 
-**Chains to:** `sync-context.md` — mandatory, mid-work and again at close, checkable in `session-log.md`. `update-ai-system.md` — mandatory when planning finds architecture impact or the originating task-queue entry is tagged `[L]`/`[XL]`; invoke it at close, not just `sync-context.md`. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged in `session-log.md` via the `chain:` ledger.
+**Chains to:** `sync-context.md` - mandatory, mid-work and again at close, checkable in `session-log.md`. `update-ai-system.md` - mandatory when planning finds architecture impact or the originating task-queue entry is tagged `[L]`/`[XL]`; invoke it at close, not just `sync-context.md`. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged in `session-log.md` via the `chain:` ledger.
 
 ---
 
@@ -53,7 +53,7 @@ Directive: Build a configurable export module supporting CSV, PDF, and JSON
 4. **Plan architectural changes if impacted.** If architecture impact is `yes`, run `plan-feature.md` logic first and obtain explicit sign-off.
    - *Done when:* Sign-off obtained (or skipped because architecture impact is `no`).
 
-5. **Write preflight receipt and plan.** Write `## Preflight Receipt` (command, tier files loaded, files read with first heading) and the step-by-step plan in `checkpoints/in-progress.md`.
+5. **Write preflight receipt and plan.** Write `## Preflight Receipt` (command, tier files loaded, files read with first heading) and the step-by-step plan in `checkpoints/in-progress.md`. Add the environment readiness line (change tier, restore command, gates to run) per `protocols/environment-readiness.md`.
    - *Done when:* `checkpoints/in-progress.md` shows `Status: In Progress` and a complete preflight receipt.
 
 6. **Locate targets via index.** Search `index/repo-map.md` and `index/file-summaries.md` before opening source files.
@@ -68,7 +68,7 @@ Directive: Build a configurable export module supporting CSV, PDF, and JSON
 9. **Run mid-work checkpoint and sync.** Update `checkpoints/in-progress.md` and invoke `sync-context.md` mid-work.
    - *Done when:* Mid-work `sync-context.md` result is recorded.
 
-10. **Run mandatory QA gate.** Invoke `verify-work.md`; fix any blocking/major issues found, or write a residual risk note and stop if unresolvable.
+10. **Run mandatory QA gate.** First restore packages if they are missing (`protocols/environment-readiness.md`). Then invoke `verify-work.md`; fix any blocking/major issues found, or write a residual risk note and stop if unresolvable.
     - *Done when:* `verify-work.md` returns `Pass` (or `Conditional Pass` with zero blocking issues).
 
 11. **Update logs and task queue.** Update `checkpoints/session-log.md`, `summaries/dev-history.md`, `planning/task-queue.md` (`last-synced`), and `memory/project-decisions.md` (if assumptions were made).
@@ -88,7 +88,7 @@ Directive: Build a configurable export module supporting CSV, PDF, and JSON
 ## Before You Stop
 
 - [ ] Preflight receipt was written in `checkpoints/in-progress.md` before edits
-- [ ] `verify-work.md` QA gate passed with tests/checks stated
+- [ ] `verify-work.md` QA gate passed with tests/checks stated, and every gate has a status (passed, failed, not-applicable, or blocked with attempts)
 - [ ] `chain:` ledger lines for `sync-context.md` and `update-ai-system.md` appear in `checkpoints/session-log.md`
 - [ ] `checkpoints/in-progress.md` is cleared
 - [ ] Closing-turn summary lists what ran, gate results, and recommended next command

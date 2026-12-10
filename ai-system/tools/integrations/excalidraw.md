@@ -1,11 +1,11 @@
-# Integration: excalidraw — agent-generatable diagrams
+# Integration: excalidraw - agent-generatable diagrams
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if the .excalidraw format stabilizes further
 
-> **Overview:** Open-source whiteboard/diagramming tool whose file format agents can emit directly as JSON — no manual drawing required. Used for architecture sketches and UI-review annotation.
+> **Overview:** Open-source whiteboard/diagramming tool whose file format agents can emit directly as JSON - no manual drawing required. Used for architecture sketches and UI-review annotation.
 
 ---
 
@@ -21,7 +21,7 @@
 ## Cost / notes
 
 - Keep generated diagram JSON small and committed with the docs it supports.
-- The tool is not a dependency of a built app — it is a working-surface artifact format.
+- The tool is not a dependency of a built app - it is a working-surface artifact format.
 
 ## Install or reference-only
 

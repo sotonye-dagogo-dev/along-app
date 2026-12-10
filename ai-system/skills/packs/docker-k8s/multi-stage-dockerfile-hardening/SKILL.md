@@ -12,7 +12,7 @@ trigger: Creating or editing a Dockerfile, .dockerignore, or container build scr
 
 ## How to Apply
 1. Use multi-stage builds (`builder` -> minimal `runtime` image) and run the final container as a non-root user (`USER node` / dedicated UID).
-2. For monorepo workspaces (`pnpm`/`npm` workspaces), ensure transitive hoisted dependencies are present in the runtime stage (e.g., `pnpm deploy --prod` or Next.js `standalone` output — avoids `Cannot find module` at runtime).
+2. For monorepo workspaces (`pnpm`/`npm` workspaces), ensure transitive hoisted dependencies are present in the runtime stage (e.g., `pnpm deploy --prod` or Next.js `standalone` output - avoids `Cannot find module` at runtime).
 3. Include a `.dockerignore` excluding `.git`, `node_modules`, `.env*`, and local caches; never bake secrets into `ENV`/`ARG` layers.
 
 ## Contract

@@ -4,9 +4,9 @@
 >
 > - last-updated-by: v4 upgrade
 > - last-verified-against-code: (set on completion)
-> - staleness-policy: run once per project — re-run only if project structure fundamentally changes
+> - staleness-policy: run once per project - re-run only if project structure fundamentally changes
 
-> **Overview:** One-time project initialization. Analyzes the actual codebase and generates all `ai-system` documentation files with project-specific content. Vendor-neutral — works with any AI tool.
+> **Overview:** One-time project initialization. Analyzes the actual codebase and generates all `ai-system` documentation files with project-specific content. Vendor-neutral - works with any AI tool.
 
 ---
 
@@ -20,7 +20,7 @@
 | Produces architecture docs that reflect actual code                   | Does not invent structure that isn't there                |
 | Records the installed template version for later update propagation   | Does not pull template updates itself                     |
 
-**Chains to:** `None` — terminal, first-run only. Records `installed-ai-system-version` in `ai-context.md` and logs a `checkpoints/session-log.md` `chain:` entry (`chain: bootstrap-project.md -> None | ran`).
+**Chains to:** `None` - terminal, first-run only. Records `installed-ai-system-version` in `ai-context.md` and logs a `checkpoints/session-log.md` `chain:` entry (`chain: bootstrap-project.md -> None | ran`).
 
 ---
 
@@ -35,9 +35,9 @@ Execute command: bootstrap-project.md
 Directive: [additional context about the project]
 
 Examples:
-Directive: This is a Next.js marketplace — focus on modular service architecture
-Directive: The project uses Tailwind and Ant Design — include both in the design system
-Directive: This is greenfield — suggest an ideal architecture for a REST API
+Directive: This is a Next.js marketplace - focus on modular service architecture
+Directive: The project uses Tailwind and Ant Design - include both in the design system
+Directive: This is greenfield - suggest an ideal architecture for a REST API
 ```
 
 ---

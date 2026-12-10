@@ -28,7 +28,7 @@
 
 ## How to Verify
 
-- Run `next build` (not just `next dev`) — production RSC serialization and Edge Runtime bundling checks only run fully during build.
+- Run `next build` (not just `next dev`) - production RSC serialization and Edge Runtime bundling checks only run fully during build.
 - Test SSR response with curl/Playwright to verify zero hydration warnings and fallback metadata on DB error.
 
 ## Prevention

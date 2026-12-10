@@ -11,7 +11,7 @@ trigger: Implementing or modifying login, registration, password reset, RBAC mid
 - Touching auth routes, middleware, token generation, or tenant/user-scoped queries.
 
 ## How to Apply
-1. Validate session signatures/tokens in middleware (not cookie presence alone) and forward live request headers — never construct empty `new Headers()`.
+1. Validate session signatures/tokens in middleware (not cookie presence alone) and forward live request headers - never construct empty `new Headers()`.
 2. Store password-reset/verification tokens hashed in durable persistent storage with short TTL and atomic single-use consumption.
 3. Enforce resource ownership (`WHERE id = ? AND userId = session.userId`) and strip immutable/privileged fields (`role`, `status`, `verified`) server-side on every mutating endpoint.
 

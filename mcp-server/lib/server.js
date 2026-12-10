@@ -19,6 +19,9 @@ import {
   searchDocs,
   searchRepairSystem,
 } from './kit.js';
+import { detectEnvironment } from './readiness.js';
+import { checkWritingStandard } from './writing.js';
+import { getDesignGuidance, searchDesignData } from './design.js';
 
 function textResponse(data) {
   const text = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
@@ -34,7 +37,7 @@ export function createAiSystemMcpServer(rootDir) {
 
   const server = new McpServer({
     name: 'ai-system',
-    version: paths.version || '4.0.0',
+    version: paths.version || '4.2.0',
   });
 
   // --- Resources: expose ai-context.md + ai-system/**/*.md ---
@@ -290,6 +293,67 @@ export function createAiSystemMcpServer(rootDir) {
         'Run deterministic v4 compliance checks (index/state line cap, command contracts/stop lines, adapter shims, preflight receipts, vendor neutrality).',
     },
     async () => textResponse(checkSystemHealth(paths))
+  );
+
+  server.registerTool(
+    'detect_environment',
+    {
+      title: 'Detect Environment Readiness for QA',
+      description:
+        'Read-only facts for QA: headless or not, detected stacks, install command from the lockfile, whether dependencies are installed, available build/test/lint commands, the change tier, and a suggested plan. Use it before you claim a check cannot run. See protocols/environment-readiness.md.',
+      inputSchema: {
+        changed_paths: z.array(z.string()).optional().describe('Changed files (relative). If missing, git status is used.'),
+      },
+    },
+    async ({ changed_paths }) => textResponse(detectEnvironment(paths.rootDir, changed_paths))
+  );
+
+  server.registerTool(
+    'check_writing_standard',
+    {
+      title: 'Check Writing Standard',
+      description:
+        'Heuristic check of ai-system docs or given text: em dashes (must be zero), long sentences, complex words. See standards/writing-standard.md.',
+      inputSchema: {
+        text: z.string().optional().describe('Text to check. If missing, ai-system docs are scanned.'),
+        paths: z.array(z.string()).optional().describe('Files to check (relative to the project root).'),
+        limit: z.number().optional().describe('Maximum findings to return (default 60).'),
+      },
+    },
+    async ({ text, paths: files, limit }) => textResponse(checkWritingStandard(paths, { text, paths: files, limit }))
+  );
+
+  server.registerTool(
+    'get_design_guidance',
+    {
+      title: 'Get Design Guidance',
+      description:
+        'Read the reference files for a design topic (quality gates, accessibility, diagrams, design-md, landing, slides, and more) from the optional design pack. Returns available:false with the topic list when the pack is not installed.',
+      inputSchema: {
+        topic: z
+          .string()
+          .optional()
+          .describe('Topic key (e.g., quality-gates, accessibility, diagrams). Omit to list all topics.'),
+      },
+    },
+    async ({ topic }) => textResponse(getDesignGuidance(paths, topic || ''))
+  );
+
+  server.registerTool(
+    'search_design_data',
+    {
+      title: 'Search Design Data',
+      description:
+        'Search the design pack small data files (thresholds, motion, typography, layout, charts, palettes) by kind and query. Every match carries provenance: source repo, pinned SHA, license and source path.',
+      inputSchema: {
+        kind: z
+          .string()
+          .optional()
+          .describe('One of thresholds, motion, typography, layout, charts, palettes, or all (default all).'),
+        query: z.string().optional().describe('Case-insensitive substring over id, value and note. Empty returns all.'),
+      },
+    },
+    async ({ kind, query }) => textResponse(searchDesignData(paths, kind || 'all', query || ''))
   );
 
   return { server, paths };

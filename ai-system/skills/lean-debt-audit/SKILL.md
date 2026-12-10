@@ -21,8 +21,8 @@ trigger: Before marking a task complete, or on explicit request to check for ove
    YAGNI (don't build it) → reuse existing → standard library → native language → add dependency → only as a last resort.
 2. For each abstraction/dependency/wrapper introduced, ask: does a requirement exist *today* that it serves?
 3. For each repeated block, ask: is this copy-paste that should be a shared function, or duplication for a reason?
-4. Check the quality-gate criterion #2 (generalization) — an overfit solution is also a lean failure, and a speculative abstraction is the inverse failure.
-5. Report findings as blocking/major/minor with a specific remedy. Do not fix silently — flag and hand to the relevant role.
+4. Check the quality-gate criterion #2 (generalization) - an overfit solution is also a lean failure, and a speculative abstraction is the inverse failure.
+5. Report findings as blocking/major/minor with a specific remedy. Do not fix silently - flag and hand to the relevant role.
 
 ## Contract
 

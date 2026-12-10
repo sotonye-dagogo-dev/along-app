@@ -6,7 +6,7 @@
 ## Symptom
 
 1. Production DB queries return 500s with `EMAXCONNSESSION`, `prepared statement "s0" already exists`, or `P1001` / hanging `prisma migrate` / `db push`.
-2. Direct DB host (`db..supabase.co`) fails locally with `ENOTFOUND` under IPv4/VPN (AAAA-only DNS).
+2. Direct DB host (`db.<ref>.supabase.co`) fails locally with `ENOTFOUND` under IPv4/VPN (AAAA-only DNS).
 3. Serverless routes hit `FUNCTION_INVOCATION_TIMEOUT` or `Database query timeout after 5000ms`; `Promise.race` timeouts trigger unhandled rejection crashes.
 
 ## Root Cause

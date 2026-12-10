@@ -19,7 +19,7 @@
 ## Fix
 
 1. Treat payment scripts as explicit dependencies with a hosted-checkout redirect fallback when blocked; register popup handlers before invoking `resume()`.
-2. **Payment Truthfulness:** Never mark an order/booking confirmed from client state alone — always call a server verify endpoint (`verifyTransaction` checking status, reference, amount in minor units, currency, and ownership) inside a DB transaction.
+2. **Payment Truthfulness:** Never mark an order/booking confirmed from client state alone - always call a server verify endpoint (`verifyTransaction` checking status, reference, amount in minor units, currency, and ownership) inside a DB transaction.
 3. Verify webhook HMAC against the raw request body (`await req.text()`), store processed provider event/reference IDs with a unique DB constraint, and make webhook + retry handlers idempotent.
 4. Centralize currency minor-unit helpers (`toMinorUnits`, `fromMinorUnits`) so amounts are stored and compared in integer minor units everywhere.
 

@@ -14,18 +14,18 @@
 
 | Guarantees                                           | Does NOT                                                     |
 | ---------------------------------------------------- | ------------------------------------------------------------ |
-| Reconciles all ai-system docs with actual code state | Does not change code to match docs — only docs to match code |
+| Reconciles all ai-system docs with actual code state | Does not change code to match docs - only docs to match code |
 | Flags architecture drift for human review            | Does not make assumptions about specific AI tools            |
 | Updates all freshness metadata and `index/` files    | Does not skip drift that is inconvenient to fix              |
 | Proposes new `repair-seeds/` after fixes (owner approves) | Does not auto-add seeds without owner approval          |
 
-**Chains to:** `None` — this is the terminal deep sync (the heavier end of the `sync-context.md` / `update-ai-system.md` pair). Its findings feed the next human decision; logs `chain: update-ai-system.md -> None | ran` in `checkpoints/session-log.md`.
+**Chains to:** `None` - this is the terminal deep sync (the heavier end of the `sync-context.md` / `update-ai-system.md` pair). Its findings feed the next human decision; logs `chain: update-ai-system.md -> None | ran` in `checkpoints/session-log.md`.
 
 ---
 
 ## Required Inputs
 
-None — operates on the full `ai-system/` directory and the repo.
+None - operates on the full `ai-system/` directory and the repo.
 
 ## Optional Directives
 

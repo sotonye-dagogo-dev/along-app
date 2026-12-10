@@ -11,7 +11,7 @@ trigger: Auditing or authoring GitHub Actions triggers, permissions, or third-pa
 - Adding `issue_comment`, `pull_request_target`, `workflow_call`, or secret-consuming workflow steps.
 
 ## How to Apply
-1. Never interpolate `${{ github.event.comment.body }}`, `issue.title`, or `head_ref` directly inside `run:` shell scripts — always bind them via `env:` first.
+1. Never interpolate `${{ github.event.comment.body }}`, `issue.title`, or `head_ref` directly inside `run:` shell scripts - always bind them via `env:` first.
 2. Declare explicit minimal `permissions:` at job level (`contents: read` by default; `write` only on jobs that push or comment).
 3. Never use `pull_request_target` checking out untrusted fork code with repository secrets; pin third-party actions by major tag or SHA and guard against missing optional secrets cleanly.
 

@@ -1,11 +1,30 @@
 # File Summaries
 
 > **Metadata**
-> - last-updated-by: sync-context 2026-12-05 (Sprint 93: GA4 via @next/third-parties — QA green, closed)
-> - last-verified-against-code: 2026-12-05 (Sprint 93 QA green)
+> - last-updated-by: sync-context 2026-12-10 (Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
+> - last-verified-against-code: 2026-12-10 (kit diffed against upstream default-template 4.2.0)
 > - staleness-policy: refresh 1–3 lines per changed file on every sync; flag entries older than the file's last git commit
 
 > **Overview:** Compact per-file summaries for recently changed files (v4 index). Auto-derivable from git — prefer `git log -1 --format=%ad -- <file>` for ground truth.
+
+---
+
+## Sprint 94 — ai-system kit 4.0.0 → 4.2.0 + MCP server 4.2.0 (2026-12-10, execute-feature)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `ai-system/protocols/{environment-readiness,small-model-profile,ui-quality-gate}.md` | NEW from 4.1.0/4.2.0 — change tiers and gate order, compact model profile, always-present UI quality gate (two modes, four status words, five static check areas). | 2026-12-10 |
+| `ai-system/standards/writing-standard.md` | NEW (4.1.0) — ASD-STE100 style rules and the em-dash ban for framework docs and generated text. | 2026-12-10 |
+| `ai-system/testing/qa-profile.md` | NEW (4.1.0) — project QA facts (restore command, gate commands, required secrets); fill on first use. | 2026-12-10 |
+| `ai-system/tools/integrations/design-sources.{md,json}` | NEW (4.2.0) — ten pinned design sources with commit SHA, license, and the provenance map the MCP search resolves against. | 2026-12-10 |
+| `ai-system/skills/packs/design/**` | NEW (4.2.0, pack 12) — `ui-quality-gates`, `interface-review`, `design-md-synthesis`, `diagram-authoring`, `landing-and-slides`, six data JSON files plus `ATTRIBUTION.md`. | 2026-12-10 |
+| `ai-system/commands/*`, `agents/*`, `protocols/*`, `evals/*`, `repair-seeds/*`, `skills/*`, `tools/registry.md`, `standards/engineering-principles.md` | Merged from upstream 4.2.0 (merge-clean: local bytes matched an upstream ancestor commit). Adds the 4.1.0 environment-readiness/writing-standard wiring and the 4.2.0 UI gate links. | 2026-12-10 |
+| `ai-system/design-system.md` | PRESERVED LOCAL — project-filled token and component tables; the upstream copy is the blank `[#hex]` scaffold, so it was classified divergent and not merged. | 2026-12-10 |
+| `VERSION`, `CHANGELOG.md`, `MIGRATION.md`, `V2_TO_V3_MIGRATION.md`, `V3_TO_V4_MIGRATION.md`, `LICENSE` | Root template files advanced to 4.2.0 (`V3_TO_V4_MIGRATION.md` and `LICENSE` are new). | 2026-12-10 |
+| `.github/workflows/opencode.yml` | Adds the OWNER/MEMBER/COLLABORATOR guard on both trigger jobs. | 2026-12-10 |
+| `.github/workflows/{antigravity,cline,kilo}.yml` | NEW — comment-trigger runners (`/agy`, `/cline`, `/kilo`) calling the central reusable workflows; inert unless commented. Project `ci.yml` untouched. | 2026-12-10 |
+| `ai-context.md` | `installed-ai-system-version: 4.0.0` → `4.2.0`. | 2026-12-10 |
+| `mcp-server/{index.js,lib/*.js,test/mcp-server.test.js,package.json,package-lock.json,README.md}` | Upgraded 4.0.0 → 4.2.0 from `Sotonye0808/ai-system-template` (the release that ships `mcp-server/`; `default-template` has none). Adds `get_design_guidance`, `search_design_data`, `detect_environment.ui`, `check_writing_standard`. | 2026-12-10 |
 
 ---
 

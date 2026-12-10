@@ -6,7 +6,7 @@
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if the design system or browsing capability changes
 
-> **Overview:** Opens a preview/deployment URL (or local dev server address) and compares the rendered output against `design-system.md` tokens and any relevant `design-references/*/DESIGN.md`. Reports drift as findings. Does **not** modify code — same contract shape as `verify-work.md`.
+> **Overview:** Opens a preview/deployment URL (or local dev server address) and compares the rendered output against `design-system.md` tokens and any relevant `design-references/*/DESIGN.md`. Reports drift as findings. Does **not** modify code - same contract shape as `verify-work.md`.
 
 ---
 
@@ -15,11 +15,11 @@
 | Guarantees | Does NOT |
 |------------|----------|
 | Compares rendered output against the design system and pulled references | Does not modify any code |
-| Spot-checks responsive breakpoints and universal components (§13) per spec | Does not silently fail if browsing is unavailable — states it explicitly |
+| Spot-checks responsive breakpoints and universal components (§13) per spec | Does not silently fail if browsing is unavailable - states it explicitly |
 | Reports drift with the same severity vocabulary as the quality gate | Does not fake a visual check that did not happen |
 | Degrades to static comparison when no browsing tool is registered | Does not make assumptions about specific AI tools |
 
-**Chains to:** `None` — read-only by contract. Findings feed `verify-work.md` or the next implementation pass as deliberate invocations. Logs a `checkpoints/session-log.md` entry with `chain: visual-review.md -> None | ran`.
+**Chains to:** `None` - read-only by contract. Findings feed `verify-work.md` or the next implementation pass as deliberate invocations. Logs a `checkpoints/session-log.md` entry with `chain: visual-review.md -> None | ran`.
 
 ---
 
@@ -33,8 +33,8 @@ A `Directive:` with a preview URL, deployment URL, or local dev server address.
 Execute command: visual-review.md
 Directive: URL [preview/deployment/local address]
 
-Directive: URL https://preview.example.com — focus on the checkout flow
-Directive: URL http://localhost:3000 — spot-check the navbar at mobile breakpoints
+Directive: URL https://preview.example.com - focus on the checkout flow
+Directive: URL http://localhost:3000 - spot-check the navbar at mobile breakpoints
 ```
 
 ---
@@ -60,7 +60,7 @@ Directive: URL http://localhost:3000 — spot-check the navbar at mobile breakpo
 
 ## Before You Stop
 
-- [ ] Mode (`live-browsing` vs `static-fallback`) explicitly stated — no faked visual checks
+- [ ] Mode (`live-browsing` vs `static-fallback`) explicitly stated - no faked visual checks
 - [ ] Zero code files were modified (read-only contract preserved)
 - [ ] `chain: visual-review.md -> None | ran` logged in `checkpoints/session-log.md`
 - [ ] `checkpoints/in-progress.md` cleared

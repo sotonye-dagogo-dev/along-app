@@ -4,6 +4,93 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
 
 ## [Unreleased]
 
+## [4.2.0] - Design flow integration
+
+Ten third-party design resources were reviewed, distilled in our own words, and released as an optional `design` pack plus a source index. A new always-present UI quality gate protocol makes interface checks a first-class part of the quality gate. No command is renumbered. No quality criterion is added. A 4.1.0 project still passes `check_system_health`.
+
+**Design sources (new)**
+- `tools/integrations/design-sources.md` + `design-sources.json` (new) - the ten pinned repositories with commit SHA, license, copyright line, what we use, what we skipped, and the install command for the full source. `design-sources.json` is the provenance map the MCP search resolves against.
+- `tools/registry.md` - one row per source: eight `adopt (distilled)` and two `reference-only`.
+
+**Optional pack `skills/packs/design/` (new, pack 12)**
+- `ui-quality-gates` - Floor (never ships), Reflex (waivable on the record, three waivers become a house style), Finish (reported, never blocking), Ledger (note only), with a static fallback when no browser exists.
+- `interface-review` - six domains (accessibility, layout, writing, typography, color, motion) with exact values, a severity ladder, a 15-finding cap, escalation triggers, and a fix ladder.
+- `design-md-synthesis` - write a `DESIGN.md` in the classic or the Stitch-compatible format; extraction from a live site is allowed only for the user's own sites or with permission.
+- `diagram-authoring` - 9-node/12-arrow budget, six connector rules, 4px grid, accessible SVG contract, and rules for architecture, ER, sequence, and PR explainer diagrams.
+- `landing-and-slides` - page-kind budgets, honesty bans, motion continuity, and fixed-stage deck rules (optional, low priority).
+- `data/` - six small JSON files (thresholds, motion, typography, layout, charts, palettes) plus `topics.json`. Every record carries provenance back to the source index. `ATTRIBUTION.md` carries license texts, copyright lines, the archify NOTICE, and the changed notes for both Apache-2.0 sources.
+
+**DESIGN.md convention**
+- `design-references/TEMPLATE/DESIGN.md` - keeps every classic section, adds a Formats block, a section mapping table, and a complete Stitch-format body (frontmatter plus six numbered headings). The `format:` metadata key declares which one is used.
+- `skills/design-token-extraction/references/design-md-convention.md` - same mapping table and the rule that either format is valid.
+- `commands/generate-design-md.md` - accepts a `format:` part (`classic` default, `stitch`); step 3 and the stop checklist check the declared format. No step renumbered.
+
+**UI quality gate (new protocol)**
+- `protocols/ui-quality-gate.md` (new) - when the gate applies (CSS, HTML, TSX-like paths), two modes (live with a browser, static fallback), the four status words, and five static check areas: contrast math, token use, focus order in markup, reduced motion, responsive rules. No third-party names.
+- Linked without renumbering: `protocols/quality-gate.md` criterion 9, `commands/verify-work.md` steps 1 and 3, `commands/plan-feature.md` step 3.
+- Agent duties added: `agents/planner.md` (breakpoints, accessibility targets, gate mode), `agents/implementer.md` (build to tokens, run static checks before handoff), `agents/reviewer.md` (run the gate, cite `file:line` and the exact value), `agents/tester-qa.md` (cover contrast, focus order, reduced motion, breakpoints).
+
+**MCP server (4.2.0)**
+- `get_design_guidance` (new tool) - returns the reference files for a design topic from `topics.json`; unknown topic returns the topic list; missing pack returns `available: false`.
+- `search_design_data` (new tool) - searches the six data files by kind and query, with provenance (repo, pinned SHA, license, source path) on every match.
+- `detect_environment` - adds a `ui` flag and `uiFiles` list for changed CSS/HTML/TSX-like paths, plus a note pointing at the UI gate protocol.
+- `check_system_health` - warns when the v4.2.0 files are missing. Warnings only, so a 4.1.0 project still passes.
+- 3 new tests (18 in total).
+
+**Upgrade**
+Run `Execute command: pull-template-update.md`. New files are added (protocol, source index, pack). Existing files that you edited need a normal merge. The pack is optional: a project without it keeps working, and both design tools answer `available: false`.
+
+## [4.1.0] - Environment readiness and writing standard
+
+Agents sometimes ended a task with "I could not run the build or tests because packages were not installed", even when the change was large. This release makes the framework fix that instead of accept it, and it adds a written style standard. No command is renumbered. No project-owned data changes.
+
+**Environment readiness (new)**
+- `protocols/environment-readiness.md` (new) - how to pick a change tier (0 to 3), restore packages from the lockfile, recover from install failures, run gates from cheap to expensive, and report each gate as `passed`, `failed`, `not-applicable (reason)`, or `blocked (cause, attempts)`. Restoring packages from a lockfile is stated clearly as NOT a dependency change. It works in headless sessions and does not need a human.
+- `testing/qa-profile.md` (new) - project facts for checks (restore command, gate commands, needed secrets or services). Agents read it first and write back what they learn.
+- Wired into existing steps, with no renumbering: `cloud-session.md` (contract, inputs, steps 2, 3, 4, checklist), `execute-feature.md`, `dev-cycle.md`, `fix-build.md`, `verify-work.md`, `plan-feature.md`, `agents/planner.md` (QA plan, concrete requests), `agents/tester-qa.md`, `agents/implementer.md`, `protocols/quality-gate.md` (criterion 7: missing packages are not a reason to skip), `protocols/entry-protocol.md`, `protocols/context-tiering.md`, `protocols/small-model-profile.md` (same 40 lines), `checkpoints/in-progress.md` (environment readiness line).
+
+**Writing standard (new)**
+- `standards/writing-standard.md` (new) - ASD-STE100 style rules and a ban on em dashes, for framework docs and for generated text (summaries, logs, pull request text, commit messages).
+- `quality-gate.md` criterion 9 and `audit-drift.md` step 3 check it.
+- All 529 em dashes in the framework's markdown were replaced mechanically with a spaced hyphen. Sentences were NOT rewritten. Fix long sentences when you edit a file (see the checker below).
+
+**MCP server (4.1.0)**
+- `detect_environment` (new tool) - read-only facts: headless or not, stacks (Node with npm, pnpm, yarn, bun; Python; Java; .NET; PHP; Go; Rust), restore command from the lockfile, whether packages are installed, gate commands, the change tier, and a suggested plan.
+- `check_writing_standard` (new tool) - em dashes (must be zero), sentence length, complex words. Heuristic. It cannot check the full ASD-STE100 dictionary.
+- `check_system_health` - warns when the v4.1 files are missing and when em dashes are present. Warnings only, so a 4.0.x project still passes.
+- 7 new tests (15 in total).
+
+**Upgrade**
+Run `Execute command: pull-template-update.md`. New files are added. Existing files that you edited need a normal merge. Fill `testing/qa-profile.md` for your project, or let the first agent session detect and write it.
+
+
+## [4.0.1] — ai-system v4 upgrade
+
+Upgrades the bundled `ai-system` kit from 3.0.0 to 4.0.1, merged via `pull-template-update.md` (diff-based — no project-owned data overwritten).
+
+**Obedience hardening**
+- All `commands/*.md` — atomic numbered steps, explicit `Done when:` lines, `chain:` ledger logging in `checkpoints/session-log.md`, and `## Before You Stop` checklists.
+- `checkpoints/in-progress.md` gains `## Preflight Receipt`; `checkpoints/session-log.md` gains the `**Chain Ledger:**` format.
+- `protocols/small-model-profile.md` (new) — compact profile for small/fast models; `protocols/verification-rules.md` mechanically checks receipts, chain order, and index staleness.
+- `evals/` (new) — bad/good transcript evals for all 17 commands.
+
+**Index-first navigation**
+- `index/state.md` (new, <30 lines) and `index/file-summaries.md` (new) join `repo-map.md`, now in one-line-per-directory format.
+
+**Self-repair**
+- `repair-seeds/` (new) — 12 cross-project failure-class seeds; `repair-system.md` links them by symptom; `fix-build.md` searches seeds before debugging.
+
+**Optional stack packs**
+- `skills/packs/` (new) — 11 optional packs (`python-data`, `angular`, `spring-boot`, `laravel`, `dotnet`, `docker-k8s`, `aws`, `github-actions`, `django`, `rag-llm`, `security-owasp`); `bootstrap-project.md` asks which to install and records `Stack Packs:` in `ai-context.md`.
+
+**Program Hub & tool adapters**
+- `commands/update-program.md` (new) — syncs project state to a cross-project Program Hub.
+- `integrations/adapters/` (new, 14 files) — pointer-only shims (`AGENTS.md`, `CLAUDE.md`, `copilot-instructions.md`, `cursor-rules.md`) plus setup docs for opencode, Antigravity, Cline, Kilo, Claude Code, GitHub Copilot, Cursor, and MCP.
+- `V3_TO_V4_MIGRATION.md` (new) — v3 → v4 upgrade guide; `ai-context.md` gains `Stack Packs`, `Program link`, and the `index/state.md` pointer.
+
+**Upgrade**
+Run `Execute command: pull-template-update.md`. Additive except for the rewritten commands and protocol docs; project-owned data (`planning/`, `memory/`, `checkpoints/` entries, `summaries/`, `testing/`, core knowledge docs) is preserved.
+
 ## [3.0.0] — v3 upgrade
 
 Breaks the pattern of "everything is a role or a command" by adding self-invoking, on-demand expertise units and a record of every external resource the system evaluates.

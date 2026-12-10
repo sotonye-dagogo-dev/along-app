@@ -11,12 +11,12 @@
 
 ## Inputs
 
-- `planning/task-queue.md` — the specific task to implement
-- `system-architecture.md` — layer rules and module boundaries
-- `design-system.md` — UI patterns if frontend work
-- `standards/engineering-principles.md` — coding standards to follow
-- `repair-system.md` — known pitfalls to avoid
-- `index/dependency-graph.md` — impact awareness
+- `planning/task-queue.md` - the specific task to implement
+- `system-architecture.md` - layer rules and module boundaries
+- `design-system.md` - UI patterns if frontend work
+- `standards/engineering-principles.md` - coding standards to follow
+- `repair-system.md` - known pitfalls to avoid
+- `index/dependency-graph.md` - impact awareness
 - Any applicable role file (planner output, architect plan)
 
 ## Outputs
@@ -28,12 +28,13 @@
 
 ## Explicitly NOT Allowed
 
-- Silent architecture changes — if the architecture does not support the task, flag it to the Architect role first
+- Silent architecture changes - if the architecture does not support the task, flag it to the Architect role first
 - Adding new external dependencies without flagging for review (per escalation rules)
 - Hardcoding a value that should be config-driven without a documented fallback
 - Duplicating an existing type/interface instead of importing it
 - Touching files outside the task scope without written justification
 - Skipping tests because "it's a simple change"
+- Handing off code that was never built or tested because packages were missing. Restore them first (`protocols/environment-readiness.md`)
 - Leaving debug code, console.logs, or TODOs in committed code
 
 ## Quality Bar
@@ -42,3 +43,4 @@
 - Every function must handle at least the success and one failure path
 - No hardcoded values that should be configurable or derived
 - Changes must pass the quality gate (protocols/quality-gate.md) before being marked complete
+- UI changes build from tokens: no raw color, font, or spacing value outside the token block. Before handoff, run the static checks of `protocols/ui-quality-gate.md`. Cover contrast math, token use, focus order in markup, reduced motion, and responsive rules. Report each with the four status words from `protocols/environment-readiness.md`. Never report `passed` for a check that did not run

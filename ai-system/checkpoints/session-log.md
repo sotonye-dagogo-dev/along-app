@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-12-05 (Sprint 92 → Sprint 93: GA4 via @next/third-parties)
-> - last-verified-against-code: 2026-12-05 (Sprint 93 in-runner QA: tsc 0, jest 122/122 suites 1301/1301, lint clean on touched files, prisma generate + next build clean)
+> - last-updated-by: execute-feature 2026-12-10 (Sprint 94: kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
+> - last-verified-against-code: 2026-12-10 (Sprint 94 QA: tsc 0, jest 122/122 suites 1301/1301, mcp-server suite, stdio smoke)
 > - staleness-policy: append-only — never modify past entries
 
 > **Overview:** Append-only running log of development sessions. Each entry records what was completed, what comes next, and which files were modified. Agents write here at the end of every session so work can be resumed without re-reading the entire codebase. This file is the **append-only historical record** — use `checkpoints/in-progress.md` for current in-progress work.
@@ -3766,3 +3766,53 @@ Sprint 93 complete. Select the next directive from `planning/task-queue.md`. Opt
 - Pre-existing, unchanged: Sentry `onRouterTransitionStart` ACTION-REQUIRED notice, `sentry.client.config.ts` deprecation warning, Redis siteConfig timeouts during SSG (non-fatal), browserslist age warning, webpack big-string cache warnings.
 - CI lint remains non-blocking; repo-wide pre-existing lint findings untouched.
 - GA4 is live in `.env` (`G-XXXXXXXXXX`) — page views will appear in GA4 on next deploy; custom events start flowing once call sites are wired.
+
+---
+
+## Session 2026-12-10 - Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0
+
+**Template Comparison (pull-template-update.md):**
+- Local recorded `installed-ai-system-version: 4.0.0`; upstream `sotonye-dagogo-dev/default-template` `VERSION 4.2.0`. Delta covers releases 4.0.1, 4.1.0, and 4.2.0.
+- The changed-file list came from the upstream `CHANGELOG.md` plus a full `ai-system/` tree comparison. 149 files differed by hash; 90 of those differed by content (the rest were CRLF-only).
+- Classification method: each content-differing kit file's local bytes were diffed (`git diff --no-index`) against `git cat-file blob <commit>:<path>` for every upstream commit touching that path. An ancestor match means merge-clean. No match means divergent or project-owned.
+- Result: 55 new files, ~95 merge-clean, 1 divergent (`ai-system/design-system.md`, preserved local), ~60 project-owned paths untouched, `.github/workflows/opencode.yml` updated, 3 workflows added, project `ci.yml` kept.
+- `memory/project-decisions.md` held no logged kit customizations, so the divergence call rested on content only.
+- New files: `protocols/{environment-readiness,small-model-profile,ui-quality-gate}.md`, `standards/writing-standard.md`, `testing/qa-profile.md`, `tools/integrations/design-sources.{md,json}`, `skills/packs/design/**` (38 files), `planning/design-integration-plan.md`, root `V3_TO_V4_MIGRATION.md`, `LICENSE`, `.github/workflows/{antigravity,cline,kilo}.yml`.
+- MCP server source note: `default-template` ships no `mcp-server/` in any commit and publishes no releases. The 4.2.0 server came from `Sotonye0808/ai-system-template` (`VERSION 4.2.0`, `mcp-server/package.json` `4.2.0`).
+- Proposal was presented to the operator and approved in the same turn. Nothing was applied before approval.
+
+**Completed:**
+- Applied the approved merge: 183 kit files copied, zero deletions, project-owned docs preserved (`design-system.md`, `project-context.md`, `system-architecture.md`, `memory/`, `checkpoints/`, `index/`, `summaries/`, `testing/test-plan.md`, `testing/test-results.md`, `docs/`, `designs/`, `operations/`).
+- Root template files advanced to 4.2.0 (`VERSION`, `CHANGELOG.md`, `MIGRATION.md`, `V2_TO_V3_MIGRATION.md`, new `V3_TO_V4_MIGRATION.md`, new `LICENSE`). `ai-context.md` now records `installed-ai-system-version: 4.2.0`.
+- Workflows: `opencode.yml` gained the OWNER/MEMBER/COLLABORATOR guard; `antigravity.yml`, `cline.yml`, and `kilo.yml` added; project `ci.yml` untouched.
+- MCP server upgraded 4.0.0 -> 4.2.0 (`npm ci`, full `node --test` suite, stdio smoke). New tools confirmed live: `get_design_guidance`, `search_design_data`, `detect_environment` with `ui`, `check_writing_standard`.
+- Filled `testing/qa-profile.md` with this project's real gate commands, restore command, and headless notes.
+- Documentation sync: `index/repo-map.md`, `index/file-summaries.md`, `index/state.md`, `planning/task-queue.md` (Sprint 94 rows), `planning/project-plan.md`, `summaries/dev-history.md`, `memory/project-decisions.md` (merge-policy decision), `testing/test-results.md`, and this log.
+
+**Files Modified:**
+- `ai-system/**` - 183 framework files merged or added; project-owned docs preserved (see the comparison block above).
+- `VERSION`, `CHANGELOG.md`, `MIGRATION.md`, `V2_TO_V3_MIGRATION.md`, `V3_TO_V4_MIGRATION.md` (new), `LICENSE` (new), `ai-context.md`.
+- `.github/workflows/opencode.yml`, `antigravity.yml` (new), `cline.yml` (new), `kilo.yml` (new).
+- `mcp-server/` - `index.js`, `lib/{kit,writing,design,readiness,server}.js`, `test/mcp-server.test.js`, `package.json`, `package-lock.json`, `README.md`.
+- `ai-system/checkpoints/`, `ai-system/index/`, `ai-system/planning/`, `ai-system/memory/`, `ai-system/summaries/`, `ai-system/testing/` as listed above.
+
+**Next Task:**
+Sprint 94 complete. Select the next directive from `planning/task-queue.md`. Optional follow-ups: refresh `testing/qa-profile.md` when scripts change; decide whether to sweep the 3005 em dashes in project-owned docs; wire the Sprint 93 GA4 event call sites.
+
+**Assumptions Made:**
+- The interrupted `npx tsc --noEmit` leg was a tool-timeout artifact of running concurrently with `jest --maxWorkers=2`, not a type error. The re-run alone returned exit 0.
+- `mcp-server` 16/18 in-project is acceptable: both failures assert template-repo invariants (`mode: template`, zero em dashes in template docs) and pass 18/18 in the upstream clone. Patching the release's own test file would create divergence for the next pull.
+- `ai-system/planning/design-integration-plan.md` is upstream-internal planning content. It was added verbatim so future tree diffs stay clean.
+
+**Notes / Blockers:**
+- `check_system_health` reports one warn: 3121 em dashes across `ai-system` docs. Template-owned kit files are at zero; the count comes from project-owned logs and memories.
+- Pre-existing and unchanged: Sentry `onRouterTransitionStart` notice, `sentry.client.config.ts` deprecation warning, Redis `siteConfig` SSG timeouts, browserslist age warning, repo-wide lint findings (CI lint non-blocking).
+- No application code, schema, API, or dependency changed this sprint, so `next build` and `next lint` were not re-run.
+
+**Chain Ledger:**
+- chain: pull-template-update.md -> None | ran
+- chain: execute-feature.md -> sync-context.md | ran
+- chain: execute-feature.md -> update-ai-system.md | skipped(no-architecture-impact, task tagged [M])
+- chain: resume-session.md -> sync-context.md | ran
+- chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
+- chain: sync-context.md -> checkpoints/in-progress.md | ran

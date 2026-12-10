@@ -1,4 +1,4 @@
-# Integration: anthropics/skills — canonical Agent Skills spec reference
+# Integration: anthropics/skills - canonical Agent Skills spec reference
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)

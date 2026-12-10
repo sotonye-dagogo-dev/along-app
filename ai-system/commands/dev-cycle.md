@@ -5,7 +5,7 @@
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if workflow processes change
 
-> **Overview:** The daily autonomous development loop. Executes a full plan → implement → review → test → document cycle for the next task in the queue. Lighter than `execute-feature.md` — suitable for well-defined, scoped tasks.
+> **Overview:** The daily autonomous development loop. Executes a full plan → implement → review → test → document cycle for the next task in the queue. Lighter than `execute-feature.md` - suitable for well-defined, scoped tasks.
 
 ---
 
@@ -18,7 +18,7 @@
 | Updates all relevant docs after completion | Does not make assumptions about specific AI products |
 | Writes in-progress.md for interruption safety | Does not refactor unrelated code |
 
-**Chains to:** `sync-context.md` — mandatory at close, checkable in `session-log.md`. `update-ai-system.md` — mandatory if completing this task empties `planning/task-queue.md`'s "Current Sprint" table; invoke it before the final `sync-context.md`, not after. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged via the `chain:` ledger.
+**Chains to:** `sync-context.md` - mandatory at close, checkable in `session-log.md`. `update-ai-system.md` - mandatory if completing this task empties `planning/task-queue.md`'s "Current Sprint" table; invoke it before the final `sync-context.md`, not after. A skipped chain invocation is a compliance violation (per §10 of the v3 spec), logged via the `chain:` ledger.
 
 ---
 
@@ -52,7 +52,7 @@ Directive: Prioritise fixing the broken API response formatter before new featur
 4. **Write preflight receipt and plan.** Write `## Preflight Receipt` and the task plan in `checkpoints/in-progress.md`.
    - *Done when:* `checkpoints/in-progress.md` records `Status: In Progress`, files read, and planned edits.
 
-5. **Implement and test.** Apply code changes per `agents/implementer.md` and `standards/engineering-principles.md`, and add/run tests.
+5. **Implement and test.** Apply code changes per `agents/implementer.md` and `standards/engineering-principles.md`, and add/run tests. If packages are missing, restore them first (`protocols/environment-readiness.md`).
    - *Done when:* Implementation is complete and local tests pass.
 
 6. **Run quality gate.** Check every criterion in `protocols/quality-gate.md`; fix issues or flag residual risk and stop if unresolvable.
@@ -75,6 +75,6 @@ Directive: Prioritise fixing the broken API response formatter before new featur
 ## Before You Stop
 
 - [ ] Preflight receipt written before edits and cleared after completion
-- [ ] All 9 quality-gate criteria verified with real test/check output
+- [ ] All 9 quality-gate criteria verified with real test/check output, and no gate reported as skipped without a real attempt
 - [ ] `chain:` ledger lines for `sync-context.md` and `update-ai-system.md` recorded in `checkpoints/session-log.md`
 - [ ] Closing report recommends `update-program.md` if a slice finished

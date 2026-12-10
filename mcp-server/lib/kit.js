@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { checkWritingStandard } from './writing.js';
 
 /**
  * Resolve the active ai-system paths from a project/template root.
@@ -8,7 +9,11 @@ import path from 'node:path';
  */
 export function resolveKitPaths(rootDir) {
   const absRoot = path.resolve(rootDir);
-  const directAiSystem = path.join(absRoot, 'ai-system');
+  // A bootstrapped project may use `ai-system/` or the dotted `.ai-system/` (both are valid).
+  const plain = path.join(absRoot, 'ai-system');
+  const dotted = path.join(absRoot, '.ai-system');
+  const isDir = (p) => fs.existsSync(p) && fs.statSync(p).isDirectory();
+  const directAiSystem = isDir(plain) || !isDir(dotted) ? plain : dotted;
   const kitAiSystem = path.join(absRoot, 'ai-system-kit', 'ai-system');
 
   let aiSystemDir;
@@ -18,7 +23,10 @@ export function resolveKitPaths(rootDir) {
 
   if (fs.existsSync(directAiSystem) && fs.statSync(directAiSystem).isDirectory()) {
     aiSystemDir = directAiSystem;
-    aiContextPath = path.join(absRoot, 'ai-context.md');
+    const dottedContext = path.join(absRoot, '.ai-context.md');
+    aiContextPath = !fs.existsSync(path.join(absRoot, 'ai-context.md')) && fs.existsSync(dottedContext)
+      ? dottedContext
+      : path.join(absRoot, 'ai-context.md');
     adaptersDir = path.join(absRoot, 'integrations', 'adapters');
     mode = 'project';
   } else if (fs.existsSync(kitAiSystem) && fs.statSync(kitAiSystem).isDirectory()) {
@@ -28,7 +36,7 @@ export function resolveKitPaths(rootDir) {
     mode = 'template';
   } else {
     throw new Error(
-      `Could not find ai-system/ or ai-system-kit/ai-system/ under ${absRoot}`
+      `Could not find ai-system/, .ai-system/ or ai-system-kit/ai-system/ under ${absRoot}`
     );
   }
 
@@ -555,6 +563,30 @@ export function checkSystemHealth(paths) {
         }
       }
     }
+  }
+
+  // 8. v4.1 files (warn only, so a project on 4.0.x still passes)
+  for (const rel of ['protocols/environment-readiness.md', 'testing/qa-profile.md', 'standards/writing-standard.md']) {
+    if (!fs.existsSync(path.join(paths.aiSystemDir, ...rel.split('/')))) {
+      findings.push({ severity: 'warn', check: 'v4.1-files', message: `Missing ${rel}. Run pull-template-update.md to add it.` });
+    }
+  }
+
+  // 8b. v4.2.0 files (warn only, so a project on 4.1.x still passes)
+  for (const rel of ['protocols/ui-quality-gate.md', 'tools/integrations/design-sources.md', 'tools/integrations/design-sources.json']) {
+    if (!fs.existsSync(path.join(paths.aiSystemDir, ...rel.split('/')))) {
+      findings.push({ severity: 'warn', check: 'v4.2-files', message: `Missing ${rel}. Run pull-template-update.md to add it.` });
+    }
+  }
+
+  // 9. Writing standard: no em dashes in the kit docs (warn only)
+  const dashReport = checkWritingStandard(paths, { limit: 0 });
+  if (dashReport.summary['em-dash'] > 0) {
+    findings.push({
+      severity: 'warn',
+      check: 'writing-standard',
+      message: `${dashReport.summary['em-dash']} em dash(es) in ai-system docs. Run check_writing_standard and fix them.`,
+    });
   }
 
   const errors = findings.filter((f) => f.severity === 'error');

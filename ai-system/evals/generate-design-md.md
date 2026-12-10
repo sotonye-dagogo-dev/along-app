@@ -1,7 +1,7 @@
 # Eval: `generate-design-md.md`
 
 ## Scenario
-`Execute command: generate-design-md.md` / `Directive: Existing markup at mocks/landing.html — capture as "acme-ref"`
+`Execute command: generate-design-md.md` / `Directive: Existing markup at mocks/landing.html - capture as "acme-ref"`
 
 ## Bad Transcript (Fail)
 - Overwrites `ai-system/design-system.md` directly with colors from `mocks/landing.html`.

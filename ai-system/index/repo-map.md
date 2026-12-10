@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: update-ai-system 2026-12-05 (Sprint 93: GA4 via @next/third-parties)
-> - last-verified-against-code: 2026-12-05 (Sprint 93 in-runner QA: tsc 0, jest 122/122 suites 1301/1301, lint clean on touched files, build clean; analytics helper + conditional layout mount verified)
+> - last-updated-by: execute-feature 2026-12-10 (Sprint 94: ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0)
+> - last-verified-against-code: 2026-12-10 (kit tree diffed against upstream `default-template` 4.2.0: 183 files copied, 0 deletions; `mcp-server` 4.2.0 smoke-tested over stdio)
 > - staleness-policy: auto-regenerable — can be derived from `Get-ChildItem -Recurse` or `tree` command. Manual content only where intent cannot be derived from structure.
 
 > **Overview:** Complete folder structure of the Along monorepo with purpose descriptions for each directory. This file is **auto-regenerable** — use tool-based discovery (filesystem MCP, git ls-tree) for ground truth, and treat manual entries here as supplementary context, not primary navigation.
@@ -25,13 +25,15 @@ along-app/
 │   ├── memory/              → Decisions, lessons, architecture history
 │   ├── operations/          → Operations guide
 │   ├── planning/            → Project plan and task queue
-│   ├── protocols/           → Entry, tiering, quality gate, escalation, verification
-│   ├── standards/           → Engineering principles
+│   ├── protocols/           → Entry, tiering, quality gate, escalation, verification, environment readiness, UI quality gate
+│   ├── standards/           → Engineering principles, writing standard (ASD-STE100 style)
 │   ├── summaries/           → Development history
-│   └── testing/             → Test plan and results
+│   └── testing/             → Test plan, test results, QA profile
+│
+├── mcp-server/              → Standalone ESM package: stdio MCP server (v4.2.0, own `node --test` runner; excluded from root jest)
 │
 ├── .github/                 → GitHub configuration
-│   ├── workflows/           → CI pipeline (build, type-check, test, lint)
+│   ├── workflows/           → CI pipeline (ci.yml) + comment triggers (opencode, antigravity, cline, kilo)
 │   └── summaries/           → Previous development phase summaries
 │
 ├── prisma/                  → Database layer

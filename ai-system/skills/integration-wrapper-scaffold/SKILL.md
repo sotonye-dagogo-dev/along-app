@@ -17,9 +17,9 @@ trigger: A new third-party service (storage, cache, email, payments, etc.) is be
 
 1. Confirm the service is genuinely needed (lean-debt-audit ladder: reuse → stdlib → dependency last).
 2. Create the integration folder in the established shape:
-   - `client` / wrapper — isolates the vendor SDK, exposes a stable internal interface (swap vendor without touching callers).
-   - `config` — keys, endpoints, limits; config-driven with fallbacks per §1; secrets never committed.
-   - `types` — the integration's data shapes, defined once (single source of truth per §5).
+   - `client` / wrapper - isolates the vendor SDK, exposes a stable internal interface (swap vendor without touching callers).
+   - `config` - keys, endpoints, limits; config-driven with fallbacks per §1; secrets never committed.
+   - `types` - the integration's data shapes, defined once (single source of truth per §5).
 3. Wire calls through the wrapper everywhere; no direct vendor imports outside it.
 4. Per escalation rules, flag the dependency addition if not pre-authorized.
 5. Check the strictness the vendor requires (timeouts, retries, rate limits) and encode it in the wrapper, not per-call.

@@ -11,7 +11,7 @@ trigger: Editing EF Core DbContext, entities, LINQ queries, or migrations in .NE
 - Modifying EF Core entities, `DbContext` queries, or startup migration hooks.
 
 ## How to Apply
-1. Keep `DbContext` scoped (or use `IDbContextFactory` in background workers/singletons — never inject scoped `DbContext` into a singleton).
+1. Keep `DbContext` scoped (or use `IDbContextFactory` in background workers/singletons - never inject scoped `DbContext` into a singleton).
 2. Use `.AsNoTracking()` on read-only queries and explicit `.Take()`/`.Skip()` pagination on all list endpoints.
 3. Never run destructive `EnsureDeleted()` or unreviewed `Database.Migrate()` blindly at multi-instance startup; generate idempotent SQL scripts or run explicit migration jobs.
 

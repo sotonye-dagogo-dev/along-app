@@ -21,7 +21,7 @@
 ## Fix
 
 1. Pair every `schema.ts`/`schema.prisma` change with a generated migration in the same commit; if using `db push`, baseline migrations (`prisma migrate resolve --applied`).
-2. Never hand-forge Drizzle `_journal.json` `when` timestamps — generate with `drizzle-kit generate` and verify `when > max(remote created_at)`.
+2. Never hand-forge Drizzle `_journal.json` `when` timestamps - generate with `drizzle-kit generate` and verify `when > max(remote created_at)`.
 3. Replace raw correlated SQL subqueries with two-step parameterized grouped queries (`inArray(...)`) joined by a pure helper, or explicitly table-qualify every column.
 4. Load `.env` explicitly inside standalone ORM CLI entrypoints; preserve temporal text via `pg-types` overrides during cross-DB exports.
 

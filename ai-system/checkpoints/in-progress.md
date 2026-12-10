@@ -2,13 +2,13 @@
 
 > **Metadata**
 >
-> - last-updated-by: resume-session → execute-feature 2026-12-05 (Sprint 93 closed)
+> - last-updated-by: execute-feature 2026-12-10 (Sprint 94 closed)
 > - status: No active work
 
 ## Active Work
 
-None — Sprint 93 (GA4 via `@next/third-parties`) completed and QA-gated 2026-12-05 (tsc 0, jest 122/122 suites 1301/1301, lint clean on touched files, build clean). See `checkpoints/session-log.md` for the closing entry.
+None - Sprint 94 (ai-system kit 4.0.0 -> 4.2.0 + MCP server 4.2.0) completed and QA-gated 2026-12-10 (tsc 0, jest 122/122 suites 1301/1301, mcp suite + stdio smoke). See `checkpoints/session-log.md` for the closing entry.
 
 ## Preflight Receipt
 
-(empty — populated by the next `execute-feature.md` / `plan-feature.md` run)
+(empty - populated by the next `execute-feature.md` / `plan-feature.md` run)

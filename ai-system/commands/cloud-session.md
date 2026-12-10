@@ -16,8 +16,9 @@
 | Writes checkpoints at defined cadence (not just at end) | Does not proceed past hard stop-and-flag conditions |
 | Includes a human-handoff summary on completion | Does not make assumptions about specific AI tools |
 | Respects pre-authorized scope boundaries strictly | Does not perform destructive ops without explicit pre-authorization |
+| Restores packages and runs the checks that apply, or reports a blocked gate with the cause and the attempts | Does not report QA as skipped because packages are missing |
 
-**Chains to:** `sync-context.md` and `update-ai-system.md` — both mandatory on completion. An unattended session gets the deep sync unconditionally, every time: there is no human available later to notice drift and trigger it manually. `update-ai-system.md` runs before writing the handoff summary. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
+**Chains to:** `sync-context.md` and `update-ai-system.md` - both mandatory on completion. An unattended session gets the deep sync unconditionally, every time: there is no human available later to notice drift and trigger it manually. `update-ai-system.md` runs before writing the handoff summary. A skipped chain invocation is a compliance violation (per §10 of the v3 spec).
 
 ---
 
@@ -25,6 +26,7 @@
 
 - A directive with **explicit scope boundaries** (what is and is not allowed)
 - Pre-authorization or explicit denial for: destructive ops, dependency changes, schema migrations, security changes
+- Restoring packages from the lockfile is not a dependency change. It needs no pre-authorization (see `protocols/environment-readiness.md`)
 
 ## Optional Directives
 
@@ -42,14 +44,14 @@ Directive: Refactor the user module service layer. Pre-authorized: change servic
 1. **Extract scope and pre-authorization rules.** Parse explicit allowed/disallowed paths and pre-auth status for destructive ops, dependencies, migrations, and security changes.
    - *Done when:* Scope boundaries and pre-auth flags are explicitly listed.
 
-2. **Write preflight receipt and cadence header.** Write `## Preflight Receipt`, scope boundaries, pre-auth flags, and checkpoint cadence in `checkpoints/in-progress.md`.
-   - *Done when:* `checkpoints/in-progress.md` shows `Status: In Progress` and scope boundaries.
+2. **Write preflight receipt and cadence header.** Write `## Preflight Receipt`, scope boundaries, pre-auth flags, and checkpoint cadence in `checkpoints/in-progress.md`. Add the environment readiness line: headless or not, change tier, restore command, and the gates to run. Take the facts from `testing/qa-profile.md` or from `detect_environment`.
+   - *Done when:* `checkpoints/in-progress.md` shows `Status: In Progress`, scope boundaries, and the environment readiness line.
 
-3. **Execute within hard-stop boundaries.** Work in sub-steps, updating `checkpoints/in-progress.md` and `checkpoints/session-log.md` at least every 3 steps; stop immediately on any Hard Stop Condition (out-of-scope file, dependency change, schema migration, security change, unclear test failure, >1 step plan divergence).
+3. **Execute within hard-stop boundaries.** Work in sub-steps, updating `checkpoints/in-progress.md` and `checkpoints/session-log.md` at least every 3 steps; stop immediately on any Hard Stop Condition (out-of-scope file, dependency change (editing a manifest or lockfile; restoring packages from the lockfile is allowed), schema migration, security change, unclear test failure, >1 step plan divergence).
    - *Done when:* Scoped changes are finished (or stopped cleanly on a Hard Stop Condition).
 
-4. **Run mandatory QA gate.** Verify all 9 criteria in `protocols/quality-gate.md` against the scoped changes.
-   - *Done when:* Quality gate results and verification commands are recorded.
+4. **Run mandatory QA gate.** First restore packages if the change tier needs them and they are missing (`protocols/environment-readiness.md`). Then verify all 9 criteria in `protocols/quality-gate.md` against the scoped changes.
+   - *Done when:* Quality gate results and verification commands are recorded, and every gate has a status: passed, failed, not-applicable (reason), or blocked (cause and attempts).
 
 5. **Run mandatory `sync-context.md` and `update-ai-system.md`.** Invoke `sync-context.md`, then unconditionally invoke `update-ai-system.md` before writing the handoff summary.
    - *Done when:* Both chained commands have completed.
@@ -66,5 +68,6 @@ Directive: Refactor the user module service layer. Pre-authorized: change servic
 
 - [ ] Scope boundaries and pre-auth flags were never violated
 - [ ] Preflight receipt and <=3-step checkpoint cadence followed
+- [ ] Packages were restored when needed, and no gate is reported as skipped without a real attempt
 - [ ] `sync-context.md` and `update-ai-system.md` both ran unconditionally with `chain:` ledger lines in `session-log.md`
 - [ ] Human-handoff summary written and `checkpoints/in-progress.md` cleared

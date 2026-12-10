@@ -1,0 +1,25 @@
+{
+  "schema": "ai-system/design-data@1",
+  "file": "palettes.json",
+  "purpose": "Ten palette recipes out of 194 reviewed. Each is a starting point to reconcile against design-system.md, never a drop-in. Provenance resolves through the sources map.",
+  "sources": {
+    "ui-ux-pro-max": {
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "sha": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+      "license": "MIT",
+      "path": "src/ui-ux-pro-max/data/colors.csv rows 1 to 10"
+    }
+  },
+  "records": [
+    { "id": "palette-saas-general", "kind": "palette", "value": "#2563EB", "note": "SaaS general: primary #2563EB on #FFFFFF, accent #EA580C, background #F8FAFC, foreground #1E293B, border #E2E8F0, danger #DC2626. Trust blue with an orange CTA.", "src": "ui-ux-pro-max" },
+    { "id": "palette-micro-saas", "kind": "palette", "value": "#6366F1", "note": "Micro SaaS: primary #6366F1 on #000000, accent #059669, background #F5F3FF, foreground #1E1B4B, border #E0E7FF. Indigo primary with an emerald CTA.", "src": "ui-ux-pro-max" },
+    { "id": "palette-ecommerce", "kind": "palette", "value": "#059669", "note": "E-commerce: primary #059669 on #000000, accent #EA580C, background #ECFDF5, foreground #064E3B, border #A7F3D0. Success green with urgency orange.", "src": "ui-ux-pro-max" },
+    { "id": "palette-ecommerce-luxury", "kind": "palette", "value": "#1C1917", "note": "Luxury e-commerce: primary #1C1917 on #FFFFFF, accent #A16207, background #FAFAFA, foreground #0C0A09, border #D6D3D1. Premium dark with a gold accent.", "src": "ui-ux-pro-max" },
+    { "id": "palette-b2b-service", "kind": "palette", "value": "#0F172A", "note": "B2B service: primary #0F172A on #FFFFFF, accent #0369A1, background #F8FAFC, foreground #020617, border #E2E8F0. Professional navy with a blue CTA.", "src": "ui-ux-pro-max" },
+    { "id": "palette-financial-dashboard", "kind": "palette", "value": "#0F172A", "note": "Financial dashboard: primary #0F172A, accent #22C55E, background #020617, foreground #F8FAFC, danger #EF4444. Dark background with green positive indicators.", "src": "ui-ux-pro-max" },
+    { "id": "palette-analytics-dashboard", "kind": "palette", "value": "#1E40AF", "note": "Analytics dashboard: primary #1E40AF, accent #D97706, background #F8FAFC, foreground #1E3A8A, border #DBEAFE. Blue data with amber highlights.", "src": "ui-ux-pro-max" },
+    { "id": "palette-healthcare-app", "kind": "palette", "value": "#0891B2", "note": "Healthcare app: primary #0891B2 on #000000, accent #059669, background #ECFEFF, foreground #164E63, border #A5F3FC. Calm cyan with health green.", "src": "ui-ux-pro-max" },
+    { "id": "palette-educational-app", "kind": "palette", "value": "#4F46E5", "note": "Educational app: primary #4F46E5 on #FFFFFF, accent #EA580C, background #EEF2FF, foreground #1E1B4B, border #C7D2FE. Playful indigo with energetic orange.", "src": "ui-ux-pro-max" },
+    { "id": "palette-creative-agency", "kind": "palette", "value": "#EC4899", "note": "Creative agency: primary #EC4899 on #000000, accent #0891B2, background #FDF2F8, foreground #831843. Bold pink with a cyan accent.", "src": "ui-ux-pro-max" }
+  ]
+}

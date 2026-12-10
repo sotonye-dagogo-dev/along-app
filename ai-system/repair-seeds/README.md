@@ -1,4 +1,4 @@
-# Repair Seeds — Cross-Project Failure Library
+# Repair Seeds - Cross-Project Failure Library
 
 > **Overview:** Genericized failure classes extracted from real production, deployment, database, auth, payment, UI, and CI/CD incidents across multiple `sotonye-dagogo-dev` projects. `fix-build.md` searches this index by symptom keyword **before** debugging from scratch. `update-ai-system.md` proposes new seeds after resolved fixes (owner approves).
 

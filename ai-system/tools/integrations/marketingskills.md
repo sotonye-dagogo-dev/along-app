@@ -1,11 +1,11 @@
-# Integration: marketingskills — the Agent Skills spec, one implementation
+# Integration: marketingskills - the Agent Skills spec, one implementation
 
 > **Metadata**
 > - last-updated-by: v3 upgrade (audit-sources)
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if the Agent Skills spec evolves
 
-> **Overview:** The repo that demonstrated the portable cross-tool skill format adopted for `skills/`. We adopt the *structure* only — never marketing-domain content.
+> **Overview:** The repo that demonstrated the portable cross-tool skill format adopted for `skills/`. We adopt the *structure* only - never marketing-domain content.
 
 ---
 

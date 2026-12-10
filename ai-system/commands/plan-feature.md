@@ -1,11 +1,11 @@
 # Plan Feature Command
 
 > **Metadata**
-> - last-updated-by: v4 upgrade
+> - last-updated-by: v4.2.0 (design integration)
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if architecture or planning process changes
 
-> **Overview:** Analyzes architecture impact before any code is written. Produces a structured plan, identifies affected modules, and updates the task queue. Planning only — no implementation.
+> **Overview:** Analyzes architecture impact before any code is written. Produces a structured plan, identifies affected modules, and updates the task queue. Planning only - no implementation.
 
 ---
 
@@ -18,7 +18,7 @@
 | Flags risks, edge cases, and conflicts with prior decisions | Does not make assumptions about specific AI tools |
 | Checks scope against project-context.md | Does not skip reading existing architecture docs |
 
-**Chains to:** `checkpoints/session-log.md` — mandatory. A `task-queue.md` mutation with zero trace is a compliance violation (per §9 of the v3 spec). Planning-only work does not need a full `in-progress.md` checkpoint beyond the preflight receipt; the session-log entry and `chain:` ledger line are the required minimum trace.
+**Chains to:** `checkpoints/session-log.md` - mandatory. A `task-queue.md` mutation with zero trace is a compliance violation (per §9 of the v3 spec). Planning-only work does not need a full `in-progress.md` checkpoint beyond the preflight receipt; the session-log entry and `chain:` ledger line are the required minimum trace.
 
 ---
 
@@ -47,7 +47,7 @@ Directive: Build a configurable export module that supports CSV, PDF, and JSON
 2. **Write preflight receipt.** Record `## Preflight Receipt` in `checkpoints/in-progress.md`.
    - *Done when:* Preflight receipt lists command, tier files, and files read.
 
-3. **Analyze architecture impact and risks.** Document feature summary, affected modules, new modules/services, data flow, UI/UX alignment, risks/edge cases, and required `system-architecture.md` updates.
+3. **Analyze architecture impact and risks.** Document feature summary, affected modules, new modules/services, data flow, UI/UX alignment, risks/edge cases, and required `system-architecture.md` updates. Document a QA plan too: change tier and the gates to run, per `protocols/environment-readiness.md`. When UI work is in scope, state which checks from `protocols/ui-quality-gate.md` apply. State which mode (live or static) will run.
    - *Done when:* Impact analysis is complete without editing source code.
 
 4. **Append concrete tasks to queue.** Add sized tasks (`[XS]`–`[XL]`) to `planning/task-queue.md` and update its `last-synced` marker.

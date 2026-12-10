@@ -27,5 +27,5 @@
 
 ## Prevention
 
-- Never inline untrusted GitHub event payloads directly into `run:` bash scripts — always pass via `env:`.
+- Never inline untrusted GitHub event payloads directly into `run:` bash scripts - always pass via `env:`.
 - Keep pointer-only shims untouched during automated runs; clean up ephemeral runtime files before `git commit`.

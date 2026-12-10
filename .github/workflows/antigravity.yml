@@ -1,0 +1,51 @@
+name: antigravity local trigger
+
+# Comment /agy (or /antigravity) on an issue or PR. Same pattern as opencode.yml.
+#   /agy <task> [@agy-flash | @agy-pro | @agy-3-pro]
+#   /agy design <brief>          -> Antigravity + Open Design
+# Only OWNER / MEMBER / COLLABORATOR comments start a run. The central runner
+# checks write access again before it does anything.
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+jobs:
+  # Design pipeline. Mutually exclusive with agy-dev below.
+  agy-design:
+    if: |
+      github.event.comment.body != '' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+      (
+        contains(github.event.comment.body, '/agy design') ||
+        contains(github.event.comment.body, '/antigravity design')
+      )
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    uses: sotonye-dagogo-dev/.github-workflows/.github/workflows/antigravity-design-runner.yml@main
+    secrets: inherit
+
+  agy-dev:
+    if: |
+      github.event.comment.body != '' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+      (
+        contains(github.event.comment.body, ' /agy') ||
+        startsWith(github.event.comment.body, '/agy') ||
+        contains(github.event.comment.body, ' /antigravity') ||
+        startsWith(github.event.comment.body, '/antigravity')
+      ) &&
+      !(
+        contains(github.event.comment.body, '/agy design') ||
+        contains(github.event.comment.body, '/antigravity design')
+      )
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    uses: sotonye-dagogo-dev/.github-workflows/.github/workflows/antigravity-runner.yml@main
+    secrets: inherit

@@ -5,7 +5,7 @@ trigger: An uploaded/linked design or reference asset is a PDF or complex HTML d
 
 # PDF / HTML Asset Inspection
 
-> **Overview:** Converts a design/reference PDF or complex HTML document into structured extract for an agent to read — classify-then-extract, not "view and hope." Backs the design-asset viewer and any agent-facing asset reading.
+> **Overview:** Converts a design/reference PDF or complex HTML document into structured extract for an agent to read - classify-then-extract, not "view and hope." Backs the design-asset viewer and any agent-facing asset reading.
 
 ---
 
