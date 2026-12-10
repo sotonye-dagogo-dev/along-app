@@ -28,6 +28,10 @@ describe("authOffline config", () => {
     expect(readAuthSnapshot()).toBeNull();
   });
 
+  it("keeps a snapshot for the full remembered-session window", () => {
+    expect(AUTH_OFFLINE_CONFIG.ttlMs).toBe(30 * 24 * 60 * 60 * 1000);
+  });
+
   it("clears on logout / genuine 401", () => {
     writeAuthSnapshot(SNAPSHOT_USER);
     clearAuthSnapshot();

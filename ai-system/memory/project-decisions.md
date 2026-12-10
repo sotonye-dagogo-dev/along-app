@@ -1404,3 +1404,18 @@ The reported friction was that panning during navigation was impossible because 
 - **Admin-tunable camera knobs**: Rejected for now — tuning constants live in code config next to their pure helpers; no admin need demonstrated.
   **Supersedes:** None
   **Superseded by:** None
+
+## Sprint 95 decisions (2026-12-10)
+
+**Decision:**
+(1) **Guest is a server-confirmed state, not a loading default.** `AuthProvider` adds `sessionResolved`; `isGuest` requires it plus no user. A 429, 5xx, or network failure keeps the last-known session and leaves resolution pending. (2) **The read-only session probe gets refresh grace.** `middleware.ts` treats `/api/auth/me` like the rest of `/api` (silent re-issue when the access token is expired and the refresh token is valid) while login, refresh, logout, register, OTP, and Google stay raw. The probe no longer funnels valid sessions into the rate-limited refresh bucket. (3) **Snapshot lifetime follows the remembered session.** `AUTH_OFFLINE_CONFIG.ttlMs` is 30 days, matching the remember-me refresh window, so a remembered user is not shown as a guest after 7 days. (4) **Prompt dismissals are terminal and survive refresh.** The tour resume dismiss writes `dismissedAt`, and safe refresh preserves tour, guest-tour, announcement, review, offline-queue, and reload-guard keys. (5) **The service worker must not sit in front of client navigation.** It bypasses `/_next/` and RSC/prefetch requests and bounds navigations with a 4.5s race plus cache fallback. (6) **Analytics events are emitted only at completion points.** Share fires after a successful share, search once per query/tab, install once per session, and sign-up after the register API succeeds.
+**Reason:**
+The reported symptoms shared one root cause class: a transient or expected condition was treated as a terminal state. An expired access token at the probe looked like a dead session, a rate-limited refresh looked like a guest, a 7-day snapshot looked like a sign-out, a resume prompt looked like a new prompt on reload, and an intercepted navigation looked like a slow app. Resolving each only on definitive evidence removes the false negatives without weakening server-side authorization (cookies remain the authority). The SW bypass is the highest-leverage latency fix because every in-app tap previously paid a cache lookup and sometimes a stalled network wait.
+**Alternatives Considered:**
+- **Disable the SW entirely**: Rejected, offline support and precached locales are product requirements.
+- **Keep `isGuest = !isLoading && !user` and only extend the snapshot TTL**: Rejected, a first-time visitor with a transient error would still see the guest banner and the dashboard would still redirect.
+- **Exclude all of `/api/auth` from grace (status quo) and make `/api/auth/me` return 200 with `user: null` on expired access**: Rejected, it hides a repairable session from the client and still forces a refresh elsewhere.
+- **Persist the tour resume dismissal for a fixed TTL instead of terminal**: Rejected, the explicit "Not now" is a user decision; replay is already available from the tour launcher.
+- **Cache RSC payloads in the SW**: Rejected, Next already manages RSC data and the interception caused the reported tap lag.
+  **Supersedes:** None
+  **Superseded by:** None

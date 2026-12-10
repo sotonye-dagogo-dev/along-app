@@ -343,6 +343,14 @@ export default function PlatformTour() {
     closeTour();
   }, [writeTerminal, closeTour]);
 
+  // "Not now" on the resume ask must persist, otherwise every reload reopens
+  // the same prompt. A terminal dismissal is the user's explicit choice;
+  // replay stays available from the normal tour launcher.
+  const dismissResume = useCallback(() => {
+    writeTerminal(false);
+    setResumePrompt(null);
+  }, [writeTerminal]);
+
   const finish = useCallback(() => {
     // Last Next → completed + thank-you card with CTA.
     writeTerminal(true);
@@ -646,7 +654,7 @@ export default function PlatformTour() {
               >
                 {tt("tour.resumeAction", config.resume.actionLabel)}
               </AppButton>
-              <AppButton variant="ghost" size="sm" onClick={() => setResumePrompt(null)}>
+              <AppButton variant="ghost" size="sm" onClick={dismissResume}>
                 {tt("tour.resumeDismiss", config.resume.dismissLabel)}
               </AppButton>
             </div>

@@ -38,8 +38,13 @@ interface AuthSnapshotEnvelope {
 
 export const AUTH_OFFLINE_CONFIG = {
   storageKey: "along-auth-snapshot",
-  /** Snapshots older than this are ignored (stale device, likely signed out elsewhere). */
-  ttlMs: 7 * 24 * 60 * 60 * 1000, // 7 days — mirrors the server refresh-token window
+  /**
+   * Snapshots older than this are ignored (stale device, likely signed out
+   * elsewhere). Matches the 30-day "remember me" refresh window so a
+   * remembered session is never shown as a guest just because it is older
+   * than the shorter 7-day default.
+   */
+  ttlMs: 30 * 24 * 60 * 60 * 1000,
 } as const;
 
 function isSnapshotUser(value: unknown): value is AuthSnapshotUser {

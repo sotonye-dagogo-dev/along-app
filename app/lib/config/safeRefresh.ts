@@ -35,9 +35,18 @@ export const SAFE_REFRESH_CONFIG: SafeRefreshConfig = {
     "along_route_draft_resp",
     // Offline auth snapshot — keeps signed-in state across the refresh.
     "along-auth-snapshot",
+    // In-flight offline mutations: replay after the refresh instead of
+    // silently dropping the user's queued work.
+    "along-offline-queue",
+    // Dismissed / in-progress prompts must not re-nag after a refresh.
+    "along-tour-state-v1",
+    "along-guest-tour-notice-dismissed-at",
+    "along-announcement-dismissed",
+    "along-chunk-reload-at",
     // Preferences.
     "along-locale",
     "along-theme",
+    "along-bias-coords",
     "along-push-enabled",
     "along-push-dismissed-at",
     "along-pwa-installed",
@@ -54,6 +63,10 @@ export const SAFE_REFRESH_CONFIG: SafeRefreshConfig = {
     // Locale dictionary cache — tiny, revalidates fast; keeping it avoids
     // an offline-flash of raw keys right after the refresh.
     "along-locale-cache",
+    // Per-user review prompt dismissal / completion.
+    "along-review-notice",
+    // Per-announcement dismissal keys.
+    "along-announcement-dismissed:",
   ],
   clearSessionStorage: true,
   cacheBustParam: "_fresh",
