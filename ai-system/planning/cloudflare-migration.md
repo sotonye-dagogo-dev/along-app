@@ -1,36 +1,159 @@
 # Cloudflare Migration Plan
 
 > **Metadata**
-> - last-updated-by: plan-feature 2026-12-13 (Sprint 96 continuation)
-> - last-verified-against-code: 2026-12-13 (route, blog, PWA, Prisma, and Node audit)
-> - staleness-policy: re-verify before Phase 1 and after any route or data-layer change
+> - last-updated-by: plan-feature 2026-12-13 (Sprint 96 final round: auth split, decision lock-in, PWA allowlist)
+> - last-verified-against-code: 2026-12-13 (auth routes, cookie and token code, Vercel monorepo docs, PWA cache code, `.env.example`, CI)
+> - staleness-policy: re-verify before Phase 1 and after any route, auth, or data-layer change
 
-> **Overview:** Planning only. No application code changed. This document closes the three pre-Phase-1 gaps from the Sprint 96 directive: route classification, the blog source decision, and the PWA caching cross-reference. It also records the Node swap parity work, the preview write-interception gap, and the security gate.
+> **Overview:** Planning only. No application code changed. This document records the approved Sprint 96 decisions. The main Along app stays on Cloudflare Workers Free. Password and OTP hashing move to a separate auth service on Vercel. Preview environments use the production database with no write isolation. Blog content moves to the database. The PWA allowlist gains four endpoints under a logout purge. Phase 1 code changes wait for approval of this document.
 
 ---
 
-## Working assumption and hard caveat
+## 0. Auth service split (approved, supersedes Workers Paid for auth)
 
-The working assumption is Workers Free with a rendering restructure. Workers Paid stays a fallback. The audit found one hard blocker for Free that is not a rendering problem:
+**Decision.** Extract every password and OTP hash or compare into a separate deployable Next.js app at `services/auth/`. Deploy that app on Vercel. Keep the main Along app on Cloudflare Workers Free. Workers Paid is no longer the auth answer. It remains a fallback only if the split fails its parity or CPU gates.
 
-**Password hashing exceeds the Free CPU budget.** `app/lib/utils/security.ts` uses `bcryptjs` with cost 10. The file itself records about 60 ms per hash. The Free plan allows 10 ms CPU per request. Every route that hashes or compares a password will exceed the limit:
+**Why.** `bcryptjs` cost 10 costs about 60 ms CPU. Workers Free allows 10 ms per request. No rendering change can fix this. The auth routes are the only code that needs more CPU than the Free plan provides.
 
-- `app/api/auth/register/route.ts`
-- `app/api/auth/login/route.ts`
-- `app/api/auth/change-password/route.ts`
-- `app/api/auth/reset-password/route.ts`
-- `app/api/auth/otp/route.ts`
-- `app/api/auth/otp/resend/route.ts`
-- `app/api/auth/verify-email/route.ts`
-- `app/api/auth/change-email/route.ts`
+### 0.1 Routes that move
 
-This is a design decision, not a budget tweak. Options:
+| Route | Methods | Why it moves |
+| --- | --- | --- |
+| `/api/auth/register` | POST | Hashes the password and the signup OTP. |
+| `/api/auth/login` | POST | Compares the password. |
+| `/api/auth/change-password` | POST | Compares the current password and hashes the new one. |
+| `/api/auth/reset-password` | POST | Compares the reset token hash and hashes the new password. |
+| `/api/auth/forgot-password` | POST | Hashes the reset token for the legacy Redis store. |
+| `/api/auth/otp` | POST | Compares the OTP hash. |
+| `/api/auth/otp/resend` | POST | Hashes a new OTP. |
+| `/api/auth/verify-email` | POST, PUT | Hashes the trigger OTP and compares the confirm OTP. |
+| `/api/auth/change-email` | POST, PUT | Hashes the email OTP and compares the confirm OTP. |
+| `/api/auth/link/password` | POST | Compares the current password and hashes the new one. This route was not in the first list, but it has the same blocker. |
+| Admin resend-verification OTP | internal | `app/api/admin/users/route.ts` hashes an OTP for the `resend-verification` action. It must not stay on Workers Free. Plan an internal auth-service endpoint protected by `INTERNAL_API_SECRET`. The admin route calls that endpoint. |
 
-1. Move password hashing and verification to an external auth service. This changes the auth boundary and needs its own approval.
-2. Use Workers Paid.
-3. Accept that auth routes fail on Free. This is not acceptable for a live app.
+### 0.2 Routes that stay on Cloudflare
 
-The route restructure below removes SSR page cost. It does not remove this blocker. Phase 1 must not start until this decision is recorded.
+These routes do no bcrypt work. They stay in the main app and move to `jose` under the approved swap.
+
+| Route | Reason |
+| --- | --- |
+| `/api/auth/refresh` | Verifies the refresh token and mints a new access token. |
+| `/api/auth/logout` | Clears cookies. |
+| `/api/auth/me` | Reads the session and the user row. |
+| `/api/auth/link/status` | Reads two boolean flags. |
+| `/api/auth/google` and `/api/auth/google/callback` | OAuth exchange and token issuance. No bcrypt. Moving it would change the Google redirect URI and add risk. |
+
+### 0.3 Folder and package convention
+
+Use `services/auth/`. It is a standalone Next.js app with its own `package.json`, `next.config.mjs`, `tsconfig.json`, `vercel.json`, and `.vercelignore`. It follows the `mcp-server/` precedent: one folder, one deployable package. The `services/` prefix makes the deployment boundary clear and leaves room for future services. The repo is not a workspace monorepo, so do not add `apps/` without a workspace decision.
+
+The service contains only the auth routes, their internal helpers, and a copied Prisma schema. It has no pages and no UI.
+
+### 0.4 Dependency strategy (sub-decision to confirm)
+
+Recommended: keep `services/auth` self-contained. Copy the minimal auth modules into `services/auth/lib`:
+
+- `security.ts` for bcrypt.
+- Token signing and verification.
+- Cookie writing and the `AUTH_SESSION_CONFIG` contract.
+- Rate limit.
+- OTP, reset-token, and email-OTP stores.
+- Email service.
+- Prisma client and the copied schema.
+
+Do not import `app/**` from the service. Do not import `services/**` from the main app, except the proxy route that reads `AUTH_SERVICE_URL`.
+
+Prisma schema: copy `prisma/schema.prisma` into `services/auth/prisma/schema.prisma` and add a CI diff check against the root schema. This keeps the Vercel root directory clean. Vercel's alternative is its include-source-files setting with a relative schema path. That setting couples the build to a sibling folder and is less predictable.
+
+Add a contract test that imports both copies and asserts token claims, TTLs, cookie attributes, and OTP key shapes are equal. That test is the guard against drift.
+
+If the team rejects the copy, the fallback is a `packages/auth-core` package shared by both apps. That needs a workspace or `file:` dependency decision. Do not leave both copies without the contract test.
+
+### 0.5 Vercel configuration (verified against current docs)
+
+- The Vercel project Root Directory is a project setting, not a `vercel.json` key. Source: Vercel monorepos docs, last updated 2026-08-11. Create a Vercel project for the auth service and set its Root Directory to `services/auth`.
+- Add `services/auth/vercel.json` for `installCommand`, `buildCommand`, `framework`, and `functions.maxDuration`. Keep the same duration caps as the current root `vercel.json` for the moved routes.
+- Use the Vercel Ignored Build Step to skip auth builds when `services/auth` did not change. Run `git diff --quiet HEAD^ HEAD -- .` from the project root, or `git diff --quiet HEAD^ HEAD -- services/auth` from the repo root. The docs describe this as the general monorepo option when workspace auto-skip does not apply.
+- Add `services/auth/.vercelignore` for tests, local env files, and build output.
+- Remove the moved auth entries from the root `vercel.json`. That file is removed at cutover. Until then, dead entries imply the main Vercel project still serves those routes.
+
+### 0.6 Exclude the service from the Workers build
+
+The main app must not bundle or type-check `services/auth`.
+
+- Add `"services"` and `".open-next"` to root `tsconfig.json` `exclude`.
+- Add `outputFileTracingExcludes: { "*": ["./services/**"] }` to `next.config.mjs`.
+- Add `/.open-next/`, `services/auth/.next/`, `services/auth/.vercel/`, and `services/auth/node_modules/` to `.gitignore`.
+- Add `/services/` to `jest.config.js` `testPathIgnorePatterns`.
+- Keep the root `package.json` build and install scripts scoped to the root app.
+- `open-next.config.ts` builds from `.next`. It has no source include for `services/`. Add a comment that `services/` must stay outside `app/`.
+- `wrangler.jsonc` points at `.open-next/worker.js` and `.open-next/assets`. It does not include source folders.
+- Add a guard test or CI grep that fails if `app/**` or `middleware.ts` imports from `services/**`.
+
+### 0.7 Client routing, CORS, and cookies
+
+**Recommended: same-origin proxy.** Keep the browser URL `/api/auth/*` on `alongng.com`. Add `app/api/auth/[...path]/route.ts` that forwards the moved paths to `AUTH_SERVICE_URL`. Static routes such as `refresh`, `logout`, `me`, `google`, and `link/status` win over the catch-all, so they stay local. The proxy forwards method, body, content type, cookies, and response headers, including every `Set-Cookie` value. The browser sees `alongng.com`, so the existing host-only cookies stay host-only. No CORS is needed. No client code changes. No cookie domain change. `AUTH_SERVICE_URL` is read only on the server.
+
+Local dev: run the auth app on `http://localhost:3001` and set `AUTH_SERVICE_URL` in `.env.local`. The root app proxies to it. If the service is not running, the proxy returns a clear 503.
+
+**Fallback if the proxy is rejected:** call `https://auth.alongng.com` directly with `credentials: "include"`. Add CORS with an origin allowlist and `Access-Control-Allow-Credentials: true`. Set cookies with `Domain=.alongng.com`. This changes the cookie domain and adds CORS, so it is not the recommended path.
+
+### 0.8 Session, cookie, and token parity
+
+The user must see the same session before and after the split.
+
+| Contract | Value |
+| --- | --- |
+| Cookie names | `access_token`, `refresh_token` |
+| Cookie attributes | `httpOnly`, `secure` in production, `sameSite=lax`, `path=/`, maxAge from `AUTH_SESSION_CONFIG` |
+| Claims | `{ userId, role }`. Refresh adds `rm: boolean`. |
+| TTLs | Access 1h default, 7d remember. Refresh 7d default, 30d remember. |
+| Algorithm | HS256 |
+| Secrets | `JWT_SECRET` or `JWT_ACCESS_SECRET`, plus `JWT_REFRESH_SECRET` |
+
+Middleware on Cloudflare verifies with `jose`. Tokens minted by the Vercel auth service must verify there. Tokens minted by the main app `refresh` and Google callback must verify in the auth service when it reads the access cookie.
+
+The proxy preserves `Set-Cookie` without rewriting it. Under the proxy path, the auth service must not add a `Domain` attribute. That keeps the cookie host-only on `alongng.com`.
+
+Add a cross-issuer parity test: sign with the Vercel library and verify with `jose`, then sign with `jose` and verify with the Vercel library. Assert claims, TTLs, and cookie attributes.
+
+**JWT library sub-decision (resolved).** Keep `jsonwebtoken` in `services/auth` for Phase 1. It runs on Node on Vercel, so the Workers constraint does not apply. The main app moves to `jose` as already approved. Both produce standard HS256 tokens. The cross-issuer test is mandatory. Consolidate on one library later only if the test shows drift.
+
+### 0.9 CORS
+
+With the proxy, CORS is not used.
+
+If the direct-subdomain fallback is chosen, configure:
+
+- Allowed origins: `https://alongng.com`, `https://www.alongng.com`, and the preview origins.
+- `Access-Control-Allow-Credentials: true`.
+- `Vary: Origin`.
+- `Access-Control-Allow-Headers: Content-Type`.
+- `Access-Control-Allow-Methods: GET, POST, PUT, OPTIONS`.
+- Cookies: `Domain=.alongng.com`, `SameSite=Lax`.
+
+### 0.10 CI/CD
+
+Add a second deploy job. The main Cloudflare deploy and the auth Vercel deploy must be separate jobs with separate secrets.
+
+| Job | Trigger | Command | Secrets |
+| --- | --- | --- | --- |
+| Auth CI | Changes to `services/auth/**` or `packages/auth-core/**` | `npm ci`, `npx tsc --noEmit`, tests, `npm run build` in `services/auth` | none |
+| Auth deploy preview | PR to `main` or `develop`, push to `develop` | `vercel deploy --cwd services/auth` | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` |
+| Auth deploy production | Push to `main` | `vercel deploy --prod --cwd services/auth` | same |
+| Cloudflare preview | PR to `main` or `develop`, push to `develop` | `opennextjs-cloudflare build` then `wrangler versions upload` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
+| Cloudflare production | Push to `main` | `opennextjs-cloudflare build` then `wrangler deploy` | same |
+
+The auth preview job must expose its deployment URL as an output. The Cloudflare preview job sets `AUTH_SERVICE_URL` to that URL. Production uses a fixed auth host or the same-origin proxy. If the jobs run in parallel, use `needs` and job outputs, or use Vercel Related Projects.
+
+### 0.11 Open auth sub-decisions
+
+| Decision | Recommendation | Status |
+| --- | --- | --- |
+| Admin resend-verification OTP | Add an internal auth-service endpoint protected by `INTERNAL_API_SECRET`. The admin route calls it. | Awaiting approval |
+| Dependency strategy | Self-contained service plus a CI parity test. | Awaiting approval |
+| JWT library | Keep `jsonwebtoken` on Vercel, `jose` on Workers, with a cross-issuer test. | Resolved for Phase 1 |
+| Proxy or direct subdomain | Same-origin proxy. | Resolved for Phase 1 |
 
 ---
 
@@ -76,11 +199,11 @@ Legend:
 | `/leaderboard` | CSR-after-shell | Protected page, public data. | `/api/leaderboard` |
 | `/marketplace` | CSR-after-shell | Protected listings. | `/api/integrations/transact` |
 | `/admin` and `/admin/*` | CSR-after-shell | Admin shell, tables, and forms all fetch on the client. The admin gate forbids SSG. | `/api/admin/*` |
-| Every `/api/*` route handler | Dynamic | Route handlers are not pages. They stay dynamic and must be profiled for CPU. | Prisma, Redis, Sentry, external APIs |
+| Every `/api/*` route handler except the moved auth routes | Dynamic | Route handlers are not pages. They stay dynamic and must be profiled for CPU. The moved auth routes run in `services/auth` on Vercel, not in the Worker. | Prisma, Redis, Sentry, external APIs |
 
 **Must-stay-SSR set: empty.** After the listed changes, no page needs a per-request server render. Next.js still prerenders the static shell of client components. The Worker serves that shell from cache.
 
-**Important caveat:** page CPU is not the only cost. Middleware runs on every request and does a `jose` verify plus a Redis read for mutating APIs. API route handlers run in the Worker. The Free 10 ms limit applies to both. The auth blocker above is the first proof that a zero-SSR page set does not make Free safe by itself.
+**Important caveat:** page CPU is not the only cost. Middleware runs on every request and does a `jose` verify plus a Redis read for mutating APIs. API route handlers run in the Worker. The Free 10 ms limit applies to both. The auth split removes the bcrypt blocker. It does not prove the remaining routes fit. Phase 1 must still measure middleware, the auth proxy, and every remaining API route on the real Worker.
 
 ### Mandatory rendering changes
 
@@ -111,7 +234,7 @@ This contract applies to every CSR-after-shell route.
 
 **Finding:** the only true `fs` dependency is `app/lib/utils/blog.ts`. It reads two MDX seed files at request time. Managed posts already live in the database through `getSiteConfig` and `prisma.siteConfig`. The admin Blog Studio already writes to the database. The default posts also already exist in `app/lib/config/blogManagement.ts` as `DEFAULT_BLOG_POSTS`.
 
-**Recommended decision: Option 1, move blog content to the database.**
+**Approved decision: Option 1, move blog content to the database.**
 - Remove the request-time `node:fs` read from `blogStore.ts`.
 - Seed the two MDX posts into the database or into `DEFAULT_BLOG_POSTS`, then delete `app/lib/utils/blog.ts` or keep it build-only.
 - Read all public posts through `getSiteConfig` and the `prisma.ts` singleton. This matches every other config-driven surface.
@@ -119,7 +242,7 @@ This contract applies to every CSR-after-shell route.
 
 **Outcome:** no change to blog URLs, fields, rendering, admin Studio, or user-facing behavior. Only the source of the two seed posts changes.
 
-**Approval required:** confirm Option 1 before Phase 1.
+**Status:** approved on 2026-12-13.
 
 ---
 
@@ -135,26 +258,28 @@ Each swap is its own review unit. Each must prove output parity, not just startu
 | `@sentry/nextjs` to `@sentry/cloudflare` | `instrumentation.ts`, `sentry.server.config.ts`, `sentry.edge.config.ts`, `app/global-error.tsx`, and the 44 `captureException` plus 15 `captureMessage` call sites | Same DSN, environment, release, and trace sample rate. Same exception and message capture. `captureRequestError` has a Cloudflare equivalent or an explicit replacement. User and tag context is preserved where it is set. Verify one real test event per runtime. |
 | `node:fs` blog reads | `app/lib/utils/blog.ts`, `app/lib/utils/blogStore.ts` | Covered by the blog decision. No request-time fs call remains. |
 
-**Not in scope:** `node:crypto` (`randomBytes`, `createHash`, `timingSafeEqual`, `randomInt`) should work under `nodejs_compat` and must be verified, not swapped. `bcryptjs` is pure JS but its CPU cost is the blocker above.
+**Not in scope:** `node:crypto` (`randomBytes`, `createHash`, `timingSafeEqual`, `randomInt`) should work under `nodejs_compat` and must be verified, not swapped. `bcryptjs` is pure JS but its CPU cost is the reason for the auth split above.
+
+**Status:** all four swaps are approved. Each stays its own review unit with the parity test in the table.
+
+**Auth service token note:** the auth service on Vercel keeps `jsonwebtoken` for Phase 1. The main app moves to `jose`. The cross-issuer test in section 0.8 covers both directions. No claim or cookie change is allowed.
 
 ---
 
-## 5. Preview write-interception verification
+## 5. Preview environments (approved: no write isolation)
 
-**Finding: a plain Prisma `$extends` query hook is not enough.** The codebase has 17 `$transaction` sites and two raw SQL sites:
+**Decision.** Preview deployments connect to the production database for reads and writes. This matches the prior Vercel preview behavior. Do not add `$extends` interception, an in-memory write store, a separate preview database, or an `IS_PREVIEW` write guard. Destructive or simulated testing runs on localhost.
 
-- Interactive transactions: `accountDeletionService.ts` (3), `comments/route.ts`, `reports/route.ts`, `admin/posts/route.ts`, `admin/bugs/route.ts`, `bug-reports/route.ts`.
-- Array transactions: `rewardsService.ts`, `comments/[commentId]/route.ts`, `like/route.ts` (3), `bookmark/route.ts` (2), `follow/route.ts` (2).
-- Raw SQL: `searchService.ts` (read) and `bugReportDedupService.ts` (advisory lock inside a transaction).
+**Remove from the plan and the queue:**
+- `PreviewEnvironmentBanner` and its "changes are not saved" copy. That copy would be false because preview writes persist.
+- Any `$extends` write seam, preview session id, KV store, or transaction guard.
+- The separate preview database option from the earlier audit.
 
-Prisma query hooks do not run for model calls made on the interactive transaction client `tx`. A preview write that runs inside `$transaction` will reach the real database. Nested writes and `updateMany` with relation filters also need explicit handling in the in-memory store.
+**Residual risk.** A preview deployment can change production data. Mitigate with Cloudflare Access or Vercel deployment protection on preview URLs. Reviewers must treat preview writes as production writes.
 
-**Options:**
-1. **Separate preview database (recommended).** Point preview at its own Postgres branch or schema. Reads can still use the real database through a second client if needed. This is the only reliable isolation for transactions and raw SQL. It also avoids modeling every Prisma write shape in memory.
-2. **Keep `$extends` for simple writes and hard-block transaction paths.** In preview, detect `$transaction`, `$queryRaw`, and `$executeRaw` and return a clear "not available in preview" response. This is safe but incomplete. Document every blocked action in the banner and the PR.
-3. **Split clients.** Use a read client for preview reads and a write client that points at the preview database. This is a variation of option 1.
+If a preview badge is still wanted, it must say "Preview: uses production data" and needs separate approval. It is not part of this plan.
 
-**Decision required before Phase 4.** The current plan text that says "one `$extends` seam" is not sufficient. Update it to the chosen option.
+**Context from the earlier audit (kept for the record):** the codebase has 17 `$transaction` sites and two raw SQL sites. A plain `$extends` hook cannot cover them. That is why the earlier plan considered a separate database. This round removes that work by accepting production data in preview.
 
 ---
 
@@ -188,15 +313,24 @@ Source of truth: `public/sw.js`, mirrored in `app/lib/config/pwa.ts`, version `v
 | Admin (`/admin/*`) | Static shell plus client data. | Admin APIs stay never-cache. Offline admin data is not supported. The shell may render, but fetches return the offline JSON. Document this. |
 | Auth pages | Static shell. | Already not precached. No change. |
 
-### API allowlist gaps to close
+### API allowlist additions (approved with a mandatory logout purge)
 
-- `/home`: `/api/suggestions` is not allowlisted. Add it only if offline suggestions are wanted.
-- `/analytics`: `/api/analytics/user` is not allowlisted. Add it or accept the offline gap.
-- `/invite`: `/api/invite` is not allowlisted. Add it or accept the gap.
-- `/marketplace`: `/api/integrations/transact` is not allowlisted. Add it or accept the gap.
-- `/explore`: `/api/posts`, map style, and tiles are already covered.
+Add all four endpoints to both `public/sw.js` (`CACHEABLE_API`) and `app/lib/config/pwa.ts` (`PWA_CACHEABLE_API_PREFIXES`):
 
-Any addition must update both `public/sw.js` (`CACHEABLE_API`) and `app/lib/config/pwa.ts` (`PWA_CACHEABLE_API_PREFIXES`) in the same change. Add an assertion to `app/__tests__/config/pwa.test.ts`.
+| Endpoint | Route | Data | Check result |
+| --- | --- | --- | --- |
+| `/api/suggestions` | `/home` | Signed-in suggestions: posts and accounts. No secrets. | Pass with logout purge. The response is personalized and the URL has no user id, so the cache must be purged when the session ends or the user changes. |
+| `/api/analytics/user` | `/analytics` | Signed-in activity aggregates. No secrets. | Pass with logout purge. Same shared-device risk as suggestions. The `period` query is part of the cache key. |
+| `/api/invite` | `/invite` | Invite code and counts, plus a public leaderboard section. | Pass with logout purge. The invite code is a referral identifier, not a credential. The GET may backfill a missing code on the first network call; the cached copy then serves the result. |
+| `/api/integrations/transact` | `/marketplace` | Public marketplace listings. No user id. | Pass. No personal data. The integration is frozen, but the read is safe to cache. |
+
+**Mandatory mitigation:** add a cache purge on logout and on a user identity change. Send a new `CLEAR_API_CACHE` message to the service worker, or delete the `along-api-*` cache from the client. Add the message to `PWA_SW_MESSAGES`. This also hardens the existing personalized entries (`/api/notifications`, `/api/bookmarks`, `/api/rewards`). Without the purge, the three signed-in endpoints fail the security check and must not be added.
+
+**Cache size:** the API cache stays capped at 80 entries. Suggestions adds one entry per viewer, analytics adds one per period, invite adds two, and transact adds one per query shape. The cap remains reasonable.
+
+**Version:** bump `PWA_CACHE_VERSION` from v7 to v8 in both `public/sw.js` and `app/lib/config/pwa.ts`. This clears old caches and applies the new allowlist and purge path.
+
+Any addition must update both files in the same change. Add one explicit assertion per endpoint to `app/__tests__/config/pwa.test.ts`. Add a test that reads `public/sw.js` and asserts each prefix in the config list is present there, so the two lists cannot drift.
 
 ### Offline data for CSR pages
 
@@ -208,58 +342,61 @@ Yes, offline access needs the API response, not just the shell. The SW already c
 2. Open a previously visited CSR route offline. The shell and cached data appear. No blank screen.
 3. Open a protected route signed out. It redirects to login. Cached user data is not shown.
 4. Confirm `/api/auth/*`, `/api/push/*`, and `/api/admin/*` are never served from cache.
-5. Reconnect and confirm the offline queue replays.
-6. Send a push and confirm the deep link opens the right route.
-7. Measure CLS when data arrives on each CSR route.
-8. Publish a new SW version and confirm the update prompt and one reload.
+5. Visit `/home`, `/analytics`, `/invite`, and `/marketplace` while online. Go offline and confirm the new allowlisted responses are served.
+6. Sign out and confirm the API cache is purged. Sign in as a different user and confirm no prior user data appears.
+7. Reconnect and confirm the offline queue replays.
+8. Send a push and confirm the deep link opens the right route.
+9. Measure CLS when data arrives on each CSR route.
+10. Publish a new SW version and confirm the update prompt and one reload.
 
 ---
 
 ## 7. Security carry-forward
 
-**Gate failed as of this audit.** `.env.example` still contains live-looking values in the committed file:
+**File state: passed.** `.env.example` on the current develop state is redacted. The leaked Accelerate URL, database passwords, JWT secrets, Cloudinary key pair, and Upstash key pair are gone. Commit `c8f7f0ac` removed them. The file now uses placeholders such as `USER:PASSWORD` and empty values.
 
-- An Accelerate `DATABASE_URL` with an embedded API key.
-- A `DIRECT_URL` with a database password.
-- A `SUPABASE_DATABASE_URL` with a database password.
-- `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET`.
-- `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`.
-- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
+**Rotation: assumed complete, verify out of band.** The directive says rotation and redaction were completed and merged. This planning run can only verify the file. It cannot verify the provider consoles. Treat every value that was ever committed as compromised. The old values remain in git history. Rotation is the mitigation, not history rewriting.
 
-The Sprint 96 Phase 2 task says "redact and rotate leaked sample secrets", but the file is unchanged. Phase 2 is blocked until this is done. Treat every value as compromised, rotate it, and replace the sample with placeholders such as `your-key-here`.
+**CI secret scanning:** add a job to `.github/workflows/ci.yml`. Use `gitleaks` or an equivalent pinned tool. Scan the current tree, not full history, because the historical leak would fail forever. Use `gitleaks dir . --redact --exit-code 1`, or the current gitleaks equivalent. Add a `.gitleaks.toml` allowlist for test fixtures only. The job must fail on a match. If full-history scanning is required later, add fingerprints for the rotated historical secrets after rotation is confirmed.
 
-**CI secret scanning:** add a basic scan to `.github/workflows/ci.yml`. Use `gitleaks` or a small grep script. The script should look for known prefixes: `sk_live`, `sk_`, a `postgres://` URL with a password, `eyJ` JWT bodies, and Upstash and Cloudinary key shapes. The scan must fail the job. A baseline allowlist may cover test fixtures only.
-
-**Note:** this planning run did not rotate or edit `.env.example`. Rotation needs the provider consoles. Redaction should land in the same PR as the rotation.
+**Auth service env:** add `services/auth/.env.example` with placeholders only. Add `AUTH_SERVICE_URL` to the root `.env.example` as a server-only value. Never prefix it with `NEXT_PUBLIC_` because the browser must keep using the same-origin proxy.
 
 ---
 
 ## 8. Phase gate and acceptance
 
-No Phase 1 code changes until these are approved:
-
-- Route classification table above.
-- Blog Option 1.
-- Workers Free or Paid decision given the bcrypt CPU blocker.
-- Preview isolation option.
-- Each Node swap and its parity test.
+No Phase 1 code changes until this document is approved. The decisions are locked in section 9. The remaining open items are the auth sub-decisions in section 0.11.
 
 Per-phase acceptance gate:
 - **Vercel parity:** same routes, same auth and cookie behavior, same API envelopes, same headers and caching.
-- **CPU:** measured in the real Worker. The must-stay-SSR set is empty, but middleware and API routes must fit under 10 ms or be listed as blockers.
-- **UI:** manual pass on every CSR-after-shell route. No layout shift and no unauthenticated content flash.
+- **Auth parity:** the auth endpoints keep the same status codes, JSON envelopes, cookie names, cookie attributes, JWT claims, and TTLs. A session created before the split still works after the split. A token minted by the Vercel auth service verifies in Cloudflare middleware. A token minted by the main app refresh route verifies in the auth service. No cookie `Domain` attribute appears under the proxy path.
+- **CPU:** measured in the real Worker. The must-stay-SSR set is empty, but middleware, the auth proxy, and every remaining API route must fit under 10 ms or be listed as blockers. The moved bcrypt routes are measured on Vercel, not on Workers.
+- **UI:** manual pass on every CSR-after-shell route. No layout shift and no unauthenticated content flash. The preview banner is not built because previews use production data.
 - **Offline:** the checklist in section 6 is re-run at the end of each phase.
+
+Auth-specific checks:
+1. Register, login, refresh, logout, change-password, reset-password, forgot-password, OTP, verify-email, change-email, and link-password return the same envelopes and cookies as today.
+2. Remember-me keeps the 7d access and 30d refresh lifetimes.
+3. Logout clears both cookies and purges the API cache.
+4. Google sign-in still works and its tokens verify in both services.
+5. The admin resend-verification action works through the internal endpoint.
+6. A missing `AUTH_SERVICE_URL` returns a clear 503 and does not fall back to local hashing.
 
 ---
 
-## 9. Open decisions
+## 9. Locked decisions and open items
 
-| Decision | Recommendation | Status |
+| Decision | Result | Status |
 | --- | --- | --- |
-| Workers Free or Paid | Paid, because `bcryptjs` cost 10 is about 60 ms CPU. Free needs an external auth service. | Awaiting approval |
-| Blog source | Option 1, database with build-time seed import. | Awaiting approval |
-| Preview isolation | Separate preview database. `$extends` alone misses transactions and raw SQL. | Awaiting approval |
-| Adapter | `@opennextjs/cloudflare` on Workers. `@cloudflare/next-on-pages` is deprecated. | From Sprint 96, still valid |
-| Preview store | Follows from the isolation decision. KV or a separate Worker is no longer preferred for writes. | Awaiting approval |
-| Node swaps | Approve each swap with its parity tests. | Awaiting approval |
-| `.env.example` | Rotate and redact before Phase 2. Add CI secret scan. | Blocked |
+| Workers Free or Paid | Workers Free for the main app. Password and OTP hashing move to `services/auth` on Vercel. | Approved. Supersedes Workers Paid as the auth answer. |
+| Auth service location | `services/auth/`, a standalone Next.js app on Vercel. | Approved. |
+| Auth client routing | Same-origin `/api/auth/*` proxy to `AUTH_SERVICE_URL`. No CORS. Cookies stay host-only. | Approved. |
+| Auth token library | Keep `jsonwebtoken` on Vercel, use `jose` on Workers, and add a cross-issuer test. | Approved for Phase 1. |
+| Blog source | Option 1, database with a build-time seed import. | Approved. |
+| Preview isolation | None. Previews use the production database for reads and writes. Remove `$extends`, the preview database, and the banner. | Approved. |
+| Adapter | `@opennextjs/cloudflare` on Workers. `@cloudflare/next-on-pages` is deprecated. | Approved. |
+| Node swaps | `jsonwebtoken` to `jose`, Cloudinary to REST, `web-push` to Web Crypto, Sentry to Cloudflare. Each with a parity test. | Approved. |
+| PWA allowlist | Add `/api/suggestions`, `/api/analytics/user`, `/api/invite`, and `/api/integrations/transact`, with a logout cache purge and a v7 to v8 version bump. | Approved with the purge. |
+| `.env.example` | Redacted on develop. Add a current-tree secret scan in CI. | Passed for the file. Scan is pending. |
+| Admin resend-verification OTP | Internal auth-service endpoint protected by `INTERNAL_API_SECRET`. | Open. |
+| Auth dependency strategy | Self-contained service plus a CI parity test. | Open. |
