@@ -3998,3 +3998,45 @@ Approve the decision gate in `planning/cloudflare-migration.md` section 9. Start
 - chain: plan-feature.md -> memory/project-decisions.md | ran
 - chain: plan-feature.md -> checkpoints/session-log.md | ran
 - chain: plan-feature.md -> checkpoints/in-progress.md | ran
+
+## Session - 2026-12-13 (Sprint 96 final round: auth split and decision lock-in)
+
+**Command:** `plan-feature.md` (directive: final cloudflare-migration plan round)
+
+**Summary:**
+Planning only. No application code changed. This round adds the auth service split and locks the remaining decisions in `planning/cloudflare-migration.md`.
+
+**Decisions locked:**
+- **Auth split.** All password and OTP hash or compare routes move to `services/auth/`, a standalone Next.js app on Vercel. The main app stays on Cloudflare Workers Free. Workers Paid is superseded as the auth answer and kept only as a fallback.
+- **Moved routes.** register, login, change-password, reset-password, forgot-password, otp, otp/resend, verify-email, change-email, link/password, plus the admin resend-verification OTP hash. The original list missed link/password and the admin OTP path.
+- **Stays on Workers.** refresh, logout, me, link/status, google, google/callback. No bcrypt. `jsonwebtoken` to `jose` per the approved swap.
+- **Client routing.** Same-origin `/api/auth/*` proxy to `AUTH_SERVICE_URL`. Cookies stay host-only. No CORS and no client changes. Static routes win over the catch-all.
+- **Token parity.** Same cookie names and attributes, same claims and TTLs, same HS256. Cross-issuer tests in both directions.
+- **Vercel config.** Root Directory is a project setting, not a `vercel.json` key. Use build/install/functions config plus the Ignored Build Step.
+- **Blog.** Option 1, database with a build-time seed import. Approved.
+- **Preview.** No write isolation. Previews use the production database. Remove `$extends`, the preview database, `IS_PREVIEW`, and the preview banner. Protect preview URLs instead.
+- **Adapter.** `@opennextjs/cloudflare`. Approved.
+- **Node swaps.** `jose`, Cloudinary REST, Web Crypto push, Cloudflare Sentry. Approved, each with a parity test.
+- **PWA.** Add `/api/suggestions`, `/api/analytics/user`, `/api/invite`, and `/api/integrations/transact` to both allowlists. The first three are personalized and need a logout cache purge. Add the purge, send a `CLEAR_API_CACHE` message, and bump v7 to v8.
+- **Security.** `.env.example` is redacted on develop via `c8f7f0ac`. Rotation is assumed complete out of band. Add a current-tree gitleaks job with a fixtures-only allowlist. The old values remain in git history, so full-history scanning is not the gate.
+
+**Open items:**
+- Admin resend-verification OTP: recommend an internal auth-service endpoint protected by `INTERNAL_API_SECRET`.
+- Auth dependency strategy: recommend a self-contained service plus a CI parity test.
+
+**Files Modified:**
+- `ai-system/planning/cloudflare-migration.md` (section 0 auth split, sections 1 and 3 to 9 rewritten)
+- `ai-system/planning/task-queue.md` (Sprint 96 tasks rewritten; last-updated marker)
+- `ai-system/memory/project-decisions.md` (Sprint 96 decisions approved and rewritten)
+- `ai-system/checkpoints/session-log.md` (this entry)
+- `ai-system/checkpoints/in-progress.md` (preflight receipt)
+
+**Next Task:**
+Approve the two open sub-decisions in `planning/cloudflare-migration.md` section 0.11, then start the auth service scaffold. Do not start Phase 1 before that.
+
+**Chain Ledger:**
+- chain: plan-feature.md -> planning/cloudflare-migration.md | ran
+- chain: plan-feature.md -> planning/task-queue.md | ran
+- chain: plan-feature.md -> memory/project-decisions.md | ran
+- chain: plan-feature.md -> checkpoints/session-log.md | ran
+- chain: plan-feature.md -> checkpoints/in-progress.md | ran

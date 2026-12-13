@@ -1,37 +1,46 @@
 # Development Task Queue
 
 > **Metadata**
-> - last-updated-by: plan-feature 2026-12-13 (Sprint 96 continuation: route, blog, PWA, preview, security)
-> - last-synced: 2026-12-13 (Sprint 96 decision inputs recorded in `planning/cloudflare-migration.md`; no code changed)
+> - last-updated-by: plan-feature 2026-12-13 (Sprint 96 final round: auth split, decision lock-in, PWA allowlist)
+> - last-synced: 2026-12-13 (Sprint 96 decisions and auth split recorded in `planning/cloudflare-migration.md`; no code changed)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
 
-## Sprint 96 - Cloudflare migration + branch preview environments (2026-12-13, plan-feature) [M]
+## Sprint 96 - Cloudflare migration, auth service split, branch previews (2026-12-13, plan-feature) [L]
 
-> **Section summary:** Planning only. No application code changed. Produces a phased Vercel -> Cloudflare plan using `@opennextjs/cloudflare` on Workers (Pages adapter is deprecated), with branch previews on PRs to `main`/`develop` and pushes to `develop`. The full plan and the Phase 1 inputs live in `planning/cloudflare-migration.md`: route classification, CSR UX contract, blog decision, Node swap parity, preview write-interception gap, PWA caching cross-reference, and the security gate. Open decisions are listed there and in `checkpoints/session-log.md`. No implementation starts before approval.
+> **Section summary:** Planning only. No application code changed. The main app moves to `@opennextjs/cloudflare` on Workers Free. Password and OTP hashing move to a separate Next.js app at `services/auth/` on Vercel. The auth client stays on same-origin `/api/auth/*` through a proxy that reads `AUTH_SERVICE_URL`. Preview deployments use the production database with no write isolation. The blog moves to the database. PWA caching adds four endpoints with a logout purge. The full plan is in `planning/cloudflare-migration.md`. Open items are the admin resend-verification endpoint and the auth dependency strategy. No implementation starts before approval.
 
 | Size | Task | Status |
 | ---- | ---- | ------ |
-| [M] | Decision gate: approve adapter (OpenNext/Workers), Workers Paid vs Free (10 ms CPU risk, plus the bcrypt cost 10 blocker), DB transport (Hyperdrive vs Accelerate), preview isolation (separate preview DB vs `$extends` with a transaction guard), blog source (DB first vs build-time fs), and each Node-library replacement (`jsonwebtoken`, `cloudinary`, `web-push`, `@sentry/nextjs`, `node:fs`). Record in `memory/project-decisions.md` | [ ] |
-| [M] | Route classification: audit every page into SSG/ISR, CSR-after-shell, or must-stay-SSR; record the table and justifications in `planning/cloudflare-migration.md`. Result: must-stay-SSR set is empty pending CPU proof for middleware and API routes | [x] |
-| [M] | Blog source decision: recommend database reads through `siteConfig`/`prisma` and remove request-time `node:fs`; seed the two MDX posts into DB or `DEFAULT_BLOG_POSTS`. No user-facing change | [x] |
-| [M] | PWA caching cross-reference: document current SW strategies, map them to the route classes, and list the API allowlist gaps (`/api/suggestions`, `/api/analytics/user`, `/api/invite`, `/api/integrations/transact`) | [x] |
+| [M] | Decision gate: approve adapter (OpenNext/Workers), auth split on Vercel with Workers Free, DB transport (Hyperdrive vs Accelerate), no preview write isolation, blog source (DB first), and each Node-library replacement (`jsonwebtoken`, `cloudinary`, `web-push`, `@sentry/nextjs`, `node:fs`). Record in `memory/project-decisions.md` | [x] |
+| [M] | Route classification: audit every page into SSG/ISR, CSR-after-shell, or must-stay-SSR; record the table and justifications in `planning/cloudflare-migration.md`. Result: must-stay-SSR set is empty pending CPU proof for middleware, the auth proxy, and API routes | [x] |
+| [M] | Blog source decision: use database reads through `siteConfig`/`prisma` and remove request-time `node:fs`; seed the two MDX posts into DB or `DEFAULT_BLOG_POSTS`. No user-facing change | [x] |
+| [M] | PWA caching cross-reference: document current SW strategies, map them to the route classes, and record the four allowlist additions plus the logout purge requirement | [x] |
 | [M] | Node swap parity: record the contract for `jose`, Cloudinary REST, Web Crypto push, and Sentry Cloudflare (payloads, counters, payload shape, error structure) | [x] |
-| [M] | Preview write-interception verification: confirm `$extends` misses interactive `$transaction`, nested writes, and raw SQL; recommend a separate preview DB. Update the Phase 4 task below | [x] |
-| [S] | Security gate: confirm `.env.example` redaction. Failed: live-looking DB, JWT, Cloudinary, and Upstash values remain. Rotate, redact, and add a CI secret scan before Phase 2 | [ ] |
-| [M] | Phase 0 baseline: capture current Vercel parity metrics (core routes, p95 latency, cron behavior) into `testing/` as the acceptance reference | [ ] |
+| [M] | Preview decision: no write isolation. Previews use the production DB. Remove `$extends`, the preview DB, `IS_PREVIEW`, and the preview banner from the plan | [x] |
+| [M] | Auth service scaffold: create `services/auth/` as a standalone Next.js app with its own package, Prisma schema copy, `vercel.json`, `.vercelignore`, and env sample. Follow `services/auth/` in section 0 of the plan | [ ] |
+| [L] | Auth route extraction: move register, login, change-password, reset-password, forgot-password, otp, otp/resend, verify-email, change-email, and link/password, plus their auth helpers, into `services/auth`. Keep refresh, logout, me, link/status, and Google on the main app | [ ] |
+| [S] | Auth contract test: assert token claims, TTLs, cookie attributes, OTP key shapes, and the Prisma schema copy match the main app. Add cross-issuer tests (jsonwebtoken to jose and back) | [ ] |
+| [S] | Auth proxy: add `app/api/auth/[...path]/route.ts` for the moved paths. Read `AUTH_SERVICE_URL` on the server, forward method/body/cookies, and pass `Set-Cookie` through unchanged. Return 503 when the URL is missing | [ ] |
+| [S] | Admin OTP endpoint: add the internal auth-service endpoint for admin resend-verification, protected by `INTERNAL_API_SECRET`, and point `app/api/admin/users/route.ts` at it | [ ] |
+| [M] | Vercel project: set Root Directory to `services/auth` in the project settings (not `vercel.json`), add build/install/function config, and add the Ignored Build Step for `services/auth` | [ ] |
+| [S] | Workers build exclusion: add `services` to `tsconfig` exclude, add `outputFileTracingExcludes`, update `.gitignore` and Jest ignores, and add a guard test that blocks `app/**` imports from `services/**` | [ ] |
+| [M] | Auth CI: add a job or workflow for `services/auth` that runs install, tsc, tests, and build on auth changes | [ ] |
+| [S] | Security verify: confirm `.env.example` is redacted on develop (passed) and that rotation is confirmed out of band. Add `AUTH_SERVICE_URL` to the root env sample | [x] |
+| [S] | Secret scan: add a gitleaks or equivalent current-tree scan to CI with a fixtures-only allowlist. Fail the job on a match | [ ] |
+| [M] | Phase 0 baseline: capture current Vercel parity metrics (core routes, auth routes, p95 latency, cron behavior) into `testing/` as the acceptance reference | [ ] |
 | [M] | Phase 1 adapter: add `@opennextjs/cloudflare` + `wrangler`; create `open-next.config.ts`, `wrangler.jsonc`, `worker.ts`; scripts `cf:build`/`cf:preview`/`cf:deploy`; Prisma generator/engine for Workers; keep pages and API untouched | [ ] |
 | [S] | Phase 1 rendering: add `revalidate` to `/` and `/blog/[slug]`; make `/blog` static by moving paging and category to the client, or record it as the one must-stay-SSR page; remove page-level `force-dynamic`; keep middleware auth unchanged | [ ] |
 | [M] | Phase 1 CSR shell: render dashboard and admin chrome before auth resolves; add one shared skeleton and prefetch pattern from `AppSkeleton.tsx` and `useCachedFetch`; no personalized data before `sessionResolved` | [ ] |
 | [S] | Phase 1 blog source: remove request-time `node:fs` from `blogStore.ts`; seed the two MDX posts into DB or `DEFAULT_BLOG_POSTS`; keep admin publish without a redeploy | [ ] |
-| [S] | Phase 1 CPU profile: measure middleware plus every API route on the real Worker; resolve the `bcryptjs` cost 10 blocker before claiming Free is safe | [ ] |
-| [M] | Phase 2 config/secrets: map all `.env.example` keys to `vars` or `secrets.required`; set `nodejs_compat` + `compatibility_date`; make `NEXT_PUBLIC_*` build-time; redact and rotate leaked sample secrets | [ ] |
+| [S] | Phase 1 CPU profile: measure middleware, the auth proxy, and every remaining API route on the real Worker. Measure the moved bcrypt routes on Vercel. Free is safe only if the remaining Worker paths fit under 10 ms | [ ] |
+| [M] | Phase 2 config/secrets: map all `.env.example` keys to `vars` or `secrets.required`; set `nodejs_compat` + `compatibility_date`; make `NEXT_PUBLIC_*` build-time; keep `AUTH_SERVICE_URL` server-only; rotate any secret that was ever committed | [ ] |
 | [M] | Phase 3 cron: implement `scheduled()` -> `/api/cron/process-deletions` with `CRON_SECRET`; add `triggers.crons`; disable the Vercel cron in the same cutover; verify CPU | [ ] |
-| [L] | Phase 4 preview: isolate writes with a separate preview DB (recommended) or keep `$extends` for simple writes plus a hard guard for `$transaction` and raw SQL. Wire `IS_PREVIEW=true`, a preview session id, and `PreviewEnvironmentBanner` mounted once in `app/layout.tsx`. Reads may stay live | [ ] |
-| [S] | Phase 4 offline/PWA: update `public/sw.js` `CACHEABLE_API` and `app/lib/config/pwa.ts` `PWA_CACHEABLE_API_PREFIXES` together for any newly cached CSR endpoint; add assertions to `app/__tests__/config/pwa.test.ts`; rerun the offline checklist | [ ] |
-| [M] | Phase 5 CI/CD: add `.github/workflows/deploy-cloudflare.yml`; PR to `main`/`develop` and push `develop` -> Worker Preview; push `main` -> deploy; gate on tsc/jest/build | [ ] |
-| [M] | Phase 6 cutover: staging soak, parity checklist pass, custom domain/routes, remove `vercel.json`, rollback plan | [ ] |
+| [S] | Phase 4 preview: remove the old write-isolation work and the preview banner. Confirm previews use the production DB and protect preview URLs with Cloudflare Access or Vercel deployment protection. Document that preview writes persist | [ ] |
+| [S] | Phase 4 offline/PWA: add `/api/suggestions`, `/api/analytics/user`, `/api/invite`, and `/api/integrations/transact` to both allowlists; add the logout cache purge and `CLEAR_API_CACHE` message; bump v7 to v8; add one assertion per endpoint plus a sw.js/config drift test; rerun the offline checklist | [ ] |
+| [M] | Phase 5 CI/CD: add `.github/workflows/deploy-cloudflare.yml` and the Vercel auth deploy job. PR to `main`/`develop` and push `develop` -> both previews; push `main` -> both production deploys. Pass the auth preview URL into `AUTH_SERVICE_URL` for the Cloudflare preview | [ ] |
+| [M] | Phase 6 cutover: staging soak, auth parity checklist pass, custom domain/routes, remove `vercel.json`, rollback plan | [ ] |
 
 ---
 
