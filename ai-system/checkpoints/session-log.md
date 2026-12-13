@@ -4130,3 +4130,36 @@ Approve the two open sub-decisions in `planning/cloudflare-migration.md` section
 - chain: execute-feature.md -> testing/test-results.md | ran
 - chain: execute-feature.md -> summaries/dev-history.md | ran
 - chain: execute-feature.md -> index/state.md | ran
+
+## Session - 2026-12-13 (resume-session: interrupted Sprint 96 WIP PR #267)
+
+**Completed:**
+- Resumed the cancelled WIP run for #261 (`resume-session.md`). Read the checkpoint, `index/state.md`, latest session-log entry, and `planning/task-queue.md`. The prior `execute-feature` slice was already complete and committed as `718b87ae`; `in-progress.md` was idle, so there was no partial implementation to finish.
+- Ran the mandatory drift check via `sync-context.md`. `git status` clean; HEAD is the WIP commit with no foreign commits. All checkpoint-claimed artifacts exist (same-origin proxy, 10 auth-service routes, internal resend-verification endpoint, `worker.ts` cron, Prisma schema copy) and the root token helper imports `jose`.
+- Restored dependencies with root `npm ci` (they were absent in the runner), then re-verified: `npx tsc --noEmit` exit 0 and the targeted auth/Cloudflare suites 8/8 files, 70/70 tests pass.
+- Reconciliation (documentation only, no code changes): corrected the stale `system-architecture.md` deployment section that still listed auth extraction, proxy, and cron as pending; refreshed its metadata; marked the completed auth contract test row `[x]` in `planning/task-queue.md`; recorded the resumption preflight receipt in `checkpoints/in-progress.md`.
+
+**Drift:** minor (documentation only). No major drift, so `update-ai-system.md` was not invoked.
+
+**Files Modified:**
+- `ai-system/system-architecture.md` - corrected pending list + metadata
+- `ai-system/planning/task-queue.md` - auth contract test row marked done
+- `ai-system/checkpoints/in-progress.md` - resumption preflight receipt
+- `ai-system/checkpoints/session-log.md` - this entry
+
+**Next Task:**
+- Operational items that need credentials/UI access: Vercel project setup (Root Directory `services/auth`, Ignored Build Step), auth CI, Worker CPU measurement on the real Worker, preview URL protection, deploy workflows, cutover.
+- Code-only follow-ups if resuming without credentials: Phase 1 CSR shell, Phase 2 config/secrets mapping in `wrangler.jsonc`, Phase 1 Prisma engine for Workers.
+
+**Assumptions Made:**
+- The interrupted run ended after committing the completed slice, so the WIP commit is complete work rather than partial work.
+- Targeted suites plus a clean `tsc` are sufficient to confirm the checkpoint; the full suite and `cf:build` results are carried from the prior recorded run because no code changed.
+
+**Notes / Blockers:**
+- CI secret-scan job still needs a maintainer token with `workflows` permission.
+- Root `vercel.json` cron stays until cutover.
+
+**Chain Ledger:**
+- chain: resume-session.md -> sync-context.md | ran
+- chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
+- chain: sync-context.md -> checkpoints/in-progress.md | ran

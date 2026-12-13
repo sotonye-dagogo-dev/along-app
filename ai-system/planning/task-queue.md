@@ -21,7 +21,7 @@
 | [M] | Preview decision: no write isolation. Previews use the production DB. Remove `$extends`, the preview DB, `IS_PREVIEW`, and the preview banner from the plan | [x] |
 | [M] | Auth service scaffold: create `services/auth/` as a standalone Next.js app with its own package, Prisma schema copy, `vercel.json`, `.vercelignore`, and env sample. Follow `services/auth/` in section 0 of the plan. Scaffold done; schema copy pending with route extraction | [x] |
 | [L] | Auth route extraction: move register, login, change-password, reset-password, forgot-password, otp, otp/resend, verify-email, change-email, and link/password, plus their auth helpers, into `services/auth`. Keep refresh, logout, me, link/status, and Google on the main app | [x] |
-| [S] | Auth contract test: assert token claims, TTLs, cookie attributes, OTP key shapes, and the Prisma schema copy match the main app. Add cross-issuer tests (jsonwebtoken to jose and back) | [ ] |
+| [S] | Auth contract test: assert token claims, TTLs, cookie attributes, OTP key shapes, and the Prisma schema copy match the main app. Add cross-issuer tests (jsonwebtoken to jose and back) | [x] |
 | [S] | Auth proxy: add `app/api/auth/[...path]/route.ts` for the moved paths. Read `AUTH_SERVICE_URL` on the server, forward method/body/cookies, and pass `Set-Cookie` through unchanged. Return 503 when the URL is missing | [x] |
 | [S] | Admin OTP endpoint: add the internal auth-service endpoint for admin resend-verification, protected by `INTERNAL_API_SECRET`, and point `app/api/admin/users/route.ts` at it | [x] |
 | [M] | Vercel project: set Root Directory to `services/auth` in the project settings (not `vercel.json`), add build/install/function config, and add the Ignored Build Step for `services/auth` | [ ] |
