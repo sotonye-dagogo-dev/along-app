@@ -1,5 +1,5 @@
 /**
- * Bottom mobile tab bar — Share Route FAB must open the composer directly.
+ * Bottom mobile tab bar - Share Route FAB must open the composer directly.
  *
  * Regression: the FAB used to be a `<Link href="/home?share=true">`. When the
  * URL was already `/home?share=true` (after closing the modal) or Next treated

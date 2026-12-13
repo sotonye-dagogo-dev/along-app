@@ -1,4 +1,4 @@
-# Along — Design System
+# Along - Design System
 > Version 1.0 · The authoritative visual and interaction specification for all Along UI.
 > Every screen, component, and interaction derives from this document.
 > "Navigate Together."
@@ -8,7 +8,7 @@
 ## 1. BRAND IDENTITY
 
 ### 1.1 Positioning
-Along is a **social travel-intelligence platform** — the intersection of Twitter's social feed and Google Maps' geographic intelligence. It is where urban commuters in Nigeria and West Africa share, validate, and discover real-world transport routes. The product personality is: **trustworthy, energetic, community-driven, and approachable.** Not corporate. Not cold. Warm but precise.
+Along is a **social travel-intelligence platform** - the intersection of Twitter's social feed and Google Maps' geographic intelligence. It is where urban commuters in Nigeria and West Africa share, validate, and discover real-world transport routes. The product personality is: **trustworthy, energetic, community-driven, and approachable.** Not corporate. Not cold. Warm but precise.
 
 ### 1.2 Logo Usage
 - Primary logo: wordmark "Along" + a route-pin icon (two overlapping map-pin shapes forming a path)
@@ -20,7 +20,7 @@ Along is a **social travel-intelligence platform** — the intersection of Twitt
 - Never place logo on a busy photographic background without a semi-transparent scrim
 
 ### 1.3 Tagline
-**"Navigate Together."** — used in hero contexts, onboarding, and empty states. Not a legal footer item.
+**"Navigate Together."** - used in hero contexts, onboarding, and empty states. Not a legal footer item.
 
 ---
 
@@ -32,7 +32,7 @@ All colors are defined as CSS custom properties in `globals.css` inside a Tailwi
 
 | Token | Light Value | Dark Value | Usage |
 |---|---|---|---|
-| `--color-primary` | `#00623B` | `#00A862` | Brand primary — CTAs, active states, key accents |
+| `--color-primary` | `#00623B` | `#00A862` | Brand primary - CTAs, active states, key accents |
 | `--color-primary-light` | `#00A862` | `#00C876` | Hover states, progress fills, soft accents |
 | `--color-primary-dark` | `#004A2C` | `#007A48` | Pressed states, deep accents |
 | `--color-primary-muted` | `#E6F4EE` | `rgba(0,168,98,0.12)` | Tinted backgrounds, suggestion cards |
@@ -155,15 +155,15 @@ Used on: map overlay cards, notification dropdowns, hero sections over map backg
 Base unit: 4px. All spacing values are multiples.
 
 ```
-4px  (1) — micro gaps, icon padding
-8px  (2) — compact padding, small gaps
-12px (3) — input padding, tight card padding
-16px (4) — standard padding, section gaps
-20px (5) — card padding
-24px (6) — section padding, larger gaps
-32px (8) — page section spacing
-48px (12) — major section breaks
-64px (16) — hero spacing
+4px  (1) - micro gaps, icon padding
+8px  (2) - compact padding, small gaps
+12px (3) - input padding, tight card padding
+16px (4) - standard padding, section gaps
+20px (5) - card padding
+24px (6) - section padding, larger gaps
+32px (8) - page section spacing
+48px (12) - major section breaks
+64px (16) - hero spacing
 ```
 
 ### 4.2 Border Radius
@@ -195,17 +195,17 @@ Base unit: 4px. All spacing values are multiples.
 | Name | Min Width | Layout |
 |---|---|---|
 | `sm` | 640px | Larger mobile / small tablet |
-| `md` | 768px | Tablet — 2 column |
-| `lg` | 1024px | Desktop — 3 column |
-| `xl` | 1280px | Wide desktop — content max-widths enforced |
-| `2xl` | 1536px | Ultra-wide — same as xl, just more whitespace |
+| `md` | 768px | Tablet - 2 column |
+| `lg` | 1024px | Desktop - 3 column |
+| `xl` | 1280px | Wide desktop - content max-widths enforced |
+| `2xl` | 1536px | Ultra-wide - same as xl, just more whitespace |
 
 ### 4.5 Layout Grid
 
 **Feed (dashboard):**
 - Mobile: single column, 100% width
-- Tablet (md+): 2-col — feed (fluid) + sidebar (280px)
-- Desktop (lg+): 3-col — sidebar-nav (240px fixed) + feed (max 640px centered) + right panel (280px)
+- Tablet (md+): 2-col - feed (fluid) + sidebar (280px)
+- Desktop (lg+): 3-col - sidebar-nav (240px fixed) + feed (max 640px centered) + right panel (280px)
 
 **Explore (map):**
 - Mobile: full-viewport map + bottom sheet (draggable, 40vh collapsed, 80vh expanded)
@@ -222,7 +222,7 @@ Base unit: 4px. All spacing values are multiples.
 
 ## 5. ICONOGRAPHY
 
-**System:** Lucide React — exclusively. Zero emojis in the UI. Zero other icon libraries.
+**System:** Lucide React - exclusively. Zero emojis in the UI. Zero other icon libraries.
 
 **Sizes:**
 - Navigation icons: 20px
@@ -234,7 +234,7 @@ Base unit: 4px. All spacing values are multiples.
 **Usage rules:**
 - Every icon-only button must have an `aria-label`
 - Icons in buttons sit 8px from the text label
-- Never resize icons with CSS `transform:scale()` — always use the `size` prop
+- Never resize icons with CSS `transform:scale()` - always use the `size` prop
 - In the nav: unfilled icon = default; filled/colored = active state
 
 ### 5.1 Icon Map
@@ -428,14 +428,14 @@ Full specification:
 ├─────────────────────────────────────────────────────┤
 │ Post Title (18px / 600)                               │
 │                                                       │
-│ ● Stop 1 — Route step text               [₦200]      │ ← numbered connector list
+│ ● Stop 1 - Route step text               [₦200]      │ ← numbered connector list
 │   └── [🚌] Bus · [🛺] Keke chips                     │   (Lucide icons, not emoji)
-│ ● Stop 2 — Next step text                [₦150]      │
+│ ● Stop 2 - Next step text                [₦150]      │
 │   └── [🚗] Taxi chips                                │
 │                                                       │
-│ [Image grid — 1, 2, or 3-up, rounded 8px]            │
+│ [Image grid - 1, 2, or 3-up, rounded 8px]            │
 │                                                       │
-│ [Mini map preview — 100px, MapLibre, SSR disabled]    │ ← only if pins exist
+│ [Mini map preview - 100px, MapLibre, SSR disabled]    │ ← only if pins exist
 ├─────────────────────────────────────────────────────┤
 │ [♥ 42] [👎 3] [💬 12] [🔖] [Share]  [TrustBadge]    │ ← all Lucide icons
 └─────────────────────────────────────────────────────┘
@@ -533,9 +533,9 @@ Config-driven from `FOOTER_CONFIG`:
 Hero (full viewport height):
 - Dark green gradient background: `linear-gradient(135deg, #004A2C 0%, #00623B 50%, #00A862 100%)`
 - Along logo (white) centered, large
-- Tagline: "Navigate Together." — `display-md` white
-- Subheadline: "Share routes. Discover better ways. Together." — `body-lg` `rgba(255,255,255,0.80)`
-- CTA row: "Get Started" (primary, white bg, green text — inverted) + "Sign In" (ghost, white text/border)
+- Tagline: "Navigate Together." - `display-md` white
+- Subheadline: "Share routes. Discover better ways. Together." - `body-lg` `rgba(255,255,255,0.80)`
+- CTA row: "Get Started" (primary, white bg, green text - inverted) + "Sign In" (ghost, white text/border)
 - Background decorative element: subtle map grid or route-line SVG pattern at low opacity
 
 Below fold:
@@ -545,7 +545,7 @@ Below fold:
 ### 7.2 Auth Pages `/login`, `/register`, `/otp`
 
 Split layout (≥ md):
-- Left 45%: `linear-gradient(160deg, #00623B, #004A2C)` brand panel — logo + tagline + decorative route illustration
+- Left 45%: `linear-gradient(160deg, #00623B, #004A2C)` brand panel - logo + tagline + decorative route illustration
 - Right 55%: white card, centered form, max-width 420px
 
 Mobile: full screen, logo top, form below
@@ -617,9 +617,9 @@ Route section:
 
 Image gallery: masonry or 2-up grid, click to lightbox (AppModal fullscreen)
 
-Engagement bar: like / dislike / comment count / bookmark / share — all full-width on mobile
+Engagement bar: like / dislike / comment count / bookmark / share - all full-width on mobile
 
-If Transact listing: `AppCard elevated` "Buy Route Guide" CTA — price chip + Transact logo + "Get Access" `AppButton primary`
+If Transact listing: `AppCard elevated` "Buy Route Guide" CTA - price chip + Transact logo + "Get Access" `AppButton primary`
 
 Comments section: `CommentInput` (with @mention) + `CommentList`
 Related posts: horizontal scroll of 3 mini PostCards
@@ -632,7 +632,7 @@ Twitter-style layout:
 - Name: `title-lg` (22px/600), verified badge inline
 - Handle: `@username` `body-sm text-secondary`
 - Bio: `body-md`, max 160 chars
-- Stats row: Posts · Followers · Following · Avg Validity — each as bold number + label
+- Stats row: Posts · Followers · Following · Avg Validity - each as bold number + label
 
 Own profile:
 - "Edit Profile" `AppButton secondary`
@@ -677,13 +677,13 @@ Shared layout: sidebar nav (240px) + content area.
 
 Dashboard (`/admin`): 4-stat Bento grid (users, posts today, avg validity, open bug reports) + signups line chart + top routes bar chart
 
-Users (`/admin/users`): `AppTable` with sortable columns — avatar, name, email, role badge, trust tier badge, joined date, post count — row links to user detail, action column (role change, ban)
+Users (`/admin/users`): `AppTable` with sortable columns - avatar, name, email, role badge, trust tier badge, joined date, post count - row links to user detail, action column (role change, ban)
 
-Posts (`/admin/posts`): `AppTable` — title (linked), author, validity score, status badge, created date — filter by validity range + status
+Posts (`/admin/posts`): `AppTable` - title (linked), author, validity score, status badge, created date - filter by validity range + status
 
 Config (`/admin/config`): key-value table with inline edit (textarea for JSON values), save per row
 
-Bug Reports (`/admin/bugs`): table with status dot, category badge, email — row click opens detail drawer
+Bug Reports (`/admin/bugs`): table with status dot, category badge, email - row click opens detail drawer
 
 Reviews (`/admin/reviews`): table with rating stars (1-5, rendered as filled/empty Star icons), status, feature toggle
 
@@ -717,7 +717,7 @@ Feature highlights: icon + title + description rows
 Hero card: user's invite link in styled input (read-only + copy button)
 QR code: white card, centered
 Stats: cards for invites sent / accepted / points earned from invites
-Leaderboard: `AppTable` — rank, avatar+name, accepted count, points earned
+Leaderboard: `AppTable` - rank, avatar+name, accepted count, points earned
 
 ### 7.12 Analytics `/analytics`
 
@@ -732,7 +732,7 @@ Bento grid, 2-col desktop:
 
 ## 8. MOTION & ANIMATION
 
-All animations respect `prefers-reduced-motion` — if set, all transitions and animations are disabled.
+All animations respect `prefers-reduced-motion` - if set, all transitions and animations are disabled.
 
 | Token | Duration | Easing | Use |
 |---|---|---|---|
@@ -744,17 +744,17 @@ All animations respect `prefers-reduced-motion` — if set, all transitions and 
 
 ### 8.1 Named Animations
 
-**fadeSlideUp:** `opacity 0→1, translateY 12px→0` — for modals, toast entries, sheet expand
+**fadeSlideUp:** `opacity 0→1, translateY 12px→0` - for modals, toast entries, sheet expand
 
-**shimmer:** skeleton loading — `background-position` animate from `-200%` to `200%` on a gradient, 1.5s infinite
+**shimmer:** skeleton loading - `background-position` animate from `-200%` to `200%` on a gradient, 1.5s infinite
 
-**scaleIn:** `scale 0.95→1.0, opacity 0→1` — for dropdowns, tooltips, popovers
+**scaleIn:** `scale 0.95→1.0, opacity 0→1` - for dropdowns, tooltips, popovers
 
-**slideDown:** `translateY -8px→0, opacity 0→1` — for "new posts available" banner
+**slideDown:** `translateY -8px→0, opacity 0→1` - for "new posts available" banner
 
 **countUp:** number counters animate from 0 to target over 800ms on first viewport entry
 
-**spinSlow:** `rotate 0→360deg`, 2s linear infinite — for Loader2 loading states
+**spinSlow:** `rotate 0→360deg`, 2s linear infinite - for Loader2 loading states
 
 ---
 
@@ -790,10 +790,10 @@ All color tokens already have dark-mode values defined in §2. Additional dark-m
 Every page exports Next.js Metadata. Minimum required per page:
 
 ```typescript
-// Title is the BARE page title — do NOT append " | Along" manually.
+// Title is the BARE page title - do NOT append " | Along" manually.
 // The root layout's title.template (`%s${DEFAULT_META.titleSuffix}`, seo.ts)
 // is the single source of the suffix for `title`. OpenGraph/Twitter titles
-// are NOT templated by Next — builders in app/lib/utils/metadata.ts compose
+// are NOT templated by Next - builders in app/lib/utils/metadata.ts compose
 // them once via `${title}${DEFAULT_META.titleSuffix}`.
 {
   title: "[Page Title]",

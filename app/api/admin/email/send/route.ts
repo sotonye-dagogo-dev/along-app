@@ -3,7 +3,7 @@ import { getUserFromRequest } from "@/app/lib/utils/auth";
 import { sendTemplatedEmail, resolveEmailRecipients, resolveVarsForRecipient } from "@/app/lib/services/emailService";
 
 /**
- * Admin composer send — dynamic recipient selection + any template.
+ * Admin composer send - dynamic recipient selection + any template.
  * Body: { templateName, vars, selection: { mode, role, count, query, emails, includeUnverified } }
  * Per-recipient var resolution: platform defaults + user-derived values are
  * merged automatically; admin-supplied vars win when non-empty; manual entry

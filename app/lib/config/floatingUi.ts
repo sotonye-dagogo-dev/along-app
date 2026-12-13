@@ -10,12 +10,12 @@
  *   and desktop (established right-side stack). All other floating surfaces
  *   (offline banner, install card, transient prompts) keep their existing
  *   centered/full-width lanes above the tab bar, so only the two round
- *   buttons move — nothing else changes dock.
+ *   buttons move - nothing else changes dock.
  * - Review prompt: top lane above the transient prompts (one transient-card
  *   height + gap) so the push opt-in and the review ask never share pixels.
  * - Guest tour prompt: the install lane (76 online / 152 offline). It is
  *   serialized after the cookie bar and install prompt, so those surfaces are
- *   already clear when it appears — no extra stacked card.
+ *   already clear when it appears - no extra stacked card.
  *
  * Desktop (lg+) has a sidebar instead of a tab bar, so lanes drop to the
  * classic bottom offsets. All values flow through CSS `max()` with
@@ -31,11 +31,11 @@ export interface FloatingUiConfig {
     offlineBottomPx: number;
     installBottomOnlinePx: number;
     installBottomOfflinePx: number;
-    /** Transient prompts (push opt-in, SW update) — top lane, above install. */
+    /** Transient prompts (push opt-in, SW update) - top lane, above install. */
     transientBottomPx: number;
-    /** Review notice — above the transient lane so stacked surfaces never collide. */
+    /** Review notice - above the transient lane so stacked surfaces never collide. */
     reviewNoticeBottomPx: number;
-    /** Guest tour prompt — takes the install lane once install has cleared. */
+    /** Guest tour prompt - takes the install lane once install has cleared. */
     guestTourNoticeBottomPx: number;
     guestTourNoticeOfflineBottomPx: number;
   };

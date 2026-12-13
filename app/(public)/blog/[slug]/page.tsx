@@ -23,6 +23,10 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
+// Blog detail is infrequently changing: prerender at build and refresh on a
+// short ISR window instead of a per-request render on the Workers runtime.
+export const revalidate = 300;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPublicPostBySlug(slug);
@@ -71,7 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   // Managed posts store sanitized HTML fragments (visual-builder output);
-  // filesystem seeds store markdown — render each accordingly, then strip any
+  // default posts store markdown - render each accordingly, then strip any
   // legacy email-style inline styles (stored before the article pipeline) so
   // BLOG_CONTENT_PROSE_CLASSES actually applies like terms/privacy, then
   // interpolate {{variables}} with guest-safe fallbacks (never throws,
@@ -125,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </header>
 
-        {/* Shared reading view — identical to the Studio live preview. */}
+        {/* Shared reading view - identical to the Studio live preview. */}
         <BlogPostArticle post={post} renderedHtml={contentHtml} />
       </article>
     </>

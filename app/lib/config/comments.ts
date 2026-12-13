@@ -7,7 +7,7 @@
  * Why this exists:
  * - The composer uses a transparent-textarea-over-highlight overlay for
  *   @mention styling. `caret-current` inherited the transparent text color,
- *   making the caret invisible — the only textbox platform-wide with that
+ *   making the caret invisible - the only textbox platform-wide with that
  *   bug. The caret color below is explicit so it stays visible in both themes.
  * - Avatars were initials-only divs in comments while every other surface
  *   uses AppAvatar (DiceBear/upload image + fallback). Centralising the size
@@ -19,7 +19,7 @@ export interface CommentsConfig {
   composerPlaceholder: string;
   /** Aria label for the composer. */
   composerAriaLabel: string;
-  /** Explicit caret color — must stay opaque in light + dark themes. */
+  /** Explicit caret color - must stay opaque in light + dark themes. */
   caretColor: string;
   /** Selection highlight inside the transparent textarea. */
   selectionClass: string;

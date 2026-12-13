@@ -43,7 +43,7 @@ export default function AdminPostsPage() {
   const [loadingMore, setLoadingMore] = useState(false)
   const [sortId, setSortId] = useState(ADMIN_TABLE_SORT_META.posts.defaultId)
   const bulk = useBulkSelection(posts, (p) => p.id)
-  // Admin edit state — title/description/tags only (nature-preserving, see PUT /api/admin/posts).
+  // Admin edit state - title/description/tags only (nature-preserving, see PUT /api/admin/posts).
   const [editing, setEditing] = useState<AdminPost | null>(null)
   const [editTitle, setEditTitle] = useState("")
   const [editDescription, setEditDescription] = useState("")
@@ -479,7 +479,7 @@ export default function AdminPostsPage() {
         open={editing !== null}
         onClose={() => (editSaving ? undefined : setEditing(null))}
         title="Edit post"
-        subtitle={editing ? `Correcting "${editing.title.slice(0, 60)}" — title, description and tags only. Route content and post type are never changed.` : undefined}
+        subtitle={editing ? `Correcting "${editing.title.slice(0, 60)}" - title, description and tags only. Route content and post type are never changed.` : undefined}
         footer={
           <>
             <AppButton variant="ghost" onClick={() => setEditing(null)} disabled={editSaving}>

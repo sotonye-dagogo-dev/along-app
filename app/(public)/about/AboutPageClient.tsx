@@ -37,7 +37,7 @@ export default function AboutPageClient() {
     {
       icon: <Route size={22} />,
       title: tf("about.feature.community", "Community-Driven"),
-      description: tf("about.feature.communityDesc", "Every route is posted, validated, and rated by real commuters. No algorithms — just people sharing what they know."),
+      description: tf("about.feature.communityDesc", "Every route is posted, validated, and rated by real commuters. No algorithms - just people sharing what they know."),
     },
     {
       icon: <ShieldCheck size={22} />,
@@ -47,10 +47,10 @@ export default function AboutPageClient() {
     {
       icon: <Activity size={22} />,
       title: tf("about.feature.multimodal", "Multi-Modal"),
-      description: tf("about.feature.multimodalDesc", "Taxi, Bus, Keke, Bike, Trek — the fastest route might combine three modes. Along connects them into one journey."),
+      description: tf("about.feature.multimodalDesc", "Taxi, Bus, Keke, Bike, Trek - the fastest route might combine three modes. Along connects them into one journey."),
     },
   ];
-  // Reviews ride the same EndlessCarousel tape as the home suggestions rail —
+  // Reviews ride the same EndlessCarousel tape as the home suggestions rail -
   // one wrapper, one animation/physics implementation, reused everywhere.
   // CTA panels interleave per REVIEWS_CONFIG cadence (end / midpoint / every 10).
   const stream = insertReviewCtaPanels(reviews ?? []);
@@ -173,7 +173,7 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      {/* Reviews Carousel — real moderated reviews + CTA panels, same
+      {/* Reviews Carousel - real moderated reviews + CTA panels, same
           EndlessCarousel design/animation as home */}
       <section className="w-full min-w-0 max-w-full overflow-x-clip bg-primary-muted py-12">
         <div className="mx-auto w-full min-w-0 max-w-[1100px] px-6">
@@ -192,7 +192,7 @@ export default function AboutPageClient() {
           ) : reviews.length === 0 ? (
             <div className="flex flex-col items-center gap-4">
               <p className="text-sm text-text-secondary">
-                {tf("about.reviews.empty", "No reviews yet — yours could be the first.")}
+                {tf("about.reviews.empty", "No reviews yet - yours could be the first.")}
               </p>
               <ReviewCtaPanel isAuthenticated={isAuthenticated} />
             </div>
@@ -261,7 +261,7 @@ function ReviewCtaPanel({ isAuthenticated }: { isAuthenticated: boolean }) {
       <MessageSquareHeart size={28} aria-hidden />
       <div className="text-base font-bold">{tf("about.reviewCta.title", "Used Along today?")}</div>
       <p className="text-xs text-white/85 leading-relaxed">
-        {tf("about.reviewCta.body", "Tell commuters how it went — your rating keeps routes honest.")}
+        {tf("about.reviewCta.body", "Tell commuters how it went - your rating keeps routes honest.")}
       </p>
       <Link
         href={isAuthenticated ? "/profile#reviews" : "/register"}

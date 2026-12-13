@@ -4,7 +4,7 @@ import { UserPlus, UserCheck } from "lucide-react";
  * Post-card inline follow configuration (config-driven, zero app deps).
  *
  * Directive (Sprint 59): every post card carries a quick-follow affordance
- * beside the author identity — an icon-only button on small screens
+ * beside the author identity - an icon-only button on small screens
  * (UserPlus when not following, UserCheck momentarily after following)
  * and a Follow/Unfollow text button on larger screens. When the viewer
  * already follows the author the affordance is hidden entirely (directive
@@ -24,11 +24,11 @@ export interface PostFollowConfig {
   hideWhenFollowing: boolean;
   /** Never render on the viewer's own posts. */
   hideOnOwnPost: boolean;
-  /** Button classes for the icon (mobile) variant — icon only. */
+  /** Button classes for the icon (mobile) variant - icon only. */
   iconButtonClass: string;
   /**
    * Button classes for a standalone icon button (same visuals as the mobile
-   * icon, but visible on all breakpoints — for non-card surfaces).
+   * icon, but visible on all breakpoints - for non-card surfaces).
    */
   iconStandaloneClass: string;
   /** Button classes for the text (desktop) variant. */

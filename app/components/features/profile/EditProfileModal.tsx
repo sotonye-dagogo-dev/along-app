@@ -11,7 +11,7 @@ interface EditProfileModalProps {
   onClose: () => void
   initialValues?: Record<string, unknown>
   onSubmit: (data: Record<string, unknown>) => Promise<void>
-  /** Optional avatar preview + trigger — opens the avatar menu/editor without touching profile submit flow. */
+  /** Optional avatar preview + trigger - opens the avatar menu/editor without touching profile submit flow. */
   avatarSrc?: string
   avatarAlt?: string
   avatarConfig?: { style: string; seed?: string; flip?: boolean; backgroundColor?: string }

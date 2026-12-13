@@ -39,7 +39,7 @@ Trust scores are calculated algorithmically based on community interactions, rou
 
 ## Travel Times & Traffic Estimates
 
-Journey totals show as a range (free-flow time to with-traffic time) and per-stretch times always add up to those totals. Traffic overlays are estimates — keyless by default from typical conditions, live where optional provider keys are configured — and are cached on-device with periodic refresh. They are a guide, not a guarantee: always verify critical trips through official sources.
+Journey totals show as a range (free-flow time to with-traffic time) and per-stretch times always add up to those totals. Traffic overlays are estimates - keyless by default from typical conditions, live where optional provider keys are configured - and are cached on-device with periodic refresh. They are a guide, not a guarantee: always verify critical trips through official sources.
 
 ## Account Deletion
 

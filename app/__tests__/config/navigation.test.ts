@@ -42,7 +42,7 @@ describe("filterNavItems", () => {
   });
 
   it("grants admin items for the canonical uppercase DB role", () => {
-    // Prisma UserRole is USER | ADMIN — the sidebar must recognise it.
+    // Prisma UserRole is USER | ADMIN - the sidebar must recognise it.
     const items = filterNavItems("ADMIN");
     expect(items.some((item) => item.section === "admin")).toBe(true);
     expect(items.length).toBe(NAV_REGISTRY.length);

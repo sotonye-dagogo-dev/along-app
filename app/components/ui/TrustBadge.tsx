@@ -34,14 +34,14 @@ export interface TrustBadgeProps {
   size?: "sm" | "default";
   showTooltip?: boolean;
   /**
-   * Live engine components (see trustBreakdownService `validityBreakdown` —
+   * Live engine components (see trustBreakdownService `validityBreakdown` -
    * shipped by every post read API, not just the detail view). When provided
    * the tooltip shows real values; otherwise it falls back to the legacy
    * score-derived placeholders so old call sites keep working.
    */
   breakdown?: TrustBreakdown | null;
   /**
-   * Display variant — compact surfaces (feed cards) render fewer rows than
+   * Display variant - compact surfaces (feed cards) render fewer rows than
    * full surfaces (post detail), but the shared rows are numerically
    * identical because both read the same `breakdown` object.
    */
@@ -106,9 +106,9 @@ export function TrustBadge({
   // Viewport-aware placement: edge-aware horizontal anchoring (badges at the
   // card's right edge right-align the tooltip instead of centering it
   // off-screen), clamped to the viewport, flips below the badge when there
-  // is no room above — the breakdown is always fully readable.
+  // is no room above - the breakdown is always fully readable.
   const [placement, setPlacement] = useState<{ left: number; top?: number; bottom?: number; maxHeight?: number }>({ left: 0 });
-  // Portal target — rendering on document.body escapes transformed ancestors
+  // Portal target - rendering on document.body escapes transformed ancestors
   // (PostCard hover lift, carousel tapes) that would otherwise re-anchor
   // `position:fixed` and throw the tooltip off-screen on desktop.
   const [portalEl, setPortalEl] = useState<HTMLElement | null>(null);
@@ -116,7 +116,7 @@ export function TrustBadge({
     if (typeof document !== "undefined") setPortalEl(document.body);
   }, []);
   // Hover-bridge timer: the portal tooltip is no longer a DOM child of the
-  // badge, so travelling the 8px gap fires mouse-leave — the close is
+  // badge, so travelling the 8px gap fires mouse-leave - the close is
   // delayed and cancelled while the tooltip itself is hovered.
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancelScheduledClose = useCallback(() => {
@@ -146,8 +146,8 @@ export function TrustBadge({
   // Real engine components when the caller ships them (live breakdown from
   // every post read API via trustBreakdownService); legacy score-derived
   // placeholders otherwise. Compact surfaces (feed cards) render the
-  // configured subset — same keys, same values as the full detail view.
-  // Reputation / Engagement rows only appear when real values exist —
+  // configured subset - same keys, same values as the full detail view.
+  // Reputation / Engagement rows only appear when real values exist -
   // placeholders never invent them.
   const hasLive = !!breakdown && ["community", "detail", "corroboration", "recency"].every(
     (k) => typeof (breakdown as Record<string, unknown>)[k] === "number"
@@ -212,7 +212,7 @@ export function TrustBadge({
       const maxLeft = Math.max(margin, vw - TOOLTIP_WIDTH - margin);
       // Edge-aware anchoring: badges in the right third right-align the
       // tooltip (centering would shove it off-screen), badges in the left
-      // third left-align it, otherwise center — then clamp to the viewport.
+      // third left-align it, otherwise center - then clamp to the viewport.
       const centerX = rect.left + rect.width / 2;
       const centered = centerX - TOOLTIP_WIDTH / 2;
       const anchored =

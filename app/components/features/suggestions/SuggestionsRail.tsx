@@ -95,7 +95,7 @@ export function SuggestionsRail() {
 
   // Real data only: cards are built exclusively from GET /api/suggestions.
   // Mock/synthetic fallback is disabled (ENDLESS_CAROUSEL_CONFIG.allowMockFallback
-  // stays false), so production with an empty feed renders nothing — never mock content.
+  // stays false), so production with an empty feed renders nothing - never mock content.
   // Deleted/archived accounts are filtered client-side too (stale caches).
   const routeRequests = (data?.routeRequests ?? []).filter((p) => isVisibleUser(p.user))
   const routes = (data?.routes ?? []).filter((p) => isVisibleUser(p.user))

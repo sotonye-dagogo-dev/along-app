@@ -3,7 +3,7 @@
  *
  * Tap-to-assign flow in the route preview: an EMPTY-area tap (no interactive
  * route/traffic feature hit) opens a small card anchored at the tap listing
- * `pickOptions` from the parent — picking one assigns the tapped point to
+ * `pickOptions` from the parent - picking one assigns the tapped point to
  * that stop. Route-line taps keep the Sprint 68/69 stretch/mini tooltips.
  * The card dismisses via X, Escape, or re-taps (re-anchors).
  *
@@ -25,10 +25,10 @@ export const MAP_PICKER_CONFIG = {
   cardMaxWidth: "16rem",
   /**
    * Generous ceiling so a long stop list (many steps + long location names)
-   * never overflows the small preview map — the option list scrolls instead.
+   * never overflows the small preview map - the option list scrolls instead.
    */
   cardMaxHeight: "42vh",
-  /** Scrollable options list — same pattern as the geocode dropdown. */
+  /** Scrollable options list - same pattern as the geocode dropdown. */
   optionListClass: "flex flex-col gap-1 max-h-[220px] overflow-y-auto pr-0.5",
   cardTitle: "Assign this point",
   /** Body line under the title. */

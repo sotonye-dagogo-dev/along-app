@@ -8,7 +8,7 @@ import { toastService } from "@/app/lib/services/toastService";
 import ShareNetworkIcon from "@/app/components/features/blog/ShareNetworkIcon";
 
 /**
- * BlogShareButtons — share affordance for blog surfaces (detail header +
+ * BlogShareButtons - share affordance for blog surfaces (detail header +
  * listing cards). Native sheet first, clipboard fallback, network links as
  * progressive enhancement. Never throws; toasts are config-driven.
  */

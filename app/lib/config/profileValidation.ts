@@ -9,7 +9,7 @@
  * - bio is trimmed (internal newlines preserved) and capped at 160 chars.
  *
  * Mirrors: REGISTER_SCHEMA (firstName/lastName max 50) + VALIDATION_RULES.bio.
- * Phone is intentionally absent — the User model has no phone column, the
+ * Phone is intentionally absent - the User model has no phone column, the
  * register form never collected it, and the PATCH allowlist already dropped
  * it, so the edit-profile phone input could never persist.
  */

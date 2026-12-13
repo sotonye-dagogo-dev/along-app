@@ -4,7 +4,7 @@
  * Optional screenshots on both report surfaces (dedicated post/comment
  * reports via ReportDialog → /api/reports, and platform bug reports via
  * /report-bug → /api/bug-reports). Images ride in `BugReport.metadata.images`
- * so NO migration is needed — readers tolerate absence.
+ * so NO migration is needed - readers tolerate absence.
  *
  * Cloudinary policy: uploads land in `along/reports` (never in `along/posts`,
  * so post-image pipelines and cleanup guards stay disjoint); per-file cap is
@@ -14,7 +14,7 @@
  */
 
 export interface ReportAttachmentsConfig {
-  /** Master switch — when false the upload UI is hidden and APIs drop images. */
+  /** Master switch - when false the upload UI is hidden and APIs drop images. */
   enabled: boolean;
   /** Max screenshots per report. */
   maxImages: number;

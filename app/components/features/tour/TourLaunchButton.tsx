@@ -30,7 +30,7 @@ export default function TourLaunchButton({
       const translated = t("tour.takeTour");
       if (translated !== "tour.takeTour") resolved = translated;
     } catch {
-      // Dictionary unavailable — keep the English fallback.
+      // Dictionary unavailable - keep the English fallback.
     }
   }
 
@@ -45,7 +45,7 @@ export default function TourLaunchButton({
         try {
           window.dispatchEvent(new CustomEvent(TOUR_START_EVENT));
         } catch {
-          // No window (SSR/tests) — the button is inert, never throws.
+          // No window (SSR/tests) - the button is inert, never throws.
         }
       }}
     >

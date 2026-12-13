@@ -1,5 +1,5 @@
 /**
- * Blog variable interpolation — `{{name||fallback}}` with safe defaults.
+ * Blog variable interpolation - `{{name||fallback}}` with safe defaults.
  * Mirrors the email render pipeline but targets sanitized blog HTML.
  * Never throws; missing vars render fallback (or ""), never `{{identifier}}`.
  * Unauthenticated readers see "guest"/"traveller" fallbacks for identity vars.

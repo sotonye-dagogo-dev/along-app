@@ -9,7 +9,7 @@ export async function GET(
   try {
     const { id } = await params;
     const { searchParams } = new URL(request.url);
-    // Cursor is a Follow row id (the `orderBy` tiebreaker key), not a user id —
+    // Cursor is a Follow row id (the `orderBy` tiebreaker key), not a user id -
     // the window addresses follow rows so ties on createdAt stay deterministic.
     const cursor = searchParams.get("cursor");
     const limit = clampPageLimit(searchParams.get("limit"), "userLists");

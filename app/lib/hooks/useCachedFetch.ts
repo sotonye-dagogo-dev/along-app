@@ -18,7 +18,7 @@ interface Envelope<T> {
   fetchedAt: number;
 }
 
-/** Retention window — how long stale data stays available for SWR. */
+/** Retention window - how long stale data stays available for SWR. */
 const RETENTION_SEC = 1800;
 
 const inFlight = new Map<string, Promise<unknown>>();
@@ -82,7 +82,7 @@ export function useCachedFetch<T>(
       } catch (err) {
         if (seq !== seqRef.current) return;
         // Offline / network failure with cached data: stay on stale data and
-        // surface nothing alarming — the OfflineBanner already explains state.
+        // surface nothing alarming - the OfflineBanner already explains state.
         const envelope = key ? memoryCache.get<Envelope<T>>(key) : null;
         if (envelope) {
           setData(envelope.data);

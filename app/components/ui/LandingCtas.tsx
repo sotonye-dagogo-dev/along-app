@@ -92,7 +92,7 @@ export function BottomCta() {
 
 /**
  * Bottom CTA pair: the auth-aware primary action plus a permanent tour entry.
- * The tour is deliberately outside the auth branch — guests and signed-in
+ * The tour is deliberately outside the auth branch - guests and signed-in
  * users can both preview the platform before leaving the landing page.
  */
 export function LandingCtaActions() {

@@ -163,7 +163,7 @@ describe("verifyBackupFile", () => {
     expect(verified.footer.rowCounts).toEqual({ User: 0 });
   });
 
-  it("REJECTS truncation — a file with no footer is not a backup", async () => {
+  it("REJECTS truncation - a file with no footer is not a backup", async () => {
     const { lines } = buildBackup({
       tables: [{ name: "User", rows: [["u1"], ["u2"]] }],
     });

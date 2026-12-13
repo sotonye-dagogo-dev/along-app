@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Sprint 77 — mapStyleSanitize: coalesce-wraps data-driven numeric style
+ * Sprint 77 - mapStyleSanitize: coalesce-wraps data-driven numeric style
  * expressions with config fallbacks (maplibre-gl-js#7856 null-type warning
  * class), leaves static values and non-numeric props untouched, and is
  * idempotent + non-mutating.
@@ -99,7 +99,7 @@ describe("Sprint 77: sanitizeMapStyleNumericExpressions", () => {
     expect(road.paint?.["line-color"]).toBe("#fff");
   });
 
-  it("is idempotent — a second pass adds no extra coalesce layer", () => {
+  it("is idempotent - a second pass adds no extra coalesce layer", () => {
     const style = {
       version: 8,
       layers: [layer({ "text-size": ["get", "siz"] })],

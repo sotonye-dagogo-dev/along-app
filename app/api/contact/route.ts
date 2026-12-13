@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
       data: { name, email, message },
     });
 
-    // Email notification is best-effort — DB write already succeeded; log failure but don't fail user request
+    // Email notification is best-effort - DB write already succeeded; log failure but don't fail user request
     try {
       const emailResult = await sendContactNotification(name, email, message);
       if (!emailResult.sent) {

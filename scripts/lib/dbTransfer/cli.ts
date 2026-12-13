@@ -68,7 +68,7 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
     const next = argv[i + 1];
     const nextIsFlag = next !== undefined && next.startsWith("-");
 
-    // A value flag consumes the next token, but NEVER another flag — so
+    // A value flag consumes the next token, but NEVER another flag - so
     // `--source --target` means "source is true, target is true", not
     // "source = --target". Unknown flags follow the same rule.
     const takesValue =

@@ -5,14 +5,14 @@
  * the internal `/api/maps/geocode` proxy by RouteStepInput, ShareRouteModal
  * and RequestRouteModal. Broad by design: suggestions must fire for exact
  * addresses, buildings/landmarks, roads/streets, towns/cities, postal codes,
- * states/provinces/countries and `lat, lng` coordinates — in any token order
- * — with nearby hits ranked first when the viewer shared a position
+ * states/provinces/countries and `lat, lng` coordinates - in any token order
+ * - with nearby hits ranked first when the viewer shared a position
  * (rank-only bias via `geoBias`, never filtered, never prompted).
  *
  * Latency contract: the proxy fans providers out in PARALLEL inside
  * `providerTimeoutMs` each, so a slow provider can never starve the fast
  * ones (the sequential fan-out was the "only exact addresses fire"
- * regression — every broad query waited out the slowest upstream past the
+ * regression - every broad query waited out the slowest upstream past the
  * serverless budget and returned blank).
  */
 
@@ -33,24 +33,24 @@ export interface LocationSuggestionsConfig {
   providerTimeoutMs: number;
   /**
    * When true, Overpass (slow global OSM `name` scan) runs ONLY as a
-   * last-resort fallback when the fast providers merged nothing — never on
+   * last-resort fallback when the fast providers merged nothing - never on
    * the hot path.
    */
   overpassFallbackOnly: boolean;
   /**
    * When true and round-1 (+overpass) merged nothing, the fast providers are
    * retried once with reversed token order ("Nigeria Lagos" → "Lagos,
-   * Nigeria") in the same fallback batch — order-tolerant suggestions.
+   * Nigeria") in the same fallback batch - order-tolerant suggestions.
    */
   tokenReorderFallback: boolean;
   /**
    * When true and round-1 merged nothing, house-numbered address queries
    * ("2 Pockock Street") are retried without the leading number and via an
-   * Overpass `addr:housenumber` scan — round-2 only, so the happy path is
+   * Overpass `addr:housenumber` scan - round-2 only, so the happy path is
    * unchanged.
    */
   numericAddressFallback: boolean;
-  /** Redis TTL (sec) for EMPTY merges (short — OSM data changes daily). */
+  /** Redis TTL (sec) for EMPTY merges (short - OSM data changes daily). */
   emptyTtlSec: number;
   /**
    * When true, a Plus Code query with trailing locality text ("CGQC+HQ2
@@ -68,7 +68,7 @@ export interface LocationSuggestionsConfig {
   /** Empty-suggestion dropdown copy (config-driven). */
   locationEmptyStateHint: string;
   /**
-   * Sprint 72 — persistent action row under EVERY location input: the
+   * Sprint 72 - persistent action row under EVERY location input: the
    * locate action moved out of the focused dropdown into this row, next to
    * "Find on map" (opens the route preview focused on this stop so a tap
    * assigns its point).
@@ -103,17 +103,17 @@ export interface ParsedCoordinates {
 
 /**
  * Parses `lat, lng` coordinate queries ("6.5244, 3.3792", "6.5244 3.3792",
- * "6.5244;3.3792") — with or without enclosing parentheses/brackets
+ * "6.5244;3.3792") - with or without enclosing parentheses/brackets
  * ("(6.5244, 3.3792)", "[6.5244, 3.3792]"). Range-validated so postal codes
  * ("100001"), house numbers ("2 Pockock") and fare ranges ("400-500") never
- * match. Null when the text is not a coordinate pair — callers fall through
+ * match. Null when the text is not a coordinate pair - callers fall through
  * to providers.
  */
 export function parseCoordinateQuery(raw: string): ParsedCoordinates | null {
   try {
     const text = (raw ?? "").trim();
     if (!text) return null;
-    // Optional enclosing wrappers (balanced or not) — users paste "(lat, lng)"
+    // Optional enclosing wrappers (balanced or not) - users paste "(lat, lng)"
     // from map apps, chat, or logs. Stripped once each side before the pair
     // match so nested junk ("((a, b))") still collapses to the pair.
     const unwrapped = text
@@ -144,7 +144,7 @@ export function stripLeadingHouseNumber(raw: string): string | null {
     const match = /^\d{1,6}\s+(.+)$/.exec(text);
     if (!match) return null;
     const rest = match[1].trim();
-    // A bare second number ("400 500") is not an address — leave it alone.
+    // A bare second number ("400 500") is not an address - leave it alone.
     if (!rest || /^-?\d/.test(rest)) return null;
     return rest;
   } catch {
@@ -153,7 +153,7 @@ export function stripLeadingHouseNumber(raw: string): string | null {
 }
 
 /**
- * Plus Code (Open Location Code) helpers — offline, keyless, no upstream.
+ * Plus Code (Open Location Code) helpers - offline, keyless, no upstream.
  * Algorithm ported from google/open-location-code (Apache-2.0) and validated
  * against its test_data vectors. Used because free keyless providers
  * (Nominatim, Photon) do not resolve plus codes; local decode is the correct
@@ -202,7 +202,7 @@ export type PlusCodeKind = "full" | "short";
  * one. Accepts codes with or without the `+` separator (users paste both);
  * a bare 8- or 10-char run of the OLC alphabet is treated as a full code.
  * Short codes (missing leading digits, separator before position 8) are
- * returned as `"short"` — callers must supply a reference to recover them.
+ * returned as `"short"` - callers must supply a reference to recover them.
  * False-positive guard: the alphabet contains C/F/G/H/J/M/P/Q/R/V/W/X, so
  * plain words almost never classify; `+` is required for anything shorter
  * than 8 chars.
@@ -211,7 +211,7 @@ export function classifyPlusCode(raw: string): PlusCodeKind | null {
   try {
     const text = (raw ?? "").trim().toUpperCase().replace(/\s+/g, "");
     if (!text || text.length < 2) return null;
-    // Reject mixed junk early — plus codes use the OLC alphabet, optional
+    // Reject mixed junk early - plus codes use the OLC alphabet, optional
     // `+`, and padding `0` on full codes only (checked below).
     if (!/^[23456789CFGHJMPQRVWX0+]+$/.test(text)) return null;
     if (!text.includes("+")) {
@@ -255,14 +255,14 @@ export function classifyPlusCode(raw: string): PlusCodeKind | null {
 }
 
 export interface ExtractedPlusCode {
-  /** The code token as it classifies (original casing — parse/decode uppercase internally). */
+  /** The code token as it classifies (original casing - parse/decode uppercase internally). */
   code: string;
   /** Leftover locality text ("CGQC+HQ2 Lekki" → "Lekki"); "" when the query is a bare code. */
   remainder: string;
 }
 
 /**
- * Splits a mixed query into its Plus Code token and leftover locality text —
+ * Splits a mixed query into its Plus Code token and leftover locality text -
  * the "CGQC+HQ2 Lekki" class Sprint 71 missed (the whole-string classifier
  * rejects any space/L so the pin never fired). First preserves the legacy
  * whole-query contract when whitespace-stripping the ENTIRE string still
@@ -271,7 +271,7 @@ export interface ExtractedPlusCode {
  * edges, and classifies per token. Multi-token queries additionally REQUIRE
  * an explicit `+`, so an 8/10-char alphabet word sitting next to a place
  * name can never be mistaken for a bare full code. Null when no token
- * classifies as a code — callers fall through to providers.
+ * classifies as a code - callers fall through to providers.
  */
 export function extractPlusCodeToken(raw: string): ExtractedPlusCode | null {
   try {
@@ -499,7 +499,7 @@ export interface ParsedPlusCode {
 /**
  * Parses a Plus Code query to a pin. Full codes resolve without a reference;
  * short codes need `{ lat, lng }` (viewer bias or a locality resolved
- * earlier). Null when the text is not a recoverable code — callers fall
+ * earlier). Null when the text is not a recoverable code - callers fall
  * through to providers.
  */
 export function parsePlusCodeQuery(
@@ -548,7 +548,7 @@ export function reorderQueryTokens(raw: string): string | null {
 }
 
 /**
- * Builds the internal geocode proxy URL (never an upstream URL — clients
+ * Builds the internal geocode proxy URL (never an upstream URL - clients
  * must not call providers browser-direct). Callers append
  * `biasQuerySuffix(bias)` for nearby-first ranking when available.
  */

@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Session tightening — right-docked round buttons, bug-report upload before
+ * Session tightening - right-docked round buttons, bug-report upload before
  * submit, landmark/building/address geocode power-up (Photon street-level
  * labels + keyless Overpass fallback, config-driven, non-breaking).
  */

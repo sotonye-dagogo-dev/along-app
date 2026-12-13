@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * H4: Mutation E2E tests for like / bookmark / comment / follow —
+ * H4: Mutation E2E tests for like / bookmark / comment / follow -
  * happy paths, toggle semantics, auth/validation guards, and error paths.
  */
 import { POST as likePost } from "@/app/api/posts/[id]/like/route"

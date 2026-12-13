@@ -2,7 +2,7 @@
  * Prisma/pg connection-pool configuration (config-driven, zero app deps).
  *
  * Root cause context (Sprint 77): the runtime PrismaClient was resolving the
- * Supabase SESSION-mode pooler (DIRECT_URL, port 5432 — capped at the
+ * Supabase SESSION-mode pooler (DIRECT_URL, port 5432 - capped at the
  * dashboard "Pool Size", commonly 15 clients per database-role) and opening a
  * pg default pool of 10 connections per warm serverless instance. N instances
  * × 10 ≫ 15 → `DriverAdapterError EMAXCONNSESSION max clients reached in
@@ -10,16 +10,16 @@
  *
  * Rules encoded here:
  * - The app RUNTIME must prefer the TRANSACTION-mode pooler (port 6543 /
- *   `pgbouncer=true`) — it multiplexes hundreds of serverless clients onto a
+ *   `pgbouncer=true`) - it multiplexes hundreds of serverless clients onto a
  *   small server-side pool. Session-mode/direct URLs are for Prisma CLI
  *   (migrations, seeds) only.
  * - Per-instance pool stays SMALL on serverless (default 5, `DB_POOL_MAX`
- *   override) — Supabase guidance is 1–5; transaction mode makes more local
+ *   override) - Supabase guidance is 1–5; transaction mode makes more local
  *   connections pure overhead.
  * - A connect timeout (default 5s) keeps a dead pooler from eating the whole
  *   Vercel function budget; idle sockets are released (`allowExitOnIdle`) so
  *   frozen lambdas don't pin pooler sessions.
- * - Transaction-mode Supavisor does NOT support prepared statements — node-
+ * - Transaction-mode Supavisor does NOT support prepared statements - node-
  *   pg must run with `prepare: false` there (the `?pgbouncer=true` URL param
  *   is a classic-engine switch and is ignored by the pg driver).
  */
@@ -71,7 +71,7 @@ function clampInt(
  * True when the URL targets a TRANSACTION-mode pooler (Supavisor 6543,
  * `pgbouncer=true`, or any `?pgbouncer=` flag). Session-mode poolers
  * (Supabase 5432 pooler host, Prisma `pooled.db.prisma.io`) and direct
- * connections return false — they keep prepared statements.
+ * connections return false - they keep prepared statements.
  */
 export function isTransactionModePoolerUrl(url: string): boolean {
   const trimmed = (url ?? "").trim();
@@ -84,7 +84,7 @@ export function isTransactionModePoolerUrl(url: string): boolean {
     if (flag !== null && flag !== "false" && flag !== "0") return true;
     return false;
   } catch {
-    // Unparseable — fall back to cheap substring checks so a malformed URL
+    // Unparseable - fall back to cheap substring checks so a malformed URL
     // never silently disables the safety switch.
     return (
       /:\d*6543(\/|$)/.test(trimmed) ||
@@ -120,7 +120,7 @@ export function buildPgAdapterOptions(
 /**
  * True when the URL is a SESSION-mode pooler that caps concurrent clients at
  * a small pool-size (the EMAXCONNSESSION shape). Used only for a one-time
- * production warning — never for control flow.
+ * production warning - never for control flow.
  */
 export function isSessionModePoolerUrl(url: string): boolean {
   if (isTransactionModePoolerUrl(url)) return false;

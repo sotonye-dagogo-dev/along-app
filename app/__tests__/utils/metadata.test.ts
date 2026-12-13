@@ -192,7 +192,7 @@ describe("buildProfileMetadata", () => {
 });
 
 /**
- * Source-level regression: no page/layout may hand-append the brand suffix —
+ * Source-level regression: no page/layout may hand-append the brand suffix -
  * the root `title.template` owns it. A manual suffix renders
  * "Page | Along | Along" in the browser tab and SERPs.
  */

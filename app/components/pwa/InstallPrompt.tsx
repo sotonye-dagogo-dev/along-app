@@ -60,7 +60,7 @@ function detectInstallPlatform(): "ios" | "android" | "desktop" | "unknown" {
 }
 
 /**
- * PWA install notice — global, non-interfering, config-driven.
+ * PWA install notice - global, non-interfering, config-driven.
  *
  * - Listens for `beforeinstallprompt` (Chromium/Android/desktop) and defers
  *   it; Install runs inside the click gesture so the browser sheet appears.
@@ -69,7 +69,7 @@ function detectInstallPlatform(): "ios" | "android" | "desktop" | "unknown" {
  * - Already-installed (standalone display-mode / `appinstalled` / local
  *   flag) or recently-dismissed (14-day TTL) → renders nothing.
  * - Fixed bottom card, collapsible to a corner pill, capped width, safe-area
- *   aware — never covers the offline banner or blocks interaction.
+ *   aware - never covers the offline banner or blocks interaction.
  * - Guests included (installing needs no account). Never throws; SSR-safe.
  */
 export function InstallPrompt() {
@@ -81,7 +81,7 @@ export function InstallPrompt() {
   const [collapsed, setCollapsed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
-  // iOS is read from the UA once after mount — never during render, so the
+  // iOS is read from the UA once after mount - never during render, so the
   // server and client first paint always match (hydration #418, text nodes).
   const [isIos, setIsIos] = useState(false);
   const deferredRef = useRef<BeforeInstallPromptEvent | null>(null);
@@ -116,7 +116,7 @@ export function InstallPrompt() {
     try {
       setIsIos(typeof navigator !== "undefined" && isLikelyIos(navigator.userAgent));
     } catch {
-      /* generic help — keep false */
+      /* generic help - keep false */
     }
     try {
       if (isStandaloneDisplay()) {
@@ -141,12 +141,12 @@ export function InstallPrompt() {
         setDismissed(true);
       }
     } catch {
-      /* ignore — prompt stays visible as fallback */
+      /* ignore - prompt stays visible as fallback */
     }
 
     const onBip = (e: Event) => {
       // Suppress the browser's own mini-infobar only when our deferred card
-      // will actually render — not when already installed or recently
+      // will actually render - not when already installed or recently
       // dismissed (Chrome logs "beforeinstallprompt event not shown" if the
       // prompt is cancelled without a visible candidate UI).
       const cardWillRender = !installedRef.current && !dismissedRef.current;
@@ -202,7 +202,7 @@ export function InstallPrompt() {
   const install = useCallback(async () => {
     const bip = deferredRef.current ?? deferred;
     if (!bip) {
-      // No deferred prompt — nothing to trigger; show manual guidance.
+      // No deferred prompt - nothing to trigger; show manual guidance.
       setShowHelp(true);
       return;
     }
@@ -239,7 +239,7 @@ export function InstallPrompt() {
   if (installed || dismissed) return null;
 
   // Lane discipline: above the tab bar when online; one lane higher while the
-  // offline banner occupies the lower lane — the two cards never overlap.
+  // offline banner occupies the lower lane - the two cards never overlap.
   const lane = isOnline
     ? FLOATING_UI_CONFIG.lanes.installBottomOnlinePx
     : FLOATING_UI_CONFIG.lanes.installBottomOfflinePx;
@@ -249,7 +249,7 @@ export function InstallPrompt() {
   const body = tt("pwa.installBody", copy.body);
   const installLabel = tt("pwa.installCta", copy.install);
   const laterLabel = tt("pwa.installLater", copy.later);
-  // Derived from the effect-owned flag — the UA is never read in render, so
+  // Derived from the effect-owned flag - the UA is never read in render, so
   // server HTML and the client's first paint always agree (hydration #418).
   const helpLine = isIos ? copy.iosHelp : copy.manualHelp;
 

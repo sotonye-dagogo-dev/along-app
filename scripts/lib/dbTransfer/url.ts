@@ -99,7 +99,7 @@ export interface NormalizedUrl {
  *  - reject schemes `pg` cannot open,
  *  - add the configured `sslmode` for TLS hosts that omitted one.
  *
- * Nothing else is rewritten — query params the caller supplied are kept.
+ * Nothing else is rewritten - query params the caller supplied are kept.
  */
 export function normalizePgUrl(resolved: ResolvedUrl): NormalizedUrl {
   const config = roleConfig(resolved.role);

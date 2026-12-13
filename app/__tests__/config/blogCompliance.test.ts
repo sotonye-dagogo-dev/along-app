@@ -61,7 +61,7 @@ describe("blog design compliance + reading time (directive)", () => {
     expect(html).toContain("<li>First</li>");
     expect(html).toContain('<a href="/explore">Explore</a>');
     // Button blocks render as CTA buttons (same treatment as Email Studio),
-    // token-styled via .blog-cta CSS — never plain inline links, never
+    // token-styled via .blog-cta CSS - never plain inline links, never
     // hardcoded email chrome/inline colors.
     expect(html).toContain('class="blog-cta-wrap"');
     expect(html).toContain('class="blog-cta"');

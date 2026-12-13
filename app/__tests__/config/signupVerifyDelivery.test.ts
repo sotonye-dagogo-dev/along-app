@@ -59,7 +59,7 @@ describe("signup verify-email delivery parity + failure fallback", () => {
 
   it("audit: no unverified-recipient gate on the signup verify path", () => {
     // Transactional verify sends must never refuse to send BECAUSE the
-    // address is unverified — the unverified address cannot block its own
+    // address is unverified - the unverified address cannot block its own
     // verification mail. (The legitimate `if (user.verified) return
     // already-verified` short-circuit skips redundant sends; that is
     // correct and not what this guards against.)

@@ -29,7 +29,7 @@ import { useOnlineStatus } from "@/app/providers/OnlineStatusProvider";
 import { useTranslation } from "@/app/providers/I18nProvider";
 import { useAuth } from "@/app/hooks/useAuth";
 
-/** One-past-viewport scrim — intentionally dark in both themes (modal parity). */
+/** One-past-viewport scrim - intentionally dark in both themes (modal parity). */
 const SCRIM_SHADOW = "0 0 0 9999px rgba(10, 10, 10, 0.62)";
 const CONFIG_ENDPOINT = "/api/tour";
 
@@ -49,7 +49,7 @@ function dispatchTourStepEvent(action: TourStepEvent | undefined): void {
   try {
     window.dispatchEvent(new CustomEvent(action.event, { detail: action.detail }));
   } catch {
-    // Best-effort — the tour itself must never break on a failed dispatch.
+    // Best-effort - the tour itself must never break on a failed dispatch.
   }
 }
 
@@ -91,7 +91,7 @@ function findStepTarget(selector: string | undefined): HTMLElement | null {
         if (isElementVisible(candidate)) return candidate as HTMLElement;
       }
     } catch {
-      // Invalid selector (admin typo) — try the next part.
+      // Invalid selector (admin typo) - try the next part.
     }
   }
   return null;
@@ -155,7 +155,7 @@ function writeState(config: PlatformTourConfig, patch: TourStatePatch) {
     if (patch.stepId === null) delete (next as Record<string, unknown>).stepId;
     window.localStorage.setItem(config.storage.stateKey, JSON.stringify(next));
   } catch {
-    // Storage unavailable — the tour still runs for this session.
+    // Storage unavailable - the tour still runs for this session.
   }
 }
 
@@ -438,7 +438,7 @@ export default function PlatformTour() {
               try {
                 target.scrollIntoView();
               } catch {
-                // Detached viewport — nothing to do.
+                // Detached viewport - nothing to do.
               }
             }
           }, Math.max(scroll.delayMs, 0));
@@ -448,7 +448,7 @@ export default function PlatformTour() {
       if (Date.now() - startedAt >= timeoutMs) {
         if (isOnline) {
           // Target never showed up (page failed to load, layout drifted):
-          // keep the tour usable — advance politely.
+          // keep the tour usable - advance politely.
           if (isLastStep(stepIndex, stepCount)) {
             finish();
           } else {
@@ -487,7 +487,7 @@ export default function PlatformTour() {
               : next,
           );
         } catch {
-          // Detached mid-frame — next event re-checks.
+          // Detached mid-frame - next event re-checks.
         }
       });
     };
@@ -501,7 +501,7 @@ export default function PlatformTour() {
     };
   }, [active, phase, stepIndex, config]);
 
-  // Interactive steps wait for a real interaction on the target element —
+  // Interactive steps wait for a real interaction on the target element -
   // the overlay is pointer-events-free so the app stays fully operable.
   useEffect(() => {
     if (!active || phase !== "ready" || !step?.interactive) return;
@@ -513,14 +513,14 @@ export default function PlatformTour() {
       try {
         if (target.closest(selector)) setPhase("interacted");
       } catch {
-        // Invalid selector — the wait simply stays active.
+        // Invalid selector - the wait simply stays active.
       }
     };
     document.addEventListener("click", onCaptureClick, true);
     return () => document.removeEventListener("click", onCaptureClick, true);
   }, [active, phase, step?.interactive, step?.interactionSelector, step?.targetSelector]);
 
-  // Escape always exits the tour — even on an allowEnd: false step the viewer
+  // Escape always exits the tour - even on an allowEnd: false step the viewer
   // must keep an escape hatch (the labelled End button may still be hidden).
   useEffect(() => {
     if (!active) return;
@@ -618,7 +618,7 @@ export default function PlatformTour() {
   const body = endCard
     ? tt("tour.thanksBody", config.endCard.body)
     : phase === "interacted"
-      ? tt("tour.interactedNote", "Nice — got it. Continue the tour or wrap up here.")
+      ? tt("tour.interactedNote", "Nice - got it. Continue the tour or wrap up here.")
       : phase === "offline-blocked"
         ? offlineNote
         : (tt(step?.bodyKey ?? "", step?.body ?? "") || step?.body || "");

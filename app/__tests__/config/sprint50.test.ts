@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Sprint 50 tightening — report attachments, pagination UI, merged keyless
+ * Sprint 50 tightening - report attachments, pagination UI, merged keyless
  * geocode (+near ranking), floating lanes, bias helper.
  */
 import {

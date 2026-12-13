@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * GET /api/search — unified posts + users search boundary.
+ * GET /api/search - unified posts + users search boundary.
  * Mocks searchService via prisma; verifies validation, type filtering,
  * rate-limit pass-through, and sanitized error envelopes.
  */

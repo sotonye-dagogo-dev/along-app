@@ -6,7 +6,7 @@ import { MessageCircleQuestion } from "lucide-react";
  * as the native tooltip (`title`) and the accessible label.
  *
  * Sprint 59: the trigger carries a visible text label *inside* the button
- * (so the text performs the action too) — stacked below the icon on small
+ * (so the text performs the action too) - stacked below the icon on small
  * screens, beside the icon on larger screens (responsive classes below).
  */
 export interface RequestRouteTriggerConfig {
@@ -14,9 +14,9 @@ export interface RequestRouteTriggerConfig {
   /** Tagline shown as tooltip + aria-label (directive: "Request?"). */
   tagline: string;
   ariaLabel: string;
-  /** Full visible label — "Request a route" (below icon on mobile). */
+  /** Full visible label - "Request a route" (below icon on mobile). */
   label: string;
-  /** Short visible label — "Request" (beside icon on desktop). */
+  /** Short visible label - "Request" (beside icon on desktop). */
   shortLabel: string;
   /** Button layout: column on mobile (label below), row on desktop. */
   buttonClass: string;

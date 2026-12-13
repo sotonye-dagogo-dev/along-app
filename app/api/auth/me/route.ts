@@ -11,7 +11,7 @@ export async function GET() {
     const token = cookieStore.get("access_token")?.value;
 
     if (!token) {
-      // Guest — no session cookie. 200 with a null user (not a 401) so
+      // Guest - no session cookie. 200 with a null user (not a 401) so
       // signed-out browsing never logs console errors or burns the auth
       // rate-limit bucket on pointless /auth/refresh retries. Invalid /
       // unknown-user tokens still 401 below (and clear the stale cookies).

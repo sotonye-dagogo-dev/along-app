@@ -8,14 +8,14 @@ import {
 function resolveSecret(envKey: string, fallbacks: string[], devDefault: string): string {
   const val = (process.env[envKey] as string | undefined) || fallbacks.map((k) => process.env[k] as string | undefined).find(Boolean);
   if (!val && process.env.NODE_ENV === "production") {
-    console.error(`${envKey} missing in production — using insecure fallback. Set ${envKey} env var.`);
+    console.error(`${envKey} missing in production - using insecure fallback. Set ${envKey} env var.`);
   }
   return val || devDefault;
 }
 const JWT_SECRET = resolveSecret("JWT_SECRET", ["JWT_ACCESS_SECRET"], "dev-jwt-secret");
 // Do not expose JWT via NEXT_PUBLIC_*; warn if present to prevent secret leak
 if (process.env.NEXT_PUBLIC_JWT_SECRET && process.env.NODE_ENV === "production") {
-  console.warn("NEXT_PUBLIC_JWT_SECRET is set — this exposes JWT secret to the client. Remove it.");
+  console.warn("NEXT_PUBLIC_JWT_SECRET is set - this exposes JWT secret to the client. Remove it.");
 }
 const JWT_REFRESH_SECRET = resolveSecret("JWT_REFRESH_SECRET", ["JWT_SECRET", "JWT_ACCESS_SECRET"], "dev-refresh-secret");
 
@@ -23,10 +23,10 @@ interface JwtPayload {
   userId: string;
   role: string;
   /**
-   * remember-me claim — embedded on the REFRESH token only, so the flag
+   * remember-me claim - embedded on the REFRESH token only, so the flag
    * survives token refresh (it was previously dropped, silently downgrading
    * remember-me sessions to the 1h/7d defaults after the first refresh).
-   * Absent on legacy tokens (pre-deploy) — callers treat undefined as
+   * Absent on legacy tokens (pre-deploy) - callers treat undefined as
    * "unknown, keep current cookie lifetime".
    */
   [REFRESH_REMEMBER_CLAIM]?: boolean;
@@ -43,7 +43,7 @@ export function signRefreshToken(payload: JwtPayload, rememberMe?: boolean): str
   const { refreshTtl } = AUTH_SESSION_CONFIG;
   // Always embed an explicit boolean so refresh can distinguish
   // "remember-me off" (false) from "legacy token issued before this claim
-  // existed" (undefined) — the latter keeps its existing cookie lifetime.
+  // existed" (undefined) - the latter keeps its existing cookie lifetime.
   return jwt.sign({ ...payload, [REFRESH_REMEMBER_CLAIM]: rememberMe === true }, JWT_REFRESH_SECRET, {
     expiresIn: rememberMe ? refreshTtl.remember : refreshTtl.default,
   });

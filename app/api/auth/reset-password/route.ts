@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 1) Durable DB store (primary). Survives serverless instance hops and
-    //    Redis outages — the root cause of "link expired seconds after mail".
+    //    Redis outages - the root cause of "link expired seconds after mail".
     let valid = false;
     try {
       valid = await verifyResetTokenDb(normalizedEmail, token);
@@ -76,7 +76,7 @@ export async function POST(request: NextRequest) {
         if (isBcryptHash(storedHash)) {
           valid = await verifyPassword(token, storedHash);
         } else {
-          // Forward-compatible: sha256 hex stored directly — timing-safe compare.
+          // Forward-compatible: sha256 hex stored directly - timing-safe compare.
           const { sha256Hex } = await import("@/app/lib/services/resetTokenStore");
           const candidate = sha256Hex(token);
           valid =
@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
         }
       }
     } else {
-      // DB hit — adopt canonical email for the password update below.
+      // DB hit - adopt canonical email for the password update below.
       const owner = await prisma.user.findFirst({
         where: { email: { equals: normalizedEmail, mode: "insensitive" } },
         select: { email: true },

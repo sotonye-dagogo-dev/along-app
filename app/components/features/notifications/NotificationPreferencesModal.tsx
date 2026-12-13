@@ -34,7 +34,7 @@ export function NotificationPreferencesModal({ open, onClose }: NotificationPref
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
 
-  // Stable close (AppModal keys Escape off onClose — inline closures churn
+  // Stable close (AppModal keys Escape off onClose - inline closures churn
   // the listener; same pattern as the route composers).
   const handleClose = useCallback(() => {
     setError(null)
@@ -59,7 +59,7 @@ export function NotificationPreferencesModal({ open, onClose }: NotificationPref
         // Offline/failure: show honest defaults so the modal still opens.
         setPrefs({ ...DEFAULT_NOTIFICATION_PREFERENCES })
         setInitial({ ...DEFAULT_NOTIFICATION_PREFERENCES })
-        setError("Couldn't load your saved preferences — showing defaults. Changes may not save while offline.")
+        setError("Couldn't load your saved preferences - showing defaults. Changes may not save while offline.")
       })
       .finally(() => setLoading(false))
   }, [open ])

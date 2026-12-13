@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
 
     const userId = user.id as string;
 
-    // Aggregates are expensive — cache for 1h (TTL-only invalidation)
+    // Aggregates are expensive - cache for 1h (TTL-only invalidation)
     const cacheKey = CACHE_KEYS.analytics(userId, String(daysAgo));
     try {
       const { redis } = await import("@/app/lib/db/redis");

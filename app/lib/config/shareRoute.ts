@@ -77,7 +77,7 @@ export interface ShareRouteModalConfig {
   tabsAriaLabel: string;
   /** Tab shown when the composer opens (falls back to Details). */
   defaultTab: ShareRouteTabId;
-  /** Tab metadata — labels/icons are rendered in config order. */
+  /** Tab metadata - labels/icons are rendered in config order. */
   tabs: ShareRouteTabConfig[];
   /** Pre-share nudge rendered at the bottom of the Details tab. */
   detailsHint: ShareRouteDetailsHintConfig;
@@ -104,7 +104,7 @@ export interface ShareRouteModalConfig {
    * Dismiss control on the "Replying to …" response banner. Lets the user
    * abandon a route-request response mid-composer (changed mind, posting
    * something else first, or resuming another draft) without closing the
-   * modal. Dismissal only unlinks the request — typed input is preserved.
+   * modal. Dismissal only unlinks the request - typed input is preserved.
    */
   responseBannerDismissLabel: string;
   responseBannerDismissTitle: string;
@@ -133,7 +133,7 @@ export const SHARE_ROUTE_MODAL_CONFIG: ShareRouteModalConfig = {
     scoreLabel: "score",
     mapValueTemplate: "({distance} km · {duration} min)",
     scoreValueTemplate: "({score}/{max})",
-    suffix: "— they help others trust your route.",
+    suffix: "- they help others trust your route.",
     ariaLabel: "Check the map and route score before sharing",
   },
   mapPanelHeight: 380,
@@ -147,7 +147,7 @@ export const SHARE_ROUTE_MODAL_CONFIG: ShareRouteModalConfig = {
     "absolute top-1 right-1 z-10 w-7 h-7 rounded-circle bg-black/85 text-white flex items-center justify-center border border-white/60 ring-2 ring-white/80 shadow-md opacity-100 visible hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors",
   photoRemoveIconSize: 14,
   responseBannerDismissLabel: "Stop responding to this request",
-  responseBannerDismissTitle: "Dismiss — share a normal route instead",
+  responseBannerDismissTitle: "Dismiss - share a normal route instead",
 };
 
 /**

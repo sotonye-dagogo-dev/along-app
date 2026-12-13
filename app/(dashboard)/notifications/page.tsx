@@ -101,7 +101,7 @@ export default function NotificationsPage() {
     { ttlSec: 30, enabled: !authLoading }
   )
 
-  // Cursor "View more" — appended windows live outside the cached first page
+  // Cursor "View more" - appended windows live outside the cached first page
   // (cache stays first-page-only per the API contract); tab switches reset.
   const [more, setMore] = useState<NotificationItem[]>([])
   const [moreCursor, setMoreCursor] = useState<string | null | undefined>(undefined)
@@ -134,7 +134,7 @@ export default function NotificationsPage() {
       })
       setMoreCursor(payload.nextCursor ?? null)
     } catch {
-      // Silent — the button stays so the user can retry.
+      // Silent - the button stays so the user can retry.
     } finally {
       setLoadingMore(false)
     }
@@ -160,7 +160,7 @@ export default function NotificationsPage() {
     }
   }
 
-  /** Called when a row marks itself read — keep state + cache in sync. */
+  /** Called when a row marks itself read - keep state + cache in sync. */
   const handleMarkedRead = (id: string) => {
     setMore((prev) =>
       prev.map((n) =>
@@ -328,7 +328,7 @@ function NotificationRow({
 
   const handleOpen = () => {
     if (isUnread) {
-      // Optimistic read — update state + cache before navigating away;
+      // Optimistic read - update state + cache before navigating away;
       // a failed PATCH heals on the next TTL revalidation.
       onMarkedRead(notification.id)
       fetch("/api/notifications", {
@@ -366,7 +366,7 @@ function NotificationRow({
       className={`flex items-start gap-3 px-4 py-3.5 cursor-pointer transition-colors duration-fast border-b border-border hover:bg-bg-elevated ${isUnread ? "bg-primary-muted hover:bg-[rgba(0,98,59,0.08)]" : ""}`}
     >
       <div className="relative w-10 h-10 shrink-0">
-        {/* Canonical avatar (AppAvatar, config-driven size) — same face as
+        {/* Canonical avatar (AppAvatar, config-driven size) - same face as
             feed/profile/leaderboard; type badge overlays bottom-right. */}
         <AppAvatar
           src={notification.actor.avatar ?? undefined}

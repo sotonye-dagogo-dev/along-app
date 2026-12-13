@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         take: 1000,
       });
     } catch {
-      // Moderation migration not applied yet — fall back to unfiltered list
+      // Moderation migration not applied yet - fall back to unfiltered list
       posts = await prisma.post.findMany({
         where: {},
         select: { id: true, updatedAt: true },
@@ -46,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
   } catch {
-    // DB not available at build time — skip dynamic pages
+    // DB not available at build time - skip dynamic pages
   }
 
   try {
@@ -66,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
   } catch {
-    // DB not available — skip
+    // DB not available - skip
   }
 
   return [...staticPages, ...dynamicPages];

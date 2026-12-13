@@ -19,7 +19,7 @@ import BlogImageUpload from "@/app/components/features/blog/BlogImageUpload";
 import BlogPostArticle from "@/app/components/features/blog/BlogPostArticle";
 
 /**
- * Admin Blog Studio — draft / publish / archive / edit lifecycle with a
+ * Admin Blog Studio - draft / publish / archive / edit lifecycle with a
  * visual block builder (same model as Email Studio) for non-HTML admins.
  * Content is styled + sanitized server-side like the email configs.
  */
@@ -61,7 +61,7 @@ export default function AdminBlogPage() {
     setPendingReplaced((p) => (p.includes(clean) ? p : [...p, clean].slice(-20)));
   }, []);
 
-  /** Best-effort orphan purge — never blocks the Studio flow, never throws. */
+  /** Best-effort orphan purge - never blocks the Studio flow, never throws. */
   const purgeBlogUrls = useCallback((urls: string[], source: "blog-cover-replace" | "blog-image-remove" | "blog-delete") => {
     const clean = [...new Set(urls.filter((u) => typeof u === "string" && /^https:\/\/res\.cloudinary\.com\//.test(u)))].slice(0, 20);
     if (clean.length === 0 || typeof fetch === "undefined") return;
@@ -136,7 +136,7 @@ export default function AdminBlogPage() {
         const d = await res.json().catch(() => ({}));
         throw new Error((d as { error?: string }).error ?? "Save failed");
       }
-      // Replacement cleanup (DB committed first — ACID-safe): purge the cover
+      // Replacement cleanup (DB committed first - ACID-safe): purge the cover
       // + inline URLs the new version no longer references, plus any mid-edit
       // swaps tracked via onReplaced. Best-effort; failures never surface.
       try {
@@ -181,7 +181,7 @@ export default function AdminBlogPage() {
     try {
       const res = await fetch(`/api/admin/blog?slug=${encodeURIComponent(selected)}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Delete failed");
-      // Post row committed away — purge its cover + inline assets best-effort
+      // Post row committed away - purge its cover + inline assets best-effort
       // (the cleanup route re-guards live references, so shared URLs survive).
       if (doomed.length > 0) purgeBlogUrls(doomed, "blog-delete");
       toastService.success("Post deleted");
@@ -199,7 +199,7 @@ export default function AdminBlogPage() {
     setBlocks((p) => [...p, { id: newBlockId(), type, text: type === "paragraph" ? "New paragraph" : type === "heading" ? "New heading" : undefined }]);
   };
 
-  /** Reorder blocks (mirrors Email Studio move up/down — same UX, same guards). */
+  /** Reorder blocks (mirrors Email Studio move up/down - same UX, same guards). */
   const moveBlock = (id: string, dir: -1 | 1) => {
     setBlocks((prev) => {
       const i = prev.findIndex((b) => b.id === id);
@@ -221,7 +221,7 @@ export default function AdminBlogPage() {
     });
   };
 
-  /** Open a shipped config template in the editor without saving it first —
+  /** Open a shipped config template in the editor without saving it first -
    *  the admin can review/edit every field and block, then Create. */
   const openTemplate = (tpl: ManagedBlogPost) => {
     setIsNew(true);
@@ -231,7 +231,7 @@ export default function AdminBlogPage() {
     setStatus(tpl.status); setFeatured(tpl.featured === true);
     setReadingTime(String(tpl.readingTime));
     setBlocks(htmlToBlocks(tpl.content));
-    // Templates are unsaved until Create — nothing stored to diff against.
+    // Templates are unsaved until Create - nothing stored to diff against.
     setBaselineImages([]);
     setPendingReplaced([]);
   };
@@ -285,10 +285,10 @@ export default function AdminBlogPage() {
             {p.featured === true ? "★ " : ""}{p.slug}{p.status !== "published" ? ` (${p.status})` : ""}
           </button>
         ))}
-        {posts.length === 0 && <span className="text-xs text-text-muted">No saved posts yet — pick a shipped template below to start, or create a new post.</span>}
+        {posts.length === 0 && <span className="text-xs text-text-muted">No saved posts yet - pick a shipped template below to start, or create a new post.</span>}
       </div>
 
-      {/* Shipped config templates — openable even before anything is saved. */}
+      {/* Shipped config templates - openable even before anything is saved. */}
       {defaults.filter((d) => !posts.some((p) => p.slug === d.slug)).length > 0 && (
         <section className="bg-bg-card border border-border radius-lg p-4 flex flex-col gap-2">
           <h2 className="text-sm font-semibold">Shipped templates (no save needed to preview)</h2>
@@ -314,7 +314,7 @@ export default function AdminBlogPage() {
         <section className="bg-bg-card border border-border radius-lg p-4 flex flex-col gap-2">
           <h2 className="text-sm font-semibold">Shipped defaults (rollback)</h2>
           <p className="text-xs text-text-muted">
-            Config defaults backfill new installs. Your saved versions always win — restore only overwrites when you ask.
+            Config defaults backfill new installs. Your saved versions always win - restore only overwrites when you ask.
           </p>
           <div className="flex gap-2 flex-wrap">
             {defaults.map((d) => {
@@ -339,7 +339,7 @@ export default function AdminBlogPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
         <section className="bg-bg-card border border-border radius-lg p-4 flex flex-col gap-3 min-w-0">
-          <h2 className="text-sm font-semibold">{isNew ? "New post" : `Edit: ${selected || "—"}`}</h2>
+          <h2 className="text-sm font-semibold">{isNew ? "New post" : `Edit: ${selected || "-"}`}</h2>
           {isNew && (
             <label className="text-xs flex flex-col gap-1">
               <span className="text-text-muted font-medium">Slug (auto-normalized)</span>
@@ -429,7 +429,7 @@ export default function AdminBlogPage() {
                     <button onClick={() => moveBlock(b.id, 1)} disabled={idx === blocks.length - 1} aria-label="Move block down"
                       className="p-1 cursor-pointer bg-transparent border-none text-text-muted disabled:opacity-30 hover:text-primary"><ChevronDown size={13} /></button>
                     <button onClick={() => {
-                      // Dropping an image block orphans its upload — track it so
+                      // Dropping an image block orphans its upload - track it so
                       // the next successful save purges it (unsaved removals
                       // stay reversible until then).
                       const src = (b.src ?? b.url ?? "").trim();
@@ -501,14 +501,14 @@ export default function AdminBlogPage() {
         <section className={`bg-bg-card border border-border radius-lg overflow-hidden min-w-0 ${STUDIO_LAYOUT_CONFIG.previewStickyClass}`}>
           <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
             <Eye size={14} className="text-text-muted" />
-            <span className="text-sm font-semibold">Live preview (sanitized, styled — mirrors the public post page)</span>
+            <span className="text-sm font-semibold">Live preview (sanitized, styled - mirrors the public post page)</span>
           </div>
           <div className="overflow-auto scroll-thin scroll-stable p-4" style={studioPreviewStyle(STUDIO_LAYOUT_CONFIG.blogPreviewMaxHeight, STUDIO_LAYOUT_CONFIG.blogPreviewMinHeight)}>
             {(() => {
               // Same render contract as app/(public)/blog/[slug]/page.tsx:
               // blocks → article HTML → style-strip → variable interpolation.
               // Shared <BlogPostArticle> guarantees the preview shows what
-              // readers see (cover, meta, prose) — never raw {{tokens}}.
+              // readers see (cover, meta, prose) - never raw {{tokens}}.
               let rendered = "";
               try {
                 rendered = renderBlogContent(

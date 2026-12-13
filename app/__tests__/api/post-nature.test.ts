@@ -3,7 +3,7 @@
  *
  * Sprint 14: post nature preservation through edit/archive operations.
  * PATCH /api/posts/[id] must never change `type` or `quotedPostId`, no
- * matter what the client sends — a ROUTE stays a ROUTE, a ROUTE_REQUEST
+ * matter what the client sends - a ROUTE stays a ROUTE, a ROUTE_REQUEST
  * stays a request, through edits, archives and admin corrections.
  */
 import { PATCH } from "@/app/api/posts/[id]/route"
@@ -44,7 +44,7 @@ beforeEach(() => {
 })
 
 describe("PATCH /api/posts/[id] nature preservation", () => {
-  it("strips `type` from an owner edit — a request stays a request", async () => {
+  it("strips `type` from an owner edit - a request stays a request", async () => {
     mockAuth.mockResolvedValue({ id: "u1", role: "USER" })
     mockPost.findUnique.mockResolvedValue(storedRequest)
     mockPost.update.mockResolvedValue({ ...storedRequest, title: "Need a ride to Lekki asap" })
@@ -84,7 +84,7 @@ describe("PATCH /api/posts/[id] nature preservation", () => {
     expect(mockPost.update.mock.calls[0][0].data).not.toHaveProperty("type")
   })
 
-  it("archive path only flips archive state — never content or nature", async () => {
+  it("archive path only flips archive state - never content or nature", async () => {
     mockAuth.mockResolvedValue({ id: "u1", role: "USER" })
     mockPost.findUnique.mockResolvedValue(storedRequest)
     mockPost.update.mockResolvedValue({ ...storedRequest, isArchived: true })

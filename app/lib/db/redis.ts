@@ -37,7 +37,7 @@ export function getRedisClient(): RedisClient | null {
   const env = resolveEnv();
   const key = envKeyOf(env);
   if (_initialized && _lastEnvKey === key) return _client;
-  // Env rotated — invalidate cached client
+  // Env rotated - invalidate cached client
   if (_initialized && _lastEnvKey !== key) {
     _client = null;
     _initialized = false;
@@ -61,7 +61,7 @@ export function __resetRedisForTests() {
   _lastEnvKey = null;
 }
 
-// Safe wrapper — always timeout-guarded, never throws, falls back to null/no-op
+// Safe wrapper - always timeout-guarded, never throws, falls back to null/no-op
 export const redis = {
   async get<T>(key: string): Promise<T | null> {
     const c = getRedisClient();

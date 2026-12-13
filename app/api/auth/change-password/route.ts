@@ -10,7 +10,7 @@ export const maxDuration = 15;
 export const dynamic = "force-dynamic";
 
 /**
- * POST /api/auth/change-password — authed password change.
+ * POST /api/auth/change-password - authed password change.
  * Availability: only when the account HAS a password (hasPassword).
  * Password-less (Google-only) accounts use /api/auth/link/password to ADD
  * one first; this route never creates the first credential.
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     const db = await prisma.user.findUnique({ where: { id: user.id } });
     if (!db) return NextResponse.json({ error: "User not found" }, { status: 404 });
     if (!db.password) {
-      return NextResponse.json({ error: "No password set — add one first, then you can change it." }, { status: 400 });
+      return NextResponse.json({ error: "No password set - add one first, then you can change it." }, { status: 400 });
     }
     const valid = await verifyPassword(parsed.data.currentPassword, db.password);
     if (!valid) return NextResponse.json({ error: "Current password is incorrect" }, { status: 401 });

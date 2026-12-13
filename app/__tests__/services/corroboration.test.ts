@@ -69,7 +69,7 @@ describe("corroboration scorers", () => {
       region: "lagos",
     };
     expect(pairSimilarityScore(post, { ...post, region: "Lagos" })).toBe(100);
-    // Empty posts carry no signal — below the match threshold (unspecified
+    // Empty posts carry no signal - below the match threshold (unspecified
     // vehicle/fare is neutral, not agreement).
     expect(pairSimilarityScore({}, {})).toBeLessThan(CORROBORATION_CONFIG.matchThreshold);
   });
@@ -77,7 +77,7 @@ describe("corroboration scorers", () => {
   it("endorsement reflects likes/dislikes relative to views", () => {
     expect(endorsementScore({ likes: 0, dislikes: 0, views: 100 })).toBe(0);
     const fewLikes = endorsementScore({ likes: 2, dislikes: 0, views: 50 });
-    // A couple of likes already register — no more permanent zero.
+    // A couple of likes already register - no more permanent zero.
     expect(fewLikes).toBeGreaterThan(0);
     // Same votes with far more views → lower confidence.
     expect(endorsementScore({ likes: 2, dislikes: 0, views: 2000 })).toBeLessThan(fewLikes);

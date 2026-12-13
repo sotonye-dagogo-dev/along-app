@@ -74,9 +74,9 @@ function OtpForm() {
       setSendFailed(!result.sent)
       if (result.sent) {
         setInfo(`New code sent to ${maskEmail(email)}. ${AUTH_VERIFICATION_CONFIG.copy.previousInvalidated}`)
-        toastService.success("New code sent — use the newest email.")
+        toastService.success("New code sent - use the newest email.")
       } else {
-        // Code IS valid server-side; only delivery failed — say so plainly.
+        // Code IS valid server-side; only delivery failed - say so plainly.
         setError(result.error ?? AUTH_VERIFICATION_CONFIG.copy.sendFailed)
       }
     } else {
@@ -107,19 +107,19 @@ function OtpForm() {
           const text = await res.text()
           const data = text ? JSON.parse(text) as { error?: string } : null
           if (data?.error) msg = data.error
-          else if (res.status === 504 || res.status === 503) msg = "Server is busy. Your code stays valid — please try again in a moment."
+          else if (res.status === 504 || res.status === 503) msg = "Server is busy. Your code stays valid - please try again in a moment."
           else if (res.status === 429) msg = AUTH_VERIFICATION_CONFIG.copy.rateLimited(Number(res.headers.get("Retry-After") ?? "60"))
         } catch {
-          msg = res.status === 504 || res.status === 503 ? "Server is busy. Your code stays valid — please try again in a moment." : "Verification failed. Please try again."
+          msg = res.status === 504 || res.status === 503 ? "Server is busy. Your code stays valid - please try again in a moment." : "Verification failed. Please try again."
         }
         throw new Error(msg)
       }
-      toastService.success("Email verified — welcome!")
+      toastService.success("Email verified - welcome!")
       window.location.href = "/"
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong"
       if (msg.includes("Unexpected token") || msg.includes("is not valid JSON")) {
-        setError("Server is busy. Your code stays valid — please try again in a moment.")
+        setError("Server is busy. Your code stays valid - please try again in a moment.")
       } else {
         setError(msg)
       }

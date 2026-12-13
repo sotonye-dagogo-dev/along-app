@@ -15,7 +15,7 @@ import {
 const OTP_LENGTH = 6
 
 /**
- * /verify-email — landing target for every verification email link
+ * /verify-email - landing target for every verification email link
  * (`/verify-email?email=…`). Previously this route did not exist, so the
  * "Verify email" button in verification mails led to a "Page not found".
  * Accepts ?email (prefill) and ?otp/?code/?token (prefill the boxes when
@@ -95,7 +95,7 @@ function VerifyEmailForm() {
     if (result.ok) {
       if (result.sent) {
         setInfo(`New code sent to ${maskEmail(email)}. ${AUTH_VERIFICATION_CONFIG.copy.previousInvalidated}`)
-        toastService.success("New code sent — use the newest email.")
+        toastService.success("New code sent - use the newest email.")
       } else {
         setError(result.error ?? AUTH_VERIFICATION_CONFIG.copy.sendFailed)
       }
@@ -136,11 +136,11 @@ function VerifyEmailForm() {
         const text = await res.text()
         data = text ? (JSON.parse(text) as typeof data) : {}
       } catch {
-        throw new Error("Server is busy. Your code stays valid — please try again in a moment.")
+        throw new Error("Server is busy. Your code stays valid - please try again in a moment.")
       }
       if (!res.ok) {
         if (res.status === 504 || res.status === 503) {
-          throw new Error("Server is busy. Your code stays valid — please try again in a moment.")
+          throw new Error("Server is busy. Your code stays valid - please try again in a moment.")
         }
         if (res.status === 429) {
           throw new Error(
@@ -150,11 +150,11 @@ function VerifyEmailForm() {
         throw new Error(data.error ?? "Verification failed. Please try again.")
       }
       setVerified(true)
-      toastService.success("Email verified — you can now sign in!")
+      toastService.success("Email verified - you can now sign in!")
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong"
       if (msg.includes("Unexpected token") || msg.includes("is not valid JSON")) {
-        setError("Server is busy. Your code stays valid — please try again in a moment.")
+        setError("Server is busy. Your code stays valid - please try again in a moment.")
       } else {
         setError(msg)
       }
@@ -172,7 +172,7 @@ function VerifyEmailForm() {
           </h1>
           <p className="text-sm text-text-secondary mb-6">
             {alreadyVerified
-              ? "This address is already verified — just sign in."
+              ? "This address is already verified - just sign in."
               : "Your email is confirmed. Welcome aboard!"}
           </p>
           <Link href="/login" className="inline-flex items-center justify-center px-4 py-2 radius-md bg-primary text-white text-sm font-semibold no-underline hover:bg-primary-light transition-colors">

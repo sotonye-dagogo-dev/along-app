@@ -17,7 +17,7 @@ interface AvatarMenuProps {
 }
 
 /**
- * Avatar options menu — opened by the camera badge, by clicking the avatar
+ * Avatar options menu - opened by the camera badge, by clicking the avatar
  * itself, or from the Edit Profile modal. Config-driven labels, no new
  * avatar-editing flow (Change simply opens the existing AvatarEditor).
  */

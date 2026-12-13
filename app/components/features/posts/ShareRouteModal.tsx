@@ -43,7 +43,7 @@ interface RouteStep {
   fare: number
   lat?: number
   lng?: number
-  /** Raw fare text as typed — lets strict validation reject ranges like "400-500" instead of silently coercing. */
+  /** Raw fare text as typed - lets strict validation reject ranges like "400-500" instead of silently coercing. */
   _fareRaw?: string
 }
 
@@ -53,16 +53,16 @@ interface GeoResult {
   lon: string
 }
 
-/** The route request being responded to — switches the modal into response mode. */
+/** The route request being responded to - switches the modal into response mode. */
 export interface RespondToRequest {
   id: string
   title: string
   user?: { userName: string; firstName: string; lastName: string }
-  /** Tags from the original request — inherited by the response composer. */
+  /** Tags from the original request - inherited by the response composer. */
   tags?: string[]
 }
 
-/** An existing post opened for editing — the modal prefills and PATCHes it. */
+/** An existing post opened for editing - the modal prefills and PATCHes it. */
 export interface EditPost {
   id: string
   title: string
@@ -79,7 +79,7 @@ export interface EditPost {
   /**
    * Response linkage of the post being edited. PATCH keeps `type`/
    * `quotedPostId` immutable server-side, so the linkage always survives the
-   * edit — carrying it here lets the composer *show* the response banner
+   * edit - carrying it here lets the composer *show* the response banner
    * while editing and lets a draft saved mid-edit keep the linkage, so an
    * edit→draft→repost flow never silently drops "Responding to".
    */
@@ -99,19 +99,19 @@ interface ShareRouteModalProps {
   responseTo?: RespondToRequest | null
   /**
    * Clears the parent-owned `responseTo` (e.g. feed `respondTo` state) when
-   * the user dismisses the response banner. Optional — when absent, only the
+   * the user dismisses the response banner. Optional - when absent, only the
    * modal-local restored linkage is cleared. Never closes the modal; typed
    * input, tags and images are preserved so the user can post something else
    * first or resume another draft.
    */
   onClearResponse?: () => void
-  /** Opens the request-route flow (e.g. user meant to request, not share). Optional — trigger hidden when absent. */
+  /** Opens the request-route flow (e.g. user meant to request, not share). Optional - trigger hidden when absent. */
   onRequestRoute?: () => void
   /** Open with the saved-drafts panel expanded (used by the home drafts resume chip). */
   startWithDraftsOpen?: boolean
   /** Edit mode: prefill from this post and PATCH on submit (drafts/response UI hidden). */
   editPost?: EditPost | null
-  /** Handles the edit submit; must resolve `true` on success — anything else keeps the modal open with input + draft preserved. */
+  /** Handles the edit submit; must resolve `true` on success - anything else keeps the modal open with input + draft preserved. */
   onEditSubmit?: (postId: string, data: {
     title: string
     description?: string
@@ -123,9 +123,9 @@ interface ShareRouteModalProps {
     endLat?: number
     endLng?: number
     waypoints?: { lat: number; lng: number }[]
-    /** Road-snapped distance (km) when available — persisted for offline views. */
+    /** Road-snapped distance (km) when available - persisted for offline views. */
     totalDistanceKm?: number
-    /** Calibrated journey duration (minutes) — persisted for offline views. */
+    /** Calibrated journey duration (minutes) - persisted for offline views. */
     estimatedMins?: number
   }) => boolean | void | Promise<boolean | void>
   onSubmit?: (data: {
@@ -141,11 +141,11 @@ interface ShareRouteModalProps {
     endLat?: number
     endLng?: number
     waypoints?: { lat: number; lng: number }[]
-    /** Road-snapped distance (km) when available — persisted for offline views. */
+    /** Road-snapped distance (km) when available - persisted for offline views. */
     totalDistanceKm?: number
-    /** Calibrated journey duration (minutes) — persisted for offline views. */
+    /** Calibrated journey duration (minutes) - persisted for offline views. */
     estimatedMins?: number
-    /** Idempotency key for this composer session — dedups double-clicks/retries server-side. */
+    /** Idempotency key for this composer session - dedups double-clicks/retries server-side. */
     clientMutationId?: string
     /** Must resolve `true` on success; anything else (false/void/throw) keeps the modal open with input + draft preserved. */
   }) => boolean | void | Promise<boolean | void>
@@ -170,14 +170,14 @@ function newMutationKey(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`
 }
 
-const TRACE_CACHE_TTL = 600 // 10 min — same route re-edits don't re-trace
+const TRACE_CACHE_TTL = 600 // 10 min - same route re-edits don't re-trace
 const TRACE_DEBOUNCE_MS = 1000
 
 export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearResponse, onRequestRoute, startWithDraftsOpen, onSubmit, editPost, onEditSubmit }: ShareRouteModalProps) {
   const [restoredResponseTo, setRestoredResponseTo] = useState<RespondToRequest | null>(null)
   /**
    * Response linkage of the post being edited (ROUTE_RESPONSE only). Derived
-   * from `editPost` — never written back (PATCH keeps type/quotedPostId
+   * from `editPost` - never written back (PATCH keeps type/quotedPostId
    * immutable), only displayed and carried into drafts saved mid-edit.
    */
   const editResponseTo: RespondToRequest | null = useMemo(() => {
@@ -194,7 +194,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
   /** Prop wins; then a restored draft; then the edit target's own linkage. */
   const effectiveResponseTo = responseTo ?? restoredResponseTo ?? editResponseTo
   const isResponse = Boolean(effectiveResponseTo)
-  /** Edit mode: owner correcting their own post (or admin) — response UI is read-only. */
+  /** Edit mode: owner correcting their own post (or admin) - response UI is read-only. */
   const isEditing = Boolean(editPost)
   const [drafts, setDrafts] = useState<RouteDraft[]>([])
   const [activeDraftId, setActiveDraftId] = useState<string | null>(null)
@@ -218,7 +218,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [isDraggingOver, setIsDraggingOver] = useState(false)
-  // Sprint 72 — "Find on map": an explicit RouteMap fly-to request; the
+  // Sprint 72 - "Find on map": an explicit RouteMap fly-to request; the
   // nonce bumps so repeat requests (same stop) still refocus + re-hint.
   const [focusRequest, setFocusRequest] = useState<{ lat?: number; lng?: number; nonce: number } | null>(null)
   const focusNonceRef = useRef(0)
@@ -246,7 +246,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
   const geoDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   /**
    * Edit-originals guard: images that shipped with `editPost` belong to a live
-   * post. Removing one in the composer only drops it from the pending edit —
+   * post. Removing one in the composer only drops it from the pending edit -
    * its Cloudinary fate is decided by the PATCH removed-images diff on save,
    * never by an immediate destroy (the cleanup endpoint would skip it anyway
    * via its live-post reference guard, but skipping the call saves traffic).
@@ -356,7 +356,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
   }, [])
 
   const handleGeoInput = (index: number, value: string) => {
-    // Typing a new location invalidates the previously picked/geocoded fix —
+    // Typing a new location invalidates the previously picked/geocoded fix -
     // keeping stale lat/lng would pin the map (and the saved waypoints) to
     // the OLD place under the NEW label. Clearing forces a fresh pick or the
     // submit-time fallback geocode, so labels and pins can never disagree.
@@ -453,13 +453,13 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     }
   }
 
-  // Sprint 72 — "Find on map": open the preview and fly the camera to the
+  // Sprint 72 - "Find on map": open the preview and fly the camera to the
   // best-known target for this stop: its pinned coords → its typed text
   // (bounded geocode) → the nearest earlier pinned stop → granted viewer
   // bias → GPS. Any resolution arms the tap-hint pill inside RouteMap; a
-  // total miss still opens the preview (hint only — nothing to fly to).
+  // total miss still opens the preview (hint only - nothing to fly to).
   const findOnMap = (index: number) => {
-    // Jump straight to the Map tab — the preview is no longer collapsible,
+    // Jump straight to the Map tab - the preview is no longer collapsible,
     // so the tap-to-assign hint and fly-to are immediately visible.
     selectTab("map")
     setStepExtra(index, { _focused: false })
@@ -516,9 +516,9 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     })()
   }
 
-  // Sprint 72 — tap-to-assign: the picked preview point becomes this stop's
+  // Sprint 72 - tap-to-assign: the picked preview point becomes this stop's
   // coords. Text is set immediately (existing label, else the coords
-  // themselves) and refined to a friendly reverse label when it lands —
+  // themselves) and refined to a friendly reverse label when it lands -
   // guarded so a later re-pick or keystroke can never be overwritten
   // (label and pin must always agree, same invariant as selectGeoResult).
   const handlePickOption = (optionId: string, point: { lat: number; lng: number }) => {
@@ -572,7 +572,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     }))
   }, [steps])
 
-  // Sprint 72 — stop-assignment options for the preview's tap card: every
+  // Sprint 72 - stop-assignment options for the preview's tap card: every
   // step is assignable (role + current text so the right stop is obvious).
   const pickOptions = useMemo(
     () =>
@@ -599,7 +599,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     [steps]
   )
   // Dominant vehicle across the legs that actually travel (destination
-  // excluded) — drives mode-aware durations + traffic sensitivity so a trek
+  // excluded) - drives mode-aware durations + traffic sensitivity so a trek
   // isn't timed like a car and a ferry isn't slowed by road traffic.
   const previewVehicle = useMemo(() => dominantVehicleForSteps(steps), [steps])
   const estimate = useMemo(
@@ -620,7 +620,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     previewVehicle,
     { intermediateStops: Math.max(0, realPins.length - 2) }
   )
-  // Destination is the final stop — its fare/vehicle are meaningless, so the
+  // Destination is the final stop - its fare/vehicle are meaningless, so the
   // total only sums the legs that actually travel somewhere (shared helper
   // keeps preview, detail and guide totals identical).
   const totalFare = (() => {
@@ -644,7 +644,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
       setTracing(false)
       return
     }
-    if (traceDisabledRef.current) return // rate-limited earlier — estimates only
+    if (traceDisabledRef.current) return // rate-limited earlier - estimates only
 
     const seq = ++traceSeqRef.current
     setTracing(true)
@@ -670,7 +670,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
         memoryCache.set(cacheKey, entry, TRACE_CACHE_TTL)
         setTrace({ ...entry, sig: traceSig })
       } catch {
-        // silent — straight-line estimate stays on screen
+        // silent - straight-line estimate stays on screen
       } finally {
         if (seq === traceSeqRef.current) setTracing(false)
       }
@@ -697,7 +697,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
 
   // Live composer validity (config-driven): Share stays disabled until every
   // visible step has a location and every fare is a single valid amount.
-  // Drafts are unaffected — partial progress is always savable.
+  // Drafts are unaffected - partial progress is always savable.
   const composerValidation = useMemo(
     () =>
       validateRouteComposer({
@@ -717,11 +717,11 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
 
   /**
    * Dismiss the response linkage (banner X). Unlinks the request so the
-   * composer returns to normal share mode — modal stays open, typed input /
+   * composer returns to normal share mode - modal stays open, typed input /
    * tags / images are preserved (only the linkage is dropped, never the
    * user's work). Parent-owned `responseTo` clears via `onClearResponse`
    * when provided; the modal-local restored linkage always clears. Editing
-   * a response never reaches here (banner X hidden — linkage immutable).
+   * a response never reaches here (banner X hidden - linkage immutable).
    */
   const dismissResponse = useCallback(() => {
     setRestoredResponseTo(null)
@@ -842,7 +842,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     if (!decision.shouldCleanup) return
     // Safe by construction: POST /api/upload/cleanup enforces auth, the
     // along/* folder allowlist, and skips URLs still referenced by any live
-    // post (publish-then-remove races). Failures never surface — the orphan
+    // post (publish-then-remove races). Failures never surface - the orphan
     // is harmless and the UI is already correct.
     void cleanupComposerPhotos([url], {
       ...(activeDraftId ? { draftId: activeDraftId } : {}),
@@ -859,7 +859,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
         draft.steps.map((s, i, arr) => ({
           ...s,
           // Destination fare is hidden in the composer and skipped by
-          // validation — a restored legacy destination fare must not flag an
+          // validation - a restored legacy destination fare must not flag an
           // invisible error. Submit strips it via normalizeRouteSteps anyway.
           _fareRaw: i === arr.length - 1 ? "" : (typeof s.fare === "number" && s.fare > 0 ? String(s.fare) : ""),
           _geoResults: [],
@@ -870,7 +870,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
       // Location-only draft: the composer needs Origin + Destination rows, so
       // the single saved stop restores as Origin (coords preserved) with a
       // fresh empty Destination. Share stays disabled until the second
-      // location is filled — savable but not shareable, by design.
+      // location is filled - savable but not shareable, by design.
       const only = draft.steps[0]
       setSteps([
         {
@@ -886,7 +886,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     setTags(draft.tags)
     setImages(draft.images)
     setActiveDraftId(draft.id)
-    // A restored draft gets a clean validation slate — errors re-derive live.
+    // A restored draft gets a clean validation slate - errors re-derive live.
     setFieldErrors({ steps: draft.steps.map(() => ({})) })
     setFormError(null)
     // Maintain response linkage: a draft saved as a response restores it.
@@ -978,7 +978,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     setSavePromptOpen(false)
     // Edit mode: prefill from the post. The post's own response linkage
     // (editResponseTo) stays visible via the banner below and is carried into
-    // any draft saved mid-edit — the edit itself never rewrites type/
+    // any draft saved mid-edit - the edit itself never rewrites type/
     // quotedPostId (PATCH strips them), so linkage always survives.
     // Guarded by editInitRef (see above) so parent re-renders with a fresh
     // `editPost` identity never clobber what the user already typed.
@@ -1011,7 +1011,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
         vehicle: s.vehicle ?? "",
         fare: typeof s.fare === "number" ? s.fare : 0,
         // Destination fare input is hidden (ROUTE_STEPS_CONFIG) and skipped
-        // by validation — never seed a raw value the user can't see or fix.
+        // by validation - never seed a raw value the user can't see or fix.
         _fareRaw: i === arr.length - 1 ? "" : (typeof s.fare === "number" && s.fare > 0 ? String(s.fare) : ""),
         _geoResults: [] as GeoResult[],
         _geoLoading: false,
@@ -1046,7 +1046,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
       setActiveDraftId(null)
       setActiveTab(resolveShareRouteTabId(SHARE_ROUTE_MODAL_CONFIG.defaultTab))
       setRestoredResponseTo(null)
-      // Drafts stay accessible while editing (Drafts tab + footer save) — a
+      // Drafts stay accessible while editing (Drafts tab + footer save) - a
       // draft saved mid-edit carries the edit target's linkage via editResponseTo.
       setDrafts(routeDraftsService.listDrafts())
       setFieldErrors({ steps: (prefill.length >= 2 ? prefill : []).map(() => ({})) })
@@ -1074,7 +1074,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
         ? "drafts"
         : resolveShareRouteTabId(SHARE_ROUTE_MODAL_CONFIG.defaultTab),
     )
-    // Create mode has no live-post originals — every Cloudinary removal is a
+    // Create mode has no live-post originals - every Cloudinary removal is a
     // session/draft orphan and safe for immediate background cleanup.
     editOriginalsRef.current = new Set()
     // Preserve the previous auto-restore UX: when the composer opens empty and
@@ -1149,7 +1149,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     if (isSubmitting) return
     // Config-driven client validation FIRST: every visible step must carry a
     // location and every fare must be a single valid amount. Invalid input
-    // never reaches the server — inline errors + error boundaries instead.
+    // never reaches the server - inline errors + error boundaries instead.
     // Drafts are untouched here (partial progress stays savable/restorable).
     const checked = validateRouteComposer({
       title,
@@ -1229,7 +1229,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
         // never clear the composer (previously `void` closed the modal and
         // the post "vanished" without ever reaching the server).
         if (ok !== true) {
-          // Failed — banner + stay open; draft/input preserved for retry.
+          // Failed - banner + stay open; draft/input preserved for retry.
           const msg = sanitizeRouteErrorMessage(POST_ACTIONS_CONFIG.editError)
           setFormError(msg)
           setIsSubmitting(false)
@@ -1273,7 +1273,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
         clientMutationId: mutationKey,
       })
     } catch {
-      // Parent threw — banner + stay open so input is never lost.
+      // Parent threw - banner + stay open so input is never lost.
       const msg = sanitizeRouteErrorMessage(ROUTE_VALIDATION_CONFIG.formInvalid)
       setFormError(msg)
       setIsSubmitting(false)
@@ -1281,11 +1281,11 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
     }
     // Only explicit `true` counts as success. A void/no-op submit handler
     // (or a missing one) must keep the modal open with input + draft
-    // preserved — previously `undefined` cleared the draft and closed the
+    // preserved - previously `undefined` cleared the draft and closed the
     // modal without ever POSTing, so valid posts "vanished".
     if (result !== true) {
       // Server rejected or handler failed (toast already carries the
-      // sanitized reason from the submit handler) — banner + stay open,
+      // sanitized reason from the submit handler) - banner + stay open,
       // draft preserved for retry. Draft is NOT cleared and the modal does
       // NOT close on failure.
       setFormError(
@@ -1295,7 +1295,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
       return
     }
     // Upload complete: drop the restored draft (or legacy keys when none was active).
-    // Published images now live on the new post — skip the orphan-cleanup call.
+    // Published images now live on the new post - skip the orphan-cleanup call.
     if (activeDraftId) {
       setDrafts(routeDraftsService.deleteDraft(activeDraftId, { cleanupAssets: false }))
       setActiveDraftId(null)
@@ -1347,7 +1347,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
               </div>
               <div className="text-sm font-medium text-text-primary truncate">{effectiveResponseTo.title}</div>
               {isEditing && (
-                <div className="text-[11px] text-text-muted mt-0.5">Response linkage is preserved — saving keeps this reply attached to the request.</div>
+                <div className="text-[11px] text-text-muted mt-0.5">Response linkage is preserved - saving keeps this reply attached to the request.</div>
               )}
             </div>
             {!isEditing && (
@@ -1557,7 +1557,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
                         )}
                       </div>
                       {/* Sprint 72: persistent action row under every location
-                          input — locate moved here from the focused dropdown;
+                          input - locate moved here from the focused dropdown;
                           "Find on map" opens the preview focused on this stop
                           (tap assigns the point via the route's pick card). */}
                       <div className="flex items-center justify-between gap-2 mt-1">
@@ -1590,7 +1590,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
                         className="w-full min-h-[60px] px-3 py-2.5 border border-border radius-sm text-sm font-sans outline-none transition-colors duration-fast resize-y bg-bg-base text-text-primary focus:border-primary focus:shadow-[0_0_0_3px_rgba(0,98,59,0.12)] placeholder:text-text-muted"
                       />
                       {/* Fare + vehicle describe the leg STARTING at this stop.
-                          The destination is the final stop — no onward leg, so
+                          The destination is the final stop - no onward leg, so
                           both are hidden there (metadata-driven via
                           ROUTE_STEPS_CONFIG) and stripped on submit. */}
                       {showStepVehicle(index, steps.length) && (
@@ -1679,7 +1679,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
                   <Upload size={28} className={`mx-auto ${uploading ? "animate-pulse" : ""}`} />
                 </div>
                 <p className="text-sm text-text-secondary">
-                  {uploading ? "Uploading..." : <>Drag & drop or <strong className="text-text-primary">browse</strong> — Up to 10 images</>}
+                  {uploading ? "Uploading..." : <>Drag & drop or <strong className="text-text-primary">browse</strong> - Up to 10 images</>}
                 </p>
                 <p className="text-xs text-text-muted mt-1">JPEG, PNG, WebP · Max 5MB each</p>
               </div>
@@ -1800,7 +1800,7 @@ export default function ShareRouteModal({ isOpen, onClose, responseTo, onClearRe
                 />
               </div>
               <div className="flex items-center justify-between text-[10px] text-text-muted">
-                <span>{liveTrace ? "Live route" : "Estimated route — updates as you edit"}</span>
+                <span>{liveTrace ? "Live route" : "Estimated route - updates as you edit"}</span>
                 <span>{steps.filter((s) => s.location).length} steps</span>
               </div>
             </div>

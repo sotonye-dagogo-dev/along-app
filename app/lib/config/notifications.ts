@@ -109,7 +109,7 @@ export const NOTIFICATION_REGISTRY: Record<NotificationType, NotificationTypeCon
     label: "Deletion requested",
     icon: ShieldCheck,
     color: "#F59E0B",
-    messageTemplate: "Account deletion requested — archived for 7 days",
+    messageTemplate: "Account deletion requested - archived for 7 days",
   },
   ACCOUNT_DELETION_CANCELLED: {
     label: "Deletion cancelled",
@@ -132,11 +132,11 @@ export const NOTIFICATION_REGISTRY: Record<NotificationType, NotificationTypeCon
 export const NOTIFICATION_MESSAGES = {
   /** To the inviter when someone signs up with their code. */
   referralConversion: (newUserName: string) =>
-    `@${newUserName} signed up through your referral! Bonus points are on the way — keep inviting.`,
+    `@${newUserName} signed up through your referral! Bonus points are on the way - keep inviting.`,
   /** To the earner whenever points land. */
   pointsEarned: (points: number, actionLabel: string) =>
     `You've earned ${points} points for ${actionLabel}!`,
   /** To the earner on tier promotion. */
   tierUp: (oldTier: string, newTier: string) =>
-    `You've just moved up from ${oldTier} to ${newTier} — good job, keep earning!`,
+    `You've just moved up from ${oldTier} to ${newTier} - good job, keep earning!`,
 } as const;

@@ -274,7 +274,7 @@ model Notification {
   commentId String?
   message   String
   // Deep-link context (e.g. { bugId } so a REPORT assignment notification
-  // opens the exact report in the admin queue). Additive/nullable — legacy
+  // opens the exact report in the admin queue). Additive/nullable - legacy
   // rows have no metadata and resolve exactly as before.
   metadata  Json?
   createdAt DateTime         @default(now())
@@ -450,7 +450,7 @@ model AnalyticsEvent {
   @@index([createdAt(sort: Desc)])
 }
 
-// EmailLog — audit trail for all sent emails
+// EmailLog - audit trail for all sent emails
 model EmailLog {
   id        String   @id @default(cuid())
   to        String
@@ -467,7 +467,7 @@ model EmailLog {
   @@index([createdAt(sort: Desc)])
 }
 
-// PasswordResetToken — durable DB store for forgot-password links.
+// PasswordResetToken - durable DB store for forgot-password links.
 // Replaces Redis/memory-only storage which is non-durable across serverless
 // instances (token set on instance A invisible on instance B => immediate
 // "link expired or invalid"). Supports multiple concurrent tokens per email.
@@ -482,7 +482,7 @@ model PasswordResetToken {
   @@index([expiresAt])
 }
 
-// EmailOtpToken — durable DB store for email-verification OTPs (register /
+// EmailOtpToken - durable DB store for email-verification OTPs (register /
 // resend / verify-email trigger) and change-email confirmations.
 // Same class as PasswordResetToken: Redis/memory-only `otp:{email}` is
 // non-durable across serverless instances (code set on instance A invisible
@@ -503,7 +503,7 @@ model EmailOtpToken {
   @@index([expiresAt])
 }
 
-// PushSubscription — stores Web Push API subscriptions per user/device
+// PushSubscription - stores Web Push API subscriptions per user/device
 model PushSubscription {
   id        String   @id @default(cuid())
   userId    String
@@ -518,10 +518,10 @@ model PushSubscription {
   @@index([userId])
 }
 
-// NotificationPreference — per-user opt-outs (one row per user, created on
+// NotificationPreference - per-user opt-outs (one row per user, created on
 // first save). Missing row OR null/partial `prefs` JSON resolves per-key to
 // `true` (current platform behaviour) via normalizeNotificationPreferences,
-// so existing users with NULL (no row) keep receiving everything — full
+// so existing users with NULL (no row) keep receiving everything - full
 // backward compatibility, no backfill needed.
 model NotificationPreference {
   id        String   @id @default(cuid())
@@ -535,7 +535,7 @@ model NotificationPreference {
   @@index([userId])
 }
 
-// AuditLog — unified who/what/when trail for admin-visible mutations
+// AuditLog - unified who/what/when trail for admin-visible mutations
 // (user verify/role changes, template saves/toggles/restores, blog ops,
 // moderation, deletions). Append-only; never updated or deleted by app code.
 model AuditLog {
@@ -553,7 +553,7 @@ model AuditLog {
   @@index([createdAt(sort: Desc)])
 }
 
-// AccountDeletionRequest — safe, reversible deletion lifecycle.
+// AccountDeletionRequest - safe, reversible deletion lifecycle.
 // Request archives the account + posts; a cron finalizes after the grace
 // period by anonymizing PII and clearing personalized rows (likes/bookmarks).
 // Original contact is snapshotted so the completion email can still send

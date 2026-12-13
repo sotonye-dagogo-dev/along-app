@@ -89,7 +89,7 @@ describe("attemptChunkLoadRecovery", () => {
 describe("buildStableErrorIdempotencyKey", () => {
   it("is stable for the same error identity across timestamps", () => {
     // Two captures of the same error differ only in the `When:` timestamp
-    // (which never enters the key) — the key must be identical.
+    // (which never enters the key) - the key must be identical.
     const a = buildStableErrorIdempotencyKey(
       "Client error: ChunkLoadError on /login",
       "/login",

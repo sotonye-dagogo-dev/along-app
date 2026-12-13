@@ -1,5 +1,5 @@
 /**
- * Sprint 14: @mention extraction/diff (pure functions — no mocks needed).
+ * Sprint 14: @mention extraction/diff (pure functions - no mocks needed).
  * Mirrors the client renderer in commentParser.tsx (`/@\w+/`), so every
  * rendered mention link is a notification candidate and nothing else is.
  */

@@ -1,10 +1,10 @@
 /**
  * NOTE: `@/app/lib/db/redis` is stubbed here (hoisted `jest.mock`) because
  * its `@upstash/redis → uncrypto` ESM chain cannot be parsed by the jest
- * transform in this repo ("Unexpected token 'export'") — same pattern as
+ * transform in this repo ("Unexpected token 'export'") - same pattern as
  * `emailStudio.test.ts`. The stub mirrors the safe-wrapper's
  * no-op-when-unconfigured behaviour (get → null, set/del → no-op), which is
- * exactly what these pure-helper tests need — production code is untouched.
+ * exactly what these pure-helper tests need - production code is untouched.
  */
 jest.mock("@/app/lib/db/redis", () => ({
   getRedisClient: () => null,

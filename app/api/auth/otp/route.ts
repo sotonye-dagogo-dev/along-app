@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
     const storedHash = await getOtp(otpKey);
 
     // Durable fallback (same class as verify-email PUT): Redis/memory is
-    // per-instance, so when it holds no hash the Postgres mirror decides —
+    // per-instance, so when it holds no hash the Postgres mirror decides -
     // a just-received code must not read as "expired". A present-but-
     // mismatched hash is still a wrong code (attempts below, unchanged).
     let validViaDb = false;
@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
       );
       const attemptsLeft = AUTH_VERIFICATION_CONFIG.maxVerifyAttempts - attempts;
       if (attempts >= AUTH_VERIFICATION_CONFIG.maxVerifyAttempts) {
-        // Revoke: brute-force cap reached — a fresh code is required.
+        // Revoke: brute-force cap reached - a fresh code is required.
         await delOtp(otpKey);
         await clearVerifyAttempts(attemptsKeyFor(email));
         try {

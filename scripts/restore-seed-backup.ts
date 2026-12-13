@@ -52,7 +52,7 @@ async function main() {
         await (prisma as any)[name].create({ data: row });
         restored[name]++;
       } catch {
-        // unique violation or missing FK — skip
+        // unique violation or missing FK - skip
       }
     }
   };
@@ -72,7 +72,7 @@ async function main() {
         restored.notifications++;
       }
     } catch {
-      // FK target gone — skip
+      // FK target gone - skip
     }
   }
   restored.notificationRecipients = 0;
@@ -81,7 +81,7 @@ async function main() {
       await prisma.notificationRecipient.create({ data: r });
       restored.notificationRecipients++;
     } catch {
-      // duplicate/FK — skip
+      // duplicate/FK - skip
     }
   }
 

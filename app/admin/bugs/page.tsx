@@ -116,7 +116,7 @@ export default function AdminBugsPage() {
     )
   }, [])
 
-  // The target may sit beyond the first cursor window (or be filtered out) —
+  // The target may sit beyond the first cursor window (or be filtered out) -
   // fetch it by id and prepend; the list hook dedupes by id so a later
   // "view more" that reaches it never renders a second copy.
   useEffect(() => {
@@ -145,7 +145,7 @@ export default function AdminBugsPage() {
   }, [highlightId, loading, bugs])
 
   // Scroll the highlighted row into view once it lands in the DOM (once only
-  // — later list appends must not yank the admin back).
+  // - later list appends must not yank the admin back).
   useEffect(() => {
     if (!highlightId || loading || highlightScrolledRef.current) return
     const el = document.getElementById(`bug-row-${highlightId}`)
@@ -172,7 +172,7 @@ export default function AdminBugsPage() {
     // Prefill the note with the status default copy so the admin sees
     // exactly what the reporter will receive; editing replaces it, and
     // clearing it (even whitespace-only) falls back to the default
-    // server-side — legacy behaviour preserved.
+    // server-side - legacy behaviour preserved.
     setModalNote(defaultNoteFor(status))
     setShowContext(false)
     setActionModal({ bugs, status, moderation })
@@ -189,7 +189,7 @@ export default function AdminBugsPage() {
   /**
    * Status switched inside the modal: re-prefill the note with the new
    * default ONLY when the box is empty/whitespace or still holds the
-   * previous default verbatim — a custom admin note survives the switch.
+   * previous default verbatim - a custom admin note survives the switch.
    */
   const handleModalStatusChange = (nextStatus: string) => {
     setActionModal((m) => {
@@ -203,7 +203,7 @@ export default function AdminBugsPage() {
     })
   }
 
-  /** Confirm the action modal — single PATCH per bug (moderation is single-flow). */
+  /** Confirm the action modal - single PATCH per bug (moderation is single-flow). */
   const confirmActionModal = async () => {
     if (!actionModal || modalBusy) return
     setModalBusy(true)
@@ -256,7 +256,7 @@ export default function AdminBugsPage() {
   }
 
   /** End-to-end moderation: opens the action modal (status + custom note +
-   *  screenshot review) instead of firing blindly — the reporter gets the
+   *  screenshot review) instead of firing blindly - the reporter gets the
    *  admin-entered note or the canned outcome copy (anonymity kept both ways). */
   const handleModeration = (bug: AdminBug, action: "DISMISS" | "ARCHIVE_POST" | "REMOVE_POST") => {
     const confirm = ACTION_CONFIRM[action]
@@ -508,7 +508,7 @@ export default function AdminBugsPage() {
                 {modalNote.trim() === defaultNoteFor(actionModal.status).trim()
                   ? `${defaultNoteLabelFor(actionModal.status)}: “${defaultNoteFor(actionModal.status)}”`
                   : modalNote.trim()
-                    ? `${modalNote.trim().length}/${BUG_REPORT_ACTION_MODAL.noteMaxLength} — this note will be sent.`
+                    ? `${modalNote.trim().length}/${BUG_REPORT_ACTION_MODAL.noteMaxLength} - this note will be sent.`
                     : `${defaultNoteLabelFor(actionModal.status)}: “${defaultNoteFor(actionModal.status)}”`}
               </span>
               {modalNote.trim() !== defaultNoteFor(actionModal.status).trim() && (
@@ -652,7 +652,7 @@ export default function AdminBugsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3 gap-2">
-              <p className="text-sm font-semibold truncate">{viewer.title} — {viewer.index + 1} of {viewer.images.length}</p>
+              <p className="text-sm font-semibold truncate">{viewer.title} - {viewer.index + 1} of {viewer.images.length}</p>
               <button
                 type="button"
                 onClick={() => setViewer(null)}

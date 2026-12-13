@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Sprint 14: referral rewards policy — linking is unlimited on every auth
+ * Sprint 14: referral rewards policy - linking is unlimited on every auth
  * method, the cap applies to send-credit points only (never to inviting).
  * - INVITE_ACCEPTED (conversion) always pays.
  * - INVITE_SENT (send credit) pays only while the inviter is under
@@ -56,7 +56,7 @@ describe("linkReferralRewards", () => {
     expect(mockRewards).toHaveBeenCalledWith({ userId: "inviter-1", actionKey: "INVITE_SENT" })
   })
 
-  it("awards ACCEPTED only past the cap — inviting still links, points stop", () => {
+  it("awards ACCEPTED only past the cap - inviting still links, points stop", () => {
     const linked = linkReferralRewards("inviter-1", "new-user", INVITE_CONFIG.maxInvitesPerUser)
     expect(linked).toBe("inviter-1")
     expect(mockRewards).toHaveBeenCalledWith({ userId: "inviter-1", actionKey: "INVITE_ACCEPTED" })

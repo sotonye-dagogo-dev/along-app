@@ -5,6 +5,9 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  outputFileTracingExcludes: {
+    "*": ["./services/**"],
+  },
   images: {
     remotePatterns: [
       {
@@ -37,7 +40,7 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   // Turbopack fallback uses webpack for compatibility
-  // NOTE: the '$' suffix is an exact-match alias — a plain 'maplibre-gl' key
+  // NOTE: the '$' suffix is an exact-match alias - a plain 'maplibre-gl' key
   // prefix-matches and rewrites subpath imports such as
   // 'maplibre-gl/dist/maplibre-gl.css' (used by explore page + RouteMap for
   // marker positioning) into an unresolvable path, failing the Vercel build
@@ -147,7 +150,7 @@ const sentryProject = process.env.SENTRY_PROJECT;
 // Fully configured only when the CLI has everything it needs (token + org +
 // project + DSN). A present-but-invalid token still attempts API calls, so
 // release/sourcemap work stays gated here and any residual failure is
-// swallowed by errorHandler below — Sentry must never fail the build.
+// swallowed by errorHandler below - Sentry must never fail the build.
 const sentryConfigured = Boolean(sentryAuthToken && sentryOrg && sentryProject && sentryDsn);
 
 export default withSentryConfig(nextConfig, {

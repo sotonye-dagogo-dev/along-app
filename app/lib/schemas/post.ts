@@ -19,7 +19,7 @@ const fareSchema = z.preprocess(
       const t = v.trim();
       if (t.length === 0) return undefined;
       const normalized = t.replace(/[₦,\s]/g, "");
-      // A range or free text must not silently coerce — force NaN to fail.
+      // A range or free text must not silently coerce - force NaN to fail.
       if (!/^-?\d+(\.\d{1,2})?$/.test(normalized)) return Number.NaN;
       return Number(normalized);
     }
@@ -101,7 +101,7 @@ export const CREATE_POST_SCHEMA = z.object({
   estimatedMins: z.number().optional(),
   /**
    * Ephemeral request location for optimistic nearby notification filtering
-   * (ROUTE_REQUEST only). Never persisted — the fan-out reads it from the
+   * (ROUTE_REQUEST only). Never persisted - the fan-out reads it from the
    * validated body and discards it. Optional; absent/invalid degrades to the
    * community-wide audience (graceful fallback, never an error).
    */

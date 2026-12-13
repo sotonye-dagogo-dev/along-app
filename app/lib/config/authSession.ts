@@ -1,9 +1,9 @@
 /**
- * Session/auth policy — single source of truth for token lifetimes, auth
+ * Session/auth policy - single source of truth for token lifetimes, auth
  * cookie attributes, the Google OAuth handshake, and the middleware refresh
  * grace. Consumed by `utils/auth.ts` (JWT signing), `utils/cookies.ts`
  * (cookie maxAge), `middleware.ts` (Edge re-issue), the auth API routes, and
- * the login page — so a lifetime change happens in exactly one place.
+ * the login page - so a lifetime change happens in exactly one place.
  *
  * Non-breaking by default: the values mirror the historical hard-coded
  * constants (1h/7d access, 7d/30d refresh) exactly.
@@ -20,7 +20,7 @@ export const AUTH_SESSION_CONFIG = {
     default: "7d",
     remember: "30d",
   },
-  /** Cookie `maxAge` (seconds) — mirrors the JWT TTLs one-to-one. */
+  /** Cookie `maxAge` (seconds) - mirrors the JWT TTLs one-to-one. */
   cookieMaxAgeSec: {
     accessDefault: 3600,
     accessRemember: 604800,
@@ -29,7 +29,7 @@ export const AUTH_SESSION_CONFIG = {
   },
   /**
    * Google OAuth. `prompt: "select_account"` forces Google's account-chooser
-   * screen — without it Google silently reuses its last session, which is
+   * screen - without it Google silently reuses its last session, which is
    * exactly what happened inside an installed PWA's standalone webview (no
    * chooser, wrong/implicit account). `defaultRememberMe` applies when the
    * caller does not state a preference (the Google button carries the login

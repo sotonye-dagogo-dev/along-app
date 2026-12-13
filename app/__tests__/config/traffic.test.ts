@@ -10,7 +10,7 @@ import {
   heuristicCongestion,
   levelForCongestion,
 } from "@/app/lib/config/traffic";
-// NOTE: same ESM-stub discipline as emailStudio/mapStack suites —
+// NOTE: same ESM-stub discipline as emailStudio/mapStack suites -
 // `@upstash/redis → uncrypto` cannot be parsed by the jest transform, so
 // `trafficService`'s redis import is stubbed (get → null, set → no-op).
 jest.mock("@/app/lib/db/redis", () => ({
@@ -32,7 +32,7 @@ import { API_REGISTRY } from "@/app/lib/config/apiRegistry";
 import { DEFAULT_FAQ_ITEMS, FAQ_PCM } from "@/app/lib/config/faq";
 
 describe("push banner surface (opaque, token-driven)", () => {
-  it("uses an opaque card fill — never the translucent info wash", () => {
+  it("uses an opaque card fill - never the translucent info wash", () => {
     expect(PUSH_PROMPT_CONFIG.surface.background).toMatch(/--color-bg-card/);
     expect(PUSH_PROMPT_CONFIG.surface.background).not.toMatch(/rgba|0\.15/);
     expect(PUSH_PROMPT_CONFIG.surface.border).toMatch(/--color-info-border/);
@@ -51,7 +51,7 @@ describe("traffic config", () => {
   it("paints medium traffic yellow and heavy traffic red", () => {
     expect(TRAFFIC_CONFIG.levels.moderate.color).toMatch(/^#[0-9a-fA-F]{6}$/);
     expect(TRAFFIC_CONFIG.levels.heavy.color).toMatch(/^#[0-9a-fA-F]{6}$/);
-    // Yellow family vs red family — swatch and line share these constants.
+    // Yellow family vs red family - swatch and line share these constants.
     expect(TRAFFIC_CONFIG.levels.moderate.color.toLowerCase()).toBe("#eab308");
     expect(TRAFFIC_CONFIG.levels.heavy.color.toLowerCase()).toBe("#dc2626");
   });

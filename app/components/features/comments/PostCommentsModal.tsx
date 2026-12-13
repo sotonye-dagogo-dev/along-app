@@ -42,7 +42,7 @@ interface PostCommentsModalProps {
 }
 
 /**
- * Shared comment modal — feed, profile tabs, and search all open the same
+ * Shared comment modal - feed, profile tabs, and search all open the same
  * modal (composer + list + routing link to the full post view) instead of
  * navigating away. Non-breaking: callers that previously used window.location
  * or inline AppModal markup get identical behaviour through this wrapper.
@@ -84,7 +84,7 @@ export function PostCommentsModal({
     };
   }, [open, postId]);
 
-  /** Cursor "View more" — appends the next (older) comment window. */
+  /** Cursor "View more" - appends the next (older) comment window. */
   const loadMore = useCallback(async () => {
     if (!postId || !nextCursor || loadingMore) return;
     setLoadingMore(true);
@@ -99,7 +99,7 @@ export function PostCommentsModal({
       });
       setNextCursor(data.nextCursor ?? null);
     } catch {
-      // Silent — the button stays so the user can retry.
+      // Silent - the button stays so the user can retry.
     } finally {
       setLoadingMore(false);
     }

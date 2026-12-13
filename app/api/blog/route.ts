@@ -3,8 +3,8 @@ import { getPublicBlogPosts } from "@/app/lib/utils/blogStore";
 import { BLOG_LAYOUT_CONFIG } from "@/app/lib/config/blog";
 
 /**
- * Public blog feed — published managed posts + filesystem seeds.
- * GET ?page=&limit=&category= — paginated, cache-friendly.
+ * Public blog feed - published managed posts + filesystem seeds.
+ * GET ?page=&limit=&category= - paginated, cache-friendly.
  * (Also satisfies the PWA precache reference to /api/blog.)
  */
 export async function GET(request: NextRequest) {

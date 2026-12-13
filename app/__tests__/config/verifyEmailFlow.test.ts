@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 
 /**
- * fix-build: the verification email links to /verify-email?email=… — that
+ * fix-build: the verification email links to /verify-email?email=… - that
  * route must exist and be guest-accessible, and the durable OTP store must
  * be backed by schema + migration. Static (file-presence) level so it runs
  * without node_modules/DB in CI runners.
@@ -18,7 +18,7 @@ describe("fix-build: /verify-email route exists and is reachable", () => {
     const page = path.join(ROOT, "app", "(public)", "verify-email", "page.tsx");
     expect(fs.existsSync(page)).toBe(true);
     const src = fs.readFileSync(page, "utf8");
-    // Verifies via PUT (no login required — the email link works anywhere).
+    // Verifies via PUT (no login required - the email link works anywhere).
     expect(src).toContain("/api/auth/verify-email");
     expect(src).toContain("PUT");
     // Accepts the ?email= links every sender builds.

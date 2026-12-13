@@ -1,11 +1,25 @@
 # Test Results
 
 > **Metadata**
-> - last-updated-by: cloud-session 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 wiring)
-> - last-verified-against-code: 2026-12-10 (Sprint 95 QA: tsc 0, jest 122/122 suites 1303/1303, touched-file lint clean, build clean)
+> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 implementation: adapter, blog, PWA, auth scaffold)
+> - last-verified-against-code: 2026-12-13 (tsc 0, lint 0 on touched files, build 0, cf:build 0, jest 123/123 suites 1310/1310)
 > - staleness-policy: overwritten on every test run - always current
 
-> **Overview:** Latest test run results for Along. Updated by agents after running the test suite. Gives a quick snapshot of current project health. 1303 tests currently exist across 122 suites (verified by a real `npx jest --runInBand` run on 2026-12-10).
+> **Overview:** Latest test run results for Along. Updated by agents after running the test suite. Gives a quick snapshot of current project health. 1310 tests currently exist across 123 suites (verified by a real `npx jest --ci --maxWorkers=2 --silent` run on 2026-12-13).
+
+---
+
+## Sprint 96 implementation QA (Cloudflare adapter, blog source, PWA purge, auth scaffold)
+
+**Date:** 2026-12-13
+**Run by:** AI agent (opencode - execute-feature)
+
+- `npx tsc --noEmit` - PASS, zero errors.
+- `npx next lint --file ...` on 6 touched source/test files - PASS, zero warnings or errors.
+- `npx jest --ci --maxWorkers=2 --silent` - 1310/1310 passing, 123/123 suites. Includes the new `cloudflareMigration` guard suite and the extended PWA config suite.
+- `DATABASE_URL=... DIRECT_URL=... SKIP_ENV_VALIDATION=1 npm run build` - PASS (prisma generate plus next build). `/blog/[slug]` prerenders the 6 default posts.
+- `npm run cf:build` - PASS. OpenNext generated `.open-next/worker.js` after bundling the middleware, static assets, cache assets, and server function.
+- Zero application test failures introduced.
 
 ---
 

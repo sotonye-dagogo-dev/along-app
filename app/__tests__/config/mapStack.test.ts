@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Sprint 19 keyless map stack — config fallback order, dark mapping,
+ * Sprint 19 keyless map stack - config fallback order, dark mapping,
  * attribution, proxy cache keys, and never-throw degradation.
  */
 import {
@@ -38,7 +38,7 @@ describe("execute-feature Sprint 19: keyless map stack config", () => {
       expect(url).not.toMatch("apiKey");
       expect(url).not.toMatch("key=");
     }
-    // Renderers load through the same-origin sanitized proxy (Sprint 77) —
+    // Renderers load through the same-origin sanitized proxy (Sprint 77) -
     // the browser never fetches the OpenFreeMap style document directly.
     expect(vectorStyleUrl(false)).toBe(`${MAP_STACK_CONFIG.styleProxyPath}?name=liberty`);
     expect(vectorStyleUrl(true)).toBe(`${MAP_STACK_CONFIG.styleProxyPath}?name=liberty`);
@@ -242,7 +242,7 @@ describe("Sprint 77: sanitized style document proxy", () => {
       const road = doc.layers[0];
       const poi = doc.layers[1];
       // Data-driven (reads feature data) props get coalesce-wrapped with the
-      // config fallback — silences the MapLibre null-type warning class.
+      // config fallback - silences the MapLibre null-type warning class.
       const textSize = poi.layout["text-size"] as unknown[];
       expect(textSize[0]).toBe("coalesce");
       expect(textSize[2]).toBe(MAP_STACK_CONFIG.numericExpressionFallbacks["text-size"]);
@@ -287,7 +287,7 @@ describe("Sprint 77: sanitized style document proxy", () => {
     const spy = jest.spyOn(global, "fetch").mockRejectedValue(new Error("offline"));
     try {
       // Whitelisted name `bright` was never fetched earlier in this file, so
-      // there is no in-memory stale copy — upstream failure must resolve null
+      // there is no in-memory stale copy - upstream failure must resolve null
       // (the route then answers 404/502 cleanly; never an open proxy).
       await expect(mapProxyService.getMapStyleDocument("bright")).resolves.toBeNull();
       expect(spy).toHaveBeenCalledWith(

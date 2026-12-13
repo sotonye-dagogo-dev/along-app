@@ -19,7 +19,7 @@ function pctChange(current: number, previous: number): number | null {
  * Comprehensive platform-wide analytics for the dedicated admin analytics
  * page. Period-aware (window vs previous equal window), null-safe, and
  * non-breaking: additive alongside /api/admin/stats (which the overview
- * keeps using). Failures return 500 with a sanitized message — no stack
+ * keeps using). Failures return 500 with a sanitized message - no stack
  * or column details leak.
  */
 export async function GET(request: NextRequest) {

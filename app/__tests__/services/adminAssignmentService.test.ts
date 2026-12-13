@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Single-admin assignment policy — exactly one admin owns each issue:
+ * Single-admin assignment policy - exactly one admin owns each issue:
  * - no admins → null (caller falls back to the platform inbox)
  * - one admin → that admin (no randomness needed)
  * - several admins → the least-loaded admin; ties broken randomly

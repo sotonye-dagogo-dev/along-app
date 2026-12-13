@@ -1,5 +1,5 @@
 /**
- * Next.js instrumentation hook — loaded once per runtime.
+ * Next.js instrumentation hook - loaded once per runtime.
  * Initialises Sentry for Node.js and Edge runtimes.
  *
  * @see https://nextjs.org/docs/app/building-your-application/optimizing/instrumentation

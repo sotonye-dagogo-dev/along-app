@@ -2,16 +2,16 @@
  * Profile-posts consistency registry (config-driven, metadata-driven).
  *
  * Covers three tightening items:
- * 1. Avatar consistency — profile tabs must render the same avatar as
+ * 1. Avatar consistency - profile tabs must render the same avatar as
  *    everywhere else (feed, post detail). The API already selects
  *    `avatar` + `avatarConfig`; pages must forward them (never rebuild a
  *    partial user), falling back to the profile header only when the row's
  *    author matches the profile owner.
- * 2. Interaction consistency — like/bookmark state on profile cards must
+ * 2. Interaction consistency - like/bookmark state on profile cards must
  *    match the feed. `GET /api/posts` enriches rows viewer-scoped, and
  *    clients mirror every mutation into `feedStream.applyInteraction` so
  *    both surfaces read the same cache.
- * 3. Verified-pill styling — design-token classes (visible in both themes).
+ * 3. Verified-pill styling - design-token classes (visible in both themes).
  */
 export const PROFILE_POSTS_CONFIG = {
   /** Forward these user fields from API rows into PostCard (never drop). */

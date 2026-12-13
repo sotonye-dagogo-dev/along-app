@@ -7,7 +7,7 @@ type BuildMetaOptions = {
   path: string;
   ogImage?: string;
   noIndex?: boolean;
-  /** OpenGraph type — defaults to website (article for blogs). */
+  /** OpenGraph type - defaults to website (article for blogs). */
   ogType?: "website" | "article" | "profile" | "book";
   publishedTime?: string;
   authorName?: string;
@@ -71,7 +71,7 @@ export function buildPublicMetadata(
 /**
  * Resolve an OG image to an absolute-or-root-relative value with a safe
  * fallback to the default og-image. Relative paths ("/uploads/...") are kept
- * as-is — Next resolves them against metadataBase. Absolute http(s) URLs pass
+ * as-is - Next resolves them against metadataBase. Absolute http(s) URLs pass
  * through. Anything else falls back to the default.
  */
 export function resolveOgImage(candidate: unknown): string {
@@ -128,7 +128,7 @@ export async function buildPostMetadata(
   const ogImage = resolveOgImage(firstImage);
 
   return {
-    // Bare title — the root layout title.template appends ` | Along` once.
+    // Bare title - the root layout title.template appends ` | Along` once.
     title,
     description,
     alternates: { canonical: `${DEFAULT_META.url}${path}` },
@@ -181,7 +181,7 @@ export async function buildProfileMetadata(
   const ogImage = resolveOgImage(profile.avatar);
 
   return {
-    // Bare title — the root layout title.template appends ` | Along` once.
+    // Bare title - the root layout title.template appends ` | Along` once.
     title: `${displayName} (@${profile.userName})`,
     description,
     alternates: { canonical: `${DEFAULT_META.url}${path}` },

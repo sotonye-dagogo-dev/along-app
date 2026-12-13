@@ -40,7 +40,7 @@ interface ValidityResult {
 
 export type { ValidityInput, ValidityResult };
 
-/** Route leg as stored on Post.routes (tolerant — legacy rows vary). */
+/** Route leg as stored on Post.routes (tolerant - legacy rows vary). */
 interface RouteLegLike {
   distance?: number;
   steps?: unknown[];
@@ -146,7 +146,7 @@ export function computePostDetailScore(routes: unknown, context?: PostDetailCont
 
 /**
  * Derive the richness context from a stored post shape (routes + images +
- * tags + description). Pure and tolerant — legacy rows with missing fields
+ * tags + description). Pure and tolerant - legacy rows with missing fields
  * contribute 0 for that leg rather than failing the whole score.
  */
 export function detailContextFromPost(post: {
@@ -288,7 +288,7 @@ function routeLegs(routes: unknown): CorroborationLegLike[] {
   return routes.filter((r): r is CorroborationLegLike => !!r && typeof r === "object");
 }
 
-/** Non-destination legs only — the final stop has no onward fare/vehicle. */
+/** Non-destination legs only - the final stop has no onward fare/vehicle. */
 function transitLegs(routes: unknown): CorroborationLegLike[] {
   const legs = routeLegs(routes);
   return legs.length > 1 ? legs.slice(0, -1) : legs;
@@ -307,7 +307,7 @@ function stopNameSet(routes: unknown): Set<string> {
  * Route-content score → 0-100: stop-name overlap (50) + vehicle agreement
  * (25) + fare-band agreement (25). Destination legs are excluded from the
  * vehicle/fare legs per the platform's destination convention. Empty/empty
- * vehicle or fare sets are neutral (50 for that leg) — unspecified is not
+ * vehicle or fare sets are neutral (50 for that leg) - unspecified is not
  * disagreement.
  */
 export function routeContentScore(routesA: unknown, routesB: unknown): number {

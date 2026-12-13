@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="along-route" content="design-system" />
   <meta name="along-component" content="LandingPage, TopNav, Hero, FeatureCard, SocialProof, PostCard, AppButton, AppCard, TrustBadge, AppFooter, VehicleChip, AppTag" />
-  <title>Landing Page (Light) — Along Design System</title>
+  <title>Landing Page (Light) - Along Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -63,7 +63,7 @@
     .zone-chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
     /* ═══════════════════════════════════════════════════════════════
-       LANDING PAGE — Light Theme (DESIGN.md §7.1)
+       LANDING PAGE - Light Theme (DESIGN.md §7.1)
        Applied inside device frames
        ═══════════════════════════════════════════════════════════════ */
     .lp-topnav{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:64px;position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.88);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border-bottom:1px solid rgba(229,231,235,0.6)}
@@ -214,7 +214,7 @@
   <!-- ── Section: Overview ── -->
   <div class="section">
     <div class="section-ref">DESIGN.md §7.1</div>
-    <h1 class="section-title">Landing Page — Light Theme</h1>
+    <h1 class="section-title">Landing Page - Light Theme</h1>
     <p class="section-subtitle">Responsive design: Mobile 375px · Desktop 1280px. All tokens reference <code class="token-ref" style="background:var(--color-bg-elevated);padding:2px 6px;border-radius:var(--radius-xs)">DESIGN.md §2</code>.</p>
 
     <!-- ── Device frames row ── -->
@@ -223,11 +223,11 @@
       <div class="device-frame frame-mobile">
         <div class="device-label">📱 Mobile 375px · Light</div>
         <!-- ══════════════════════════════════════════ -->
-        <!-- LANDING PAGE — MOBILE (375px) LIGHT       -->
+        <!-- LANDING PAGE - MOBILE (375px) LIGHT       -->
         <!-- ══════════════════════════════════════════ -->
         <div style="width:375px;background:var(--color-bg-base);font-family:'Inter',sans-serif;color:var(--color-text-primary);line-height:1.5">
 
-          <!-- §7.1 Zone 1 — TopNav (glass on scroll) -->
+          <!-- §7.1 Zone 1 - TopNav (glass on scroll) -->
           <!-- bg: rgba(255,255,255,0.88) + backdrop-filter; tokens: --color-border, --color-primary -->
           <nav class="lp-topnav">
             <a class="lp-brand" href="#">
@@ -245,7 +245,7 @@
             </div>
           </nav>
 
-          <!-- §7.1 Zone 2 — Hero (full-viewport green gradient) -->
+          <!-- §7.1 Zone 2 - Hero (full-viewport green gradient) -->
           <!-- bg: linear-gradient(135deg, #004A2C 0%, #00623B 50%, #00A862 100%) -->
           <section class="lp-hero" style="min-height:100vh;padding:80px 24px">
             <div class="lp-hero-bg">
@@ -267,11 +267,11 @@
             </div>
           </section>
 
-          <!-- §7.1 Zone 3 — Feature grid (3 AppCard flat) -->
+          <!-- §7.1 Zone 3 - Feature grid (3 AppCard flat) -->
           <!-- tokens: --color-bg-elevated, --color-border, --color-primary-muted, --color-primary, --color-text-secondary -->
           <section class="lp-features" style="padding:48px 20px">
             <div class="lp-feature-grid">
-              <!-- Card 1: Share Routes — Route icon -->
+              <!-- Card 1: Share Routes - Route icon -->
               <div class="lp-feature-card">
                 <div class="ficon">
                   <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
@@ -279,7 +279,7 @@
                 <h3>Share Routes</h3>
                 <p>Post your daily commute routes with step-by-step directions and fare info.</p>
               </div>
-              <!-- Card 2: Trust Scores — ShieldCheck icon -->
+              <!-- Card 2: Trust Scores - ShieldCheck icon -->
               <div class="lp-feature-card">
                 <div class="ficon">
                   <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -287,7 +287,7 @@
                 <h3>Trust Scores</h3>
                 <p>Community-verified route validity so you know what's real and what's not.</p>
               </div>
-              <!-- Card 3: Community — Users icon -->
+              <!-- Card 3: Community - Users icon -->
               <div class="lp-feature-card">
                 <div class="ficon">
                   <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -298,19 +298,19 @@
             </div>
           </section>
 
-          <!-- §7.1 Zone 4 — Social proof strip (glass) -->
+          <!-- §7.1 Zone 4 - Social proof strip (glass) -->
           <!-- bg: glass morphism rgba(255,255,255,0.72) + backdrop-filter -->
           <section class="lp-social-proof">
             <p><strong>10,000+</strong> Routes · <strong>50,000+</strong> Commuters · Lagos · Abuja · Port Harcourt</p>
           </section>
 
-          <!-- §7.1 Zone 5 — Sample feed preview (2 PostCards) -->
+          <!-- §7.1 Zone 5 - Sample feed preview (2 PostCards) -->
           <!-- tokens: --color-bg-elevated, --color-bg-card, --color-border, --shadow-sm, --color-primary, trust level colors -->
           <section class="lp-feed-preview" style="padding:48px 20px">
             <div class="lp-feed-inner">
               <span class="postcard-label">Recent from the community</span>
 
-              <!-- PostCard 1 — Standard (DESIGN.md §6.9) -->
+              <!-- PostCard 1 - Standard (DESIGN.md §6.9) -->
               <!-- Card variant: default; bg: --color-bg-card, border: 1px solid --color-border, shadow: --shadow-sm -->
               <div class="postcard">
                 <div class="pc-header">
@@ -321,33 +321,33 @@
                   </div>
                   <div class="pc-time">12m</div>
                 </div>
-                <!-- Vehicle chips row (DESIGN.md §6.9) — Lucide icons, not emoji -->
+                <!-- Vehicle chips row (DESIGN.md §6.9) - Lucide icons, not emoji -->
                 <!-- tokens: --color-bg-elevated, --color-border, --color-text-secondary -->
                 <div style="display:flex;gap:6px;padding:4px 16px 10px">
                   <span class="vchip taxi"><svg viewBox="0 0 24 24"><path d="M9 17a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1"/><path d="M17 17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1"/><path d="M3 12h18"/><path d="M5 7l2-4h10l2 4"/><rect x="3" y="7" width="18" height="10" rx="2"/></svg>Taxi</span>
                   <span class="vchip keke"><svg viewBox="0 0 24 24"><circle cx="8" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M5 18H3V8l1.5-3h6L12 8v10"/><path d="M15 10h4l2 4v4h-2"/></svg>Keke</span>
                 </div>
                 <div class="pc-title">📍 Yaba → CMS via Third Mainland</div>
-                <!-- Route connector list (DESIGN.md §6.9) — numbered circles with left border line -->
+                <!-- Route connector list (DESIGN.md §6.9) - numbered circles with left border line -->
                 <div class="pc-route">
                   <div class="pc-step">
                     <div class="pc-step-num">1</div>
-                    <span class="pc-step-text">Yaba — start at Unilag gate</span>
+                    <span class="pc-step-text">Yaba - start at Unilag gate</span>
                     <span class="pc-step-fare">₦200</span>
                   </div>
                   <div class="pc-step">
                     <div class="pc-step-num">2</div>
-                    <span class="pc-step-text">Third Mainland Bridge — drop at Adeniji</span>
+                    <span class="pc-step-text">Third Mainland Bridge - drop at Adeniji</span>
                     <span class="pc-step-fare">₦300</span>
                   </div>
                   <div class="pc-step">
                     <div class="pc-step-num">3</div>
-                    <span class="pc-step-text">CMS — final stop at Marina</span>
+                    <span class="pc-step-text">CMS - final stop at Marina</span>
                     <span class="pc-step-fare">₦150</span>
                   </div>
                 </div>
-                <!-- Action bar (DESIGN.md §6.9) — all Lucide: Heart, MessageCircle, Bookmark, Share2 -->
-                <!-- TrustBadge: Verified level (DESIGN.md §6.10) — bg: --color-success, text: --color-success-text -->
+                <!-- Action bar (DESIGN.md §6.9) - all Lucide: Heart, MessageCircle, Bookmark, Share2 -->
+                <!-- TrustBadge: Verified level (DESIGN.md §6.10) - bg: --color-success, text: --color-success-text -->
                 <div class="pc-action-bar">
                   <span class="pc-action"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>42</span>
                   <span class="pc-action"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>12</span>
@@ -358,8 +358,8 @@
                 </div>
               </div>
 
-              <!-- PostCard 2 — Along Suggestion variant (DESIGN.md §6.9) -->
-              <!-- Card variant: suggestion — border-left: 4px solid --color-primary, bg: --color-primary-muted -->
+              <!-- PostCard 2 - Along Suggestion variant (DESIGN.md §6.9) -->
+              <!-- Card variant: suggestion - border-left: 4px solid --color-primary, bg: --color-primary-muted -->
               <div class="postcard pc-suggestion">
                 <div class="pc-header">
                   <div class="pc-avatar"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/></svg></div>
@@ -370,16 +370,16 @@
                   <div class="pc-time">2h</div>
                 </div>
                 <div class="pc-suggestion-chip"><svg viewBox="0 0 24 24"><path d="M12 3l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>Recommended</div>
-                <div class="pc-title">🛵 Ikeja → Oshodi — Quick Alternative</div>
+                <div class="pc-title">🛵 Ikeja → Oshodi - Quick Alternative</div>
                 <div class="pc-route">
                   <div class="pc-step">
                     <div class="pc-step-num">1</div>
-                    <span class="pc-step-text">Ikeja Alausa — bus stop</span>
+                    <span class="pc-step-text">Ikeja Alausa - bus stop</span>
                     <span class="pc-step-fare">₦150</span>
                   </div>
                   <div class="pc-step">
                     <div class="pc-step-num">2</div>
-                    <span class="pc-step-text">Oshodi-Apapa express — drop at Oshodi</span>
+                    <span class="pc-step-text">Oshodi-Apapa express - drop at Oshodi</span>
                     <span class="pc-step-fare">₦200</span>
                   </div>
                 </div>
@@ -393,14 +393,14 @@
             </div>
           </section>
 
-          <!-- §7.1 Zone 6 — CTA section -->
+          <!-- §7.1 Zone 6 - CTA section -->
           <!-- bg: same green gradient as hero -->
           <section class="lp-cta-section" style="padding:64px 24px">
             <h2>Start navigating smarter</h2>
             <button class="btn-primary-inverted">Create Free Account →</button>
           </section>
 
-          <!-- §7.1 Zone 7 — AppFooter (DESIGN.md §6.14) -->
+          <!-- §7.1 Zone 7 - AppFooter (DESIGN.md §6.14) -->
           <!-- tokens: --color-bg-base, --color-border, --color-text-muted, --color-text-secondary -->
           <footer class="lp-footer" style="padding:32px 20px 16px">
             <div class="lp-footer-inner" style="grid-template-columns:1fr!important">
@@ -444,11 +444,11 @@
       <div class="device-frame frame-desktop">
         <div class="device-label">🖥️ Desktop 1280px · Light</div>
         <!-- ══════════════════════════════════════════ -->
-        <!-- LANDING PAGE — DESKTOP (1280px) LIGHT     -->
+        <!-- LANDING PAGE - DESKTOP (1280px) LIGHT     -->
         <!-- ══════════════════════════════════════════ -->
         <div class="desktop-lp" style="font-family:'Inter',sans-serif;color:var(--color-text-primary);line-height:1.5">
 
-          <!-- §7.1 Zone 1 — TopNav -->
+          <!-- §7.1 Zone 1 - TopNav -->
           <nav class="lp-topnav" style="padding:0 40px">
             <a class="lp-brand" href="#">
               <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
@@ -468,7 +468,7 @@
             </div>
           </nav>
 
-          <!-- §7.1 Zone 2 — Hero (full-viewport) -->
+          <!-- §7.1 Zone 2 - Hero (full-viewport) -->
           <section class="lp-hero" style="min-height:calc(100vh - 64px);padding:60px 40px">
             <div class="lp-hero-bg">
               <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><defs><pattern id="grid-d" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0L0 0 0 60" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/></pattern></defs><rect width="1280" height="720" fill="url(#grid-d)"/><circle cx="200" cy="200" r="6" fill="rgba(255,255,255,0.15)"/><circle cx="1000" cy="250" r="5" fill="rgba(255,255,255,0.12)"/><circle cx="600" cy="500" r="8" fill="rgba(255,255,255,0.1)"/><circle cx="1100" cy="550" r="4" fill="rgba(255,255,255,0.1)"/><circle cx="150" cy="450" r="3" fill="rgba(255,255,255,0.12)"/><path d="M200 200L1000 250L600 500L1100 550" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none"/><path d="M200 200L600 500" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><path d="M1000 250L1100 550" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/></svg>
@@ -489,7 +489,7 @@
             </div>
           </section>
 
-          <!-- §7.1 Zone 3 — Feature grid -->
+          <!-- §7.1 Zone 3 - Feature grid -->
           <section class="lp-features" style="padding:80px 40px">
             <div class="lp-feature-grid" style="max-width:960px">
               <div class="lp-feature-card" style="padding:32px 24px">
@@ -500,7 +500,7 @@
               <div class="lp-feature-card" style="padding:32px 24px">
                 <div class="ficon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
                 <h3 style="font-size:18px">Trust Scores</h3>
-                <p style="font-size:14px">Community-verified route validity — know which routes are reliable before you travel.</p>
+                <p style="font-size:14px">Community-verified route validity - know which routes are reliable before you travel.</p>
               </div>
               <div class="lp-feature-card" style="padding:32px 24px">
                 <div class="ficon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
@@ -510,18 +510,18 @@
             </div>
           </section>
 
-          <!-- §7.1 Zone 4 — Social proof -->
+          <!-- §7.1 Zone 4 - Social proof -->
           <section class="lp-social-proof" style="padding:36px 40px">
             <p style="font-size:15px"><strong>10,000+</strong> Routes · <strong>50,000+</strong> Commuters · Lagos · Abuja · Port Harcourt</p>
           </section>
 
-          <!-- §7.1 Zone 5 — Feed preview (2 PostCards side-by-side) -->
+          <!-- §7.1 Zone 5 - Feed preview (2 PostCards side-by-side) -->
           <section class="lp-feed-preview" style="padding:80px 40px">
             <div style="max-width:960px;margin:0 auto;text-align:center;margin-bottom:32px">
               <span style="font-size:12px;font-weight:500;letter-spacing:0.04em;color:var(--color-text-muted);text-transform:uppercase">Recent from the community</span>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:960px;margin:0 auto">
-              <!-- PostCard 1 — Standard -->
+              <!-- PostCard 1 - Standard -->
               <div class="postcard">
                 <div class="pc-header">
                   <div class="pc-avatar">TC</div>
@@ -534,9 +534,9 @@
                 </div>
                 <div class="pc-title">📍 Yaba → CMS via Third Mainland</div>
                 <div class="pc-route">
-                  <div class="pc-step"><div class="pc-step-num">1</div><span class="pc-step-text">Yaba — start at Unilag gate</span><span class="pc-step-fare">₦200</span></div>
-                  <div class="pc-step"><div class="pc-step-num">2</div><span class="pc-step-text">Third Mainland Bridge — drop at Adeniji</span><span class="pc-step-fare">₦300</span></div>
-                  <div class="pc-step"><div class="pc-step-num">3</div><span class="pc-step-text">CMS — final stop at Marina</span><span class="pc-step-fare">₦150</span></div>
+                  <div class="pc-step"><div class="pc-step-num">1</div><span class="pc-step-text">Yaba - start at Unilag gate</span><span class="pc-step-fare">₦200</span></div>
+                  <div class="pc-step"><div class="pc-step-num">2</div><span class="pc-step-text">Third Mainland Bridge - drop at Adeniji</span><span class="pc-step-fare">₦300</span></div>
+                  <div class="pc-step"><div class="pc-step-num">3</div><span class="pc-step-text">CMS - final stop at Marina</span><span class="pc-step-fare">₦150</span></div>
                 </div>
                 <div class="pc-action-bar">
                   <span class="pc-action"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>42</span>
@@ -545,7 +545,7 @@
                   <span class="trust-badge verified"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Trusted 78</span>
                 </div>
               </div>
-              <!-- PostCard 2 — Along Suggestion -->
+              <!-- PostCard 2 - Along Suggestion -->
               <div class="postcard pc-suggestion">
                 <div class="pc-header">
                   <div class="pc-avatar"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 3v18"/><path d="M3 12h18"/></svg></div>
@@ -553,10 +553,10 @@
                   <div class="pc-time">2h</div>
                 </div>
                 <div class="pc-suggestion-chip"><svg viewBox="0 0 24 24"><path d="M12 3l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>Recommended</div>
-                <div class="pc-title">🛵 Ikeja → Oshodi — Quick Alternative</div>
+                <div class="pc-title">🛵 Ikeja → Oshodi - Quick Alternative</div>
                 <div class="pc-route">
-                  <div class="pc-step"><div class="pc-step-num">1</div><span class="pc-step-text">Ikeja Alausa — bus stop</span><span class="pc-step-fare">₦150</span></div>
-                  <div class="pc-step"><div class="pc-step-num">2</div><span class="pc-step-text">Oshodi-Apapa express — drop at Oshodi</span><span class="pc-step-fare">₦200</span></div>
+                  <div class="pc-step"><div class="pc-step-num">1</div><span class="pc-step-text">Ikeja Alausa - bus stop</span><span class="pc-step-fare">₦150</span></div>
+                  <div class="pc-step"><div class="pc-step-num">2</div><span class="pc-step-text">Oshodi-Apapa express - drop at Oshodi</span><span class="pc-step-fare">₦200</span></div>
                 </div>
                 <div class="pc-action-bar">
                   <span class="pc-action"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>28</span>
@@ -568,13 +568,13 @@
             </div>
           </section>
 
-          <!-- §7.1 Zone 6 — CTA section -->
+          <!-- §7.1 Zone 6 - CTA section -->
           <section class="lp-cta-section" style="padding:96px 40px">
             <h2 style="font-size:36px">Start navigating smarter</h2>
             <button class="btn-primary-inverted" style="height:52px;padding:0 36px;font-size:17px">Create Free Account →</button>
           </section>
 
-          <!-- §7.1 Zone 7 — Footer -->
+          <!-- §7.1 Zone 7 - Footer -->
           <footer class="lp-footer" style="padding:48px 40px 24px">
             <div class="lp-footer-inner" style="grid-template-columns:repeat(4,1fr)!important">
               <div class="lp-footer-col">

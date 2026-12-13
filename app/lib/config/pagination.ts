@@ -1,5 +1,5 @@
 /**
- * Central pagination registry — SINGLE source of truth for list page sizes.
+ * Central pagination registry - SINGLE source of truth for list page sizes.
  *
  * Every API route parses `limit` through `clampPageLimit(raw, surface)` and
  * every client builds its page-size query param from this config, so a page
@@ -7,8 +7,8 @@
  * `|| 20` literals and hardcoded `"limit=20"` strings.
  *
  * Contract:
- * - `defaultLimit` — used when the param is absent or garbage (never throws).
- * - `maxLimit` — hard clamp; callers may request more but always receive ≤ max.
+ * - `defaultLimit` - used when the param is absent or garbage (never throws).
+ * - `maxLimit` - hard clamp; callers may request more but always receive ≤ max.
  * - Values are intentionally conservative: first pages must stay cheap on
  *   serverless (Prisma take) and on mobile data.
  */
@@ -23,13 +23,13 @@ export interface PaginationSurfaceConfig {
 export const PAGINATION_CONFIG = {
   /** Fallback surface for any list not named below. */
   default: { defaultLimit: 20, maxLimit: 50 },
-  /** Scored feed (`/api/posts/feed`) — guest path + client stream default. */
+  /** Scored feed (`/api/posts/feed`) - guest path + client stream default. */
   feed: { defaultLimit: 20, maxLimit: 50 },
-  /** Post lists (`/api/posts`) — profile tabs, lists, explore pin fetches. */
+  /** Post lists (`/api/posts`) - profile tabs, lists, explore pin fetches. */
   posts: { defaultLimit: 20, maxLimit: 50 },
   /** Typeahead-sized search pages (`/api/search`). */
   search: { defaultLimit: 10, maxLimit: 50 },
-  /** Notifications list (badge poller asks for 1 — see `badge`). */
+  /** Notifications list (badge poller asks for 1 - see `badge`). */
   notifications: { defaultLimit: 20, maxLimit: 50 },
   /** Comment threads (`/api/posts/[id]/comments`). */
   comments: { defaultLimit: 20, maxLimit: 50 },
@@ -37,7 +37,7 @@ export const PAGINATION_CONFIG = {
   bookmarks: { defaultLimit: 20, maxLimit: 50 },
   /** Public reviews (`/api/reviews`). */
   reviews: { defaultLimit: 20, maxLimit: 50 },
-  /** Explore map pin fetch — wants the most pins the posts surface allows. */
+  /** Explore map pin fetch - wants the most pins the posts surface allows. */
   explore: { defaultLimit: 50, maxLimit: 50 },
   /** Admin cursor tables (posts/users/bugs/reviews/audit/deletions). */
   admin: { defaultLimit: 20, maxLimit: 100 },

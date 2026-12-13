@@ -14,10 +14,10 @@ if (dsn) {
         environment: process.env.NODE_ENV ?? "development",
         release: process.env.NEXT_PUBLIC_APP_VERSION,
 
-        // Performance monitoring — capture 10 % of traces in production
+        // Performance monitoring - capture 10 % of traces in production
         tracesSampleRate: process.env.NODE_ENV === "production" ? 0.1 : 1.0,
 
-        // Session replay — 2 % of sessions (was 10 %), 100 % on error.
+        // Session replay - 2 % of sessions (was 10 %), 100 % on error.
         // Lowered to cut envelope volume during deploys (ingest 429s).
         replaysSessionSampleRate: 0.02,
         replaysOnErrorSampleRate: 1.0,

@@ -11,7 +11,7 @@ import { ADMIN_TABLE_ACTIONS_META } from '@/app/lib/config/admin'
  * Replaces direct per-row button rendering (which elongates rows and invites
  * mis-taps) with one compact trigger. Per-action `className` is preserved
  * inside the menu so bg/text colors survive the move into the dropdown.
- * Non-breaking additive component — existing direct rendering keeps working.
+ * Non-breaking additive component - existing direct rendering keeps working.
  */
 export interface TableRowAction extends Omit<DropdownItem, 'onClick'> {
   id: string

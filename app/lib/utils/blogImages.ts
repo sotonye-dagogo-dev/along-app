@@ -1,5 +1,5 @@
 /**
- * Blog image-URL helpers — pure, client + server safe, never throws.
+ * Blog image-URL helpers - pure, client + server safe, never throws.
  *
  * Covers the full lifecycle the Studio needs:
  * - resolve: normalize a cover/image candidate into a safe renderable URL
@@ -12,7 +12,7 @@
  * URL handling mirrors `resolveOgImage` (metadata) so the Studio, the public
  * pages, and SEO agree on what counts as a valid cover. Cleanup callers reuse
  * `filterCleanableUrls`/`diffRemovedUrls` from cloudinaryUrls for the actual
- * destroy allowlist — this module only computes the logical sets.
+ * destroy allowlist - this module only computes the logical sets.
  */
 import {
   BLOG_MANAGEMENT_CONFIG,
@@ -51,7 +51,7 @@ export function hasCustomBlogImage(candidate: unknown): boolean {
 
 /**
  * Extract every inline `<img src="…">` URL from article HTML.
- * Returns resolved, deduped URLs (default cover excluded — it is not inline).
+ * Returns resolved, deduped URLs (default cover excluded - it is not inline).
  * Never throws.
  */
 export function extractBlogInlineImageUrls(html: unknown): string[] {
@@ -104,7 +104,7 @@ export function collectBlogPostImageUrls(post: { image?: unknown; content?: unkn
 }
 
 /**
- * URLs present in `before` but absent from `after` — the replacement/removal
+ * URLs present in `before` but absent from `after` - the replacement/removal
  * set to purge best-effort after a successful save/delete. Order-stable,
  * deduped, capped (matches the cleanup endpoint cap). Never throws.
  */

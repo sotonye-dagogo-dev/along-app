@@ -20,7 +20,7 @@ import {
   type NormalizedAnnouncement,
 } from "@/app/lib/config/siteNotice"
 
-/** Icon twin for each studio link — Lucide-only, metadata-keyed (never emoji). */
+/** Icon twin for each studio link - Lucide-only, metadata-keyed (never emoji). */
 const STUDIO_LINK_ICONS = {
   "/admin/email": Mail,
   "/admin/blog": Newspaper,
@@ -49,7 +49,7 @@ interface SiteConfigItem {
    * DB-awareness flag from the merged API (Email/Blog Studio parity):
    * "default" = shipped fallback, no DB row yet; "customized" = DB row
    * over a shipped default; "custom" = ad-hoc key with no shipped default.
-   * Older payloads omit it — treated as "custom".
+   * Older payloads omit it - treated as "custom".
    */
   source?: AdminConfigSource | string
 }
@@ -61,7 +61,7 @@ interface ConfigDefaultEntry {
   defaultValue: unknown
 }
 
-/** Token-paired source badge — visible in both themes. */
+/** Token-paired source badge - visible in both themes. */
 function SourceBadge({ source }: { source?: string }) {
   if (source === "customized") {
     return (
@@ -72,7 +72,7 @@ function SourceBadge({ source }: { source?: string }) {
   }
   if (source === "default") {
     return (
-      <span title="Shipped default — no database row yet. Saving creates one." className="text-[10px] font-semibold px-1.5 py-0.5 radius-pill bg-bg-elevated text-text-secondary border border-border uppercase shrink-0">
+      <span title="Shipped default - no database row yet. Saving creates one." className="text-[10px] font-semibold px-1.5 py-0.5 radius-pill bg-bg-elevated text-text-secondary border border-border uppercase shrink-0">
         Default
       </span>
     )
@@ -89,7 +89,7 @@ function isPlainRecord(v: unknown): v is Record<string, unknown> {
 }
 
 /**
- * Generic no-code card for a simple config key — toggles / text / number
+ * Generic no-code card for a simple config key - toggles / text / number
  * inputs driven entirely by ADMIN_SIMPLE_CONFIG_CARDS metadata (never raw
  * JSON), so non-programmer admins can configure the platform. Single-field
  * cards read/write a primitive; multi-field cards read/write an object
@@ -254,7 +254,7 @@ function SimpleConfigCard({
       </div>
       {customized && (
         <p className="text-[11px] text-text-muted mt-3 max-w-[640px]" title={(() => { try { return typeof shipped === "string" ? shipped : JSON.stringify(shipped, null, 2) } catch { return "" } })()}>
-          Customized — shipped default: <code className="font-mono">{shippedPreview || "—"}</code>
+          Customized - shipped default: <code className="font-mono">{shippedPreview || "-"}</code>
         </p>
       )}
       {error && <p className="text-xs text-error-text mt-3">{error}</p>}
@@ -291,7 +291,7 @@ function toDraftRow(a?: Partial<NormalizedAnnouncement>, index = 0): Announcemen
 }
 
 /**
- * Bespoke Announcements list editor — no JSON. Multiple entries, each with
+ * Bespoke Announcements list editor - no JSON. Multiple entries, each with
  * an optional CTA (label + internal/https link). Validates the same rules
  * the central validator enforces so bad rows never reach the API.
  */
@@ -392,12 +392,12 @@ function AnnouncementsCard({
         <SourceBadge source={row?.source ?? "default"} />
       </div>
       <p className="text-xs text-text-secondary mb-4">
-        Show one or more notices across the platform — each can carry an optional
+        Show one or more notices across the platform - each can carry an optional
         call-to-action button. Empty list hides them.
       </p>
       <div className="flex flex-col gap-3 max-w-[640px]">
         {draft.length === 0 && (
-          <p className="text-xs text-text-muted">No announcements — the strips stay hidden.</p>
+          <p className="text-xs text-text-muted">No announcements - the strips stay hidden.</p>
         )}
         {draft.map((r, index) => (
           <div key={r.id} className="border border-border radius-md p-3 flex flex-col gap-2">
@@ -445,7 +445,7 @@ function AnnouncementsCard({
             </div>
             {(r.ctaLabel.trim() || r.ctaHref.trim()) && (
               <p className="text-[11px] text-text-muted">
-                CTA needs both a label and a link — internal path (/…) or https:// only.
+                CTA needs both a label and a link - internal path (/…) or https:// only.
               </p>
             )}
           </div>
@@ -667,7 +667,7 @@ export default function AdminConfigPage() {
   /**
    * Restore-to-default (Email/Blog Studio parity): deletes the DB row so
    * the hardcoded fallback shines through again. Hardcoded updates never
-   * overwrite DB rows automatically — this is the explicit opt-in path.
+   * overwrite DB rows automatically - this is the explicit opt-in path.
    */
   const handleRestore = async (key: string) => {
     const def = defaults.find((d) => d.key === key) ?? getAdminConfigDefault(key)
@@ -767,7 +767,7 @@ export default function AdminConfigPage() {
    * Raw-list rows: only ad-hoc keys. Every shipped default has a dedicated
    * no-code card above (Early Adopters / Feed Diversity / simple cards) and
    * studio-managed keys (blog + email) render as studio link cards instead,
-   * so the raw JSON list never duplicates them — one editor per key.
+   * so the raw JSON list never duplicates them - one editor per key.
    */
   const dedicatedKeys = useMemo(
     () => new Set<string>(ADMIN_DEDICATED_CONFIG_KEYS as unknown as string[]),
@@ -935,7 +935,7 @@ export default function AdminConfigPage() {
         Studio-managed sections (blog + email) render as link cards, never
         as editors: the Email/Blog Studios ship visual builders, previews,
         and send flows the generic page cannot offer. Metadata-driven via
-        ADMIN_STUDIO_LINKS — future studios join by appending one entry.
+        ADMIN_STUDIO_LINKS - future studios join by appending one entry.
       */}
       {ADMIN_STUDIO_LINKS.map((studio) => {
         const StudioIcon = STUDIO_LINK_ICONS[studio.href]
@@ -966,11 +966,11 @@ export default function AdminConfigPage() {
       })}
 
       {/*
-        Rich announcements (multiple + optional CTA) — bespoke list editor,
+        Rich announcements (multiple + optional CTA) - bespoke list editor,
         metadata-registered under the same SiteConfig store. Sits just above
         the simple notice cards (maintenance / refresh) so all notice
         controls stay together. (Legacy single `announcementBanner` is
-        deprecated — no editor, hidden from the raw list.)
+        deprecated - no editor, hidden from the raw list.)
       */}
       <AnnouncementsCard
         row={rowFor(ANNOUNCEMENTS_KEY)}
@@ -990,7 +990,7 @@ export default function AdminConfigPage() {
 
       <div className="bg-bg-card border border-border radius-lg p-4 sm:p-5 shadow-xs mb-6 min-w-0">
         <h3 className="text-sm font-semibold mb-1">Add new config</h3>
-        <p className="text-xs text-text-secondary mb-3">Pick a type — no JSON needed for simple values.</p>
+        <p className="text-xs text-text-secondary mb-3">Pick a type - no JSON needed for simple values.</p>
         <div className="flex flex-wrap gap-2">
           <div className="flex-1 min-w-[160px]">
             <AppInput
@@ -1034,11 +1034,11 @@ export default function AdminConfigPage() {
       </div>
 
       <div className="flex flex-col gap-2 min-w-0">
-        <div className="text-xs text-text-muted">Custom settings (ad-hoc keys) — shipped defaults live in the cards above. Drag cards or use arrows to reorder (display order only).</div>
+        <div className="text-xs text-text-muted">Custom settings (ad-hoc keys) - shipped defaults live in the cards above. Drag cards or use arrows to reorder (display order only).</div>
         {loading ? (
           <div className="text-center py-8 text-text-muted bg-bg-card border border-border radius-lg">Loading...</div>
         ) : rawConfigs.length === 0 ? (
-          <div className="text-center py-8 text-text-muted bg-bg-card border border-border radius-lg">No custom settings — everything is on shipped defaults</div>
+          <div className="text-center py-8 text-text-muted bg-bg-card border border-border radius-lg">No custom settings - everything is on shipped defaults</div>
         ) : rawConfigs.map((c) => {
           const kind = inferConfigKind(c.key, c.value)
           const isEditing = editingKey === c.key

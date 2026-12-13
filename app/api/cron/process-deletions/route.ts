@@ -4,7 +4,7 @@ import { finalizeDueDeletions } from "@/app/lib/services/accountDeletionService"
 /**
  * Cron finalizer for due deletion requests. Guarded by CRON_SECRET when set;
  * admins can also trigger it manually via the admin deletions panel (which
- * passes the admin session — see /api/admin/deletions/finalize).
+ * passes the admin session - see /api/admin/deletions/finalize).
  */
 export async function POST(request: NextRequest) {
   try {

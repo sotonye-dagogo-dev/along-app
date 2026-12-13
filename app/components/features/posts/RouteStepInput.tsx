@@ -58,7 +58,7 @@ function RouteStepInput({
       // Viewer bias (granted-only, never prompts) re-ranks nearby hits first
       // server-side. Bias resolves on a
       // ~120ms budget so a cold GPS fix never stalls keystroke suggestions.
-      // Browser-direct upstream calls violate usage policy and are banned —
+      // Browser-direct upstream calls violate usage policy and are banned -
       // never call upstream from the client.
       // A quick cached peek fires the request immediately; the raced lookup
       // only upgrades the bias when it resolves within budget.
@@ -69,7 +69,7 @@ function RouteStepInput({
       )
       if (res.status === 429) {
         // Rate-limited: keep prior suggestions visible (if any) rather than
-        // wiping the dropdown — the user can keep typing; next keystroke
+        // wiping the dropdown - the user can keep typing; next keystroke
         // retries. Never throws, never clears good results.
         return;
       }

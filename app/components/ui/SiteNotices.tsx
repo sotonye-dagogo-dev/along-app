@@ -38,7 +38,7 @@ function writeSessionFlag(key: string): void {
   try {
     sessionStorage.setItem(key, "1");
   } catch {
-    /* private-mode safe — notice simply stays dismissible next load */
+    /* private-mode safe - notice simply stays dismissible next load */
   }
 }
 
@@ -49,7 +49,7 @@ function readSessionFlags(keys: readonly string[]): Record<string, boolean> {
 }
 
 /**
- * Platform notice strips — the runtime consumer of the admin
+ * Platform notice strips - the runtime consumer of the admin
  * `maintenanceMode`, `refreshNotice`, and `announcements` configs.
  *
  * Fetches `/api/site-config` on mount, on an interval, and on
@@ -57,10 +57,10 @@ function readSessionFlags(keys: readonly string[]): Record<string, boolean> {
  * Never throws; offline keeps the last-known strips (SW may serve the
  * cached response). Maintenance is non-dismissible (only the admin can
  * end it); the refresh strip is admin-controlled with a one-tap safe
- * refresh (keeps session + drafts, reboots the SW) — once tapped, a
+ * refresh (keeps session + drafts, reboots the SW) - once tapped, a
  * locally stored once-flag (7-day TTL) hides the strip so a still-enabled
  * admin toggle never re-nags, and a catch-all note covers manual-refresh
- * edge cases; announcements — rich entries with optional CTA — are
+ * edge cases; announcements - rich entries with optional CTA - are
  * session-dismissible per item. (The legacy single-string
  * `announcementBanner` is deprecated and no longer rendered.)
  */
@@ -88,7 +88,7 @@ export function SiteNotices() {
         announcements: normalizeAnnouncements(record.announcements),
       });
     } catch {
-      /* offline / transient — keep last-known strips */
+      /* offline / transient - keep last-known strips */
     } finally {
       loadingRef.current = false;
     }
@@ -135,7 +135,7 @@ export function SiteNotices() {
         /* ignore */
       }
     };
-    // dismissKeys intentionally omitted — polling should not rebind listeners.
+    // dismissKeys intentionally omitted - polling should not rebind listeners.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [load]);
 
@@ -164,7 +164,7 @@ export function SiteNotices() {
     writeSessionFlag(key);
   }, []);
 
-  // Once-flag: read on mount only (never during render — localStorage is
+  // Once-flag: read on mount only (never during render - localStorage is
   // unavailable on the server and would risk a hydration mismatch). When a
   // safe refresh completed within the TTL, the strip stays hidden; the
   // catch-all note covers manual-refresh / lost-flag edge cases meanwhile.
@@ -177,7 +177,7 @@ export function SiteNotices() {
         ),
       );
     } catch {
-      /* private-mode / blocked storage — keep the strip visible */
+      /* private-mode / blocked storage - keep the strip visible */
     }
   }, []);
 
@@ -256,7 +256,7 @@ export function SiteNotices() {
     lineHeight: 1.45,
   };
 
-  // Top-of-flow strips (mounted before page content in the root layout) —
+  // Top-of-flow strips (mounted before page content in the root layout) -
   // sticky so they stay visible while scrolling.
   return (
     <div
@@ -317,7 +317,7 @@ export function SiteNotices() {
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: "block", fontWeight: 700 }}>{copy.refreshTitle}</span>
             <span style={{ display: "block", marginTop: 2 }}>{copy.refreshBody}</span>
-            {/* Catch-all — manual refreshes / lost-flag cases can ignore. */}
+            {/* Catch-all - manual refreshes / lost-flag cases can ignore. */}
             <span
               style={{
                 display: "block",

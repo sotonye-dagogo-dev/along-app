@@ -1,5 +1,5 @@
 /**
- * Codec tests — the timezone-corruption regression lives here.
+ * Codec tests - the timezone-corruption regression lives here.
  *
  * `pg-types` parses `timestamp`/`date` into JS `Date` objects interpreted in
  * the RUNNER'S local timezone. Prisma stores UTC literals in `timestamp(3)`,
@@ -61,7 +61,7 @@ describe("applyPgTypeOverrides", () => {
   });
 
   it("documents WHY the override is needed: the stock parser yields a Date", () => {
-    // Stock behaviour — a Date object, already interpreted through the local
+    // Stock behaviour - a Date object, already interpreted through the local
     // timezone. On a non-UTC machine this is NOT the literal we asked for.
     const parsed = stockTimestampParser("2026-10-17 12:00:00.789") as unknown;
     expect(parsed).toBeInstanceOf(Date);
@@ -73,7 +73,7 @@ describe("applyPgTypeOverrides", () => {
     }
 
     // Same hazard for `date`, which the stock parser turns into midnight
-    // LOCAL time — i.e. the previous day on any UTC-positive host.
+    // LOCAL time - i.e. the previous day on any UTC-positive host.
     const parsedDate = stockDateParser("2026-10-17") as unknown;
     expect(parsedDate).toBeInstanceOf(Date);
     if (offsetMinutes !== 0) {
@@ -86,7 +86,7 @@ describe("encodeValue / toParam round trip", () => {
   it("preserves a timestamp literal byte-for-byte (the corruption fix)", () => {
     const literal = "2026-10-17 12:00:00.789";
 
-    // Strings are carried untagged — no encoding ambiguity to resolve.
+    // Strings are carried untagged - no encoding ambiguity to resolve.
     const encoded = encodeValue(literal);
     expect(encoded).toBe(literal);
 

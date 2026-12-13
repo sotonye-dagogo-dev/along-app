@@ -15,7 +15,7 @@ import { ADMIN_USER_DELETION_META } from "@/app/lib/config/admin";
  * POST { action: "request", userId, reason } starts the 7-day flow for a user.
  * POST { action: "cancel", requestId } reverses one pending request.
  * POST { action: "finalizeOne", requestId, force? } finalizes one request
- *   (due-only unless force:true — the destructive "delete now" path).
+ *   (due-only unless force:true - the destructive "delete now" path).
  * POST { action: "deleteNow", userId, reason? } request-if-needed then
  *   force-finalize through the same anonymize pipeline (destructive safe
  *   deletion with warning + audit; irreversible in-app, 30-day off-platform

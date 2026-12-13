@@ -1,5 +1,5 @@
 /**
- * Load-planning tests — the part that decides in which order rows can be
+ * Load-planning tests - the part that decides in which order rows can be
  * inserted without violating a foreign key.
  *
  * The app has two real reference cycles (`Post.quotedPostId` → `Post.id`
@@ -97,7 +97,7 @@ describe("stronglyConnectedComponents", () => {
     expect(stronglyConnectedComponents(["self"], edges)).toEqual([["self"]]);
   });
 
-  it("does not recurse — survives a long dependency chain", () => {
+  it("does not recurse - survives a long dependency chain", () => {
     const nodes = Array.from({ length: 5000 }, (_, i) => `n${i}`);
     const edges = new Map<string, string[]>();
     for (let i = 1; i < nodes.length; i += 1) edges.set(nodes[i], [nodes[i - 1]]);
@@ -175,7 +175,7 @@ describe("buildLoadPlan", () => {
     expect(plan.cyclicFks).toEqual([{ table: "User", columns: ["invitedById"] }]);
   });
 
-  it("BLOWS UP on a cycle through a NOT NULL column — there is no two-pass fix", () => {
+  it("BLOWS UP on a cycle through a NOT NULL column - there is no two-pass fix", () => {
     expect(() =>
       buildLoadPlan([
         table("Post", {

@@ -1,11 +1,11 @@
 /**
- * Feed first-load hydration — regression guard.
+ * Feed first-load hydration - regression guard.
  *
  * The home feed waits for an optional passive geo fix before its single
  * first fetch. The fix can arrive AFTER the geo-wait timer has already
  * started that fetch, which re-runs the init effect. The old cleanup only
  * set `cancelled` and left the one-shot viewer guard armed, so the awaited
- * commit was dropped and the next effect refused to fetch again — the feed
+ * commit was dropped and the next effect refused to fetch again - the feed
  * stayed on its skeleton until a remount (navigate away and back).
  *
  * The fix: split "started" from "settled" and release the guard on cleanup

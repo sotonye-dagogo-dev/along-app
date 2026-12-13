@@ -26,9 +26,9 @@ export const dynamic = "force-dynamic";
 
 /**
  * Change-email flow (authed only):
- * POST — { newEmail } → validates uniqueness, stores OTP under
+ * POST - { newEmail } → validates uniqueness, stores OTP under
  *   `change-email:{userId}`, mails the NEW address (changeEmail template).
- * PUT — { otp } → confirms, flips User.email, resets verified=false→ then
+ * PUT - { otp } → confirms, flips User.email, resets verified=false→ then
  *   marks verified=true for the confirmed address (single-step confirm),
  *   notifies in-app. Old address keeps no lingering verification.
  */
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       setSendCooldown(cooldownKey, AUTH_VERIFICATION_CONFIG.resendCooldownSeconds),
       // Durable Postgres mirror (see verify-email): Redis/memory alone is
       // per-instance and read as "expired" after an instance hop.
-      // Best-effort — never fails the request.
+      // Best-effort - never fails the request.
       (async () => {
         try {
           const { storeEmailOtpDb, EMAIL_OTP_PURPOSES } = await import(
@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
       console.error("[change-email] send error", e);
       Sentry.captureException(e);
       delivered = false;
-      sendReason = "Email service error — code saved, delivery uncertain.";
+      sendReason = "Email service error - code saved, delivery uncertain.";
     }
     return NextResponse.json(
       {
@@ -130,7 +130,7 @@ const ConfirmSchema = z.object({ otp: z.string().min(4).max(12), newEmail: z.str
 
 export async function PUT(request: NextRequest) {
   try {
-    // Brute-force guard (previously unlimited) — shares the auth bucket like
+    // Brute-force guard (previously unlimited) - shares the auth bucket like
     // verify-email PUT; the client surfaces retryAfter as a wait timer.
     const rate = checkRateLimit(request, "auth");
     if (!rate.allowed) {

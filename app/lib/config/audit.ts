@@ -53,7 +53,7 @@ export interface AuditDisplayConfig {
 
 export const AUDIT_DISPLAY_CONFIG: AuditDisplayConfig = {
   title: "Audit Trail",
-  subtitle: "Who did what, when — across users, emails, blogs, moderation",
+  subtitle: "Who did what, when - across users, emails, blogs, moderation",
   reloadLabel: "Reload",
   applyLabel: "Apply",
   loadMoreLabel: "Load more",
@@ -151,11 +151,11 @@ export function sanitizeAuditDetails(
     const all: AuditDetailChip[] = keys.slice(0, 50).map((k) => {
       const v = record[k];
       let text: string;
-      if (v === null || v === undefined) text = "—";
-      else if (typeof v === "string") text = sanitizeAuditText(v, 80) || "—";
+      if (v === null || v === undefined) text = "-";
+      else if (typeof v === "string") text = sanitizeAuditText(v, 80) || "-";
       else if (typeof v === "number" || typeof v === "boolean") text = String(v);
       else if (Array.isArray(v)) text = `${v.length} item${v.length === 1 ? "" : "s"}`;
-      else text = sanitizeAuditText(JSON.stringify(v), 80) || "—";
+      else text = sanitizeAuditText(JSON.stringify(v), 80) || "-";
       return { key: sanitizeAuditText(k, 40) || "field", value: text };
     });
     const chips = all.slice(0, Math.max(1, limit));

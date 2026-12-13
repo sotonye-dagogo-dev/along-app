@@ -188,7 +188,7 @@ describe("stage bookkeeping", () => {
   });
 });
 
-describe("evaluateResume — the four adjectives", () => {
+describe("evaluateResume - the four adjectives", () => {
   const plan = DB_TRANSFER_CONFIG.plans.migrate;
 
   it("RESUMES a complete-but-unused, fresh, matching backup", () => {
@@ -328,10 +328,10 @@ describe("evaluateResume — the four adjectives", () => {
  * Guarded because it is the one place where guessing wrong fails the run
  * at connect time. Supabase's pooler sends a self-signed root inside its
  * chain, so `sslmode=require` fails there with "self-signed certificate
- * in certificate chain" — only `no-verify` both encrypts and connects.
+ * in certificate chain" - only `no-verify` both encrypts and connects.
  * ------------------------------------------------------------------ */
 
-describe("normalizePgUrl — TLS selection", () => {
+describe("normalizePgUrl - TLS selection", () => {
   const SUPA = "postgresql://user:pass@aws-1-eu-west-2.pooler.supabase.com:5432/postgres";
 
   function normalize(role: "supabase" | "legacy", url: string) {
@@ -400,7 +400,7 @@ describe("normalizePgUrl — TLS selection", () => {
   });
 });
 
-describe("resolveRoleUrl — candidate ordering against a real .env shape", () => {
+describe("resolveRoleUrl - candidate ordering against a real .env shape", () => {
   it("never returns an Accelerate URL for the legacy role when a direct one exists", () => {
     const resolved = resolveRoleUrl("legacy", {
       env: {

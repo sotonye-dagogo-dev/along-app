@@ -63,7 +63,7 @@ export default async function BlogPage({ searchParams }: Props) {
   const { page: pageRaw, category: categoryRaw } = await searchParams;
   const page = Math.max(1, Number(pageRaw) || 1);
   const category = (categoryRaw ?? "all").toLowerCase();
-  // Managed (admin-published) posts first, filesystem seeds as fallback —
+  // Managed (admin-published) posts first, default posts as fallback -
   // sanitized + styled at render like the config examples.
   const all = await getPublicBlogPosts();
   const filtered = category === "all" ? all : all.filter((p) => p.category.toLowerCase() === category);

@@ -150,7 +150,7 @@ The auth preview job must expose its deployment URL as an output. The Cloudflare
 
 | Decision | Recommendation | Status |
 | --- | --- | --- |
-| Admin resend-verification OTP | Add an internal auth-service endpoint protected by `INTERNAL_API_SECRET`. The admin route calls it. | Awaiting approval |
+| Admin resend-verification OTP | Add an internal auth-service endpoint protected by `INTERNAL_API_SECRET`. The admin route calls it. | Approved 2026-12-13 |
 | Dependency strategy | Self-contained service plus a CI parity test. | Awaiting approval |
 | JWT library | Keep `jsonwebtoken` on Vercel, `jose` on Workers, with a cross-issuer test. | Resolved for Phase 1 |
 | Proxy or direct subdomain | Same-origin proxy. | Resolved for Phase 1 |
@@ -359,6 +359,26 @@ Yes, offline access needs the API response, not just the shell. The SW already c
 
 **CI secret scanning:** add a job to `.github/workflows/ci.yml`. Use `gitleaks` or an equivalent pinned tool. Scan the current tree, not full history, because the historical leak would fail forever. Use `gitleaks dir . --redact --exit-code 1`, or the current gitleaks equivalent. Add a `.gitleaks.toml` allowlist for test fixtures only. The job must fail on a match. If full-history scanning is required later, add fingerprints for the rotated historical secrets after rotation is confirmed.
 
+**Implementation (2026-12-13):** `.gitleaks.toml` is committed with a
+current-tree scan and a fixtures-only allowlist. The CI job itself is **not
+applied**, because this agent's GitHub App cannot update files under
+`.github/workflows/` (push rejected: missing `workflows` permission). Add this
+job with a maintainer token:
+
+```yaml
+  secret-scan:
+    name: Secret scan (current tree)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_CONFIG: .gitleaks.toml
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+```
+
+The same command works locally: `gitleaks dir . --redact --exit-code 1`.
+
 **Auth service env:** add `services/auth/.env.example` with placeholders only. Add `AUTH_SERVICE_URL` to the root `.env.example` as a server-only value. Never prefix it with `NEXT_PUBLIC_` because the browser must keep using the same-origin proxy.
 
 ---
@@ -397,6 +417,48 @@ Auth-specific checks:
 | Adapter | `@opennextjs/cloudflare` on Workers. `@cloudflare/next-on-pages` is deprecated. | Approved. |
 | Node swaps | `jsonwebtoken` to `jose`, Cloudinary to REST, `web-push` to Web Crypto, Sentry to Cloudflare. Each with a parity test. | Approved. |
 | PWA allowlist | Add `/api/suggestions`, `/api/analytics/user`, `/api/invite`, and `/api/integrations/transact`, with a logout cache purge and a v7 to v8 version bump. | Approved with the purge. |
-| `.env.example` | Redacted on develop. Add a current-tree secret scan in CI. | Passed for the file. Scan is pending. |
-| Admin resend-verification OTP | Internal auth-service endpoint protected by `INTERNAL_API_SECRET`. | Open. |
-| Auth dependency strategy | Self-contained service plus a CI parity test. | Open. |
+| `.env.example` | Redacted on develop. Add a current-tree secret scan in CI. | Passed for the file. `.gitleaks.toml` added; CI job blocked by workflow permission. |
+| Admin resend-verification OTP | Internal auth-service endpoint protected by `INTERNAL_API_SECRET`. | Approved 2026-12-13. |
+| Auth dependency strategy | Self-contained service plus a CI parity test. | Open. Scaffold uses the self-contained approach. |
+
+---
+
+## 10. Implementation status (2026-12-13)
+
+This section records what the execute-feature run actually changed. It does
+not change the phase order.
+
+**Done and verified:**
+
+- OpenNext adapter scaffolding: `@opennextjs/cloudflare`, `wrangler`,
+  `open-next.config.ts`, `wrangler.jsonc`, and the `cf:*` scripts. `npm run
+  cf:build` bundles `.open-next/worker.js` locally.
+- Workers build exclusion: `tsconfig` excludes `services` and `.open-next`,
+  `outputFileTracingExcludes` covers `services/**`, Jest ignores `services/`,
+  and a guard test blocks app imports from `services/`.
+- Blog source: request-time `node:fs` removed. Public posts merge stored
+  SiteConfig rows over `DEFAULT_BLOG_POSTS`. `app/lib/utils/blog.ts` deleted.
+- ISR: `revalidate = 300` on `/` and `/blog/[slug]`.
+- PWA: the four approved endpoints are in both allowlists, `CLEAR_API_CACHE`
+  purges on logout and identity change, cache version is v8, and tests assert
+  both lists stay in sync.
+- Auth service scaffold at `services/auth/` with package, Vercel config,
+  environment sample, and the approved internal OTP endpoint contract.
+- Security: `.gitleaks.toml` added. `.env.example` re-verified redacted.
+  `AUTH_SERVICE_URL` added as a server-only value.
+- Em dashes: removed from all tracked text and code except
+  `.github/workflows/opencode.yml` (workflow permission constraint).
+- App version baseline set to `1.0.0`.
+
+**Still pending (needs a later session):**
+
+- `/blog` list page: kept as the one SSR page for now. It reads `searchParams`
+  for page and category, and its work is a bounded DB read plus slicing, so it
+  is acceptable on Workers Free. The client-paging move stays an optional
+  follow-up, not a blocker.
+- Auth route extraction and the same-origin proxy route.
+- Auth contract test and cross-issuer token test.
+- Custom domain, cron migration, CI/CD deploy jobs, and cutover.
+- CPU measurement on the real Worker.
+- CI secret-scan job (workflow permission).
+- Removing the root `vercel.json` (cutover only).

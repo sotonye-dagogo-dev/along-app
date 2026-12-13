@@ -23,7 +23,7 @@ import { FLOATING_UI_CONFIG, laneBottom } from "@/app/lib/config/floatingUi";
  *
  * Shows once the signed-in account has aged past REVIEW_NOTICE_CONFIG
  * `minAccountAgeMs`, has no platform review (best-effort GET
- * /api/reviews?mine=1 — unknown status fails safe to hidden), and has not
+ * /api/reviews?mine=1 - unknown status fails safe to hidden), and has not
  * been dismissed inside the re-ask window. Submission reuses the reviews
  * API; success records a persistent per-user done flag so the notice never
  * returns for that account.
@@ -61,7 +61,7 @@ export default function ReviewNotice() {
         JSON.stringify({ doneAt: Date.now() }),
       );
     } catch {
-      // Storage unavailable — the notice closes for this session anyway.
+      // Storage unavailable - the notice closes for this session anyway.
     }
     setEligible(false);
   }, [user?.id]);
@@ -77,7 +77,7 @@ export default function ReviewNotice() {
       try {
         state = readReviewNoticeState(window.localStorage.getItem(reviewNoticeStorageKey(user.id)));
       } catch {
-        // Storage unavailable — treated as never dismissed/done.
+        // Storage unavailable - treated as never dismissed/done.
       }
       const gate = shouldShowReviewNotice({
         isAuthed: isAuthenticated,
@@ -119,7 +119,7 @@ export default function ReviewNotice() {
         JSON.stringify({ dismissedAt: Date.now() }),
       );
     } catch {
-      // Ignore — closed for this session regardless.
+      // Ignore - closed for this session regardless.
     }
     setEligible(false);
   }, [user?.id]);
@@ -150,7 +150,7 @@ export default function ReviewNotice() {
         return;
       }
       toastService.success(
-        tf("reviews.thanks", "Thanks! Your review is in — we'll show it here once approved."),
+        tf("reviews.thanks", "Thanks! Your review is in - we'll show it here once approved."),
       );
       markDone();
     } catch (e) {
@@ -194,7 +194,7 @@ export default function ReviewNotice() {
             {tf("reviewNotice.title", "How is Along treating you?")}
           </h3>
           <p className="text-xs text-text-secondary mt-0.5">
-            {tf("reviewNotice.body", "A quick rating helps fellow commuters — takes a few seconds.")}
+            {tf("reviewNotice.body", "A quick rating helps fellow commuters - takes a few seconds.")}
           </p>
         </div>
         <div className="flex items-center gap-1 shrink-0">

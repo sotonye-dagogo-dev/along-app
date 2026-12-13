@@ -72,7 +72,7 @@ export async function GET(
       earlyAdopter = null;
     }
 
-    // Avg validity score — same aggregate as GET /api/users/[id] so other
+    // Avg validity score - same aggregate as GET /api/users/[id] so other
     // profiles show the AVERAGE (not rewardPoints/postCount total). Never
     // fails the request; falls back to 0 and the client prefers this value.
     let avgValidityScore = 0;

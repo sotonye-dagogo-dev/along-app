@@ -39,5 +39,5 @@
     "./app/lib/types/interfaces/**/*.d.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "services", ".open-next"]
 }

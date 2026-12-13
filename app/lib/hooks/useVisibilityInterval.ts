@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Visibility-aware interval — the shared timer used by every background
+ * Visibility-aware interval - the shared timer used by every background
  * client poller (connectivity heartbeat, notification badge, site notices).
  *
  * Why: Vercel Fluid bills Active CPU per invocation, and a timer that keeps
@@ -45,7 +45,7 @@ export function useVisibilityInterval(
       try {
         callbackRef.current();
       } catch {
-        /* pollers own their error handling — never break the timer */
+        /* pollers own their error handling - never break the timer */
       }
     };
 

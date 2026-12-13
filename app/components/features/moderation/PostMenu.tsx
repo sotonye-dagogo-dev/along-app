@@ -21,7 +21,7 @@ interface PostMenuProps {
   post: PostMenuPost
   title: string
   viewerId?: string | null
-  /** Retained for call-site compatibility; intentionally ignored — management
+  /** Retained for call-site compatibility; intentionally ignored - management
    *  actions are owner-only and admins moderate via /admin/posts. */
   viewerRole?: string | null
   requireAuth: (action: string) => boolean
@@ -34,7 +34,7 @@ interface PostMenuProps {
 /**
  * Shared post overflow menu (feed cards AND individual post views): Copy link,
  * Report, plus owner-only Edit / Archive / Delete. Ownership is the sole
- * gate for management actions — admins moderate from /admin/posts instead,
+ * gate for management actions - admins moderate from /admin/posts instead,
  * so an admin viewing someone else's post sees exactly what any other
  * viewer sees (Copy link + Report). Destructive actions route through the
  * global confirm modal + global undo toast. All copy is metadata-driven
@@ -112,7 +112,7 @@ export function PostMenu({
     })
   }, [requireAuth, isOwner, post, onDeleted, onRestored])
 
-  // Labels stay metadata-driven (config) with pidgin i18n overrides — the
+  // Labels stay metadata-driven (config) with pidgin i18n overrides - the
   // config value is the fallback so new actions never render raw keys.
   const items: { label: string; variant?: "default" | "destructive"; onClick: () => void }[] = [
     { label: tf("post.copyLink", POST_ACTIONS_CONFIG.copyLinkLabel), onClick: () => void handleCopyLink() },
@@ -122,7 +122,7 @@ export function PostMenu({
     items.push({ label: tf("post.report", POST_ACTIONS_CONFIG.reportLabel), variant: "destructive", onClick: openReport })
   }
   // Owner-only management: archive/delete never render for non-owners
-  // (including admins — admin moderation lives on /admin/posts). The
+  // (including admins - admin moderation lives on /admin/posts). The
   // handlers above additionally no-op without ownership as defence in depth.
   if (isOwner && onEdit) {
     items.push({ label: tf("post.edit", POST_ACTIONS_CONFIG.editLabel), onClick: handleEdit })

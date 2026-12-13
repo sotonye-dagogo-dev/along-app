@@ -3,8 +3,8 @@
  *
  * Broad location suggestions (directive 2026-10-13): suggestions must fire
  * for addresses, landmarks/buildings, roads, towns/cities, postal codes,
- * states/countries and coordinates in any order — not just exact address
- * starts — with nearby-first ranking when a position is shared.
+ * states/countries and coordinates in any order - not just exact address
+ * starts - with nearby-first ranking when a position is shared.
  *
  * Covers: shared config sanity, coordinate parsing, token-reorder helper,
  * proxy URL builder, parallel fast-provider fan-out (Overpass NOT on the hot
@@ -136,7 +136,7 @@ describe("geocodeForward broad behaviour (parallel fan-out)", () => {
       const hits = await geocodeForward("Ikeja", 6);
       expect(hits.length).toBeGreaterThan(0);
       expect(hits.length).toBeLessThanOrEqual(6);
-      // Overpass is last-resort only — a healthy fast merge never calls it.
+      // Overpass is last-resort only - a healthy fast merge never calls it.
       expect(seen.some((u) => u.includes("overpass-api.de"))).toBe(false);
     } finally {
       spy.mockRestore();

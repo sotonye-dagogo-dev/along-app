@@ -10,7 +10,7 @@
  *   prompt that links out to the post detail / navigation guide where the
  *   full traffic + tracing data lives.
  *
- * Design tokens / copy only — no hardcoded UI strings in renderers. All
+ * Design tokens / copy only - no hardcoded UI strings in renderers. All
  * helpers are pure with safe fallbacks so tooltips never throw on
  * degenerate geometries.
  */
@@ -53,7 +53,7 @@ export interface MapTooltipsConfig {
   mini: MapMiniTooltipConfig;
   /**
    * Invisible tap-target line width (px) over the visible tracing. The
-   * visible line is ~3.5px — too thin to tap reliably on mobile — so a
+   * visible line is ~3.5px - too thin to tap reliably on mobile - so a
    * wider transparent hit line sits on the same geometry.
    */
   hitLineWidth: number;
@@ -76,7 +76,7 @@ export const MAP_TOOLTIPS_CONFIG: MapTooltipsConfig = {
   },
   mini: {
     title: "Route preview",
-    body: "Mini maps stay light — open the post for full traffic, tracings and the step-by-step navigation guide.",
+    body: "Mini maps stay light - open the post for full traffic, tracings and the step-by-step navigation guide.",
     viewPostLabel: "View post",
     navigateLabel: "Open navigation guide",
     closeLabel: "Close map info",
@@ -300,7 +300,7 @@ export interface TooltipCoord {
 
 /**
  * Midpoint of a route slice (pure). Falls back to the slice start, then to
- * the route start, then null — callers render nothing on null.
+ * the route start, then null - callers render nothing on null.
  */
 export function segmentMidpoint(
   coords: TooltipCoord[],
@@ -361,7 +361,7 @@ export function segmentDistanceKm(
 
 /**
  * Index of the coordinate nearest to a tap (pure). Equirectangular
- * distance is plenty for tooltip anchoring — no haversine needed.
+ * distance is plenty for tooltip anchoring - no haversine needed.
  */
 export function nearestCoordIndex(
   coords: TooltipCoord[],

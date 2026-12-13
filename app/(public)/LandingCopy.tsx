@@ -3,7 +3,7 @@
 import { Route, ShieldCheck, Users } from "lucide-react";
 import { useTranslation } from "@/app/providers/I18nProvider";
 
-/** Client copy islands for the (server) landing page — dictionary-driven
+/** Client copy islands for the (server) landing page - dictionary-driven
  *  with English fallbacks so the hero never renders raw keys offline. */
 
 export function LandingHeroCopy() {
@@ -88,7 +88,7 @@ export function LandingFeedEmpty() {
   const { tf } = useTranslation();
   return (
     <>
-      {tf("landing.feedEmpty", "No routes shared yet —")}{" "}
+      {tf("landing.feedEmpty", "No routes shared yet -")}{" "}
       <a href="/register" className="text-primary font-semibold hover:underline">
         {tf("landing.feedEmptyCta", "be the first to share one")}
       </a>

@@ -2,7 +2,7 @@
  * Notification preferences configuration (per-user, config-driven).
  *
  * Backward compatibility: there is no prefs row (or a null/partial `prefs`
- * JSON) for existing users — every missing key resolves to `true`, which is
+ * JSON) for existing users - every missing key resolves to `true`, which is
  * exactly how the platform behaves today (everything notifies). Toggling a
  * key to `false` opts that user out of that family; toggling back (or
  * deleting the row) restores the current behaviour. No migration backfills.
@@ -70,11 +70,11 @@ export const NOTIFICATION_TYPE_TO_PREFERENCE_KEY: Record<string, NotificationPre
   ACCOUNT_DELETION_COMPLETED: "moderation",
 };
 
-/** UI metadata — drives the preferences modal (metadata-driven, no hardcoded rows). */
+/** UI metadata - drives the preferences modal (metadata-driven, no hardcoded rows). */
 export const NOTIFICATION_PREFERENCES_META = {
   title: "Notification preferences",
   description:
-    "Choose which notifications you receive. Everything is on by default — exactly how Along works today. Turning a switch off only stops delivery to you.",
+    "Choose which notifications you receive. Everything is on by default - exactly how Along works today. Turning a switch off only stops delivery to you.",
   sections: [
     {
       id: "routes",

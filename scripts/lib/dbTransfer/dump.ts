@@ -1,5 +1,5 @@
 /**
- * Backup writer — dumps a database to a checksummed JSONL file.
+ * Backup writer - dumps a database to a checksummed JSONL file.
  *
  * Guarantees:
  *  - the file only ever appears under its final name once COMPLETELY written
@@ -69,7 +69,7 @@ export async function dumpDatabase(options: DumpOptions): Promise<DumpResult> {
   const chunkSize = DB_TRANSFER_CONFIG.dump.rowsPerChunk;
   const hashCap = DB_TRANSFER_CONFIG.verify.maxRowsForContentHash;
 
-  // Raw time text from the very first query — this is the whole ballgame
+  // Raw time text from the very first query - this is the whole ballgame
   // for timestamp fidelity (see codec.ts).
   applyPgTypeOverrides(pgTypes);
 
@@ -82,7 +82,7 @@ export async function dumpDatabase(options: DumpOptions): Promise<DumpResult> {
   if (filtered.length === 0) {
     throw new Error(
       "Refusing to write an empty backup: no public tables were found on the source. " +
-      "Check the connection URL — an empty file would silently 'succeed'.",
+      "Check the connection URL - an empty file would silently 'succeed'.",
     );
   }
 
@@ -184,12 +184,12 @@ export async function dumpDatabase(options: DumpOptions): Promise<DumpResult> {
       if (written !== expected) {
         throw new Error(
           `Row count drifted mid-dump on ${table.name}: counted ${expected}, read ${written}. ` +
-          "The source is being written to concurrently — rerun when writes have quiesced.",
+          "The source is being written to concurrently - rerun when writes have quiesced.",
         );
       }
       if (hashOverflow) {
         options.log.warn(
-          `${table.name}: over ${hashCap} rows — content hash skipped, verification will use row counts only.`,
+          `${table.name}: over ${hashCap} rows - content hash skipped, verification will use row counts only.`,
         );
       }
     }

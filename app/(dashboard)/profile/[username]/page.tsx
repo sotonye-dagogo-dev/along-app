@@ -61,7 +61,7 @@ interface PostItem {
   bookmarks?: number
   validityScore?: number
   validityTier?: string | null
-  // Live engine components attached by GET /api/posts — forwarded so profile
+  // Live engine components attached by GET /api/posts - forwarded so profile
   // tabs render the updated TrustBadge instead of legacy placeholders.
   validityBreakdown?: {
     community?: number
@@ -74,7 +74,7 @@ interface PostItem {
   } | null
   createdAt: string
   type?: "ROUTE" | "ROUTE_REQUEST" | "ROUTE_RESPONSE"
-  // Response linkage attached by GET /api/posts — drives the "Responding to"
+  // Response linkage attached by GET /api/posts - drives the "Responding to"
   // marker in PostCard (same as feed).
   quotedPostId?: string | null
   quotedPost?: QuotedPostRef | null
@@ -125,10 +125,10 @@ export default function OtherProfilePage() {
   // Per-tab post lists for this profile (posts / routes / requests / liked).
   // "routes" = actual routes (ROUTE + ROUTE_RESPONSE); requests live on
   // their own tab so they never masquerade as routes. The reviews tab owns
-  // no post query — ReviewsPanel fetches the author's platform review.
+  // no post query - ReviewsPanel fetches the author's platform review.
   const profileId = profileRes?.user?.id
-  // Page sizes come from PAGINATION_CONFIG — no per-page limit literals.
-  // NOTE: named `tabPostsQuery` (not `tabQuery`) — `tabFilter` owns the search
+  // Page sizes come from PAGINATION_CONFIG - no per-page limit literals.
+  // NOTE: named `tabPostsQuery` (not `tabQuery`) - `tabFilter` owns the search
   // box state. A same-name collision here broke the production build.
   const postsLimit = PAGINATION_CONFIG.posts.defaultLimit
   const tabPostsQuery = !profileId
@@ -166,7 +166,7 @@ export default function OtherProfilePage() {
     const u = profileRes?.user
     if (!u) return null
     // Server is the source of truth for the average (aggregate over posts).
-    // Never derive rewardPoints/postCount client-side — that yields a total,
+    // Never derive rewardPoints/postCount client-side - that yields a total,
     // not the average the own-profile view shows.
     const serverAvg =
       typeof u.avgValidityScore === "number" && Number.isFinite(u.avgValidityScore)
@@ -194,10 +194,10 @@ export default function OtherProfilePage() {
   const isFollowing = profileRes?.isFollowing ?? false
 
   const posts = useMemo(() => {
-    // Deleted users have no personalized tabs — likes/bookmarks always empty.
+    // Deleted users have no personalized tabs - likes/bookmarks always empty.
     if ((profileRes as { isDeleted?: boolean } | undefined)?.isDeleted && (activeTab === "liked")) return []
     const rows = tabPosts
-    // The liked tab lists posts by OTHER authors the profile owner liked —
+    // The liked tab lists posts by OTHER authors the profile owner liked -
     // filtering to own author would wrongly empty it. All other tabs are
     // owner-authored, so keep the author guard there.
     if (activeTab === "liked") return rows
@@ -297,7 +297,7 @@ export default function OtherProfilePage() {
           <p className="text-sm text-text-primary leading-relaxed mb-3.5 max-w-full">{profile.bio}</p>
         )}
 
-        {/* Stats bar — same centered layout as the own profile (each cell
+        {/* Stats bar - same centered layout as the own profile (each cell
             flex-1 text-center, divider as a flex sibling) so Posts /
             Followers / Following / Avg Score align identically. */}
         <div className="flex items-center py-3.5 border-t border-border border-b mb-3.5">
@@ -440,7 +440,7 @@ export default function OtherProfilePage() {
                   _isBookmarked: post._isBookmarked ?? (post as unknown as { isBookmarked?: boolean }).isBookmarked ?? false,
                   user: {
                     id: post.user.id ?? profile.id,
-                    // Liked-tab rows are authored by others — never overwrite
+                    // Liked-tab rows are authored by others - never overwrite
                     // with the profile header (that would misattribute them).
                     userName: activeTab === "liked" ? post.user.userName : profile.userName,
                     firstName: activeTab === "liked" ? post.user.firstName : profile.firstName,

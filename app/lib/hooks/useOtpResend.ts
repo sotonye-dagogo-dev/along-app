@@ -58,7 +58,7 @@ export function useOtpResend(initialCooldown = 0) {
         res.status === 429
           ? AUTH_VERIFICATION_CONFIG.copy.rateLimited(retryAfter ?? AUTH_VERIFICATION_CONFIG.resendCooldownSeconds)
           : res.status === 504 || res.status === 503
-            ? "Server is busy. Your newest code stays valid — please try again in a moment."
+            ? "Server is busy. Your newest code stays valid - please try again in a moment."
             : null;
       return {
         ok: false,
@@ -117,7 +117,7 @@ export function useOtpResend(initialCooldown = 0) {
         if (next > 0) setCooldown(next);
         return result;
       } catch {
-        return { ok: false, sent: false, error: "You're offline or the server is unreachable. Your newest code stays valid — try again when back online." };
+        return { ok: false, sent: false, error: "You're offline or the server is unreachable. Your newest code stays valid - try again when back online." };
       } finally {
         setBusy(false);
       }

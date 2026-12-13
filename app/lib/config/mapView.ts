@@ -4,7 +4,7 @@
  * Baseline recentering (fit-to-route, single-pin flyTo) is DEFERRED while
  * the user is interacting with the map (pan/zoom/keyboard) and for
  * `recenterIdleDelayMs` after the last interaction. Post cards and the
- * post-detail map pass a `userLocation` that ticks on every GPS watch fix —
+ * post-detail map pass a `userLocation` that ticks on every GPS watch fix -
  * without this gate those ticks yank the camera out from under a pan.
  * Explicit user requests (follow-user nav, the "Find on map" focus fly-to)
  * bypass the deferral by design.
@@ -28,7 +28,7 @@ export interface FitDeferralInput {
 }
 
 /**
- * Pure gate for "may the baseline fit run right now?" — shared by the
+ * Pure gate for "may the baseline fit run right now?" - shared by the
  * RouteMap idle watcher and unit tests. Never-interacted → not deferred
  * (first fit is instant, same as before this change).
  */

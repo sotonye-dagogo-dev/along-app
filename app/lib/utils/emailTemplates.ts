@@ -77,7 +77,7 @@ function renderTemplate(template: string, variables: Record<string, string>, esc
  * Wrap a builder fragment (no <table>/<html> document shell) in the shared
  * branded document so builder-saved templates keep their card styling
  * (logo/header/body/CTA/footer) in preview AND in sent mail. Full-document
- * bodies pass through untouched — non-breaking for legacy templates.
+ * bodies pass through untouched - non-breaking for legacy templates.
  */
 export function ensureEmailDocument(bodyHtml: string, subject: string): string {
   const raw = String(bodyHtml ?? "");

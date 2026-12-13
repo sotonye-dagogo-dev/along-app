@@ -13,7 +13,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "what-is-along",
         question: "What is Along?",
         answer:
-          "Along is a social travel-intelligence platform that lets users share, verify, and discover transport routes in West Africa. Think of it as crowd-sourced transit info — real-time route updates, fare details, and community-verified travel intelligence.",
+          "Along is a social travel-intelligence platform that lets users share, verify, and discover transport routes in West Africa. Think of it as crowd-sourced transit info - real-time route updates, fare details, and community-verified travel intelligence.",
       },
       {
         id: "how-to-sign-up",
@@ -37,13 +37,13 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "how-to-share-route",
         question: "How do I share a route?",
         answer:
-          "Tap the 'Share Route' button from the navigation menu. Add your start and end locations, waypoints, fare details, transport mode, and any relevant photos. The more details you provide, the higher your post's quality score. You can park unfinished work with Save Draft and continue it later — reopening a draft lets you update it in place or save it as a new entry.",
+          "Tap the 'Share Route' button from the navigation menu. Add your start and end locations, waypoints, fare details, transport mode, and any relevant photos. The more details you provide, the higher your post's quality score. You can park unfinished work with Save Draft and continue it later - reopening a draft lets you update it in place or save it as a new entry.",
       },
       {
         id: "share-route-tabs",
         question: "How is the route composer laid out?",
         answer:
-          "The composer is split into four tabs — Details, Map, Score, and Drafts — so each section gets the full width instead of being squeezed into a collapsible column. Drafts shows a live count badge, and the footer keeps Save Draft and Share at opposite ends so both stay within reach. At the bottom of Details, a quick hint links straight to Map and Score — the Map link shows the live distance and estimated time, like (12.4 km · 31 min), and the Score link shows your live score, like (72/100). Find on map jumps to Map too, so you can check the tracing and improve your Route Quality Score before sharing.",
+          "The composer is split into four tabs - Details, Map, Score, and Drafts - so each section gets the full width instead of being squeezed into a collapsible column. Drafts shows a live count badge, and the footer keeps Save Draft and Share at opposite ends so both stay within reach. At the bottom of Details, a quick hint links straight to Map and Score - the Map link shows the live distance and estimated time, like (12.4 km · 31 min), and the Score link shows your live score, like (72/100). Find on map jumps to Map too, so you can check the tracing and improve your Route Quality Score before sharing.",
       },
       {
         id: "route-verification",
@@ -55,7 +55,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "editing-post",
         question: "Can I edit or delete a post?",
         answer:
-          "Yes. Open the menu (⋯) on any of your posts — in the feed, on the post page, or on your profile — and choose Edit, Archive, or Delete. Destructive actions ask for confirmation first and can be undone. Edits may reset the recency component of your post's validity score, and a post's nature (route, request, or response) is always preserved through edits.",
+          "Yes. Open the menu (⋯) on any of your posts - in the feed, on the post page, or on your profile - and choose Edit, Archive, or Delete. Destructive actions ask for confirmation first and can be undone. Edits may reset the recency component of your post's validity score, and a post's nature (route, request, or response) is always preserved through edits.",
       },
       {
         id: "post-menu-options",
@@ -67,7 +67,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "share-route-validation",
         question: "Why is the Share button disabled, or why did my route not publish?",
         answer:
-          "The Share button stays disabled until each stop has a location and each fare is a single amount (numbers only, e.g. 450 — ranges like “400-500” aren't accepted). Titles need at least 5 characters. The final destination needs no fare or vehicle. If publishing fails, the modal stays open with your work intact and a note on what to fix.",
+          "The Share button stays disabled until each stop has a location and each fare is a single amount (numbers only, e.g. 450 - ranges like “400-500” aren't accepted). Titles need at least 5 characters. The final destination needs no fare or vehicle. If publishing fails, the modal stays open with your work intact and a note on what to fix.",
       },
       {
         id: "share-route-drafts-failure",
@@ -79,7 +79,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "route-time-estimates",
         question: "How are route time estimates worked out, and why do they differ from other apps?",
         answer:
-          "We start with the road distance and transport mode, then calibrate the free-flow provider estimate for local Nigerian traffic. Public transport also adds realistic boarding/loading time, pick-up and drop-off time at each stop, and a single toll/roadside-levy allowance for tolls and “agbero” checkpoints. Traffic then widens the shown time range, so heavy traffic reads longer. Estimates are guidance, not a guarantee — actual times move with demand, weather and checkpoints.",
+          "We start with the road distance and transport mode, then calibrate the free-flow provider estimate for local Nigerian traffic. Public transport also adds realistic boarding/loading time, pick-up and drop-off time at each stop, and a single toll/roadside-levy allowance for tolls and “agbero” checkpoints. Traffic then widens the shown time range, so heavy traffic reads longer. Estimates are guidance, not a guarantee - actual times move with demand, weather and checkpoints.",
       },
     ],
   },
@@ -109,25 +109,25 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "request-vs-route",
         question: "Why does my request show no map, fare, or trust score?",
         answer:
-          "A request is not a route — it is a call for routes, so there is nothing to trace, price, or score yet. Maps, navigation guides, fares, and trust scores stay hidden on requests by design; they appear on the response routes the community posts for you.",
+          "A request is not a route - it is a call for routes, so there is nothing to trace, price, or score yet. Maps, navigation guides, fares, and trust scores stay hidden on requests by design; they appear on the response routes the community posts for you.",
       },
       {
         id: "who-sees-request",
-        question: "Who sees my route request — do they need to follow me?",
+        question: "Who sees my route request - do they need to follow me?",
         answer:
-          "Everyone — no follow needed. Requests appear in the Home feed, Explore, and search, and members are notified when you post one. People nearby may be notified first where location is available. You can tune what you receive in Notifications settings; guests need to sign in to request or respond.",
+          "Everyone - no follow needed. Requests appear in the Home feed, Explore, and search, and members are notified when you post one. People nearby may be notified first where location is available. You can tune what you receive in Notifications settings; guests need to sign in to request or respond.",
       },
       {
         id: "request-location-filtering",
         question: "Is my location shared when I request a route?",
         answer:
-          "No. Your location is only used to notify people nearby about your request — it is never shown to anyone else. If location isn't available, your request still reaches the whole community.",
+          "No. Your location is only used to notify people nearby about your request - it is never shown to anyone else. If location isn't available, your request still reaches the whole community.",
       },
       {
         id: "notification-preferences",
         question: "How do I customize which notifications I receive?",
         answer:
-          "Open the Notifications page and tap the settings (gear) icon. Switches cover requests, responses, likes, comments, mentions, follows, and rewards — everything is on by default, so just turn off what you don't want.",
+          "Open the Notifications page and tap the settings (gear) icon. Switches cover requests, responses, likes, comments, mentions, follows, and rewards - everything is on by default, so just turn off what you don't want.",
       },
     ],
   },
@@ -145,7 +145,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "avatar-not-showing",
         question: "My avatar looks stale on old posts. What gives?",
         answer:
-          "If old posts still show a previous avatar, pull to refresh or reopen the tab — it updates shortly.",
+          "If old posts still show a previous avatar, pull to refresh or reopen the tab - it updates shortly.",
       },
     ],
   },
@@ -155,9 +155,9 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
     items: [
       {
         id: "map-tracings-pins",
-        question: "How do I read the maps — tracings and pins?",
+        question: "How do I read the maps - tracings and pins?",
         answer:
-          "The green line (tracing) is the route path connecting your stops in order. Numbered dots mark each stop — dot 1 is your origin and the last dot is your destination. The pulsing blue dot is your own live location.",
+          "The green line (tracing) is the route path connecting your stops in order. Numbered dots mark each stop - dot 1 is your origin and the last dot is your destination. The pulsing blue dot is your own live location.",
       },
       {
         id: "map-traffic-legend",
@@ -169,7 +169,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "map-traffic-duration",
         question: "Why does a route show a time range?",
         answer:
-          "Totals show as a range (e.g. 62–75 min): the lower bound is the free-flow time and the upper bound adds expected traffic delays. Stretch times always add up to the header total — tap any stretch on the map for its share.",
+          "Totals show as a range (e.g. 62–75 min): the lower bound is the free-flow time and the upper bound adds expected traffic delays. Stretch times always add up to the header total - tap any stretch on the map for its share.",
       },
       {
         id: "map-zoom-move-mobile",
@@ -181,31 +181,31 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "map-navigation-camera",
         question: "Can I move the map while navigating, and what does the Center button do?",
         answer:
-          "Yes. While live navigation is on, the map follows you with your heading up, but you can always pan or zoom to look around — following pauses and then re-centres on you automatically after a few seconds of inactivity. The on-map button toggles the two states: while it reads “North up”, tap it to release the camera and explore in true north (it stays free until you bring it back); while it reads “Center”, tap it to snap back to your location and heading-up following.",
+          "Yes. While live navigation is on, the map follows you with your heading up, but you can always pan or zoom to look around - following pauses and then re-centres on you automatically after a few seconds of inactivity. The on-map button toggles the two states: while it reads “North up”, tap it to release the camera and explore in true north (it stays free until you bring it back); while it reads “Center”, tap it to snap back to your location and heading-up following.",
       },
       {
         id: "map-tap-assign",
         question: "How do I set a stop by tapping the map?",
         answer:
-          "Open the route preview and tap anywhere on the map that isn't the route line — a small card opens at the tap listing your stops. Pick the stop and the tapped point becomes that stop's location. The card closes with X or Escape, or re-anchors when you tap somewhere else. Tapping the route line itself still shows traffic for that stretch.",
+          "Open the route preview and tap anywhere on the map that isn't the route line - a small card opens at the tap listing your stops. Pick the stop and the tapped point becomes that stop's location. The card closes with X or Escape, or re-anchors when you tap somewhere else. Tapping the route line itself still shows traffic for that stretch.",
       },
       {
         id: "map-find-on-map",
         question: 'What does "Find on map" do?',
         answer:
-          'Every location field has "Find on map" under it. It switches to the Map tab, flies the camera to that stop (or the closest thing known — your typed text, an earlier stop, or your area) and shows a short hint that you can tap anywhere to set the point. "Use my current location" fills the field with your live position instead.',
+          'Every location field has "Find on map" under it. It switches to the Map tab, flies the camera to that stop (or the closest thing known - your typed text, an earlier stop, or your area) and shows a short hint that you can tap anywhere to set the point. "Use my current location" fills the field with your live position instead.',
       },
       {
         id: "map-plus-code",
         question: "Can I search with a Plus Code, like CGQC+HQ2 Lekki?",
         answer:
-          'Yes — paste the code with or without the area name ("CGQC+HQ2" or "CGQC+HQ2 Lekki"). With a locality, the map resolves the code against that area and pins the nearest matching spot. The friendly place name is what shows in the field, not the raw code, unless we can\'t resolve it to a place.',
+          'Yes - paste the code with or without the area name ("CGQC+HQ2" or "CGQC+HQ2 Lekki"). With a locality, the map resolves the code against that area and pins the nearest matching spot. The friendly place name is what shows in the field, not the raw code, unless we can\'t resolve it to a place.',
       },
       {
         id: "map-friendly-labels",
         question: "Why do location fields show place names instead of coordinates?",
         answer:
-          "Whenever a pin can be reversed into a real place name — area, street, landmark — that's what the field shows, so routes stay readable and the label always matches the pin. Coordinates or plus codes only remain when we can't resolve them to a place.",
+          "Whenever a pin can be reversed into a real place name - area, street, landmark - that's what the field shows, so routes stay readable and the label always matches the pin. Coordinates or plus codes only remain when we can't resolve them to a place.",
       },
     ],
   },
@@ -217,19 +217,19 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "how-offline-works",
         question: "Does Along work offline?",
         answer:
-          "Yes. Pages, posts, routes, and maps you've already viewed stay available when your connection drops — including airplane mode. Cached content is labelled while offline; refresh when back online to stay updated.",
+          "Yes. Pages, posts, routes, and maps you've already viewed stay available when your connection drops - including airplane mode. Cached content is labelled while offline; refresh when back online to stay updated.",
       },
       {
         id: "what-works-offline",
         question: "What can I do while offline?",
         answer:
-          "You can revisit pages you've already opened and read loaded routes and posts. Anything needing the network — signing in, posting, uploads, live search — will ask you to try again when reconnected.",
+          "You can revisit pages you've already opened and read loaded routes and posts. Anything needing the network - signing in, posting, uploads, live search - will ask you to try again when reconnected.",
       },
       {
         id: "offline-not-cached-page",
         question: "I opened a page offline and saw the offline screen. What now?",
         answer:
-          "That page wasn't opened while you were online, so it isn't available offline. The offline screen lists pages you can visit now — reconnect and open the page once to make it available next time.",
+          "That page wasn't opened while you were online, so it isn't available offline. The offline screen lists pages you can visit now - reconnect and open the page once to make it available next time.",
       },
       {
         id: "install-app",
@@ -247,13 +247,13 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "staying-signed-in-offline",
         question: "Will I be signed out if my network drops?",
         answer:
-          "No. Going offline never signs you out — your session is preserved and restored when connectivity returns. You only need to sign in again if your session genuinely expired.",
+          "No. Going offline never signs you out - your session is preserved and restored when connectivity returns. You only need to sign in again if your session genuinely expired.",
       },
       {
         id: "app-updates",
         question: "Does the installed app update itself?",
         answer:
-          "Yes. When a new version is ready you'll see a small Update notice — tap Update to apply it with a refresh, or Later to snooze it. Your session is kept, so you stay signed in.",
+          "Yes. When a new version is ready you'll see a small Update notice - tap Update to apply it with a refresh, or Later to snooze it. Your session is kept, so you stay signed in.",
       },
     ],
   },
@@ -289,13 +289,13 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "how-to-leave-review",
         question: "How do I leave a platform review?",
         answer:
-          "Open your profile and switch to the Reviews tab. Pick a star rating (1–5), write a few words about your experience, and hit Submit. You can leave one review — submitting again simply updates it. Guests need to sign in first.",
+          "Open your profile and switch to the Reviews tab. Pick a star rating (1–5), write a few words about your experience, and hit Submit. You can leave one review - submitting again simply updates it. Guests need to sign in first.",
       },
       {
         id: "how-reviews-moderated",
         question: "What happens after I submit a review?",
         answer:
-          "Your review goes into moderation (Pending) and becomes visible on the About page once approved. You'll receive an in-app thank-you notification as soon as it's submitted — no email, just a heads-up inside Along.",
+          "Your review goes into moderation (Pending) and becomes visible on the About page once approved. You'll receive an in-app thank-you notification as soon as it's submitted - no email, just a heads-up inside Along.",
       },
       {
         id: "where-reviews-appear",
@@ -307,7 +307,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "review-prompt",
         question: "Why am I seeing a 'leave a review' prompt?",
         answer:
-          "A few days after you join, Along asks for a quick rating if you haven't left one yet — the form is right in the prompt, no need to go hunting. Dismiss it with 'Not now' and it stays quiet for a week before asking again. Once you've reviewed, it never comes back (you can always update your review from your profile's Reviews tab).",
+          "A few days after you join, Along asks for a quick rating if you haven't left one yet - the form is right in the prompt, no need to go hunting. Dismiss it with 'Not now' and it stays quiet for a week before asking again. Once you've reviewed, it never comes back (you can always update your review from your profile's Reviews tab).",
       },
     ],
   },
@@ -319,25 +319,25 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "tour-what-is-it",
         question: "What is the platform tour?",
         answer:
-          "A short guided walkthrough of the app: it moves between pages, highlights the exact control it's talking about with a glowing ring, and explains what it does. Use Back/Next to move and watch the step counter. You can always leave with the X (or Escape) and most stops also offer Skip — the navigation stop hides the labelled End button so the essential following stops stay on the path, but the X still works.",
+          "A short guided walkthrough of the app: it moves between pages, highlights the exact control it's talking about with a glowing ring, and explains what it does. Use Back/Next to move and watch the step counter. You can always leave with the X (or Escape) and most stops also offer Skip - the navigation stop hides the labelled End button so the essential following stops stay on the path, but the X still works.",
       },
       {
         id: "tour-interact",
         question: "Can I actually use the highlighted features during the tour?",
         answer:
-          "Yes — steps that say so are live. Tap the highlighted control (like 'Share a route' or 'Near me'); the tour notices, confirms, and then lets you Continue or End. The navigation stop is awareness-only: it hides the labelled End button so the important sharing, request and explore stops stay on the path (press Next to continue), but the X and Escape still close the tour. The rest of the app stays fully usable while the tour is on.",
+          "Yes - steps that say so are live. Tap the highlighted control (like 'Share a route' or 'Near me'); the tour notices, confirms, and then lets you Continue or End. The navigation stop is awareness-only: it hides the labelled End button so the important sharing, request and explore stops stay on the path (press Next to continue), but the X and Escape still close the tour. The rest of the app stays fully usable while the tour is on.",
       },
       {
         id: "tour-replay-offline",
         question: "How do I replay the tour, and does it work offline?",
         answer:
-          "Open your profile's quick links and choose 'Replay platform tour', use the 'Take tour' button in the guest banner, the 'Take the tour' button in the landing page hero and CTA section, the tour button on the FAQ page, or the 'Take the platform tour' link in the footer's Along column — those work for guests and signed-in users. The tour also runs offline: the guide content is stored on your device, and any stop whose page isn't available offline shows an honest note with a 'Skip this stop' option so you can keep going.",
+          "Open your profile's quick links and choose 'Replay platform tour', use the 'Take tour' button in the guest banner, the 'Take the tour' button in the landing page hero and CTA section, the tour button on the FAQ page, or the 'Take the platform tour' link in the footer's Along column - those work for guests and signed-in users. The tour also runs offline: the guide content is stored on your device, and any stop whose page isn't available offline shows an honest note with a 'Skip this stop' option so you can keep going.",
       },
       {
         id: "tour-guests-auth",
         question: "Can guests take the tour, and does it cover signing in?",
         answer:
-          "Yes. Guests can start the tour from the FAQ page or the footer without an account, and the guest walkthrough includes sign-in and registration stops (email/password, Google, or continue as guest). If you sign in or register mid-tour, your place is saved and the tour can resume after the page reloads — signed-in users skip the auth stops automatically.",
+          "Yes. Guests can start the tour from the FAQ page or the footer without an account, and the guest walkthrough includes sign-in and registration stops (email/password, Google, or continue as guest). If you sign in or register mid-tour, your place is saved and the tour can resume after the page reloads - signed-in users skip the auth stops automatically.",
       },
       {
         id: "tour-composer",
@@ -355,7 +355,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "tour-navigation",
         question: "Does the tour cover the navigation feature?",
         answer:
-          "Yes. The tour spotlights the Navigate quick link on a route post and explains that it opens the live guide with turn-by-turn stops, the map tracing, distance, time and fare. That stop is awareness-only — tap Navigate if you want to look around the guide, then press Next when you are ready. It hides the labelled End button so the following route-sharing, request and explore stops are not skipped, but you can still close the tour with the X or Escape.",
+          "Yes. The tour spotlights the Navigate quick link on a route post and explains that it opens the live guide with turn-by-turn stops, the map tracing, distance, time and fare. That stop is awareness-only - tap Navigate if you want to look around the guide, then press Next when you are ready. It hides the labelled End button so the following route-sharing, request and explore stops are not skipped, but you can still close the tour with the X or Escape.",
       },
       {
         id: "tour-guest-prompt",
@@ -367,7 +367,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "tour-resume",
         question: "What happens if I refresh or leave the app during the tour?",
         answer:
-          "Your progress is saved on your device. After a refresh or relaunch, a small 'Tour paused' prompt offers to pick up where you left off — choose Resume tour, or Not now to keep it for later. The tour never covers the app: you can still use the theme toggle and every highlighted control while it is open.",
+          "Your progress is saved on your device. After a refresh or relaunch, a small 'Tour paused' prompt offers to pick up where you left off - choose Resume tour, or Not now to keep it for later. The tour never covers the app: you can still use the theme toggle and every highlighted control while it is open.",
       },
     ],
   },
@@ -385,7 +385,7 @@ export const DEFAULT_FAQ_ITEMS: FaqCategory[] = [
         id: "report-content",
         question: "How do I report inappropriate content?",
         answer:
-          "Open the menu (⋯) on the post and choose Report, then pick a reason — the report goes straight to our moderation team and stays anonymous. You can also send extra context through the Contact page or file a platform issue via the Report Bug page. Admins review every report and notify you of the outcome.",
+          "Open the menu (⋯) on the post and choose Report, then pick a reason - the report goes straight to our moderation team and stays anonymous. You can also send extra context through the Contact page or file a platform issue via the Report Bug page. Admins review every report and notify you of the outcome.",
       },
     ],
   },
@@ -401,7 +401,7 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "what-is-along": {
     question: "Wetin be Along?",
     answer:
-      "Along na social travel-intelligence platform wey allow people share, verify and find transport routes for West Africa. Think am like crowd-sourced transit gist — correct route updates, fare details, and community-verified travel sense.",
+      "Along na social travel-intelligence platform wey allow people share, verify and find transport routes for West Africa. Think am like crowd-sourced transit gist - correct route updates, fare details, and community-verified travel sense.",
   },
   "how-to-sign-up": {
     question: "How I go take sign up?",
@@ -416,12 +416,12 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "how-to-share-route": {
     question: "How I go take share route?",
     answer:
-      "Tap di 'Share Route' button from navigation menu. Add where you dey start and where you dey go, stops for middle, fare details, transport mode, and any correct photos. Di more details you drop, di higher your post quality score. You fit park work wey never finish with Save Draft come continue am later — if you reopen draft you fit update am there or save am as new entry.",
+      "Tap di 'Share Route' button from navigation menu. Add where you dey start and where you dey go, stops for middle, fare details, transport mode, and any correct photos. Di more details you drop, di higher your post quality score. You fit park work wey never finish with Save Draft come continue am later - if you reopen draft you fit update am there or save am as new entry.",
   },
   "share-route-tabs": {
     question: "How di route composer take arrange?",
     answer:
-      "Di composer get four tabs — Details, Map, Score, and Drafts — so every section get full width instead of being squeezed inside collapsible column. Drafts dey show live count badge, and di footer keep Save Draft and Share for opposite ends so both dey near your hand. For di bottom of Details, small hint go link you straight to Map and Score — di Map link dey show live distance and estimated time, like (12.4 km · 31 min), and di Score link dey show your live score, like (72/100). Find on map go jump to Map too, so you fit check di tracing and improve your Route Quality Score before you share.",
+      "Di composer get four tabs - Details, Map, Score, and Drafts - so every section get full width instead of being squeezed inside collapsible column. Drafts dey show live count badge, and di footer keep Save Draft and Share for opposite ends so both dey near your hand. For di bottom of Details, small hint go link you straight to Map and Score - di Map link dey show live distance and estimated time, like (12.4 km · 31 min), and di Score link dey show your live score, like (72/100). Find on map go jump to Map too, so you fit check di tracing and improve your Route Quality Score before you share.",
   },
   "route-verification": {
     question: "How dem take dey verify routes?",
@@ -431,7 +431,7 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "editing-post": {
     question: "I fit edit or delete post?",
     answer:
-      "Yes. Open di menu (⋯) for any of your posts — for feed, for post page, or for your profile — come choose Edit, Archive, or Delete. For di ones wey dey pain body we go first ask you to confam and you fit undo am. Edit fit reset di recency part of your validity score, and di nature of post (route, request, or response) must remain di same even after edits.",
+      "Yes. Open di menu (⋯) for any of your posts - for feed, for post page, or for your profile - come choose Edit, Archive, or Delete. For di ones wey dey pain body we go first ask you to confam and you fit undo am. Edit fit reset di recency part of your validity score, and di nature of post (route, request, or response) must remain di same even after edits.",
   },
   "post-menu-options": {
     question: "Wetin dey inside post menu (⋯) and who dey see wetin?",
@@ -446,12 +446,12 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "avatar-not-showing": {
     question: "My avatar look old for old posts. Wetin happen?",
     answer:
-      "If old posts still dey show former avatar, pull to refresh or reopen di tab — e go update shortly.",
+      "If old posts still dey show former avatar, pull to refresh or reopen di tab - e go update shortly.",
   },
   "share-route-validation": {
     question: "Why Share button take lock, or why my route no publish?",
     answer:
-      "Di Share button go remain lock until every stop get location and every fare na single amount (numbers only, e.g. 450 — range like “400-500” no dey accepted). Title need at least 5 characters. Di last stop no need fare or vehicle. If to publish fail, di modal go remain open with your work kampe and note on wetin to fix.",
+      "Di Share button go remain lock until every stop get location and every fare na single amount (numbers only, e.g. 450 - range like “400-500” no dey accepted). Title need at least 5 characters. Di last stop no need fare or vehicle. If to publish fail, di modal go remain open with your work kampe and note on wetin to fix.",
   },
   "share-route-drafts-failure": {
     question: "Wetin go happen to my draft if sharing fail?",
@@ -461,12 +461,12 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "route-time-estimates": {
     question: "How una dey calculate route time, and why e dey differ from oda apps?",
     answer:
-      "We dey start with road distance and transport mode, den calibrate di free-flow estimate for local Naija traffic. Public transport still add boarding/loading time, pick-up and drop-off time for each stop, and one toll/roadside-levy allowance for tolls and “agbero” checkpoints. Traffic den widen di shown time range, so heavy traffic go read longer. Na estimate, no be promise — real time dey change with demand, weather and checkpoints.",
+      "We dey start with road distance and transport mode, den calibrate di free-flow estimate for local Naija traffic. Public transport still add boarding/loading time, pick-up and drop-off time for each stop, and one toll/roadside-levy allowance for tolls and “agbero” checkpoints. Traffic den widen di shown time range, so heavy traffic go read longer. Na estimate, no be promise - real time dey change with demand, weather and checkpoints.",
   },
   "map-tracings-pins": {
-    question: "How I go take read di maps — tracings and pins?",
+    question: "How I go take read di maps - tracings and pins?",
     answer:
-      "Di green line (tracing) na di route path wey dey connect your stops in order. Number dots dey mark each stop — dot 1 na where you start and di last dot na where you dey go. Di blue dot wey dey pulse na your own live location.",
+      "Di green line (tracing) na di route path wey dey connect your stops in order. Number dots dey mark each stop - dot 1 na where you start and di last dot na where you dey go. Di blue dot wey dey pulse na your own live location.",
   },
   "map-traffic-legend": {
     question: "Wetin di yellow and red parts for route mean?",
@@ -476,7 +476,7 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "map-traffic-duration": {
     question: "Why route take show time range?",
     answer:
-      "Totals dey show as range (e.g. 62–75 min): di lower one na free-road time and di upper one don add traffic delay. Stretch times go always add up reach header total — tap any stretch for map make you see im own share.",
+      "Totals dey show as range (e.g. 62–75 min): di lower one na free-road time and di upper one don add traffic delay. Stretch times go always add up reach header total - tap any stretch for map make you see im own share.",
   },
   "map-zoom-move-mobile": {
     question: "How I go take zoom and move map for mobile?",
@@ -486,42 +486,42 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "map-navigation-camera": {
     question: "I fit move di map while navigation dey on, and wetin di Center button dey do?",
     answer:
-      "Yes. While live navigation dey on, di map dey follow you with your heading up, but you fit always pan or zoom to look around — following go pause, come re-center on you by itself after few seconds wey you no touch am. Di button for map dey toggle di two states: when e talk “North up”, tap am make you release di camera go explore for true north (e go stay free until you bring am back); when e talk “Center”, tap am make e snap back to your location and heading-up following.",
+      "Yes. While live navigation dey on, di map dey follow you with your heading up, but you fit always pan or zoom to look around - following go pause, come re-center on you by itself after few seconds wey you no touch am. Di button for map dey toggle di two states: when e talk “North up”, tap am make you release di camera go explore for true north (e go stay free until you bring am back); when e talk “Center”, tap am make e snap back to your location and heading-up following.",
   },
   "map-tap-assign": {
     question: "How I go take set stop by tapping di map?",
     answer:
-      "Open di route preview come tap anywhere for map wey no be di route line — small card go open for dat spot with your stops. Pick di stop and di place wey you tap na im go become dat stop location. Press X or Escape close am, or if you tap another place e go move re-anchor. If you tap di route line hinself, traffic for dat stretch still dey show.",
+      "Open di route preview come tap anywhere for map wey no be di route line - small card go open for dat spot with your stops. Pick di stop and di place wey you tap na im go become dat stop location. Press X or Escape close am, or if you tap another place e go move re-anchor. If you tap di route line hinself, traffic for dat stretch still dey show.",
   },
   "map-find-on-map": {
     question: 'Wetin "Find on map" dey do?',
     answer:
-      'Every location field get "Find on map" for under am. E dey switch go di Map tab, move camera go dat stop (or di closest thing wey we know — your typing, one earlier stop, or your area), then e show small hint say you fit tap anywhere make you set di point. "Use my current location" na to fill di field with your current position instead.',
+      'Every location field get "Find on map" for under am. E dey switch go di Map tab, move camera go dat stop (or di closest thing wey we know - your typing, one earlier stop, or your area), then e show small hint say you fit tap anywhere make you set di point. "Use my current location" na to fill di field with your current position instead.',
   },
   "map-plus-code": {
     question: "I fit use Plus Code search, like CGQC+HQ2 Lekki?",
     answer:
-      'Yes — paste di code with or without di area name ("CGQC+HQ2" or "CGQC+HQ2 Lekki"). With area, map go resolve di code against dat place and pin di nearest correct spot. Na di friendly place name dey show for di field, no be di raw code — except we no fit resolve am go place.',
+      'Yes - paste di code with or without di area name ("CGQC+HQ2" or "CGQC+HQ2 Lekki"). With area, map go resolve di code against dat place and pin di nearest correct spot. Na di friendly place name dey show for di field, no be di raw code - except we no fit resolve am go place.',
   },
   "map-friendly-labels": {
     question: "Why location field dey show place name instead of coordinates?",
     answer:
-      "Any time we fit turn pin go real place name — area, street, landmark — na im dey show for di field, so routes go easy to read and di label go always match di pin. Coordinates or plus code remain only when we no fit find place for am.",
+      "Any time we fit turn pin go real place name - area, street, landmark - na im dey show for di field, so routes go easy to read and di label go always match di pin. Coordinates or plus code remain only when we no fit find place for am.",
   },
   "how-offline-works": {
     question: "Along dey work offline?",
     answer:
-      "Yes. Pages, posts, routes and maps wey you don view before dey remain available when connection cut — including airplane mode. We dey label cached data while offline; refresh when you come back online make you current.",
+      "Yes. Pages, posts, routes and maps wey you don view before dey remain available when connection cut - including airplane mode. We dey label cached data while offline; refresh when you come back online make you current.",
   },
   "what-works-offline": {
     question: "Wetin I fit do while offline?",
     answer:
-      "You fit revisit pages wey you don open before and read routes and posts wey don load. Anything wey need network — sign in, posting, uploads, live search — go ask you make you try again when you don reconnect.",
+      "You fit revisit pages wey you don open before and read routes and posts wey don load. Anything wey need network - sign in, posting, uploads, live search - go ask you make you try again when you don reconnect.",
   },
   "offline-not-cached-page": {
     question: "I open page offline come see offline screen. Wetin next?",
     answer:
-      "Dat page you no open am while you dey online, so e no dey available offline. Di offline screen dey list pages wey you fit visit now — reconnect come open di page once make e dey available next time.",
+      "Dat page you no open am while you dey online, so e no dey available offline. Di offline screen dey list pages wey you fit visit now - reconnect come open di page once make e dey available next time.",
   },
   "install-app": {
     question: "How I go take install Along for my phone or computer?",
@@ -536,12 +536,12 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "staying-signed-in-offline": {
     question: "Network cut go sign me out?",
     answer:
-      "No. To dey offline no dey ever sign you out — your session dey preserved and e go restore when connectivity return. Na only when your session don truly expire you go need sign in again.",
+      "No. To dey offline no dey ever sign you out - your session dey preserved and e go restore when connectivity return. Na only when your session don truly expire you go need sign in again.",
   },
   "app-updates": {
     question: "Di installed app dey update by itsef?",
     answer:
-      "Yes. When new version don ready you go see small Update notice — tap Update to apply am with refresh, or Later to snooze am. Your session dey kampe, so you go remain signed in.",
+      "Yes. When new version don ready you go see small Update notice - tap Update to apply am with refresh, or Later to snooze am. Your session dey kampe, so you go remain signed in.",
   },
   "trust-badges": {
     question: "Wetin be TrustBadges?",
@@ -566,7 +566,7 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "report-content": {
     question: "How I go take report bad content?",
     answer:
-      "Open di menu (⋯) for di post come choose Report, den pick reason — di report dey go straight to our moderation team and e go remain anonymous. You fit still send extra gist through Contact page or file platform issue via Report Bug page. Admins dey review every report and dem go notify you of di outcome.",
+      "Open di menu (⋯) for di post come choose Report, den pick reason - di report dey go straight to our moderation team and e go remain anonymous. You fit still send extra gist through Contact page or file platform issue via Report Bug page. Admins dey review every report and dem go notify you of di outcome.",
   },
   "how-to-request-route": {
     question: "How I go take request route?",
@@ -586,32 +586,32 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "request-vs-route": {
     question: "Why my request no show map, fare, or trust score?",
     answer:
-      "Request no be route — na call for routes, so nothing dey to trace, price, or score yet. Maps, navigation guides, fares, and trust scores dey hidden for requests on purpose; dem go appear for di response routes wey community post for you.",
+      "Request no be route - na call for routes, so nothing dey to trace, price, or score yet. Maps, navigation guides, fares, and trust scores dey hidden for requests on purpose; dem go appear for di response routes wey community post for you.",
   },
   "who-sees-request": {
-    question: "Who dey see my route request — dem must follow me?",
+    question: "Who dey see my route request - dem must follow me?",
     answer:
-      "Everybody — no need to follow. Requests dey show for Home feed, Explore, and search, and members dey get notified when you post one. People nearby fit get notified first where location dey. You fit tune wetin you dey receive for Notifications settings; guests must sign in before dem fit request or respond.",
+      "Everybody - no need to follow. Requests dey show for Home feed, Explore, and search, and members dey get notified when you post one. People nearby fit get notified first where location dey. You fit tune wetin you dey receive for Notifications settings; guests must sign in before dem fit request or respond.",
   },
   "request-location-filtering": {
     question: "My location dey shared when I request route?",
     answer:
-      "No. Your location dem dey use am only to notify people nearby about your request — e no dey ever shown to anybody else. If location no dey, your request still dey reach di whole community.",
+      "No. Your location dem dey use am only to notify people nearby about your request - e no dey ever shown to anybody else. If location no dey, your request still dey reach di whole community.",
   },
   "notification-preferences": {
     question: "How I go take choose which notifications I dey receive?",
     answer:
-      "Open Notifications page come tap di settings (gear) icon. Switches dey cover requests, responses, likes, comments, mentions, follows, and rewards — everything dey on by default, so just off wetin you no want.",
+      "Open Notifications page come tap di settings (gear) icon. Switches dey cover requests, responses, likes, comments, mentions, follows, and rewards - everything dey on by default, so just off wetin you no want.",
   },
   "how-to-leave-review": {
     question: "How I go take drop platform review?",
     answer:
-      "Open your profile come switch to Reviews tab. Pick star rating (1–5), write small tori about your experience, come hit Submit. You fit drop one review — if you send again e go just update am. Guests suppose sign in first.",
+      "Open your profile come switch to Reviews tab. Pick star rating (1–5), write small tori about your experience, come hit Submit. You fit drop one review - if you send again e go just update am. Guests suppose sign in first.",
   },
   "how-reviews-moderated": {
     question: "Wetin go happen after I submit review?",
     answer:
-      "Your review go enter moderation (Pending) and e go show for About page once we approve am. You go receive in-app tank-you notification once e don enter — no email, just heads-up inside Along.",
+      "Your review go enter moderation (Pending) and e go show for About page once we approve am. You go receive in-app tank-you notification once e don enter - no email, just heads-up inside Along.",
   },
   "where-reviews-appear": {
     question: "Where I fit read oda people reviews?",
@@ -621,27 +621,27 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "review-prompt": {
     question: "Why I dey see 'leave a review' prompt?",
     answer:
-      "Few days after you join, Along go ask you for quick rating if you never drop one before — di form dey inside di prompt, you no need go find am. Use 'Not now' to push am aside; e go rest for one week before e ask again. Once you don review, e no go come back (you fit always update am from di Reviews tab for your profile).",
+      "Few days after you join, Along go ask you for quick rating if you never drop one before - di form dey inside di prompt, you no need go find am. Use 'Not now' to push am aside; e go rest for one week before e ask again. Once you don review, e no go come back (you fit always update am from di Reviews tab for your profile).",
   },
   "tour-what-is-it": {
     question: "Wetin be di platform tour?",
     answer:
-      "Na small guided walk around di app: e dey move between pages, highlight di exact control e dey talk about with glow ring, come explain wetin e dey do. Use Back/Next to move, watch di step counter. You fit always comot with di X (or Escape) and most stops still get Skip — di navigation stop dey hide di labelled End button so di essential following stops go stay for di path, but di X still dey work.",
+      "Na small guided walk around di app: e dey move between pages, highlight di exact control e dey talk about with glow ring, come explain wetin e dey do. Use Back/Next to move, watch di step counter. You fit always comot with di X (or Escape) and most stops still get Skip - di navigation stop dey hide di labelled End button so di essential following stops go stay for di path, but di X still dey work.",
   },
   "tour-interact": {
     question: "I fit use di highlighted features while di tour dey go on?",
     answer:
-      "Yes — steps wey talk so na live. Tap di highlighted control (like 'Share a route' or 'Near me'); di tour go notice, confirm, come allow you Continue or End. Di navigation stop na awareness-only: e dey hide di labelled End button so di important sharing, request and explore stops go remain for di path (press Next to continue), but di X and Escape still dey close di tour. Di rest of di app dey work normal while di tour dey on.",
+      "Yes - steps wey talk so na live. Tap di highlighted control (like 'Share a route' or 'Near me'); di tour go notice, confirm, come allow you Continue or End. Di navigation stop na awareness-only: e dey hide di labelled End button so di important sharing, request and explore stops go remain for di path (press Next to continue), but di X and Escape still dey close di tour. Di rest of di app dey work normal while di tour dey on.",
   },
   "tour-replay-offline": {
     question: "How I go replay di tour, and e dey work offline?",
     answer:
-      "Open di quick links for your profile come choose 'Replay platform tour', use di 'Take tour' button for di guest banner, di 'Take di tour' button for di landing page hero and CTA section, di tour button for FAQ page, or di 'Take the platform tour' link for di Along column for footer — dem dey work for guests and signed-in users. Di tour dey run offline too: di guide content dey store for your device, and any stop wey page no dey available offline go show you honest note with 'Skip dis stop' option so you fit continue.",
+      "Open di quick links for your profile come choose 'Replay platform tour', use di 'Take tour' button for di guest banner, di 'Take di tour' button for di landing page hero and CTA section, di tour button for FAQ page, or di 'Take the platform tour' link for di Along column for footer - dem dey work for guests and signed-in users. Di tour dey run offline too: di guide content dey store for your device, and any stop wey page no dey available offline go show you honest note with 'Skip dis stop' option so you fit continue.",
   },
   "tour-guests-auth": {
     question: "Guests fit take di tour, and e dey cover sign in?",
     answer:
-      "Yes. Guests fit start di tour from FAQ page or footer without account, and di guest walkthrough include sign-in and registration stops (email/password, Google, or continue as guest). If you sign in or register mid-tour, we go save your place and di tour fit resume after di page reload — signed-in users go skip di auth stops automatically.",
+      "Yes. Guests fit start di tour from FAQ page or footer without account, and di guest walkthrough include sign-in and registration stops (email/password, Google, or continue as guest). If you sign in or register mid-tour, we go save your place and di tour fit resume after di page reload - signed-in users go skip di auth stops automatically.",
   },
   "tour-composer": {
     question: "Di tour dey cover how to post route?",
@@ -656,7 +656,7 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "tour-navigation": {
     question: "Di tour dey cover di navigation feature?",
     answer:
-      "Yes. Di tour go spotlight di Navigate quick link for route post come explain say e dey open live guide with turn-by-turn stops, map tracing, distance, time and fare. Dat stop na awareness-only — tap Navigate if you want look around di guide, den press Next when you ready. E dey hide di labelled End button so di following route-sharing, request and explore stops no go skip, but you fit still close di tour with di X or Escape.",
+      "Yes. Di tour go spotlight di Navigate quick link for route post come explain say e dey open live guide with turn-by-turn stops, map tracing, distance, time and fare. Dat stop na awareness-only - tap Navigate if you want look around di guide, den press Next when you ready. E dey hide di labelled End button so di following route-sharing, request and explore stops no go skip, but you fit still close di tour with di X or Escape.",
   },
   "tour-guest-prompt": {
     question: "Why pop-up wey dey ask me to take tour no dey show again?",
@@ -666,6 +666,6 @@ export const FAQ_PCM: Record<string, { question?: string; answer?: string }> = {
   "tour-resume": {
     question: "Wetin happen if I refresh or leave di app during di tour?",
     answer:
-      "Your progress dey save for your device. After refresh or relaunch, small 'Tour paused' prompt go offer make you continue from where you stop — choose Resume tour, or Not now to keep am for later. Di tour no dey cover di app: you fit still use di theme toggle and every highlighted control while e open.",
+      "Your progress dey save for your device. After refresh or relaunch, small 'Tour paused' prompt go offer make you continue from where you stop - choose Resume tour, or Not now to keep am for later. Di tour no dey cover di app: you fit still use di theme toggle and every highlighted control while e open.",
   },
 };

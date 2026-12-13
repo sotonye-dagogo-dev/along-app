@@ -43,7 +43,10 @@ const customJestConfig = {
     "<rootDir>/app/conflicting/",
     // Standalone ESM package with its own `node --test` runner (npm test inside mcp-server/)
     "<rootDir>/mcp-server/",
+    // Standalone auth service with its own package and test runner.
+    "<rootDir>/services/",
   ],
+  modulePathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/.open-next/"],
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async

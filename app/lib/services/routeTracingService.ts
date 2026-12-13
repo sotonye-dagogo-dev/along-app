@@ -10,7 +10,7 @@ interface TraceResult {
 /**
  * Route tracing facade (Sprint 19: keyless-first).
  *
- * Delegates to `mapProxyService.traceRoute` — single ownership of the
+ * Delegates to `mapProxyService.traceRoute` - single ownership of the
  * provider chain: OSRM demo (keyless, cached) → env-gated ORS → env-gated
  * Mapbox → straight-line fallback. Keyed providers are never attempted
  * without their env keys, so tracing works with ALL map keys unset.
@@ -28,7 +28,7 @@ class RouteTracingService {
       throw new Error("At least 2 pins required");
     }
 
-    // Validate pins (same contract as before — invalid input still throws).
+    // Validate pins (same contract as before - invalid input still throws).
     for (const p of pins) {
       if (typeof p.lat !== "number" || typeof p.lng !== "number" || isNaN(p.lat) || isNaN(p.lng)) {
         throw new Error("Invalid pin coordinates");

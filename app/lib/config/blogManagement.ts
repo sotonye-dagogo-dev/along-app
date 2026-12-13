@@ -1,9 +1,9 @@
 /**
- * Blog management config — mirrors the Email Studio shape so blog admin
+ * Blog management config - mirrors the Email Studio shape so blog admin
  * feels familiar: drafts → published → archived lifecycle, visual builder
  * blocks for non-HTML admins, config-driven statuses/categories.
  * Storage is SiteConfig-backed (`blogPosts` key) merged over the
- * filesystem MDX seeds — no migration needed, non-breaking.
+ * filesystem MDX seeds - no migration needed, non-breaking.
  */
 
 export const BLOG_MANAGEMENT_CONFIG = {
@@ -68,7 +68,7 @@ export function normalizeSlug(raw: string): string {
 }
 
 /**
- * Studio field meta for the reading-time input — label/hint live in config
+ * Studio field meta for the reading-time input - label/hint live in config
  * (not hardcoded in the page) so copy stays consistent and non-programmer
  * admins get guidance. Rendered as a number input with min/max/step.
  */
@@ -107,7 +107,7 @@ export function estimateReadingTime(text: string): number {
 }
 
 /**
- * Default (shipped) blog posts — hardcoded fallbacks mirroring the Email
+ * Default (shipped) blog posts - hardcoded fallbacks mirroring the Email
  * Studio pattern. Stored DB rows win per-slug; these only backfill and power
  * "restore to default" rollback. Never edited at runtime.
  */
@@ -191,7 +191,7 @@ export const DEFAULT_BLOG_POSTS: DefaultBlogPost[] = [
 ];
 
 /**
- * Share config for blogs — mirrors POST_ACTIONS_CONFIG share fields so blog
+ * Share config for blogs - mirrors POST_ACTIONS_CONFIG share fields so blog
  * share links stay in one place (path shape + labels + network templates).
  */
 /**
@@ -216,7 +216,7 @@ export const BLOG_SHARE_CONFIG = {
 } as const;
 
 /**
- * Blog variable catalog — curated selects for the Studio insert-variable UI.
+ * Blog variable catalog - curated selects for the Studio insert-variable UI.
  * Every entry documents its fallback so unauthenticated/guest renders and
  * manual sends never leak `{{identifier}}` and never throw.
  */
@@ -237,7 +237,7 @@ export function isDefaultBlogSlug(slug: string): boolean {
 }
 
 /**
- * Blog image-upload policy — single source of truth for cover + inline uploads.
+ * Blog image-upload policy - single source of truth for cover + inline uploads.
  * Mirrors REPORT_ATTACHMENTS_CONFIG / FOLDER_POLICIES shape: `/api/upload`
  * reads the folder/caps/types from here (no hardcoded policy in the route),
  * the Studio reads the copy + caps for its upload UI, and the cleanup

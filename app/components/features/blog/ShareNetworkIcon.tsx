@@ -4,7 +4,7 @@ import { Facebook, Link2 } from "lucide-react";
 import type { BlogShareNetworkIcon } from "@/app/lib/config/blogManagement";
 
 /**
- * ShareNetworkIcon — per-platform glyph for share-network links.
+ * ShareNetworkIcon - per-platform glyph for share-network links.
  *
  * Config-driven: callers pass the serializable `icon` key from
  * `BLOG_SHARE_CONFIG.networks` (never a component ref, so the config stays

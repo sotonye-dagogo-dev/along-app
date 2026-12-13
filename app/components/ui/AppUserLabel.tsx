@@ -16,7 +16,7 @@ const tierIconMap: Record<string, React.ElementType> = {
  * Theme-safe tier icon colours (design-system §colour-palette, WCAG AA).
  * Raw metallic hues (SILVER #C0C0C0, GOLD #FFD700, PLATINUM #E5E4E2) are
  * invisible on the light card in light theme, so icons render in these
- * darkened display shades instead — same hue family, guaranteed contrast
+ * darkened display shades instead - same hue family, guaranteed contrast
  * on both `bg-bg-card` (light) and `bg-bg-card-dark` (dark).
  */
 const tierIconColorMap: Record<string, string> = {

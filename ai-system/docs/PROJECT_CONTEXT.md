@@ -1,6 +1,6 @@
-# PROJECT_CONTEXT.md — Along App
+# PROJECT_CONTEXT.md - Along App
 
-> **Role**: Senior Lead Software Architect — Systems Design Reference  
+> **Role**: Senior Lead Software Architect - Systems Design Reference  
 > **Version**: 1.0 · Generated: 2026-04-22  
 > **Purpose**: Master context document for Claude indexing, AI-assisted development, and architectural decision-making.  
 > **Scope**: Metadata-Driven Architecture, OOP/Modularity, Design Tokens, Feature Specs, State & Integrations, Performance.
@@ -61,7 +61,7 @@ app/
 │   │   └── page.tsx                    # Feed + SearchBar + SuggestionsPanel
 │   ├── explore/page.tsx
 │   ├── bookmarks/page.tsx
-│   ├── marketplace/page.tsx            # Stub — future Transact integration
+│   ├── marketplace/page.tsx            # Stub - future Transact integration
 │   ├── notifications/page.tsx
 │   ├── posts/[id]/page.tsx             # Single post detail
 │   └── profile/
@@ -94,7 +94,7 @@ app/
 │   │   ├── profile/                    # UserProfile, EditProfileModal
 │   │   └── pwa/                        # InstallPrompt, NotificationSettings,
 │   │                                   #   OfflineGuard, OfflineIndicator
-│   ├── ui/                             # (empty — future design-system primitives)
+│   ├── ui/                             # (empty - future design-system primitives)
 │   └── ErrorBoundary.tsx
 │
 ├── lib/
@@ -236,7 +236,7 @@ type VehicleType = "taxi" | "bike" | "keke" | "bus" | "trekking" | "car";
 ### 1.4 Prisma Schema (Production DB)
 
 ```prisma
-// prisma/schema.prisma — PostgreSQL
+// prisma/schema.prisma - PostgreSQL
 // Models: User, Follow, Post, Comment, Like, Bookmark,
 //         Notification, NotificationRecipient, UserActivity
 // Enums: LikeType(LIKE|DISLIKE), NotificationType(LIKE|COMMENT|FOLLOW|MENTION),
@@ -251,8 +251,8 @@ type VehicleType = "taxi" | "bike" | "keke" | "bus" | "trekking" | "car";
 
 ### 1.5 Mock Data Layer (Phase 7)
 
-- `app/lib/data/mockData.ts` — static seed arrays (4 users, 3 posts, 5 comments, etc.)
-- `app/lib/data/database.ts` — `InMemoryStore` class, singleton via `getDatabase()` / `db`
+- `app/lib/data/mockData.ts` - static seed arrays (4 users, 3 posts, 5 comments, etc.)
+- `app/lib/data/database.ts` - `InMemoryStore` class, singleton via `getDatabase()` / `db`
   - Full CRUD for all entities; no persistence across restarts
   - Drop-in replacement contract for Prisma layer
 - Transition trigger: Set `DATABASE_URL` + `UPSTASH_REDIS_REST_URL` env vars
@@ -801,17 +801,17 @@ interface ICacheService {
 }
 ```
 
-### 3.3 Hook Modularity (Current Pattern — Keep)
+### 3.3 Hook Modularity (Current Pattern - Keep)
 
 Custom hooks already follow single-responsibility; maintain this pattern:
 
-- `useFeedPosts` — data fetching + local mutation helpers
-- `useFeedInteractions` — optimistic like/dislike/bookmark/follow (with rollback)
-- `useComments` — comment CRUD with modal state
-- `useNewPostsNotification` — polling + banner trigger
-- `useNotifications` — notification CRUD + read state
-- `useOnlineStatus` — navigator.onLine observer
-- `useAuth` — auth state from `AuthProvider` context
+- `useFeedPosts` - data fetching + local mutation helpers
+- `useFeedInteractions` - optimistic like/dislike/bookmark/follow (with rollback)
+- `useComments` - comment CRUD with modal state
+- `useNewPostsNotification` - polling + banner trigger
+- `useNotifications` - notification CRUD + read state
+- `useOnlineStatus` - navigator.onLine observer
+- `useAuth` - auth state from `AuthProvider` context
 
 ---
 
@@ -822,7 +822,7 @@ Custom hooks already follow single-responsibility; maintain this pattern:
 ```css
 /* Light Mode */
 :root {
-  --color-primary: #00623b; /* Along Green — brand primary */
+  --color-primary: #00623b; /* Along Green - brand primary */
   --color-primary-light: #00a862; /* Hover states */
   --color-bg-base: #ffffff;
   --color-bg-elevated: #f7f7f7; /* Cards, sidebars */
@@ -886,9 +886,9 @@ Custom hooks already follow single-responsibility; maintain this pattern:
 
 ### 4.4 Spacing & Layout Patterns
 
-- `max-h-[85vh]` / `max-h-[90vh]` on mobile — `.h-almost` utility class
+- `max-h-[85vh]` / `max-h-[90vh]` on mobile - `.h-almost` utility class
 - Cards: `mb-4 hover:shadow-md transition-shadow` (Ant Design Card, `variant="borderless"`)
-- Route connector line: `.route-entry:not(:last-child)::before` — pseudo-element left-border
+- Route connector line: `.route-entry:not(:last-child)::before` - pseudo-element left-border
 - Input highlight: `.input-container:focus-within { border: 1px solid #22c55e }`
 
 ### 4.5 Animation Tokens
@@ -1177,7 +1177,7 @@ export const QUALITY_CHECKPOINTS: QualityCheckpoint[] = [
     label: "Route title added",
     scoreBoost: 10,
     evaluate: (d) => (d.title?.trim().length ?? 0) >= 5,
-    nudge: "Give your route a catchy title — first impressions count!",
+    nudge: "Give your route a catchy title - first impressions count!",
     celebrationEmoji: "✏️",
     priority: 1,
   },
@@ -1187,7 +1187,7 @@ export const QUALITY_CHECKPOINTS: QualityCheckpoint[] = [
     scoreBoost: 15,
     evaluate: (d) =>
       (d.routes?.filter((r) => r.text.trim().length > 0).length ?? 0) >= 2,
-    nudge: "Break your route into steps — travelers love clear directions.",
+    nudge: "Break your route into steps - travelers love clear directions.",
     celebrationEmoji: "🗺️",
     priority: 2,
   },
@@ -1196,7 +1196,7 @@ export const QUALITY_CHECKPOINTS: QualityCheckpoint[] = [
     label: "2+ photos added",
     scoreBoost: 20,
     evaluate: (d) => (d.images?.length ?? 0) >= 2,
-    nudge: "Photos boost trust by 20 points — snap what you see on the route!",
+    nudge: "Photos boost trust by 20 points - snap what you see on the route!",
     celebrationEmoji: "📸",
     priority: 3,
   },
@@ -1215,7 +1215,7 @@ export const QUALITY_CHECKPOINTS: QualityCheckpoint[] = [
     label: "Fares included",
     scoreBoost: 10,
     evaluate: (d) => d.routes?.some((r) => (r.fare ?? 0) > 0) ?? false,
-    nudge: "Add approximate fares — budget travelers will thank you!",
+    nudge: "Add approximate fares - budget travelers will thank you!",
     celebrationEmoji: "💰",
     priority: 5,
   },
@@ -1224,7 +1224,7 @@ export const QUALITY_CHECKPOINTS: QualityCheckpoint[] = [
     label: "3+ tags added",
     scoreBoost: 10,
     evaluate: (d) => (d.tags?.length ?? 0) >= 3,
-    nudge: "Tags help people discover your route — add at least 3.",
+    nudge: "Tags help people discover your route - add at least 3.",
     celebrationEmoji: "🏷️",
     priority: 6,
   },
@@ -1255,7 +1255,7 @@ export const QUALITY_CHECKPOINTS: QualityCheckpoint[] = [
 
 ```typescript
 // components/features/posts/DraftingCoach.tsx
-// Embedded inside ShareRouteModal — live-updates as user types
+// Embedded inside ShareRouteModal - live-updates as user types
 
 interface DraftingCoachProps {
   draft: Partial<Post>;
@@ -1576,7 +1576,7 @@ export interface FeedAlgorithmConfig {
     maxTags: number; // 10
   };
   scoreTiebreak: {
-    threshold: number; // 5 — if score delta < this, prefer newer
+    threshold: number; // 5 - if score delta < this, prefer newer
   };
   pageSize: number; // 20
 }
@@ -1643,7 +1643,7 @@ await prisma.$transaction([
 
 #### 7.1.3 Post Delete (cascade cleanup)
 
-Prisma schema uses `onDelete: Cascade` on Comment, Like, Bookmark, Notification — single delete cascades correctly.
+Prisma schema uses `onDelete: Cascade` on Comment, Like, Bookmark, Notification - single delete cascades correctly.
 
 #### 7.1.4 Bulk Feed Enrichment
 
@@ -1679,7 +1679,7 @@ Event Triggers → API Route → Redis Queue (Bull/BullMQ or Upstash QStash)
 
 ### 7.3 Indexing Strategy (Prisma Schema)
 
-Already defined — key indexes to verify are deployed:
+Already defined - key indexes to verify are deployed:
 
 ```sql
 -- Users
@@ -1716,7 +1716,7 @@ CREATE INDEX idx_activity_user_created ON "UserActivity"("userId", "createdAt");
 
 **Current bug** in `useFeedInteractions.ts`: per-post API calls for likes/bookmarks in a loop.
 
-**Fix**: Single enrichment query at feed fetch time (see §7.1.4), return `isLiked`, `isDisliked`, `isBookmarked` flags embedded in each post from the server — eliminating all client-side N+1 calls.
+**Fix**: Single enrichment query at feed fetch time (see §7.1.4), return `isLiked`, `isDisliked`, `isBookmarked` flags embedded in each post from the server - eliminating all client-side N+1 calls.
 
 **Pattern for all list views**:
 
@@ -1752,7 +1752,7 @@ const posts = await prisma.post.findMany({
 
 - `ShareRouteModal` already lazily imported in `Feed.tsx` (`React.lazy` + `Suspense`)
 - Apply same pattern to: `EditProfileModal`, `CommentSection` (when not in viewport)
-- `RouteMap` (Leaflet) must always be lazy — Leaflet doesn't support SSR:
+- `RouteMap` (Leaflet) must always be lazy - Leaflet doesn't support SSR:
   ```typescript
   const RouteMap = dynamic(
     () => import("@/components/features/posts/RouteMap"),
@@ -1780,21 +1780,21 @@ const posts = await prisma.post.findMany({
 
 | Variable                   | Required | Default                 | Purpose                        |
 | -------------------------- | -------- | ----------------------- | ------------------------------ |
-| `DATABASE_URL`             | Prod     | —                       | PostgreSQL connection string   |
-| `UPSTASH_REDIS_REST_URL`   | Prod     | —                       | Redis URL (mock used in dev)   |
-| `UPSTASH_REDIS_REST_TOKEN` | Prod     | —                       | Redis auth token               |
-| `JWT_SECRET`               | Yes      | —                       | Access token signing key       |
-| `JWT_REFRESH_SECRET`       | Yes      | —                       | Refresh token signing key      |
-| `CLOUDINARY_CLOUD_NAME`    | Prod     | —                       | Cloudinary account             |
-| `CLOUDINARY_API_KEY`       | Prod     | —                       | Cloudinary API key             |
-| `CLOUDINARY_API_SECRET`    | Prod     | —                       | Cloudinary API secret          |
-| `GOOGLE_CLIENT_ID`         | OAuth    | —                       | Google OAuth client ID         |
-| `GOOGLE_CLIENT_SECRET`     | OAuth    | —                       | Google OAuth client secret     |
+| `DATABASE_URL`             | Prod     | -                       | PostgreSQL connection string   |
+| `UPSTASH_REDIS_REST_URL`   | Prod     | -                       | Redis URL (mock used in dev)   |
+| `UPSTASH_REDIS_REST_TOKEN` | Prod     | -                       | Redis auth token               |
+| `JWT_SECRET`               | Yes      | -                       | Access token signing key       |
+| `JWT_REFRESH_SECRET`       | Yes      | -                       | Refresh token signing key      |
+| `CLOUDINARY_CLOUD_NAME`    | Prod     | -                       | Cloudinary account             |
+| `CLOUDINARY_API_KEY`       | Prod     | -                       | Cloudinary API key             |
+| `CLOUDINARY_API_SECRET`    | Prod     | -                       | Cloudinary API secret          |
+| `GOOGLE_CLIENT_ID`         | OAuth    | -                       | Google OAuth client ID         |
+| `GOOGLE_CLIENT_SECRET`     | OAuth    | -                       | Google OAuth client secret     |
 | `NEXTAUTH_URL`             | OAuth    | `http://localhost:3000` | Base URL for OAuth callbacks   |
 | `NEXT_PUBLIC_API_URL`      | Optional | `/api`                  | Override for external API base |
 | `NODE_ENV`                 | Auto     | `development`           | Switches mock-redis ↔ Upstash  |
 
 ---
 
-_End of PROJECT_CONTEXT.md — Along App v1.0_  
+_End of PROJECT_CONTEXT.md - Along App v1.0_  
 _Optimized for Claude context window indexing: dense headers, TypeScript code blocks, tabular data._

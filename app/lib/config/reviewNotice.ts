@@ -1,12 +1,12 @@
 /**
- * Review notice config — dismissible "leave a review" prompt.
+ * Review notice config - dismissible "leave a review" prompt.
  *
  * Zero app deps. Pure gating helpers make the timing contract testable:
  * the notice appears once the viewer's account is at least
  * `minAccountAgeMs` old (post-registration grace), disappears for
  * `dismissedTtlMs` after a dismissal, and never shows again after a
  * successful submission or when the viewer already has a platform review
- * (checked best-effort via GET /api/reviews?mine=1 — unknown status
+ * (checked best-effort via GET /api/reviews?mine=1 - unknown status
  * offline/failed fetch = stay hidden, fail-safe).
  *
  * Storage is per-user (`storageKeyFor`) so shared devices don't bleed
@@ -22,7 +22,7 @@ export const REVIEW_NOTICE_CONFIG = {
   /** Re-ask interval after a dismissal (7 days). */
   dismissedTtlMs: 7 * 24 * 60 * 60 * 1000,
   storage: {
-    /** Per-user blob { dismissedAt, doneAt } — suffix helper below. */
+    /** Per-user blob { dismissedAt, doneAt } - suffix helper below. */
     stateKeyPrefix: "along-review-notice",
   },
 } as const;
@@ -81,7 +81,7 @@ export interface ReviewNoticeGateInput {
 }
 
 /**
- * The single source of truth for "should the review notice show?" —
+ * The single source of truth for "should the review notice show?" -
  * exported as a pure helper so the component stays dumb and the matrix
  * (including every fallback path) is directly unit-testable.
  */

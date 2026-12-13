@@ -13,7 +13,7 @@ export interface RouteRequestBody {
   type: "ROUTE_REQUEST"
   routes: { location: string; description?: string }[]
   tags: string[]
-  /** Idempotency key for this composer session — dedups double-clicks/retries server-side. */
+  /** Idempotency key for this composer session - dedups double-clicks/retries server-side. */
   clientMutationId?: string
   /**
    * Ephemeral one-shot fix for optimistic nearby notification filtering.
@@ -25,7 +25,7 @@ export interface RouteRequestBody {
   requestLng?: number
 }
 
-/** An existing ROUTE_REQUEST opened for editing — prefilled, PATCHed, never morphed. */
+/** An existing ROUTE_REQUEST opened for editing - prefilled, PATCHed, never morphed. */
 export interface EditRouteRequest {
   id: string
   title: string
@@ -137,7 +137,7 @@ export default function RequestRouteModal({ isOpen, onClose, onSubmit, editReque
     abortRef.current?.abort();
   }, []);
 
-  // Edit mode prefill: a ROUTE_REQUEST stays a request — fields map back to
+  // Edit mode prefill: a ROUTE_REQUEST stays a request - fields map back to
   // the same from/to shape so the edit form matches the create form.
   useEffect(() => {
     if (!isOpen) return
@@ -166,7 +166,7 @@ export default function RequestRouteModal({ isOpen, onClose, onSubmit, editReque
 
   // Stable identities: AppModal keys its Escape listener off onClose, so
   // inline closures here churned the listener on every keystroke (and the
-  // old focus effect stole input focus — mobile keyboard dismissal).
+  // old focus effect stole input focus - mobile keyboard dismissal).
   const reset = useCallback(() => {
     setTitle("")
     setDescription("")
@@ -235,7 +235,7 @@ export default function RequestRouteModal({ isOpen, onClose, onSubmit, editReque
         })
         if (result !== true) {
           setSubmitting(false)
-          return // failed — keep input, allow retry
+          return // failed - keep input, allow retry
         }
         reset()
         onClose()
@@ -266,16 +266,16 @@ export default function RequestRouteModal({ isOpen, onClose, onSubmit, editReque
               return { requestLat: bias.lat, requestLng: bias.lng }
             }
           } catch {
-            /* bias unavailable — server falls back gracefully */
+            /* bias unavailable - server falls back gracefully */
           }
           return {}
         })()),
       })
-      // Only explicit `true` counts as success — a void/no-op handler must
+      // Only explicit `true` counts as success - a void/no-op handler must
       // never clear the composer (same vanish-class guard as ShareRouteModal).
       if (result !== true) {
         setSubmitting(false)
-        return // failed — keep input, allow retry
+        return // failed - keep input, allow retry
       }
       reset()
       setMutationKey(newRequestKey())
@@ -303,7 +303,7 @@ export default function RequestRouteModal({ isOpen, onClose, onSubmit, editReque
               <h2 className="text-lg font-semibold tracking-tight">{isEditing ? "Edit Route Request" : "Request a Route"}</h2>
               <p className="text-sm text-text-secondary mt-0.5">
                 {isEditing
-                  ? "Update your request — it stays a request, never a route."
+                  ? "Update your request - it stays a request, never a route."
                   : "Ask the community for a route you need"}
               </p>
             </div>

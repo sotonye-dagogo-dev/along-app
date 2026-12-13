@@ -143,7 +143,7 @@ function SearchContent() {
     void runSearch(query, tab);
   }, [query, tab, runSearch]);
 
-  /** Cursor "View more" — appends the next post window (users stay top-N per query). */
+  /** Cursor "View more" - appends the next post window (users stay top-N per query). */
   const loadMore = useCallback(async () => {
     const cursor = data?.nextCursor;
     if (!cursor || loadingMore || !query || query.length < 2) return;
@@ -165,7 +165,7 @@ function SearchContent() {
         };
       });
     } catch {
-      // Silent — the button stays so the user can retry.
+      // Silent - the button stays so the user can retry.
     } finally {
       setLoadingMore(false);
     }
