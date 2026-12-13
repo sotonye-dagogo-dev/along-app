@@ -312,7 +312,7 @@ describe("geocodeForward intent pinning + numeric-address recall", () => {
       expect(hits[0].display_name).toBe("Ikeja, Lagos, Nigeria");
       expect(hits[0].lat).toBe("6.6018");
       expect(hits[0].lon).toBe("3.3515");
-      // Single pinned hit — no duplicate raw-coordinate row when a label exists.
+      // Single pinned hit - no duplicate raw-coordinate row when a label exists.
       expect(hits.filter((h) => h.provider === LOCATION_SUGGESTIONS_CONFIG.coordinateProviderName)).toHaveLength(1);
     } finally {
       spy.mockRestore();

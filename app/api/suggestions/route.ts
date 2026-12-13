@@ -60,7 +60,7 @@ export async function GET(_request: NextRequest) {
     const [routeRequests, routes, suggestedUsers] = await Promise.all([
       // Open route requests from others, most recent first. Deleted and
       // archived (pending-deletion) authors never surface on user-facing
-      // discovery — their accounts are unavailable until restored.
+      // discovery - their accounts are unavailable until restored.
       safePostList({
         where: { type: "ROUTE_REQUEST", userId: { not: userId }, user: { ...visibleUserWhere } },
         include: {

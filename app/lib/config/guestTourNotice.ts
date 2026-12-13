@@ -1,5 +1,5 @@
 /**
- * Guest tour prompt — config/metadata-driven, notice-queue aware.
+ * Guest tour prompt - config/metadata-driven, notice-queue aware.
  *
  * @deprecated The floating guest-tour notice is retired. Guests now get a
  * permanent "Take tour" CTA in the guest banner (alongside sign-in/sign-up),
@@ -12,7 +12,7 @@
  * a time), never appears on a route where the tour auto-starts (the tour opens
  * itself there), never appears while a tour is in progress/paused, and never
  * nags a guest who dismissed it within the TTL. Signed-in users are never
- * prompted here — they can replay the tour from their profile or the footer.
+ * prompted here - they can replay the tour from their profile or the footer.
  *
  * All constants live here so the component and tests share one contract.
  */
@@ -53,7 +53,7 @@ export const GUEST_TOUR_NOTICE_CONFIG = {
   cookieName: "cookieConsent",
   waitForCookieConsent: true,
   waitForInstallPrompt: true,
-  /** Auto-start routes already show the tour — no extra prompt there. */
+  /** Auto-start routes already show the tour - no extra prompt there. */
   suppressOnTourAutoStartRoute: true,
   copy: {
     title: "New here? Take the guided tour",
@@ -106,7 +106,7 @@ export interface GuestTourNoticeGateResult {
 
 /**
  * Pure ordered gate matrix. First failing condition wins (documented order),
- * and every unknown/garbage input degrades to hidden — never a surprise nag.
+ * and every unknown/garbage input degrades to hidden - never a surprise nag.
  */
 export function shouldShowGuestTourNotice(
   input: GuestTourNoticeGateInput,

@@ -14,7 +14,7 @@ interface FollowButtonProps {
   /**
    * Visibility of the target account. Deleted/archived accounts render a
    * disabled Unavailable button instead of a follow action (re-enabled if the
-   * account is restored). Optional — absent means visible (legacy callers).
+   * account is restored). Optional - absent means visible (legacy callers).
     */
   target?: { isDeleted?: boolean | null; deletionScheduledFor?: string | Date | null } | null
   /**
@@ -43,7 +43,7 @@ export function FollowButton({ userId, className = "", onFollowed, target, initi
   const [busy, setBusy] = useState(false)
 
   // Seed from cached follow-status when it resolves after mount (post
-  // cards mount before the status read settles). One-way only — a fresh
+  // cards mount before the status read settles). One-way only - a fresh
   // in-session follow is never overwritten back to false.
   useEffect(() => {
     if (initialFollowing) setFollowing(true)
@@ -54,7 +54,7 @@ export function FollowButton({ userId, className = "", onFollowed, target, initi
   if (hideWhenFollowing && following) return null
 
   // Deleted/archived accounts cannot be followed until restored. The server
-  // also guards (410) — this is the user-facing affordance for it.
+  // also guards (410) - this is the user-facing affordance for it.
   if (target && !isVisibleUser(target)) {
     return (
       <button

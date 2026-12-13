@@ -1,5 +1,5 @@
 /**
- * Pure Cloudinary URL helpers — client + server safe (no SDK import).
+ * Pure Cloudinary URL helpers - client + server safe (no SDK import).
  * Post.images stores only `secure_url` strings (no public_id column, by
  * design non-breaking), so public_ids are derived by parsing at cleanup time.
  */

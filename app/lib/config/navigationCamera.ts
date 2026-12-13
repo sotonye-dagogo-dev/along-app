@@ -3,7 +3,7 @@
  *
  * Navigation starts camera-centred: the map follows every GPS fix and
  * rotates so the user's heading is "up" (Google-Maps style). The camera
- * yields to the user immediately — panning/zooming/pinching pauses
+ * yields to the user immediately - panning/zooming/pinching pauses
  * following without ending it, then re-centres after `idleResumeMs` of
  * inactivity. The on-map toggle interchanges between:
  *
@@ -14,7 +14,7 @@
  *
  * All thresholds live here so the RouteMap component stays declarative and
  * the pure helpers below are directly unit-testable. No provider/API
- * dependency — the map remains keyless and costless.
+ * dependency - the map remains keyless and costless.
  */
 import { shouldDeferFit } from "./mapView";
 
@@ -84,7 +84,7 @@ export function bearingDelta(a: number, b: number): number {
 
 /**
  * Only rotate the camera when the new heading differs meaningfully from the
- * current bearing — stationary fixes often repeat with ±1–3° noise, which
+ * current bearing - stationary fixes often repeat with ±1–3° noise, which
  * would otherwise make a heading-up map twitch continuously.
  */
 export function shouldRotateToHeading(

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="along-route" content="design-system" />
   <meta name="along-component" content="AuthPage, LoginPage, RegisterPage, OTPPage, AppCard, AppInput, AppButton, AppModal" />
-  <title>Auth Flow — Along Design System</title>
+  <title>Auth Flow - Along Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -57,7 +57,7 @@
     .frame-desktop{width:100%;max-width:700px}
 
     /* ═══════════════════════════════════════════════════════════════
-       AUTH PAGES — DESIGN.md §7.2
+       AUTH PAGES - DESIGN.md §7.2
        Shared auth component styles
        ═══════════════════════════════════════════════════════════════ */
     .auth-brand-panel{background:linear-gradient(160deg,#00623B,#004A2C);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 32px;min-height:100%}
@@ -149,15 +149,15 @@
 <div class="page">
 
   <!-- ══════════════════════════════════════════════ -->
-  <!-- §7.2 — LOGIN PAGE                            -->
+  <!-- §7.2 - LOGIN PAGE                            -->
   <!-- ══════════════════════════════════════════════ -->
   <div class="section">
-    <div class="section-ref">DESIGN.md §7.2 — /login</div>
+    <div class="section-ref">DESIGN.md §7.2 - /login</div>
     <h2 class="section-title">Login</h2>
     <p class="section-subtitle">Desktop: split layout 45/55. Mobile: logo top, form below. Elevated AppCard with 40px padding.</p>
 
     <div class="device-row">
-      <!-- Login — Mobile -->
+      <!-- Login - Mobile -->
       <div class="device-frame frame-mobile">
         <div class="device-label">📱 Mobile 375px</div>
         <div class="auth-mobile">
@@ -201,12 +201,12 @@
         </div>
       </div>
 
-      <!-- Login — Desktop split -->
+      <!-- Login - Desktop split -->
       <div class="device-frame frame-desktop">
         <div class="device-label">🖥️ Desktop 1280px</div>
         <!-- Split layout: left 45% brand panel, right 55% form. tokens: green gradient, white logo -->
         <div class="auth-split">
-          <!-- Left panel 45% — green gradient brand. tokens: linear-gradient(160deg, #00623B, #004A2C) -->
+          <!-- Left panel 45% - green gradient brand. tokens: linear-gradient(160deg, #00623B, #004A2C) -->
           <div class="auth-brand-panel-wrap">
             <div class="auth-bg-svg">
               <svg viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice"><defs><pattern id="auth-g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0L0 0 0 50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/></pattern></defs><rect width="500" height="600" fill="url(#auth-g)"/><circle cx="100" cy="150" r="5" fill="rgba(255,255,255,0.15)"/><circle cx="380" cy="200" r="4" fill="rgba(255,255,255,0.1)"/><circle cx="250" cy="450" r="6" fill="rgba(255,255,255,0.08)"/><path d="M100 150L380 200L250 450" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" fill="none"/></svg>
@@ -222,7 +222,7 @@
               <p>Share routes, discover better ways, together.</p>
             </div>
           </div>
-          <!-- Right panel 55% — form. tokens: AppCard elevated, 40px padding -->
+          <!-- Right panel 55% - form. tokens: AppCard elevated, 40px padding -->
           <div class="auth-form-panel">
             <div class="auth-form-card">
               <h3>Welcome back</h3>
@@ -254,15 +254,15 @@
   </div>
 
   <!-- ══════════════════════════════════════════════ -->
-  <!-- §7.2 — REGISTER PAGE                         -->
+  <!-- §7.2 - REGISTER PAGE                         -->
   <!-- ══════════════════════════════════════════════ -->
   <div class="section">
-    <div class="section-ref">DESIGN.md §7.2 — /register</div>
+    <div class="section-ref">DESIGN.md §7.2 - /register</div>
     <h2 class="section-title">Register</h2>
     <p class="section-subtitle">Fields: First Name + Last Name (row) → Username → Email → Password → submit. Same split layout.</p>
 
     <div class="device-row">
-      <!-- Register — Mobile -->
+      <!-- Register - Mobile -->
       <div class="device-frame frame-mobile">
         <div class="device-label">📱 Mobile 375px</div>
         <div class="auth-mobile">
@@ -311,7 +311,7 @@
         </div>
       </div>
 
-      <!-- Register — Desktop split -->
+      <!-- Register - Desktop split -->
       <div class="device-frame frame-desktop">
         <div class="device-label">🖥️ Desktop 1280px</div>
         <div class="auth-split">
@@ -367,15 +367,15 @@
   </div>
 
   <!-- ══════════════════════════════════════════════ -->
-  <!-- §7.2 — OTP VERIFICATION PAGE                 -->
+  <!-- §7.2 - OTP VERIFICATION PAGE                 -->
   <!-- ══════════════════════════════════════════════ -->
   <div class="section">
-    <div class="section-ref">DESIGN.md §7.2 — /otp</div>
+    <div class="section-ref">DESIGN.md §7.2 - /otp</div>
     <h2 class="section-title">OTP Verification</h2>
     <p class="section-subtitle">6 individual input boxes. Paste fills all (annotated). Resend countdown. Same split layout.</p>
 
     <div class="device-row">
-      <!-- OTP — Mobile -->
+      <!-- OTP - Mobile -->
       <div class="device-frame frame-mobile">
         <div class="device-label">📱 Mobile 375px</div>
         <div class="auth-mobile">
@@ -416,7 +416,7 @@
         </div>
       </div>
 
-      <!-- OTP — Desktop split -->
+      <!-- OTP - Desktop split -->
       <div class="device-frame frame-desktop">
         <div class="device-label">🖥️ Desktop 1280px</div>
         <div class="auth-split">
@@ -450,7 +450,7 @@
                 <input type="text" maxlength="1" class="otp-input" />
               </div>
 
-              <!-- Annotated: paste fills all — each input listens for paste event to distribute digits across boxes -->
+              <!-- Annotated: paste fills all - each input listens for paste event to distribute digits across boxes -->
               <div style="font-size:11px;color:var(--color-text-muted);text-align:center;margin-bottom:16px;letter-spacing:0.02em">
                 paste event → <code style="background:var(--color-bg-elevated);padding:1px 6px;border-radius:var(--radius-xs)">otp-input</code> distributes digits
               </div>

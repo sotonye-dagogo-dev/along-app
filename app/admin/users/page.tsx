@@ -77,7 +77,7 @@ export default function AdminUsersPage() {
   const noteSkippedDeleted = (deletedCount: number) => {
     if (deletedCount > 0) {
       toastService.error(
-        `${deletedCount} deleted account(s) skipped — deleted accounts are view-only.`
+        `${deletedCount} deleted account(s) skipped - deleted accounts are view-only.`
       )
     }
   }
@@ -244,7 +244,7 @@ export default function AdminUsersPage() {
       const data = await res.json().catch(() => ({})) as { emailed?: number; errors?: string[] }
       if (data.emailed) toastService.success(`Verification code sent (${data.emailed})`)
       else if (data.errors?.length) toastService.error(data.errors[0])
-      else toastService.success("Nothing to send — already verified")
+      else toastService.success("Nothing to send - already verified")
     } catch {
       toastService.error("Failed to resend code")
     }
@@ -421,7 +421,7 @@ export default function AdminUsersPage() {
             bulk.clear()
             await load(search || undefined)
             if (ok === live.length) toastService.success(`${ok} deletion request(s) started (7-day grace)`)
-            else toastService.error(`${ok}/${live.length} started — check deletions panel`)
+            else toastService.error(`${ok}/${live.length} started - check deletions panel`)
             noteSkippedDeleted(deleted.length)
           } catch {
             toastService.error("Bulk deletion failed")
@@ -446,7 +446,7 @@ export default function AdminUsersPage() {
    * - Reverse request → restores the archived account.
    * - Delete now → destructive safe deletion: same anonymize pipeline, grace
    *   skipped, explicit irreversibility warning, no fake undo (recovery is
-   *   off-platform from backups — see ADMIN_USER_DELETION_META).
+   *   off-platform from backups - see ADMIN_USER_DELETION_META).
    */
   const handleRequestDeletion = (u: AdminUser) => {
     modalService.confirm({
@@ -648,7 +648,7 @@ export default function AdminUsersPage() {
           id: "requestDeletion",
           label: busyLabel("Request deletion"),
           icon: Trash2,
-          title: "Request deletion — 7-day grace, reversible (undo available)",
+          title: "Request deletion - 7-day grace, reversible (undo available)",
           className: "bg-warning text-warning-text",
           disabled: busy,
           disabledReason: "Request in progress…",
@@ -659,7 +659,7 @@ export default function AdminUsersPage() {
           label: busyLabel("Delete now"),
           icon: Trash2,
           variant: "destructive",
-          title: "Delete now — skips grace, anonymizes immediately (irreversible in-app)",
+          title: "Delete now - skips grace, anonymizes immediately (irreversible in-app)",
           className: "bg-error text-error-text",
           disabled: busy,
           disabledReason: "Request in progress…",
@@ -671,7 +671,7 @@ export default function AdminUsersPage() {
           id: "cancelDeletion",
           label: busyLabel("Reverse deletion"),
           icon: Undo2,
-          title: "Reverse the pending request — restores the account",
+          title: "Reverse the pending request - restores the account",
           className: "bg-success text-success-text",
           disabled: busy,
           disabledReason: "Request in progress…",
@@ -682,7 +682,7 @@ export default function AdminUsersPage() {
           label: busyLabel("Delete now"),
           icon: Trash2,
           variant: "destructive",
-          title: "Delete now — skips remaining grace, anonymizes immediately (irreversible in-app)",
+          title: "Delete now - skips remaining grace, anonymizes immediately (irreversible in-app)",
           className: "bg-error text-error-text",
           disabled: busy,
           disabledReason: "Request in progress…",
@@ -690,7 +690,7 @@ export default function AdminUsersPage() {
         })
       }
     } catch {
-      /* fall through with whatever was built — never break the row */
+      /* fall through with whatever was built - never break the row */
     }
     return actions.length > 0
       ? actions

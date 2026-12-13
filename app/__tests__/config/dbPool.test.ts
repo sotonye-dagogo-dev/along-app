@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Sprint 77 — runtime DB pool strategy (EMAXCONNSESSION fix):
+ * Sprint 77 - runtime DB pool strategy (EMAXCONNSESSION fix):
  * pooler-mode detection, pooler-aware pg adapter options, and the
  * DATABASE_URL-first runtime URL precedence.
  */
@@ -120,7 +120,7 @@ describe("Sprint 77: resolveDatabaseUrl runtime precedence (DIRECT-last)", () =>
       saved[k] = process.env[k];
       delete process.env[k];
     }
-    // getEffectiveEnv(): PROJECT_ENV wins when set — NODE_ENV stays untouched
+    // getEffectiveEnv(): PROJECT_ENV wins when set - NODE_ENV stays untouched
     // (it is read-only in @types/node) and never consulted while PROJECT_ENV
     // is present.
     process.env.PROJECT_ENV = mode;

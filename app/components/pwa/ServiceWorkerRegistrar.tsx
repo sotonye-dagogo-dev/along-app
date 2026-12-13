@@ -30,7 +30,7 @@ export function ServiceWorkerRegistrar() {
         return;
       }
     } catch {
-      // env read failed — fall through and attempt registration
+      // env read failed - fall through and attempt registration
     }
     if (!("serviceWorker" in navigator)) return;
     let cancelled = false;
@@ -61,7 +61,7 @@ export function ServiceWorkerRegistrar() {
 
     const handleWaiting = (worker: ServiceWorker | null, version?: string) => {
       if (!worker || cancelled) return;
-      // First install — no controlled page yet, no prompt needed.
+      // First install - no controlled page yet, no prompt needed.
       if (!hasController()) return;
       announceUpdateReady(version);
     };
@@ -83,13 +83,13 @@ export function ServiceWorkerRegistrar() {
     const onControllerChange = () => {
       if (cancelled) return;
       // Reload only for an update takeover (prompt announced, or a previous
-      // controller existed) — never on first install (none → worker).
+      // controller existed) - never on first install (none → worker).
       if (!updateAnnounced && !wasControlledAtStart) return;
       reloadOnce();
     };
 
     // Guard: a fresh page load already running the newest SW still sees a
-    // stale sessionStorage flag from the previous episode — clear it once we
+    // stale sessionStorage flag from the previous episode - clear it once we
     // know this load is controlled and settled, so the NEXT update can reload.
     const armReloadGuard = () => {
       try {

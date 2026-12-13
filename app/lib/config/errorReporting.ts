@@ -3,17 +3,17 @@
  *
  * The global/segment error boundaries file real `BugReport` rows (category
  * OTHER) with a sanitized capture of the error so "our team has been
- * notified" is a true statement — and the team actually gets context.
+ * notified" is a true statement - and the team actually gets context.
  * Nothing here may throw; the service layer enforces that.
  */
 export const ERROR_REPORTING_CONFIG = {
   /** BugReport category for automatic client-error captures. */
   category: "OTHER",
-  /** POST target — anonymous reports allowed (reporterId stays null). */
+  /** POST target - anonymous reports allowed (reporterId stays null). */
   endpoint: "/api/bug-reports",
   /** Page hosting the bug-report form (prefilled via ?title=&description=). */
   bugReportPath: "/report-bug",
-  /** Title template — `{name}` + `{path}` interpolated, truncated to fit. */
+  /** Title template - `{name}` + `{path}` interpolated, truncated to fit. */
   titleTemplate: "Client error: {name} on {path}",
   /** Hard caps so payloads always satisfy API validation (1–200 / 1–10000). */
   maxTitleLength: 120,
@@ -26,7 +26,7 @@ export const ERROR_REPORTING_CONFIG = {
   /** Copy states so boundaries never claim a notification that didn't happen. */
   copy: {
     pending: "Logging this error for our team…",
-    reported: "Our team has been notified — this error was logged for review.",
+    reported: "Our team has been notified - this error was logged for review.",
     unreported: "Please try again. If it keeps happening, use “Report a bug” so our team can look into it.",
   },
   /**
@@ -41,7 +41,7 @@ export const ERROR_REPORTING_CONFIG = {
   /** CTA label rendered inline on the error surfaces. */
   reportCtaLabel: "Report a bug",
   /**
-   * Stale-chunk auto-recovery (deploys invalidate hashed chunks — the
+   * Stale-chunk auto-recovery (deploys invalidate hashed chunks - the
    * classic `ChunkLoadError: Loading chunk 72 failed` on /login and friends).
    * When an error matches a pattern below, the boundary attempts ONE
    * `location.reload()` per browser session (sessionStorage once-flag) so a
@@ -60,17 +60,17 @@ export const ERROR_REPORTING_CONFIG = {
     /** sessionStorage once-flag key (per browser session, private-mode safe). */
     reloadGuardKey: "along-chunk-reload-at",
     /** Status copy shown while the auto-reload is in flight. */
-    recoveringCopy: "App update detected — refreshing to load the latest version…",
+    recoveringCopy: "App update detected - refreshing to load the latest version…",
     /** Toast copy for the auto-reload attempt (best-effort). */
-    toastMessage: "A newer version of Along is available — refreshing…",
+    toastMessage: "A newer version of Along is available - refreshing…",
   },
   /**
    * Prefill scaffolding for the bug-report description. `{summary}` is the
    * sanitized error capture; the hints invite the reporter to add their own
    * context above or below it without wiping the capture.
    */
-  prefillHeader: "You can add your own details above or below the auto-filled summary — please keep the summary so our team has context.",
-  prefillTitle: "Auto-filled error summary (from the app — keep it, and add your notes above or below):",
+  prefillHeader: "You can add your own details above or below the auto-filled summary - please keep the summary so our team has context.",
+  prefillTitle: "Auto-filled error summary (from the app - keep it, and add your notes above or below):",
 } as const;
 
 /** Patterns scrubbed from messages/stacks/metadata before any network send. */

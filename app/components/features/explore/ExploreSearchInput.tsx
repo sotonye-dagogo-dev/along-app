@@ -44,7 +44,7 @@ const DEFAULT_INPUT_CLASS =
 
 /**
  * Explore search field with additive suggestions + recents.
- * The map's existing client-side filter keeps working untouched — typing
+ * The map's existing client-side filter keeps working untouched - typing
  * still flows through onChange; this only overlays a dropdown sourced from
  * /api/search (routes + general posts like requests + users + tags) and a
  * localStorage recent list. All failures are silent by design (offline or
@@ -74,7 +74,7 @@ export function ExploreSearchInput({
     if (focused) setRecents(loadRecentSearches());
   }, [focused ]);
 
-  // Debounced suggestion fetch — additive only, never blocks the map filter.
+  // Debounced suggestion fetch - additive only, never blocks the map filter.
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
     const q = value.trim();
@@ -104,7 +104,7 @@ export function ExploreSearchInput({
           setUsers((data.users ?? []).slice(0, EXPLORE_SEARCH_CONFIG.maxUsers));
           setTags((data.tags ?? []).slice(0, EXPLORE_SEARCH_CONFIG.maxTags));
         } catch {
-          // Offline / aborted / rate-limited — stay silent, filter still works.
+          // Offline / aborted / rate-limited - stay silent, filter still works.
         }
       })();
     }, EXPLORE_SEARCH_CONFIG.debounceMs);

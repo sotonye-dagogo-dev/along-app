@@ -8,7 +8,7 @@ import {
 import { DEFAULT_BLOG_POSTS } from "@/app/lib/config/blogManagement";
 import { htmlToBlocks, blocksToHtml } from "@/app/lib/utils/emailBuilder";
 
-const EMDASH = /[—–―]/;
+const EMDASH = /[-–―]/;
 
 describe("featured blogs config (Sprint 52)", () => {
   it("exposes section copy, CTAs, and sane limits", () => {

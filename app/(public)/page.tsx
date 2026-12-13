@@ -11,6 +11,10 @@ import { pickFeaturedBlogs } from "@/app/lib/config";
 import { getPublicBlogPosts } from "@/app/lib/utils/blogStore";
 import { prisma } from "@/app/lib/db/prisma";
 
+// Public landing: static shell with ISR so the latest posts, featured blogs,
+// and stats refresh without a per-request server render (Workers Free budget).
+export const revalidate = 300;
+
 export const metadata = buildMetadata({
   title: "Navigate Together",
   description: "Along is a social travel-intelligence platform for sharing, verifying, and discovering transport routes in West Africa.",
@@ -134,7 +138,7 @@ function toPreviewProps(post: LandingPost) {
     .slice(0, 3)
     .map((r, i) => ({
       num: i + 1,
-      text: r.description ? `${r.location} — ${r.description}` : String(r.location),
+      text: r.description ? `${r.location} - ${r.description}` : String(r.location),
       fare: r.fare != null && r.fare !== "" ? `₦${r.fare}` : "",
     }));
   const seen = new Set<string>();
@@ -199,7 +203,7 @@ export default async function LandingPage() {
         <LandingFeatures />
       </section>
 
-      {/* Social Proof — real platform stats, never hardcoded marketing numbers */}
+      {/* Social Proof - real platform stats, never hardcoded marketing numbers */}
       <section className="py-6 px-5 text-center glass">
         <p className="text-sm font-medium text-text-secondary tracking-wide">
           <strong className="text-primary">{formatCompact(stats.routeCount)}+</strong> Routes &middot;{" "}

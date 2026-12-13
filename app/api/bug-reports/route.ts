@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
       linkedPostId = post.id;
     }
 
-    // Best-effort reporter attribution — anonymous reports stay allowed.
+    // Best-effort reporter attribution - anonymous reports stay allowed.
     let reporterId: string | null = null;
     try {
       const { getUserFromRequest } = await import("@/app/lib/utils/auth");
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
         : null;
 
     // Build the Json-safe metadata payload once (fixes the TS error:
-    // Record<string, unknown> is not InputJsonValue — cast via Prisma).
+    // Record<string, unknown> is not InputJsonValue - cast via Prisma).
     const buildMetadata = (): Prisma.InputJsonValue | undefined => {
       // Optional screenshots ride in metadata.images (no migration).
       // Explicit images[] wins; legacy metadata.images is preserved.
@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
     // transaction, closing the read-then-write race that let a double-fire
     // insert TWO rows which were then handed to two DIFFERENT admins.
     // Match order (title deliberately not required for identity matches):
-    //   1. idempotency key (clientToken / header) — strongest signal;
+    //   1. idempotency key (clientToken / header) - strongest signal;
     //   2. same error identity (metadata.path + metadata.digest);
     //   3. exact description (legacy content match).
     // Scoped to the same reporter (or both-anonymous) so two different users
@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
     const dedup = await import("@/app/lib/services/bugReportDedupService");
     // Single assignment pick, resolved BEFORE the transaction (load reads
     // never sit inside the write tx) and reused for the create or the
-    // duplicate self-heal — either way exactly ONE admin ends up on the row.
+    // duplicate self-heal - either way exactly ONE admin ends up on the row.
     const assignee = await assignAdminForIssue().catch(() => null);
     const clientMeta = metadata && typeof metadata === "object" ? (metadata as Record<string, unknown>) : {};
     const incoming: IncomingBugReport = {
@@ -132,7 +132,7 @@ export async function POST(request: NextRequest) {
           }
           // Self-heal: the original row survived without an assignee (crash
           // window / no admin resolved at insert time). Assign exactly one
-          // admin here — the row can never stay unowned again.
+          // admin here - the row can never stay unowned again.
           await tx.bugReport.update({ where: { id: dup.id }, data: { reviewerId: assignee.id } });
           return { kind: "duplicate" as const, id: dup.id, healed: true };
         }
@@ -154,7 +154,7 @@ export async function POST(request: NextRequest) {
     );
 
     if (outcome.kind === "duplicate") {
-      // Self-healed rows never received their assignment fan-out — deliver it
+      // Self-healed rows never received their assignment fan-out - deliver it
       // now. Plain duplicates (assignee already set) were notified by the
       // winning request; re-notifying would double-ping the same admin.
       if (outcome.healed && assignee) {
@@ -217,13 +217,13 @@ export async function POST(request: NextRequest) {
         });
       }
       if (reporterId) {
-        // Reporter confirmation — actualises "our team has been notified".
+        // Reporter confirmation - actualises "our team has been notified".
         void createNotification({
           type: "REPORT",
           actorId: reporterId,
           message: assignee
-            ? `Thanks — your report "${title.slice(0, 100)}" was received and assigned for review.`
-            : `Thanks — your report "${title.slice(0, 100)}" was received and is queued for review.`,
+            ? `Thanks - your report "${title.slice(0, 100)}" was received and assigned for review.`
+            : `Thanks - your report "${title.slice(0, 100)}" was received and is queued for review.`,
           recipientIds: [reporterId],
           allowSelf: true,
         });

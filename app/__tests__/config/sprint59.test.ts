@@ -1,5 +1,5 @@
 /**
- * Sprint 59 — feed inclusion + post-card follow + request labels +
+ * Sprint 59 - feed inclusion + post-card follow + request labels +
  * route-request FAQ + traffic tightening.
  *
  * - Feed scores the viewer's own posts at following-level (never buried).
@@ -10,7 +10,7 @@
  * - Traffic degrades gracefully: (0,0) placeholders stripped, whitespace
  *   keys trimmed, throwing providers fall through to the heuristic.
  */
-// NOTE: same ESM-stub discipline as the traffic suite — `@upstash/redis →
+// NOTE: same ESM-stub discipline as the traffic suite - `@upstash/redis →
 // uncrypto` cannot be parsed by the jest transform, so `trafficService`'s
 // redis import is stubbed (get → null, set → no-op).
 jest.mock("@/app/lib/db/redis", () => ({
@@ -163,7 +163,7 @@ describe("traffic tightening (TomTom + legacy maps)", () => {
     expect(stripNullIsland(null as unknown as [])).toEqual([]);
   });
 
-  it("never excludes legacy/degenenerate routes — returns the empty heuristic shape, no throw", async () => {
+  it("never excludes legacy/degenenerate routes - returns the empty heuristic shape, no throw", async () => {
     const empty = await getTrafficForRoute([], 30);
     expect(empty.provider).toBe("heuristic");
     expect(empty.estimated).toBe(true);

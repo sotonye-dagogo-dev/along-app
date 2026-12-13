@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) {
       // Return the first field-specific message (not a bare
       // "Validation failed") plus a per-field map so clients can highlight
-      // the exact input — whether the signup came from a referral link or
+      // the exact input - whether the signup came from a referral link or
       // the normal form.
       const flat = parsed.error.flatten();
       const fieldErrors: Record<string, string> = {};
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
     const hashedPassword = await hashPassword(password);
 
     const { searchParams } = new URL(request.url);
-    // Referral linking is unlimited on every auth method — resolveReferral
+    // Referral linking is unlimited on every auth method - resolveReferral
     // only validates the code; the cap applies to send-credit points, never
     // to the ability to invite (see INVITE_CONFIG). Resolution is isolated
     // so a bad/expired ?ref= value can never fail account creation.
@@ -126,7 +126,7 @@ export async function POST(request: NextRequest) {
         },
       });
     } catch (createError) {
-      // Retry once without the referral link — a stale/just-deleted inviter
+      // Retry once without the referral link - a stale/just-deleted inviter
       // row (FK race) must not block signup. Unique collisions on email /
       // userName are already handled above, so only the referral edge is
       // retried here.
@@ -168,7 +168,7 @@ export async function POST(request: NextRequest) {
       try {
         linkReferralRewards(invitedById, createdUser.id, inviterInviteeCount);
       } catch {
-        // non-critical — account already created
+        // non-critical - account already created
       }
       // Tell the inviter who converted (non-blocking, never fails signup).
       try {
@@ -182,10 +182,10 @@ export async function POST(request: NextRequest) {
     const otpHash = await hashPassword(otp);
 
     const otpKey = `otp:${email}`;
-    // Parallel writes — a slow Upstash host costs ~800ms total, not 2x sequential.
+    // Parallel writes - a slow Upstash host costs ~800ms total, not 2x sequential.
     // The Postgres row is the durable copy: Redis/memory alone is per-instance
     // (non-durable across serverless), which read as "expired seconds after
-    // issuance". Best-effort — a pending migration never fails signup.
+    // issuance". Best-effort - a pending migration never fails signup.
     const { storeEmailOtpDb, EMAIL_OTP_PURPOSES } = await import(
       "@/app/lib/services/emailOtpStore"
     );
@@ -202,19 +202,19 @@ export async function POST(request: NextRequest) {
       ).catch(() => {}),
     ]);
 
-    // Awaited email dispatch — the previous detached background pattern
+    // Awaited email dispatch - the previous detached background pattern
     // (unawaited send plus a runtime-global wait handle, which does not
     // exist on the Vercel/Next runtime) let serverless freeze the function
     // the moment the response returned, silently dropping the OTP mail while
     // awaited flows (forgot-password, resend, verify-email trigger) delivered
     // fine. Same bounded-timeout pattern as forgot-password: each mail races
     // its own timeout, OTP + welcome run in parallel, account creation is
-    // never rolled back on mail failure — the response just reports honestly.
+    // never rolled back on mail failure - the response just reports honestly.
     // Welcome fires regardless of OTP outcome (plan-register and referral
     // links share this path; referral isolation above keeps them non-interfering).
     //
     // AUDIT (signup-verify gap): no unverified-recipient gate exists anywhere
-    // on this path — transactional sends (verify/welcome/otp) never check
+    // on this path - transactional sends (verify/welcome/otp) never check
     // `user.verified`, so an unverified address cannot block its own
     // verification mail. The observed "signup gets nothing, profile resend
     // works" signature matched a budget asymmetry instead: this route raced
@@ -301,7 +301,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 201 either way (the account + code ARE saved) but the payload is
-    // honest about delivery — mirrors /api/auth/otp/resend so the OTP screen
+    // honest about delivery - mirrors /api/auth/otp/resend so the OTP screen
     // can say "check spam / wait for the timer" instead of a false positive.
     // FALLBACK preserved for delivery failure: the cooldown set at issuance
     // is lifted so the OTP screen's Resend is immediately available (the
@@ -326,7 +326,7 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     Sentry.captureException(error);
-    // Don't leak internal details to client — sanitize all messages
+    // Don't leak internal details to client - sanitize all messages
     if (error instanceof SyntaxError) {
       return NextResponse.json({ error: "Invalid request format. Please check your input." }, { status: 400 });
     }

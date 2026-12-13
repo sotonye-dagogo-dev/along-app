@@ -7,7 +7,7 @@
  * application rows so the next deploy starts clean.
  *
  * Status (2026-10-08): UNHOOKED from `vercel-build` after the clean build
- * was confirmed — manual-only from here on (`npm run db:reset-prod`).
+ * was confirmed - manual-only from here on (`npm run db:reset-prod`).
  * Do NOT re-hook it into any build command: every build would wipe the DB.
  * Kept (not deleted) so an operator can still run a full reset by hand.
  *
@@ -46,17 +46,17 @@ const TABLES = [
 
 async function main() {
   if (!process.env.DATABASE_URL) {
-    console.log("[db:reset-prod] DATABASE_URL not set — nothing to reset.");
+    console.log("[db:reset-prod] DATABASE_URL not set - nothing to reset.");
     return;
   }
   const quoted = TABLES.map((t) => `"${t}"`).join(", ");
   await prisma.$executeRawUnsafe(`TRUNCATE TABLE ${quoted} RESTART IDENTITY CASCADE;`);
-  console.log(`[db:reset-prod] Reset complete — truncated: ${TABLES.join(", ")} (SiteConfig preserved).`);
+  console.log(`[db:reset-prod] Reset complete - truncated: ${TABLES.join(", ")} (SiteConfig preserved).`);
 }
 
 main()
   .catch((error) => {
     // One-time janitor: log loudly but never break the deploy.
-    console.error("[db:reset-prod] Reset failed — continuing build anyway:", error);
+    console.error("[db:reset-prod] Reset failed - continuing build anyway:", error);
   })
   .finally(() => prisma.$disconnect());

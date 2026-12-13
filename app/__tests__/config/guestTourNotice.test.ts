@@ -1,5 +1,5 @@
 /**
- * Guest tour prompt — serialized-notice gate matrix + wiring contract.
+ * Guest tour prompt - serialized-notice gate matrix + wiring contract.
  */
 import fs from "fs";
 import path from "path";

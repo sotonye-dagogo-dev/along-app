@@ -10,7 +10,7 @@
  * - Data rule: `normalizeRouteSteps` strips fare/vehicle from the
  *   destination before submit (client) and before insert/update (server),
  *   so stored rows carry no misleading leg costs. The strip is
- *   non-breaking — readers ALSO hide the last step's fare/vehicle even
+ *   non-breaking - readers ALSO hide the last step's fare/vehicle even
  *   when legacy rows still carry them.
  */
 
@@ -37,7 +37,7 @@ export interface RouteStepsConfig {
 export const ROUTE_STEPS_CONFIG: RouteStepsConfig = {
   destinationHidesFare: true,
   destinationHidesVehicle: true,
-  destinationHint: "Destination — no fare or vehicle needed, you're already there.",
+  destinationHint: "Destination - no fare or vehicle needed, you're already there.",
   destinationHintAriaLabel: "Destination needs no fare or vehicle",
 };
 

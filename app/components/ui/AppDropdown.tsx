@@ -10,7 +10,7 @@ interface DropdownItem {
   onClick?: () => void
   variant?: 'default' | 'destructive'
   /**
-   * Additive styling passthrough — preserves caller bg/text colors inside the
+   * Additive styling passthrough - preserves caller bg/text colors inside the
    * menu (e.g. table row-action pills). Non-breaking: defaults to none.
    */
   className?: string
@@ -76,7 +76,7 @@ export function AppDropdown({
         aria-expanded={isOpen}
         aria-haspopup="menu"
         // Capture-phase toggle: a trigger child that calls stopPropagation()
-        // (e.g. a nested <button>) must not swallow the toggle — capture runs
+        // (e.g. a nested <button>) must not swallow the toggle - capture runs
         // before any bubble-phase stopPropagation on descendants. Propagation
         // to ancestor row handlers is stopped here after toggling.
         onClickCapture={(e) => { e.stopPropagation(); toggle() }}

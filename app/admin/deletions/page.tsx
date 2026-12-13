@@ -47,7 +47,7 @@ export default function AdminDeletionsPage() {
     try {
       const params = new URLSearchParams();
       if (status) params.set("status", status);
-      // Simple unpaginated backlog view (no cursor/load-more UI) — request the
+      // Simple unpaginated backlog view (no cursor/load-more UI) - request the
       // admin max window so pending + history rows are not silently truncated.
       params.set("limit", String(ADMIN_PAGINATION_META.maxLimit));
       const res = await fetch(`/api/admin/deletions?${params.toString()}`);
@@ -152,7 +152,7 @@ export default function AdminDeletionsPage() {
           id: "reverse",
           label: busy ? "Working…" : "Reverse",
           icon: Undo2,
-          title: "Reverse this request — restores the account (undo available)",
+          title: "Reverse this request - restores the account (undo available)",
           className: "bg-bg-elevated text-text-secondary",
           disabled: busy,
           disabledReason: "Request in progress…",
@@ -163,7 +163,7 @@ export default function AdminDeletionsPage() {
           label: busy ? "Working…" : "Delete now",
           icon: Trash2,
           variant: "destructive",
-          title: "Delete now — skips grace, anonymizes immediately (irreversible in-app)",
+          title: "Delete now - skips grace, anonymizes immediately (irreversible in-app)",
           className: "bg-error text-error-text",
           disabled: busy,
           disabledReason: "Request in progress…",
@@ -179,7 +179,7 @@ export default function AdminDeletionsPage() {
    * Destructive safe deletion for one pending request: skips the remaining
    * grace and anonymizes immediately via the same pipeline. Warning modal is
    * explicit that this is irreversible in-app (30-day off-platform backup
-   * recovery only), so no fake undo is offered — the audit trail + recovery
+   * recovery only), so no fake undo is offered - the audit trail + recovery
    * note are the safety net, matching destructive-action convention.
    */
   const handleFinalizeOne = (r: DeletionRequest) => {
@@ -289,7 +289,7 @@ export default function AdminDeletionsPage() {
                 </td>
                 <td className="px-4 py-3 border-b border-border text-text-muted whitespace-nowrap">{new Date(r.requestedAt).toLocaleDateString()}</td>
                 <td className="px-4 py-3 border-b border-border text-text-muted whitespace-nowrap">{new Date(r.scheduledFor).toLocaleDateString()}</td>
-                <td className="px-4 py-3 border-b border-border max-w-[240px] truncate" title={r.reason ?? ""}>{r.reason ?? "—"}</td>
+                <td className="px-4 py-3 border-b border-border max-w-[240px] truncate" title={r.reason ?? ""}>{r.reason ?? "-"}</td>
                 <td className="px-4 py-3 border-b border-border whitespace-nowrap">
                   <Link href={`/profile/${encodeURIComponent(r.originalUserName)}`} className="text-primary text-xs font-medium no-underline hover:underline">View</Link>
                 </td>
@@ -301,7 +301,7 @@ export default function AdminDeletionsPage() {
                       ariaLabel={`Actions for deletion request ${r.originalUserName}`}
                     />
                   ) : (
-                    <span className="text-[10px] text-text-muted">—</span>
+                    <span className="text-[10px] text-text-muted">-</span>
                   )}
                 </td>
               </tr>
@@ -312,7 +312,7 @@ export default function AdminDeletionsPage() {
 
       <p className="text-xs text-text-muted leading-relaxed">
         Recovery note: backups are kept up to 30 days. Account recovery within that window is handled off-platform
-        from database backups — contact the user’s original email and restore manually.
+        from database backups - contact the user’s original email and restore manually.
       </p>
     </div>
   );

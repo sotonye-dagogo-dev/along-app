@@ -20,18 +20,18 @@ const REVIEWER_SELECT = {
  *
  * Storage: platform reviews are `UserReview` rows with
  * `reviewerId === revieweeId === authorId` (self-pair marker, see
- * REVIEWS_CONFIG). One platform review per user — re-submit updates in
+ * REVIEWS_CONFIG). One platform review per user - re-submit updates in
  * place. GET serves APPROVED only; the author's own PENDING review is
  * included when authenticated (via ?mine=1) so the form can show status.
  */
 
-// GET /api/reviews?limit=&cursor= — approved platform reviews, newest first.
-// Cacheable (SW stale-while-revalidate) — no auth required.
+// GET /api/reviews?limit=&cursor= - approved platform reviews, newest first.
+// Cacheable (SW stale-while-revalidate) - no auth required.
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     // Default/max come from the central pagination registry (reviews surface)
-    // — values match REVIEWS_CONFIG.listLimit/maxListLimit (20/50) so callers
+    // - values match REVIEWS_CONFIG.listLimit/maxListLimit (20/50) so callers
     // passing those explicitly keep their current page sizes.
     const limit = clampPageLimit(searchParams.get("limit"), "reviews");
     const cursor = searchParams.get("cursor");
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Platform reviews only (self-pair marker); anonymized authors survive
-    // as "Deleted User" rows — never null, never a crash (see select below).
+    // as "Deleted User" rows - never null, never a crash (see select below).
     // Optional authorId scopes to one user's platform review (profile tabs).
     const where: Record<string, unknown> = { status: "APPROVED" };
     if (mine && viewerId) {
@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
     const nextCursor = hasMore ? reviews[reviews.length - 1].id : null;
 
     const res = NextResponse.json({ reviews, nextCursor }, { status: 200 });
-    // Short edge cache — About page stays fast, moderation stays fresh.
+    // Short edge cache - About page stays fast, moderation stays fresh.
     res.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     return res;
   } catch (error) {
@@ -100,7 +100,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/reviews { rating: 1-5, comment? } — auth required. Upserts the
+// POST /api/reviews { rating: 1-5, comment? } - auth required. Upserts the
 // caller's platform review (PENDING) + fires the thank-you in-app
 // notification (no email, per product rule).
 export async function POST(request: NextRequest) {
@@ -135,7 +135,7 @@ export async function POST(request: NextRequest) {
   const cleanComment = typeof comment === "string" ? comment.trim().slice(0, REVIEWS_CONFIG.maxCommentLength) : null;
 
   try {
-    // Upsert keyed by the self-pair unique ([reviewerId, revieweeId]) —
+    // Upsert keyed by the self-pair unique ([reviewerId, revieweeId]) -
     // ACID single statement, no check-then-write race.
     const saved = await prisma.userReview.upsert({
       where: { reviewerId_revieweeId: { reviewerId: user.id, revieweeId: user.id } },
@@ -151,7 +151,7 @@ export async function POST(request: NextRequest) {
     });
 
     // Thank-you notification (in-app + push mirror, never email). Best
-    // effort — a notification failure must never fail the review write.
+    // effort - a notification failure must never fail the review write.
     try {
       const { notifyReviewThanks } = await import("@/app/lib/services/notificationService");
       void notifyReviewThanks(user.id);
@@ -166,7 +166,7 @@ export async function POST(request: NextRequest) {
     // Sanitized, offline-aware: never leak Prisma/JSON internals.
     const offline = request.headers.get("x-offline") === "1";
     return NextResponse.json(
-      { error: offline ? "You are offline. Your review was not saved — please try again when back online." : "Could not save your review. Please try again." },
+      { error: offline ? "You are offline. Your review was not saved - please try again when back online." : "Could not save your review. Please try again." },
       { status: 500 },
     );
   }

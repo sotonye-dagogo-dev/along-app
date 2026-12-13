@@ -46,7 +46,7 @@ export const AVATAR_BACKGROUNDS: { label: string; value: string }[] = [
 
 /**
  * Curated seed ideas so users who don't know what to type can one-tap to a
- * good result. Any word works as a seed — these are just starting points.
+ * good result. Any word works as a seed - these are just starting points.
  */
 export const AVATAR_SEED_PRESETS: string[] = [
   "Ada",
@@ -66,7 +66,7 @@ export const AVATAR_SEED_PRESETS: string[] = [
 export const AVATAR_EDITOR_CONFIG = {
   seedLabel: "Name or word (seed)",
   seedPlaceholder: "e.g. Ada, Lagos, Sunny…",
-  seedHint: "Any word works — the same word always gives the same avatar. Try your name, a nickname, or a city.",
+  seedHint: "Any word works - the same word always gives the same avatar. Try your name, a nickname, or a city.",
   presetsLabel: "Try one-tap ideas",
   randomLabel: "Surprise me",
   randomAriaLabel: "Generate a random avatar",
@@ -76,7 +76,7 @@ export const AVATAR_EDITOR_CONFIG = {
   previewLabel: "Preview",
   tipTitle: "How to get what you want",
   tips: [
-    "Pick a style first — People styles look like you, Robots and Fun are playful.",
+    "Pick a style first - People styles look like you, Robots and Fun are playful.",
     "Type any word as the seed; small changes (Ada → Adaeze) give a fresh face.",
     "Hit Surprise me until one clicks, then tweak the background.",
   ],
@@ -105,7 +105,7 @@ export function randomAvatarSeed(): string {
 
 /**
  * Avatar-menu registry (config-driven). The camera badge + avatar click open
- * this menu — never the editor directly — so View / Change / (future) Upload
+ * this menu - never the editor directly - so View / Change / (future) Upload
  * stay in one metadata-driven place. Labels are dictionary-overridable.
  */
 export const AVATAR_MENU_CONFIG = {
@@ -123,7 +123,7 @@ export type AvatarMenuConfig = typeof AVATAR_MENU_CONFIG;
  * Avatar-display consistency registry (config-driven, metadata-driven).
  *
  * One canonical rendering path (`AppAvatar` with `src` + `avatarConfig`)
- * for every user face on the platform — notifications, leaderboard
+ * for every user face on the platform - notifications, leaderboard
  * (page + invite mini-board), feed, profiles, admin. Raw initial-divs are
  * the drift this registry prevents: they ignore DiceBear configs and
  * diverge per page. Sizes map to `AppAvatar`'s allowed size union.

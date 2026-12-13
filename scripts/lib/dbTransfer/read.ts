@@ -4,7 +4,7 @@
  * A file is only trusted if ALL of this holds:
  *   1. it parses line-by-line as the expected format/version,
  *   2. a `header` is the first line and a `footer` is the last,
- *   3. `footer.sha256` matches a hash recomputed over every earlier line —
+ *   3. `footer.sha256` matches a hash recomputed over every earlier line -
  *      this catches truncation, bit-rot, partial copies and edits,
  *   4. the per-table row counts accumulated while streaming equal the
  *      counts declared in the footer,
@@ -12,7 +12,7 @@
  *      order the header promised.
  *
  * Nothing is loaded into memory except the header, the footer and a small
- * per-table counter — so verifying a large file costs one streaming pass.
+ * per-table counter - so verifying a large file costs one streaming pass.
  */
 
 import { createReadStream, statSync } from "node:fs";
@@ -33,7 +33,7 @@ export interface ReadBackupOptions {
 
 /**
  * Stream the file, verify it end-to-end, and hand back header + footer.
- * Throws `CorruptBackupError` — never returns a partially-trusted result.
+ * Throws `CorruptBackupError` - never returns a partially-trusted result.
  */
 export async function verifyBackupFile(
   path: string,
@@ -65,7 +65,7 @@ export async function verifyBackupFile(
         parsed = JSON.parse(line);
       } catch (error) {
         corrupt(
-          `line is not valid JSON (${(error as Error).message}) — the file is damaged`,
+          `line is not valid JSON (${(error as Error).message}) - the file is damaged`,
           path,
         );
       }
@@ -81,7 +81,7 @@ export async function verifyBackupFile(
         }
         if (actual !== expected) {
           corrupt(
-            `sha256 mismatch (expected ${expected.slice(0, 16)}…, got ${actual.slice(0, 16)}…) — ` +
+            `sha256 mismatch (expected ${expected.slice(0, 16)}…, got ${actual.slice(0, 16)}…) - ` +
               "content differs from what was written",
             path,
           );
@@ -148,7 +148,7 @@ export async function verifyBackupFile(
   }
 
   if (!header) corrupt("file contains no header", path);
-  if (!footer) corrupt("file is truncated — no footer line (backup never finished)", path);
+  if (!footer) corrupt("file is truncated - no footer line (backup never finished)", path);
 
   for (const table of header.loadOrder) {
     const expected = footer.rowCounts[table] ?? 0;
@@ -179,7 +179,7 @@ export async function verifyBackupFile(
 /**
  * Stream verified row chunks in file order. The file is integrity-checked
  * first (header + footer pass), then rows are handed to `onRows` as they
- * are read — so a restore never writes a row that failed verification.
+ * are read - so a restore never writes a row that failed verification.
  */
 export async function forEachRowsLine(
   path: string,

@@ -5,7 +5,7 @@
 > - last-verified-against-code: 2026-10-21 (95 configs, 349 en+pcm keys, 118 test suites / 1261 tests, 14 migrations / 21 models)
 > - staleness-policy: re-verify if >10 sessions old or after major scope changes
 
-> **Overview:** Along is a social travel-intelligence platform built for urban commuters in Nigeria and West Africa. It solves the problem of unreliable public transit information by letting users share, verify, and discover transport routes in real time — combining the social dynamics of Twitter with the utility of Google Maps. The platform targets the 80%+ of urban commuters who rely on informal transit (buses, danfos, keke, okada) with no reliable real-time information.
+> **Overview:** Along is a social travel-intelligence platform built for urban commuters in Nigeria and West Africa. It solves the problem of unreliable public transit information by letting users share, verify, and discover transport routes in real time - combining the social dynamics of Twitter with the utility of Google Maps. The platform targets the 80%+ of urban commuters who rely on informal transit (buses, danfos, keke, okada) with no reliable real-time information.
 
 ---
 
@@ -30,12 +30,12 @@ Along empowers urban commuters to share and verify transport route information i
 ## Business Constraints
 
 - Must work reliably on low-end mobile devices and slow 3G/4G connections (PWA-first)
-- Offline capability required — cached feed and map data must be available without connectivity
+- Offline capability required - cached feed and map data must be available without connectivity
 - Must support push notifications for route alerts even when the app is closed
-- Nigerian/West African market focus — content moderation must support local languages and contexts
-- Trust and verification are critical — fake route information can cause real harm
+- Nigerian/West African market focus - content moderation must support local languages and contexts
+- Trust and verification are critical - fake route information can cause real harm
 - Must comply with Nigerian data protection regulations (NDPR)
-- No real-time WebSocket requirement — polling + push notifications suffice for the MVP
+- No real-time WebSocket requirement - polling + push notifications suffice for the MVP
 
 ---
 
@@ -68,9 +68,9 @@ Active sprint focus: Production readiness and product polish; select the next di
 
 ## Out of Scope
 
-- Native mobile app (iOS/Android) — PWA covers mobile use cases for MVP
+- Native mobile app (iOS/Android) - PWA covers mobile use cases for MVP
 - Real-time WebSocket-based messaging or chat
-- Ride-hailing or booking integration — information sharing only, not transactions
+- Ride-hailing or booking integration - information sharing only, not transactions
 - In-app payments or fare collection
 - International expansion beyond West Africa in the initial release
 

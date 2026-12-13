@@ -24,7 +24,7 @@ interface Props {
 }
 
 /**
- * Reusable community-reviews tape — the same EndlessCarousel
+ * Reusable community-reviews tape - the same EndlessCarousel
  * design/animation/physics as About + blogs. One implementation reused on
  * landing, invite, and About (About keeps its own copy for layout reasons;
  * new surfaces use this). Renders nothing when no approved reviews exist
@@ -133,7 +133,7 @@ function ReviewCtaPanel({ isAuthenticated }: { isAuthenticated: boolean }) {
       <MessageSquareHeart size={28} aria-hidden />
       <div className="text-base font-bold">{tf("about.reviewCta.title", "Used Along today?")}</div>
       <p className="text-xs text-white/85 leading-relaxed">
-        {tf("about.reviewCta.body", "Tell commuters how it went — your rating keeps routes honest.")}
+        {tf("about.reviewCta.body", "Tell commuters how it went - your rating keeps routes honest.")}
       </p>
       <Link
         href={isAuthenticated ? "/profile#reviews" : "/register"}

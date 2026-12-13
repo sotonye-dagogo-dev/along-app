@@ -20,7 +20,7 @@ export interface SearchParams {
   postType?: SearchPostType;
   limit?: number;
   cursor?: string;
-  /** Viewer for interaction enrichment (_isLiked/_isDisliked/_isBookmarked). Optional — guests get false. */
+  /** Viewer for interaction enrichment (_isLiked/_isDisliked/_isBookmarked). Optional - guests get false. */
   viewerId?: string;
 }
 
@@ -168,7 +168,7 @@ class SearchService {
    * `Post.routes` JSON array (local names like "Cele Bus Stop" that no map
    * source knows), so the structured OR-clause cannot see them. One bounded
    * `routes::text ILIKE` query ORs every significant token (phrase + terms)
-   * and collects matching ids which are ORed into the main query — failures
+   * and collects matching ids which are ORed into the main query - failures
    * (or non-Postgres hosts) resolve to [] and the structured search proceeds
    * unchanged. Never throws.
    */
@@ -211,8 +211,8 @@ class SearchService {
   /**
    * Two-phase loose recall (deterministic, capped, never throws beyond the
    * safe-finder fallbacks):
-   *  Phase 1 — exact: whole phrase + every significant term (+ stop-name ids).
-   *  Phase 2 — typo-recall: head-prefix clauses top the set up to the cap.
+   *  Phase 1 - exact: whole phrase + every significant term (+ stop-name ids).
+   *  Phase 2 - typo-recall: head-prefix clauses top the set up to the cap.
    * Phase 1 wins on precision; phase 2 catches single-typo queries that
    * exact recall would miss entirely.
    */
@@ -297,7 +297,7 @@ class SearchService {
       region: p.region,
       tags: p.tags,
     });
-    // Invalid/missing timestamps sort as epoch (never NaN — NaN breaks
+    // Invalid/missing timestamps sort as epoch (never NaN - NaN breaks
     // comparators and makes page order nondeterministic).
     const timeOf = (v: unknown): number => {
       const t = new Date(v as string | Date).getTime();
@@ -338,7 +338,7 @@ class SearchService {
           CACHE_KEYS.search(`${type}:${region ?? "-"}:${postType ?? "-"}:${query}`, "unified")
         );
         if (cached) {
-          // Empty cached pages carry nothing to re-enrich — return as-is so
+          // Empty cached pages carry nothing to re-enrich - return as-is so
           // callers keep a stable reference and we skip a needless import.
           if (!cached.posts || cached.posts.length === 0) return cached;
           try {
@@ -371,7 +371,7 @@ class SearchService {
           }
         }
       } catch {
-        // cache miss / unavailable — fall through to DB
+        // cache miss / unavailable - fall through to DB
       }
     }
 
@@ -449,7 +449,7 @@ class SearchService {
     }
 
     // Canonical live trust (same service as feed/detail) so search cards
-    // carry identical breakdown values. Best-effort — failures keep rows.
+    // carry identical breakdown values. Best-effort - failures keep rows.
     let trustedPosts = pagePosts as unknown as SearchPostHit[];
     try {
       const { attachLiveBreakdownsToPosts } = await import(
@@ -463,7 +463,7 @@ class SearchService {
 
     // Viewer-scoped interaction enrichment (parity with GET /api/posts) so
     // search cards render the same filled like/bookmark state and fire the
-    // same actions as feed/profile. Never throws — failures keep plain rows.
+    // same actions as feed/profile. Never throws - failures keep plain rows.
     if (viewerId) {
       try {
         const ids = trustedPosts.map((p) => p.id).filter(Boolean);

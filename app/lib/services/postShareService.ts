@@ -6,9 +6,9 @@
  * surface silently did nothing.
  *
  * Strategy (graceful fallbacks, never throws):
- *  1. Web Share API (`navigator.share`) when available — native sheet.
- *  2. Clipboard (`navigator.clipboard.writeText`) — link copied.
- *  3. Legacy `textarea + execCommand("copy")` — older browsers.
+ *  1. Web Share API (`navigator.share`) when available - native sheet.
+ *  2. Clipboard (`navigator.clipboard.writeText`) - link copied.
+ *  3. Legacy `textarea + execCommand("copy")` - older browsers.
  *
  * URL shape comes from POST_ACTIONS_CONFIG.postPath so deep links stay in
  * one place. Callers own auth-gating + toasts (see `usePostShare`).
@@ -33,7 +33,7 @@ export function resolveShareOrigin(): string {
       return window.location.origin;
     }
   } catch {
-    /* SSR / non-DOM — fall through to relative URL */
+    /* SSR / non-DOM - fall through to relative URL */
   }
   return "";
 }
@@ -73,7 +73,7 @@ function copyViaLegacyTextarea(url: string): boolean {
 }
 
 /**
- * Share a post link. Never throws — always resolves to a ShareOutcome so
+ * Share a post link. Never throws - always resolves to a ShareOutcome so
  * callers can toast accurately (success vs "couldn't copy").
  */
 export async function sharePostLink(postId: string, title?: string): Promise<ShareOutcome> {
@@ -82,14 +82,14 @@ export async function sharePostLink(postId: string, title?: string): Promise<Sha
     const url = buildPostUrl(postId, origin || undefined);
 
     // Native sheet first (mobile + supported desktop). A user dismissing the
-    // sheet rejects — treat as handled, not as an error.
+    // sheet rejects - treat as handled, not as an error.
     try {
       if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
         await navigator.share({ title: title || url, url });
         return { ok: true, method: "web-share" };
       }
     } catch (err) {
-      // AbortError = user closed the sheet — still "handled".
+      // AbortError = user closed the sheet - still "handled".
       if (err instanceof Error && err.name === "AbortError") {
         return { ok: true, method: "web-share" };
       }

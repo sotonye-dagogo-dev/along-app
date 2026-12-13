@@ -17,7 +17,7 @@ interface ChartHoverTooltipProps {
 
 /**
  * Floating hover card shared by every SVG/HTML chart on the platform.
- * Presentational only — positioning is owned by the caller (mouse-follow
+ * Presentational only - positioning is owned by the caller (mouse-follow
  * with viewport clamping); copy + colours come from `charts.ts` config.
  */
 export function ChartHoverTooltip({ title, lines, x, y, flipped }: ChartHoverTooltipProps) {

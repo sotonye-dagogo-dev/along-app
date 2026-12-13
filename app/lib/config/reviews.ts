@@ -39,7 +39,7 @@ export const SITE_REVIEWS: SiteReview[] = [  {
 ];
 
 /**
- * Platform-reviews registry — single source of truth for the user-facing
+ * Platform-reviews registry - single source of truth for the user-facing
  * reviews flow (profile Reviews tab, About carousel, moderation).
  *
  * Storage model (non-breaking, no migration): platform reviews reuse the
@@ -72,7 +72,7 @@ export interface PlatformReviewItem {
   reviewer: { id: string; firstName: string; lastName: string; userName: string; avatar: string | null; avatarConfig?: { style: string; seed?: string; flip?: boolean; backgroundColor?: string } | null };
 }
 
-/** Null-safe display name — anonymized (deleted/archived) authors render as
+/** Null-safe display name - anonymized (deleted/archived) authors render as
  *  "Deleted User" instead of crashing admin/user surfaces. */
 export function reviewAuthorName(
   reviewer: { firstName?: string | null; lastName?: string | null; userName?: string | null } | null | undefined,
@@ -91,7 +91,7 @@ export type ReviewStreamEntry<T> = { kind: "review"; review: T } | { kind: "cta"
  * - 10 < n < 20 → single CTA at the midpoint (floor(n / 2)).
  * - n >= 20 → CTA after every 10 reviews (never trailing when n % 10 === 0…
  *   actually trailing is fine/desired: the panel closes the tape).
- * Pure function — unit-tested, reused by the About carousel (and any future
+ * Pure function - unit-tested, reused by the About carousel (and any future
  * review tape) so the cadence can't drift between surfaces.
  */
 export function insertReviewCtaPanels<T>(reviews: T[]): ReviewStreamEntry<T>[] {

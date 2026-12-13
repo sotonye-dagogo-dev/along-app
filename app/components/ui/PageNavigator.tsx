@@ -20,7 +20,7 @@ interface PageNavigatorProps {
  * Shared specific-page navigator for page-model surfaces (leaderboard, blog).
  * Wraps AppPagination (prev / numbered pages with ellipsis / next + count)
  * with the config-driven accessible page label. Cursor-model surfaces use
- * ViewMoreButton instead — cursor windows cannot address specific pages.
+ * ViewMoreButton instead - cursor windows cannot address specific pages.
  */
 export function PageNavigator({ page, totalPages, total, pageSize, onChange }: PageNavigatorProps) {
   if (totalPages <= 1) return null

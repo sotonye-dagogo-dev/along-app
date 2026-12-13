@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Global PWA notices hub — mounts the install + push prompts once for the
+ * Global PWA notices hub - mounts the install + push prompts once for the
  * whole app. Both children are self-hiding (installed / enabled / dismissed
  * flags), collapsible to corner pills, and fixed-position with capped width,
  * so they inform without interfering with core flows or performance:

@@ -24,7 +24,7 @@ interface SocialLink {
 }
 
 interface FooterLayout {
-  /** Grid wrapper for the link columns — 3 cols on mobile and up. */
+  /** Grid wrapper for the link columns - 3 cols on mobile and up. */
   gridClass: string;
   /** Stack for links inside each column. */
   linkListClass: string;

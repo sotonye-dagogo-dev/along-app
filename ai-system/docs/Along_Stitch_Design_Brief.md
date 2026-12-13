@@ -1,22 +1,22 @@
-# Along App — Google Stitch Design Brief
+# Along App - Google Stitch Design Brief
 **Version:** 2.0 · April 2026  
 **Purpose:** Feed this document directly into Google Stitch (or any AI design tool) to generate high-fidelity UI designs for the Along platform.  
-**Works standalone** — Figma file and UI screenshots are optional enrichments. Attach them if available.
+**Works standalone** - Figma file and UI screenshots are optional enrichments. Attach them if available.
 
 ---
 
 ## OPTIONAL ATTACHMENTS (Include if available)
-- `[ATTACH: original_ui_designs.png/pdf]` — Original Along UI/UX design reference  
-- `[ATTACH: figma_file_link]` — Figma source file URL  
+- `[ATTACH: original_ui_designs.png/pdf]` - Original Along UI/UX design reference  
+- `[ATTACH: figma_file_link]` - Figma source file URL  
 > If neither is attached, proceed with the design system and specs below as the sole reference.
 
 ---
 
 ## 1. PRODUCT BRIEF
 
-Along is a **social travel-intelligence platform** — conceptually a **Twitter × Google Maps hybrid**. Users share detailed transport routes (like tweets), which are pinned to a map (like Google Maps pins). The core loop: **share → discover → validate → navigate**.
+Along is a **social travel-intelligence platform** - conceptually a **Twitter × Google Maps hybrid**. Users share detailed transport routes (like tweets), which are pinned to a map (like Google Maps pins). The core loop: **share → discover → validate → navigate**.
 
-**Audience:** Urban commuters and travelers in Nigeria and West Africa — mobile-first users who navigate cities daily using a mix of taxis, keke napep, buses, bikes, and ridehail.
+**Audience:** Urban commuters and travelers in Nigeria and West Africa - mobile-first users who navigate cities daily using a mix of taxis, keke napep, buses, bikes, and ridehail.
 
 **Mood board keywords:** Modern · Clean · Purposeful · Bold green energy · Trust · Community  
 **Design aesthetic:** Glassmorphism where it adds depth, Bento grid layouts for dashboards, blurry glassy card surfaces over map backgrounds, dark/light mode parity.
@@ -29,7 +29,7 @@ Along is a **social travel-intelligence platform** — conceptually a **Twitter 
 
 | Token | Hex | Usage |
 |---|---|---|
-| `primary` | `#00623B` | Brand primary — buttons, active states, headings |
+| `primary` | `#00623B` | Brand primary - buttons, active states, headings |
 | `primary-light` | `#00A862` | Hover states, progress fills |
 | `primary-dark` | `#004A2C` | Pressed states, dark mode primary |
 | `bg-base` | `#FFFFFF` | Page background (light mode) |
@@ -53,7 +53,7 @@ Along is a **social travel-intelligence platform** — conceptually a **Twitter 
 
 | Role | Font | Weight | Size |
 |---|---|---|---|
-| App Font | Inter (fallback: Roboto, system-ui) | — | — |
+| App Font | Inter (fallback: Roboto, system-ui) | - | - |
 | Hero heading | Inter | 800 | 32–48px |
 | Section heading | Inter | 700 | 22–28px |
 | Card title | Inter | 600 | 18–20px |
@@ -84,7 +84,7 @@ box-shadow: 0 8px 32px rgba(0,0,0,0.12)
 ### 2.5 Iconography
 
 - **Icon library:** Lucide React (consistent stroke-based icons, 20–24px default)
-- **No emojis** anywhere in the UI — replace all emoji with Lucide icons
+- **No emojis** anywhere in the UI - replace all emoji with Lucide icons
 - Vehicle icons: Car, Bike, Bus, PersonStanding, Truck (for Bolt/taxi)
 - Trust icons: AlertTriangle (low), Clock (developing), CheckCircle (verified), ShieldCheck (trusted)
 - Navigation: Home, Compass, Bookmark, ShoppingBag, Bell, User, Map, BarChart2, Settings
@@ -96,10 +96,10 @@ box-shadow: 0 8px 32px rgba(0,0,0,0.12)
 ### 3.1 Atoms
 
 **Button variants:**
-- `primary` — filled `#00623B`, white text, hover lighten to `#00A862`
-- `secondary` — white bg, `#00623B` border + text
-- `ghost` — transparent, `#6B7280` text
-- `destructive` — `#E4626F` fill, white text
+- `primary` - filled `#00623B`, white text, hover lighten to `#00A862`
+- `secondary` - white bg, `#00623B` border + text
+- `ghost` - transparent, `#6B7280` text
+- `destructive` - `#E4626F` fill, white text
 - All buttons: `border-radius: 6px`, `font-weight: 600`, `padding: 8px 16px`
 
 **Input field:**
@@ -132,7 +132,7 @@ box-shadow: 0 8px 32px rgba(0,0,0,0.12)
 - Route steps: numbered list with connector line (left border line between stops)
 - Images: if present, 2-up or 3-up grid with rounded corners
 - Mini map preview: 100px tall MapLibre embed if coordinates present
-- Bottom action bar: Like | Dislike | Comment | Bookmark | Share — icon + count
+- Bottom action bar: Like | Dislike | Comment | Bookmark | Share - icon + count
 - Trust Badge inline (bottom right of card)
 - Overflow menu (•••): Edit, Delete (destructive), Report
 
@@ -153,13 +153,13 @@ box-shadow: 0 8px 32px rgba(0,0,0,0.12)
 - Infinite scroll with skeleton loaders
 - "Along Suggestion" cards: same as PostCard but with subtle green-tinted left border and "Along Suggestion • Based on community routes" label at top
 
-**DashboardNavbar — Desktop:**
+**DashboardNavbar - Desktop:**
 - Left sidebar, 240px wide, sticky
 - Along logo (top) + nav items (icons + labels) + Profile mini-card (bottom)
 - Active state: filled `#00623B` bg chip on item
 - Admin users see additional "Admin" section below main nav
 
-**DashboardNavbar — Mobile:**
+**DashboardNavbar - Mobile:**
 - Bottom tab bar, 5 icons (Home, Explore, + (FAB center), Bookmarks, Profile)
 - FAB (center): large round `#00623B` button with MapPin icon = "Share Route"
 - Notifications accessible via bell in mobile top bar
@@ -178,7 +178,7 @@ box-shadow: 0 8px 32px rgba(0,0,0,0.12)
 - Completed checkpoints: row of small green pill badges with Lucide icons
 
 **AvatarEditor:**
-- Grid of style preview cards (3-col) — each shows DiceBear preview with style name
+- Grid of style preview cards (3-col) - each shows DiceBear preview with style name
 - Selected style: green border + checkmark
 - Right panel: color/option pickers specific to chosen style
 - Live preview: large avatar render (120px) updates in real time
@@ -198,7 +198,7 @@ box-shadow: 0 8px 32px rgba(0,0,0,0.12)
 
 **OfflineIndicator:**
 - Fixed bottom banner or toast
-- Dark/muted bg with WifiOff Lucide icon + "You're offline — some features unavailable"
+- Dark/muted bg with WifiOff Lucide icon + "You're offline - some features unavailable"
 - On reconnect: replaces with green "Back online" toast (auto-dismisses 3s)
 
 ---
@@ -217,7 +217,7 @@ box-shadow: 0 8px 32px rgba(0,0,0,0.12)
 ---
 
 ### 4.2 Auth Pages `/login`, `/register`, `/otp`
-**Layout:** Split — left 40% brand panel (green gradient + logo + tagline), right 60% form  
+**Layout:** Split - left 40% brand panel (green gradient + logo + tagline), right 60% form  
 **Mobile:** Full screen, form only, logo at top  
 **Login form:** Email + Password + "Sign in with Google" + "Forgot password" link  
 **Register form:** First/Last name + Username + Email + Password  
@@ -268,7 +268,7 @@ Right sidebar:
 ---
 
 ### 4.6 Profile `/profile` and `/profile/[username]`
-**Layout:** Twitter-style — header banner + avatar + stats + tab content  
+**Layout:** Twitter-style - header banner + avatar + stats + tab content  
 **Header:** Cover image (or gradient banner) + DiceBear avatar (overlapping bottom of banner)  
 **Stats row:** Posts · Followers · Following · Validity Avg · Reward Tier badge  
 **Tabs:** Posts | Liked | Bookmarks (own profile only) | Routes  
@@ -282,7 +282,7 @@ Right sidebar:
 **Layout:** Drawer/modal, max-width 640px, max-height 90vh, scrollable  
 **Sections (top to bottom):**  
 1. Title input  
-2. Route Builder — add/remove/reorder steps (drag handles), each step: text area + vehicle selector (icon chips) + fare input + location autocomplete (Google Places)  
+2. Route Builder - add/remove/reorder steps (drag handles), each step: text area + vehicle selector (icon chips) + fare input + location autocomplete (Google Places)  
 3. RouteMap preview (updates as pins added, auto-trace button)  
 4. Image upload (drag-drop or file picker, Cloudinary direct upload, max 10)  
 5. Tags input (tokenized)  
@@ -310,9 +310,9 @@ Right sidebar:
 ### 4.10 About Page `/about` (public, admin-editable content)
 **Layout:** Multi-section public page  
 **Sections:**  
-1. Hero — Along brand statement + illustration  
-2. **Team grid** — Bento layout cards per TeamMember (photo + name + role + bio + social links) — content from teamConfig / SiteConfig DB  
-3. **Reviews carousel** — Featured user reviews in stylish quote cards (glassmorphism on green-tinted bg) — top-rated, admin-curated  
+1. Hero - Along brand statement + illustration  
+2. **Team grid** - Bento layout cards per TeamMember (photo + name + role + bio + social links) - content from teamConfig / SiteConfig DB  
+3. **Reviews carousel** - Featured user reviews in stylish quote cards (glassmorphism on green-tinted bg) - top-rated, admin-curated  
 4. Product features overview  
 5. Footer  
 
@@ -446,10 +446,10 @@ Differentiate from user posts:
 
 ### Trust Badge States
 Make the trust level immediately scannable in feed:  
-- **Low:** Red AlertTriangle chip — subtle, doesn't dominate  
+- **Low:** Red AlertTriangle chip - subtle, doesn't dominate  
 - **Developing:** Orange Clock chip  
-- **Verified:** Green CheckCircle chip — positive, inviting  
-- **Trusted:** Blue ShieldCheck chip — prestigious, slightly larger  
+- **Verified:** Green CheckCircle chip - positive, inviting  
+- **Trusted:** Blue ShieldCheck chip - prestigious, slightly larger  
 
 ### DiceBear Avatar Display
 - Always circular clip  
@@ -496,11 +496,11 @@ Config-driven. Always shows:
 - Link columns (Product · Company · Legal)  
 - Social icon links  
 - Copyright line  
-- **Dev credit:** Small line — `"Built by S.D"` with hyperlink to `https://sotonye-dagogo.is-a.dev`  
-- Dev credit should be subtle: `text-xs text-muted` — present but not competing with brand  
+- **Dev credit:** Small line - `"Built by S.D"` with hyperlink to `https://sotonye-dagogo.is-a.dev`  
+- Dev credit should be subtle: `text-xs text-muted` - present but not competing with brand  
 
 ---
 
-*End of Along — Google Stitch Design Brief v2.0*  
+*End of Along - Google Stitch Design Brief v2.0*  
 *Designed for feed into Google Stitch, Galileo, v0, or any AI design generation tool.*  
 *All colors, typography, spacing, and component specs are production-ready.*

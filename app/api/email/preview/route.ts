@@ -6,7 +6,7 @@ import { extractVariables } from "@/app/lib/utils/emailSanitize";
 import { getAppUrl } from "@/app/lib/config/env";
 
 /**
- * Sample vars for Studio preview — origins ALWAYS resolve via getAppUrl()
+ * Sample vars for Studio preview - origins ALWAYS resolve via getAppUrl()
  * (never hardcoded localhost), so previews show the remote origin in
  * production and the local origin in development. Shared defaults
  * (logoUrl/appName/year/supportEmail/appUrl) are merged at render time;
@@ -97,7 +97,7 @@ export async function GET(request: NextRequest) {
 }
 
 /**
- * POST — draft preview for unsaved Studio edits (live preview parity).
+ * POST - draft preview for unsaved Studio edits (live preview parity).
  * Body: { subject, bodyHtml, bodyText?, vars? }.
  * Sanitizes the draft exactly like the save path, fills missing vars with
  * readable samples (never literal {{identifiers}}), and renders through

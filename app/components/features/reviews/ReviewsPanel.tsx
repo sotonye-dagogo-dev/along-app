@@ -66,7 +66,7 @@ export function ReviewsPanel({ showList = true, showForm = true, authorId }: { s
         }
       }
     } catch {
-      // Offline / transient — keep cached/empty state, never raw errors.
+      // Offline / transient - keep cached/empty state, never raw errors.
     } finally {
       setLoading(false);
     }
@@ -76,7 +76,7 @@ export function ReviewsPanel({ showList = true, showForm = true, authorId }: { s
     if (!authLoading) void load();
   }, [authLoading, load]);
 
-  /** Cursor "View more" — appends the next community-review window. */
+  /** Cursor "View more" - appends the next community-review window. */
   const loadMore = useCallback(async () => {
     if (!nextCursor || loadingMore) return;
     setLoadingMore(true);
@@ -94,7 +94,7 @@ export function ReviewsPanel({ showList = true, showForm = true, authorId }: { s
       });
       setNextCursor(data.nextCursor ?? null);
     } catch {
-      // Silent — the button stays so the user can retry.
+      // Silent - the button stays so the user can retry.
     } finally {
       setLoadingMore(false);
     }
@@ -118,7 +118,7 @@ export function ReviewsPanel({ showList = true, showForm = true, authorId }: { s
         toastService.error(typeof data?.error === "string" ? data.error : offlineFriendlyError(new Error("review failed"), "save your review"));
         return;
       }
-      toastService.success(tf("reviews.thanks", "Thanks! Your review is in — we'll show it here once approved."));
+      toastService.success(tf("reviews.thanks", "Thanks! Your review is in - we'll show it here once approved."));
       void load();
     } catch (e) {
       toastService.error(offlineFriendlyError(e, "save your review"));
@@ -165,7 +165,7 @@ export function ReviewsPanel({ showList = true, showForm = true, authorId }: { s
       {showForm && (
       <div className="bg-bg-card border border-border rounded-xl p-5">
         <h3 className="text-base font-semibold mb-1">{tf("reviews.formTitle", "Leave a review")}</h3>
-        <p className="text-xs text-text-muted mb-4">{tf("reviews.onePerUser", "You can leave one review — submitting again updates it.")}</p>
+        <p className="text-xs text-text-muted mb-4">{tf("reviews.onePerUser", "You can leave one review - submitting again updates it.")}</p>
         <div className="flex items-center gap-1 mb-1" role="radiogroup" aria-label={tf("reviews.ratingLabel", "Your rating")}>
           {Array.from({ length: REVIEWS_CONFIG.maxRating }).map((_, i) => {
             const value = i + 1;

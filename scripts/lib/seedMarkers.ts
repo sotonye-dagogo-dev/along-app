@@ -11,7 +11,7 @@ import type { PrismaClient } from "../../app/generated/prisma/client";
 import * as fs from "fs";
 import * as path from "path";
 
-/** The 10 dev accounts created by prisma/seed.ts — all on *.example.com. */
+/** The 10 dev accounts created by prisma/seed.ts - all on *.example.com. */
 export const SEED_EMAILS = [
   "chidi@example.com",
   "ada@example.com",
@@ -75,7 +75,7 @@ export interface SeedBackup {
 }
 
 /**
- * Collects every row that the clear script would delete — including rows
+ * Collects every row that the clear script would delete - including rows
  * created by REAL users that are only attached to seed rows (e.g. a real
  * user's comment on a seed post), so nothing is silently lost.
  */
@@ -85,7 +85,7 @@ export async function collectSeedData(prisma: PrismaClient): Promise<SeedBackup>
   });
   const seedUserIds = users.map((u) => u.id);
 
-  // Both title AND seed author must match — never claim a real user's post.
+  // Both title AND seed author must match - never claim a real user's post.
   const posts = await prisma.post.findMany({
     where: { title: { in: [...SEED_POST_TITLES] }, userId: { in: seedUserIds } },
   });

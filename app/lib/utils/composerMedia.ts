@@ -1,5 +1,5 @@
 /**
- * Composer photo-removal helper — client-safe (no Cloudinary SDK import).
+ * Composer photo-removal helper - client-safe (no Cloudinary SDK import).
  *
  * Policy (mirrors MEDIA_CLEANUP_CONFIG, server is the final gate):
  * - The UI removes the thumbnail immediately (responsive); Cloudinary
@@ -21,7 +21,7 @@ export interface ComposerRemoveDecision {
 }
 
 /**
- * Pure decision helper — decides whether a removed composer photo warrants
+ * Pure decision helper - decides whether a removed composer photo warrants
  * an immediate best-effort Cloudinary cleanup call.
  */
 export function decideComposerPhotoCleanup(
@@ -73,7 +73,7 @@ export async function cleanupComposerPhotos(
         source: opts?.source ?? "composer-remove",
       }),
     }).catch(() => {
-      /* best-effort — orphan stays, never surfaces to the user */
+      /* best-effort - orphan stays, never surfaces to the user */
     });
   } catch {
     /* never throw from background hygiene */

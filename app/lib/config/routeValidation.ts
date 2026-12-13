@@ -3,7 +3,7 @@
  * Single source of truth for share-route form validation so the composer,
  * Zod schemas, and server friendly-messages all agree:
  * - every visible step needs a location (no silent drop of empty stops);
- * - fares are single non-negative amounts — ranges like "400-500" are
+ * - fares are single non-negative amounts - ranges like "400-500" are
  *   rejected with guidance instead of silently coercing via parseFloat;
  * - all user-facing copy is sanitized (PII redacted, capped, never raw
  *   JSON/HTML) and error boundaries use design tokens.
@@ -36,7 +36,7 @@ export interface RouteValidationConfig {
   /**
    * Destination rule mirror (see `routeSteps.ts` ROUTE_STEPS_CONFIG): the final
    * step IS the destination, so its fare/vehicle inputs are hidden in the
-   * composer. Hidden inputs must never block Share — validation skips them
+   * composer. Hidden inputs must never block Share - validation skips them
    * (submit still strips via `normalizeRouteSteps`). Mirrored here (not
    * imported) to keep this registry zero-dep.
    */
@@ -53,7 +53,7 @@ export const ROUTE_VALIDATION_CONFIG: RouteValidationConfig = {
   descriptionMin: 10,
   descriptionMax: 500,
   descriptionTooShort:
-    "Description needs at least 10 characters — or leave it empty.",
+    "Description needs at least 10 characters - or leave it empty.",
   stepsMin: 2,
   stepsTooFew: "Add at least 2 route steps with a location each.",
   locationRequired: "Enter a location for this stop.",
@@ -61,9 +61,9 @@ export const ROUTE_VALIDATION_CONFIG: RouteValidationConfig = {
   locationMax: 200,
   fareInvalid: "Enter a single fare amount in naira (numbers only).",
   fareRangeHint:
-    'Ranges like "400-500" aren\u2019t supported — enter one amount per leg (e.g. 450).',
+    'Ranges like "400-500" aren\u2019t supported - enter one amount per leg (e.g. 450).',
   fareNegative: "Fare can\u2019t be negative.",
-  fareTooLarge: "Fare looks too large — please check the amount.",
+  fareTooLarge: "Fare looks too large - please check the amount.",
   fareMax: 10_000_000,
   vehicleInvalid: "Choose a vehicle from the list, or leave it empty.",
   formInvalid: "Please fix the highlighted fields before sharing.",
@@ -83,7 +83,7 @@ export interface FareParseResult {
 
 /**
  * Strict fare parser. Blank => no fare (ok). Otherwise the whole trimmed
- * input must be a single non-negative finite number — ranges ("400-500",
+ * input must be a single non-negative finite number - ranges ("400-500",
  * "400 to 500"), currency symbols, commas-as-thousands ("1,200" accepted via
  * normalization), and negatives are classified into specific messages.
  */
@@ -92,8 +92,8 @@ export function parseFareInput(raw: unknown): FareParseResult {
   const text = String(raw).trim();
   if (text.length === 0) return { ok: true, value: undefined };
   // Range detection before numeric coercion (parseFloat would silently take
-  // the leading "400" from "400-500" — the exact bug reported).
-  if (/[-–—]/.test(text) && /\d.*[-–—].*\d/.test(text)) {
+  // the leading "400" from "400-500" - the exact bug reported).
+  if (/[-–-]/.test(text) && /\d.*[-–-].*\d/.test(text)) {
     return { ok: false, error: ROUTE_VALIDATION_CONFIG.fareRangeHint };
   }
   if (/\bto\b/i.test(text) && /\d/.test(text)) {
@@ -186,7 +186,7 @@ export function validateRouteComposer(input: {
     if (loc.length === 0) steps[i].location = cfg.locationRequired;
     else if (loc.length > cfg.locationMax) steps[i].location = cfg.locationTooLong;
     // Destination rule: the final step's fare/vehicle inputs are hidden in
-    // the composer (ROUTE_STEPS_CONFIG), so they are never validated here —
+    // the composer (ROUTE_STEPS_CONFIG), so they are never validated here -
     // a legacy destination fare/vehicle (e.g. carried by an edit prefill or a
     // restored draft) must not flag an invisible error that blocks Share
     // while every visible field looks filled. Submit still strips via

@@ -3,7 +3,7 @@
  * Pure extraction (unit-testable, zero app deps) plus a thin Prisma lookup.
  * Matches the client-side renderer in `app/lib/utils/commentParser.tsx`
  * (`/@\w+/`), so anything rendered as a mention link can trigger a MENTION
- * notification — and nothing else can.
+ * notification - and nothing else can.
  */
 
 import { prisma } from "@/app/lib/db/prisma";
@@ -31,7 +31,7 @@ export function diffMentions(prev: string, next: string): string[] {
 }
 
 /**
- * Resolve usernames to user ids (case-insensitive). Never throws — returns
+ * Resolve usernames to user ids (case-insensitive). Never throws - returns
  * only the ids that exist. Self-mentions are NOT filtered here; the caller
  * passes actorId to createNotification which applies the self-filter.
  */

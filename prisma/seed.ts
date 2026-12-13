@@ -2,7 +2,7 @@
  * Database Seeding Script
  * 
  * Seeds the database with realistic test data for development.
- * Idempotent: safe to run multiple times — existing rows matched by their
+ * Idempotent: safe to run multiple times - existing rows matched by their
  * natural keys (email, author+title, unique constraints) are skipped.
  * 
  * Usage: npm run db:seed  (or: npx prisma db seed / npx tsx prisma/seed.ts)
@@ -90,7 +90,7 @@ async function seedSiteConfig(): Promise<void> {
         { key: 'emailTemplates', value: DEFAULT_EMAIL_TEMPLATES },
         { key: EARLY_ADOPTER_CONFIG_KEY, value: DEFAULT_EARLY_ADOPTER_CONFIG },
         {
-            // Operational subset only — never steps/step content (shipped
+            // Operational subset only - never steps/step content (shipped
             // bundle owns those), matching ADMIN_SIMPLE_CONFIG_CARDS fields.
             key: PLATFORM_TOUR_CONFIG_KEY,
             value: {

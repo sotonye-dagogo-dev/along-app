@@ -31,7 +31,7 @@ interface Comment {
 
 interface CommentListProps {
   comments: Comment[]
-  /** Post id — required for edit/delete/report API calls. */
+  /** Post id - required for edit/delete/report API calls. */
   postId: string
   onDeleted?: (commentId: string) => void
   onUpdated?: (comment: { id: string; text: string }) => void
@@ -100,7 +100,7 @@ export default function CommentList({ comments, postId, onDeleted, onUpdated, on
     if (!requireAuth("delete comments")) return
     // Owner-only: a user must never see (or fire) delete for another user's
     // comment. Admins moderate via /admin + the DELETE API (which still
-    // authorises admins server-side) — never via inline buttons, mirroring
+    // authorises admins server-side) - never via inline buttons, mirroring
     // PostMenu where admins see exactly what any viewer sees.
     if (currentUser?.id !== comment.user.id) return
     // Legacy parent-managed path (no confirm/undo of its own).

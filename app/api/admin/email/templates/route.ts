@@ -47,7 +47,7 @@ function sanitize(t: Partial<EmailTemplate>, existing?: EmailTemplate): EmailTem
   const rawHtml = String(t.bodyHtml ?? existing?.bodyHtml ?? "").slice(0, 100000);
   const bodyHtml = sanitizeStoredBody(rawHtml);
   // Plain-text twin always regenerates from the NEW html unless the caller
-  // explicitly supplied bodyText (Studio sends html-only edits) — otherwise
+  // explicitly supplied bodyText (Studio sends html-only edits) - otherwise
   // the text preview/send would show stale pre-edit content after saving.
   const rawText = typeof t.bodyText === "string" && t.bodyText.trim() ? String(t.bodyText) : "";
   const bodyText = rawText ? stripTags(rawText).slice(0, 50000) : deriveBodyText("", bodyHtml);

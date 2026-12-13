@@ -3,7 +3,7 @@ import { mapProxyService } from "@/app/lib/services/mapProxyService";
 import { checkRateLimit } from "@/app/lib/utils/rateLimit";
 
 /**
- * POST /api/maps/route — keyless-first route trace proxy.
+ * POST /api/maps/route - keyless-first route trace proxy.
  * Body: { pins: [{ lat, lng }, ...] } (2..25 pins).
  * OSRM (keyless, cached) → env-gated ORS → env-gated Mapbox → straight-line.
  * Sanitized errors; never leaks upstream details. Auth: open (ShareRouteModal
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     }
     if (pins.length > 25) {
       return NextResponse.json(
-        { error: "Too many pins — 25 maximum per trace." },
+        { error: "Too many pins - 25 maximum per trace." },
         { status: 400 }
       );
     }

@@ -1,11 +1,11 @@
 /**
- * User-visibility registry — single source of truth for which accounts are
+ * User-visibility registry - single source of truth for which accounts are
  * publicly visible on non-admin surfaces. Zero app deps (config layer only).
  *
  * Definitions (mirror `accountDeletionService` + Prisma `User`):
  * - deleted: `isDeleted === true` (anonymized, never interactive).
  * - archived (pending deletion): NOT deleted but `deletionScheduledFor != null`
- *   — the account sits in its 7-day reversible grace window with posts archived.
+ *   - the account sits in its 7-day reversible grace window with posts archived.
  * - visible: neither deleted nor archived.
  *
  * Non-admin user-facing instances (suggestions, carousels, search, follower

@@ -1,5 +1,5 @@
 /**
- * Server-only Cloudinary cleanup service — ACID-safe orphan prevention.
+ * Server-only Cloudinary cleanup service - ACID-safe orphan prevention.
  *
  * Contract:
  * - Callers commit their Prisma transaction FIRST, then invoke
@@ -10,7 +10,7 @@
  * - Only allowlisted `along/*` assets are destroyed; everything else is
  *   reported as skipped.
  *
- * Server-only: imports the Cloudinary SDK. Never import from client bundles —
+ * Server-only: imports the Cloudinary SDK. Never import from client bundles -
  * draft flows must call `POST /api/upload/cleanup` instead.
  */
 
@@ -127,10 +127,10 @@ export async function filterUnreferencedUrls(
   } catch {
     blogReferenced = null;
   }
-  // Null blog set after a hiccup (or an injected null) means "unknown" —
+  // Null blog set after a hiccup (or an injected null) means "unknown" -
   // blog-folder URLs are then kept (fail-open); non-blog URLs still check posts.
   // When the caller forced blog refs (blog-source flows) and the set is
-  // unknown, keep everything — a blog may reference any of these URLs.
+  // unknown, keep everything - a blog may reference any of these URLs.
   const blogUnknown = blogReferenced === null;
   const blogForcedUnknown = blogUnknown && opts.includeBlogRefs === true;
   for (const url of urls.slice(0, MEDIA_CLEANUP_CONFIG.maxUrlsPerCall)) {
@@ -228,7 +228,7 @@ export async function cleanupImagesByUrls(
 
     if (!configureCloudinary()) {
       console.warn(
-        `[mediaCleanup:${context.source}] Cloudinary not configured — skipping destroy of ${publicIds.length} asset(s).`
+        `[mediaCleanup:${context.source}] Cloudinary not configured - skipping destroy of ${publicIds.length} asset(s).`
       );
       return empty;
     }

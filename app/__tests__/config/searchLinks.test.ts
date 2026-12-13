@@ -3,7 +3,7 @@ import { FOOTER_CONFIG } from "@/app/lib/config/footer";
 import { PROFILE_QUICK_LINKS_CONFIG } from "@/app/lib/config/profileQuickLinks";
 import type { ProfileQuickLink } from "@/app/lib/config/profileQuickLinks";
 
-// The /search page exists but was unreachable from nav/footer/profile —
+// The /search page exists but was unreachable from nav/footer/profile -
 // these links must stay present so the page remains discoverable.
 describe("search discoverability links", () => {
   it("sidebar registry includes Search → /search", () => {

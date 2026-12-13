@@ -1,10 +1,10 @@
 /**
- * MapLibre style sanitizer (Sprint 77) — pure, zero side effects.
+ * MapLibre style sanitizer (Sprint 77) - pure, zero side effects.
  *
  * OpenFreeMap styles use data-driven expressions (`["get", …]` inside e.g.
  * `layout["text-size"]`) that evaluate to `null` on features missing the
  * property. MapLibre then logs "Expected value to be of type number, but
- * found null instead." (maplibre-gl-js#7856 — cosmetic; rendering continues).
+ * found null instead." (maplibre-gl-js#7856 - cosmetic; rendering continues).
  *
  * The sanitizer walks `layers[].layout` / `layers[].paint` and coalesce-wraps
  * ONLY numeric properties whose expression tree reads feature data, with the

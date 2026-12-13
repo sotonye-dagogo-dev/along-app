@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
     const inviteCount = await prisma.user.count({ where: { invitedById: user.id as string } });
     const maxInvites = INVITE_CONFIG.maxInvitesPerUser;
 
-    // Legacy rows may predate invite codes — backfill one so the invite link
+    // Legacy rows may predate invite codes - backfill one so the invite link
     // never renders as `?ref=null` (a dead referral link for the invitee).
     let inviteCode = user.inviteCode as string | null;
     if (!inviteCode) {
@@ -62,7 +62,7 @@ export async function GET(request: NextRequest) {
           data: { inviteCode },
         });
       } catch {
-        // Non-critical — fall through with the generated code for display.
+        // Non-critical - fall through with the generated code for display.
       }
     }
 

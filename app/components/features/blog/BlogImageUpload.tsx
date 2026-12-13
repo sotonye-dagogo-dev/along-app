@@ -15,7 +15,7 @@ interface BlogImageUploadProps {
   /**
    * Called with the REPLACED/REMOVED Cloudinary URL so the caller can purge it
    * best-effort after a successful save (ACID: DB first, destroy after commit).
-   * Fire the actual POST /api/upload/cleanup in the caller — this component
+   * Fire the actual POST /api/upload/cleanup in the caller - this component
    * never deletes server-side on its own (preview swaps are reversible until save).
    */
   onReplaced?: (oldUrl: string) => void;
@@ -25,7 +25,7 @@ interface BlogImageUploadProps {
 }
 
 /**
- * Reusable Blog Studio image picker — cover + inline blocks share it.
+ * Reusable Blog Studio image picker - cover + inline blocks share it.
  * - Upload eagerly to Cloudinary `along/blog` (caps/types from BLOG_IMAGE_CONFIG).
  * - Or paste any https / site-relative URL (validated via resolveBlogImageUrl).
  * - Replace/remove only swaps the preview; the caller purges the orphan

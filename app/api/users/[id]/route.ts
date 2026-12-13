@@ -70,7 +70,7 @@ export async function GET(
       followerCount = liveFollowers;
       followingCount = liveFollowing;
     } catch {
-      /* legacy DB — keep _count */
+      /* legacy DB - keep _count */
     }
 
     return NextResponse.json({
@@ -107,7 +107,7 @@ export async function PATCH(
 
     const body = await request.json();
     // Allowlist: stale clients may still send `phone` (removed from the
-    // edit-profile form — no User column ever stored it); it is ignored
+    // edit-profile form - no User column ever stored it); it is ignored
     // here rather than rejected so old app versions keep working.
     const allowedFields = ["userName", "firstName", "lastName", "bio", "avatar"];
 
@@ -187,7 +187,7 @@ export async function PATCH(
       });
     } catch (error) {
       // Race guard: the unique index is the final arbiter (two users claiming
-      // the same name at once) — translate it to the same 409.
+      // the same name at once) - translate it to the same 409.
       if ((error as { code?: string })?.code === "P2002") {
         return NextResponse.json({ error: "Username already exists" }, { status: 409 });
       }

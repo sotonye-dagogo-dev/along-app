@@ -28,7 +28,7 @@ import {
  *
  * Owns ALL upstream map calls so the browser never touches Nominatim,
  * OSRM, ORS or Mapbox directly:
- * - Routing: OSRM demo (keyless, ~1 req/s policy — Redis cache absorbs
+ * - Routing: OSRM demo (keyless, ~1 req/s policy - Redis cache absorbs
  *   repeat traces) → env-gated ORS → env-gated Mapbox → straight-line.
  * - Forward geocode: Nominatim (server UA/Referer, addressdetails+dedupe so
  *   landmarks/buildings/addresses resolve with full labels) + Photon
@@ -43,7 +43,7 @@ import {
  * slow upstream can never starve suggestions past the serverless budget
  * (the old sequential fan-out blanked every broad query). Overpass runs
  * ONLY as a last-resort fallback when the fast merge is empty, and a
- * token-reorder retry covers reversed input order — both in ONE fallback
+ * token-reorder retry covers reversed input order - both in ONE fallback
  * batch, so worst case stays ~2 budgets.
  *
  * Every method is never-throw: upstream failures degrade to the next
@@ -129,7 +129,7 @@ function approximateDistanceKm(pins: MapPin[]): number {
   return Math.round(total * 10) / 10;
 }
 
-/** Straight-line fallback — always available, never throws. */
+/** Straight-line fallback - always available, never throws. */
 export function straightLineTrace(pins: MapPin[]): MapTraceResult {
   const distance = approximateDistanceKm(pins);
   const encoded = polyline.encode(pins.map((p) => [p.lat, p.lng]));
@@ -180,7 +180,7 @@ async function traceViaOsrm(pins: MapPin[], profile?: string | null): Promise<Ma
     const route = data?.routes?.[0];
     const coordsGeo = route?.geometry?.coordinates;
     if (!route || !Array.isArray(coordsGeo) || coordsGeo.length < 2) return null;
-    // GeoJSON is [lng,lat] — polyline.encode wants [lat,lng].
+    // GeoJSON is [lng,lat] - polyline.encode wants [lat,lng].
     const encoded = polyline.encode(coordsGeo.map(([lng, lat]) => [lat, lng]));
     const distance =
       typeof route.distance === "number" ? Math.round((route.distance / 1000) * 10) / 10 : approximateDistanceKm(limited);
@@ -259,11 +259,11 @@ async function traceViaMapbox(pins: MapPin[], profile?: string | null): Promise<
 /**
  * Keyless-first route trace with Redis read-through. Provider order comes
  * from MAP_STACK_CONFIG.routingOrder; keyed providers are skipped when
- * their env keys are absent. Never throws — falls back to straight-line.
+ * their env keys are absent. Never throws - falls back to straight-line.
  *
  * Vehicle-aware (non-breaking): pass `opts.vehicle` and the trace runs a
  * MODE-AWARE pass first using `MAP_STACK_CONFIG.routingProfiles` (ORS/Mapbox
- * walking/cycling profiles when keyed — the keyless OSRM demo is
+ * walking/cycling profiles when keyed - the keyless OSRM demo is
  * driving-only, so it is skipped for non-driving modes). Any failure or
  * unsupported profile falls back to the LEGACY driving chain, so road
  * vehicles and unknown keys behave exactly as before. Cache keys gain the
@@ -279,11 +279,11 @@ export async function traceRoute(pins: MapPin[], opts?: { vehicle?: string | nul
     const cached = await redis.get<MapTraceResult>(key);
     if (cached && typeof cached.polyline === "string") return cached;
   } catch {
-    // Cache is best-effort — fall through to upstream.
+    // Cache is best-effort - fall through to upstream.
   }
   let result: MapTraceResult | null = null;
   let provider: MapRoutingProvider | null = null;
-  // Mode-aware pass — only when the vehicle maps to a non-default profile.
+  // Mode-aware pass - only when the vehicle maps to a non-default profile.
   if (profileSlug) {
     for (const name of MAP_STACK_CONFIG.routingOrder) {
       if (name === "straight") continue;
@@ -302,7 +302,7 @@ export async function traceRoute(pins: MapPin[], opts?: { vehicle?: string | nul
       if (result) break;
     }
   }
-  // Legacy default chain (verbatim contract) — also the fallback whenever
+  // Legacy default chain (verbatim contract) - also the fallback whenever
   // the mode-aware pass found no keyed provider or failed mid-flight.
   if (!result) {
     provider = null;
@@ -359,7 +359,7 @@ interface PhotonFeature {
 function photonLabel(f: PhotonFeature): string | null {
   const p = f.properties;
   if (!p?.name) return null;
-  // Street-level granularity: Photon splits addresses into parts — render
+  // Street-level granularity: Photon splits addresses into parts - render
   // them so house numbers / streets / districts survive in suggestions
   // (previously only name/city/state/country, which dropped addresses).
   const street = [p.street, p.housenumber].filter(Boolean).join(" ");
@@ -370,7 +370,7 @@ function photonLabel(f: PhotonFeature): string | null {
 }
 
 /**
- * Races an upstream leg against a config budget — slow providers resolve
+ * Races an upstream leg against a config budget - slow providers resolve
  * null instead of stalling the merge. Never throws; timer always cleared.
  */
 function bounded<T>(fn: () => Promise<T | null>, ms: number): Promise<T | null> {
@@ -470,7 +470,7 @@ function openMeteoLabel(h: OpenMeteoHit): string | null {
 /**
  * Keyless Open-Meteo geocoder (no key, no registration, generous free tier).
  * Same canonical MapGeocodeHit shape as the other providers so callers never
- * branch on provider — parsing differences stay under the hood.
+ * branch on provider - parsing differences stay under the hood.
  */
 async function geocodeViaOpenMeteo(query: string, limit: number): Promise<MapGeocodeHit[] | null> {
   const url =
@@ -532,11 +532,11 @@ function escapeOverpassRegex(raw: string): string {
 
 /**
  * Keyless Overpass landmark/building/address fallback (no key, no
- * registration). Queries OSM nodes/ways/relations whose `name` matches —
+ * registration). Queries OSM nodes/ways/relations whose `name` matches -
  * exactly the landmark/building class Open-Meteo can never answer and the
  * index providers sometimes miss. Last-resort only: gated by
  * LANDMARK_GEOCODE_CONFIG.minQueryLength, capped element count, shared 8s
- * fetch guard. Never throws — any failure resolves to null so the merge
+ * fetch guard. Never throws - any failure resolves to null so the merge
  * keeps the already-collected hits.
  */
 async function geocodeViaOverpass(query: string, limit: number): Promise<MapGeocodeHit[] | null> {
@@ -609,7 +609,7 @@ function overpassAddressLabel(tags: OverpassTags): string | null {
 /**
  * Keyless Overpass address recall for house-numbered queries the fast index
  * providers miss ("2 Pockock Street"). Matches `addr:housenumber` +
- * `addr:street` on OSM nodes/ways/relations. Round-2 only — never on the
+ * `addr:street` on OSM nodes/ways/relations. Round-2 only - never on the
  * happy path. Never throws.
  */
 async function geocodeViaOverpassAddress(
@@ -696,17 +696,17 @@ export function rankGeocodeHits(hits: MapGeocodeHit[], near?: MapPin | null): Ma
 }
 
 /**
- * Forward geocode via server proxy — broad by design. The fast keyless
+ * Forward geocode via server proxy - broad by design. The fast keyless
  * providers fire in PARALLEL (one shared budget each) and hits merge +
  * dedupe into one suggestion list, so a place buried in one source still
  * surfaces from another. Explicit location intents are pinned first:
  * - `lat, lng` (optionally parenthesised) → exact pin carrying a bounded
  *   reverse-geocode label (friendly place name) as THE displayed hit; the
- *   raw text pins only when no label resolves — inputs/suggestions show
+ *   raw text pins only when no label resolves - inputs/suggestions show
  *   names, never raw numbers, while the pin keeps exact coords for the map.
  * - Plus Code (Open Location Code, full or short) → offline local decode;
  *   short codes recover against a locality reference (the query's own
- *   remainder — "CGQC+HQ2 Lekki" geocodes "Lekki" first) then the viewer
+ *   remainder - "CGQC+HQ2 Lekki" geocodes "Lekki" first) then the viewer
  *   bias (`near`); the pinned hit carries the reverse label when available,
  *   the canonical code otherwise.
  * When the fast merge is empty, ONE fallback batch runs Overpass
@@ -716,7 +716,7 @@ export function rankGeocodeHits(hits: MapGeocodeHit[], near?: MapPin | null): Ma
  * Optionally re-ranked near the viewer's position when `near` is supplied
  * (nearby first, never filtered). Never throws.
  *
- * Latency contract: worst case stays ~2 budgets — stage 1 (round 1 [+ plus
+ * Latency contract: worst case stays ~2 budgets - stage 1 (round 1 [+ plus
  * locality reference + coordinate label]) ≤ budget, stage 2 (plus-code
  * label, only when a code pin resolved) ≤ budget, and the fallback batch
  * only runs when NO pin resolved (stage 2 then costs nothing).
@@ -747,7 +747,7 @@ export async function geocodeForward(query: string, limit = LOCATION_SUGGESTIONS
   const budget = LOCATION_SUGGESTIONS_CONFIG.providerTimeoutMs;
   const coordName = LOCATION_SUGGESTIONS_CONFIG.coordinateProviderName;
   const plusName = LOCATION_SUGGESTIONS_CONFIG.plusCodeProviderName;
-  // Location intents — exact user input, pinned ahead of provider hits.
+  // Location intents - exact user input, pinned ahead of provider hits.
   // Coordinate fast-path: "lat, lng" (optionally parenthesised) is an exact
   // pin, range-gated by parseCoordinateQuery so postal codes and house
   // numbers never take this path. Plus codes decode offline (keyless
@@ -781,7 +781,7 @@ export async function geocodeForward(query: string, limit = LOCATION_SUGGESTIONS
     }
   };
   const fastOrder = MAP_STACK_CONFIG.geocodeOrder.filter((n) => n !== "overpass");
-  // Round 1 — fast providers in PARALLEL (previously sequential: every broad
+  // Round 1 - fast providers in PARALLEL (previously sequential: every broad
   // query waited out the slowest upstream and blanked past the budget).
   // Overpass joins round 1 only when explicitly configured out of
   // fallback-only mode; by default it stays a last resort (see round 2).
@@ -800,7 +800,7 @@ export async function geocodeForward(query: string, limit = LOCATION_SUGGESTIONS
   if (remainderText) {
     for (const name of fastOrder) round1Tasks.push([name, remainderText]);
   }
-  // Stage 1 — everything with no cross-dependency fires together:
+  // Stage 1 - everything with no cross-dependency fires together:
   //   providers on the query (+ plus-code remainder), the short-code
   //   reference lookup, and the coordinate reverse label (coords are known
   //   synchronously, so its label rides the same budget as round 1).
@@ -818,7 +818,7 @@ export async function geocodeForward(query: string, limit = LOCATION_SUGGESTIONS
     refPromise,
     coordLabelPromise,
   ]);
-  // Build the pinned intent hit(s) — friendly reverse label preferred, raw
+  // Build the pinned intent hit(s) - friendly reverse label preferred, raw
   // text only when no label resolves.
   let pinnedHits: MapGeocodeHit[] = [];
   if (coords) {
@@ -846,7 +846,7 @@ export async function geocodeForward(query: string, limit = LOCATION_SUGGESTIONS
   // Intent pins first (friendly label, exact coords), then providers.
   pushAll(pinnedHits);
   round1.forEach(pushAll);
-  // Round 2 — only when nothing merged: Overpass fallback + token-reorder
+  // Round 2 - only when nothing merged: Overpass fallback + token-reorder
   // retry + house-number-stripped address recall in ONE parallel batch
   // (single extra budget, never two).
   if (merged.length === 0) {
@@ -881,7 +881,7 @@ export async function geocodeForward(query: string, limit = LOCATION_SUGGESTIONS
       round2Hits.forEach(pushAll);
     }
   }
-  // Explicit coordinates / plus codes are exact user intent — pin them first
+  // Explicit coordinates / plus codes are exact user intent - pin them first
   // even when a viewer bias would otherwise rank nearer provider hits above
   // them. Short plus codes that could not be recovered (no `near`) fall
   // through to provider hits only.
@@ -913,7 +913,7 @@ export async function geocodeReverse(lat: number, lng: number): Promise<string |
     // Best-effort.
   }
   // Nominatim + Photon reverse race in PARALLEL (server-side identity
-  // headers) — either answer wins, so one flaky/slow upstream can no longer
+  // headers) - either answer wins, so one flaky/slow upstream can no longer
   // stall or blank the label. Latency = the faster of the two, never the sum.
   const [nom, photon] = await Promise.all([
     fetchJson(
@@ -958,7 +958,7 @@ const STYLE_FALLBACK_CACHE_MAX = 3;
  * consumer gets the null-hardened form. The sanitized document is cached,
  * not the raw upstream, so the transform runs once per refresh cycle.
  *
- * Whitelisted by `name` against `MAP_STACK_CONFIG.vectorStyles` — unknown
+ * Whitelisted by `name` against `MAP_STACK_CONFIG.vectorStyles` - unknown
  * names resolve null (never an open proxy). Never throws.
  */
 export async function getMapStyleDocument(
@@ -995,7 +995,7 @@ export async function getMapStyleDocument(
     return sanitized;
   }
 
-  // Upstream down — serve the per-instance stale copy if we have one.
+  // Upstream down - serve the per-instance stale copy if we have one.
   const stale = styleFallbackCache.get(safeName);
   return stale ?? null;
 }

@@ -38,7 +38,7 @@ export const EMAIL_TEMPLATE_NAMES = {
 } as const;
 
 /**
- * Shared wrapper config — every template renders inside this layout by
+ * Shared wrapper config - every template renders inside this layout by
  * default (logo up top, header, body, CTA slot, footer). Config-driven so
  * admins can restyle without code changes; renderers fall back to these
  * defaults when SiteConfig has no override.
@@ -63,7 +63,7 @@ export const EMAIL_DEFAULT_VARIABLES = [
 ] as const;
 
 /**
- * Icon set for emails — Lucide-style inline SVGs first, geometric SVG
+ * Icon set for emails - Lucide-style inline SVGs first, geometric SVG
  * shapes second, emoji text last resort. Templates must use
  * EMAIL_ICONS svg strings (no raw emoji in default templates).
  */
@@ -127,7 +127,7 @@ ${opts.subtitle ? `<p style="font-size:14px;color:#666;margin:0 0 20px">${opts.s
 /** Plain-text twin of the shared wrapper (logo URL on first line). */
 export function composeEmailText(opts: { title: string; bodyText: string; cta?: { label: string; url: string } }): string {
   const cta = opts.cta ? `\n\n${opts.cta.label}: ${opts.cta.url}` : "";
-  return `${opts.title}\n\n${opts.bodyText}${cta}\n\n— {{appName}} ({{appUrl}})`;
+  return `${opts.title}\n\n${opts.bodyText}${cta}\n\n- {{appName}} ({{appUrl}})`;
 }
 
 export const DEFAULT_EMAIL_TEMPLATES: EmailTemplate[] = [
@@ -384,7 +384,7 @@ export const DEFAULT_EMAIL_TEMPLATES: EmailTemplate[] = [
 <table style="max-width:480px;width:100%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)">
 <tr><td style="padding:28px 32px 0;text-align:center">
 <a href="{{appUrl}}/home"><img src="{{logoUrl}}" alt="{{appName}}" width="96" style="display:inline-block;border:0;outline:none;height:auto;max-width:120px" /></a>
-<h1 style="font-size:18px;font-weight:700;margin:16px 0 4px;color:#1a1a1a">Thanks, {{firstName||traveller}} — report received</h1>
+<h1 style="font-size:18px;font-weight:700;margin:16px 0 4px;color:#1a1a1a">Thanks, {{firstName||traveller}} - report received</h1>
 <p style="font-size:13px;color:#666;margin:0 0 4px"><strong>Title:</strong> {{title}}</p>
 <p style="font-size:13px;color:#666;margin:0 0 20px"><strong>Category:</strong> {{category}} &middot; <strong>Ref:</strong> {{reportId}}</p>
 </td></tr>
@@ -399,7 +399,7 @@ export const DEFAULT_EMAIL_TEMPLATES: EmailTemplate[] = [
 </td></tr></table>
 </body>
 </html>`,
-    bodyText: "Thanks {{firstName}} — we received your report\nTitle: {{title}}\nCategory: {{category}}\nRef: {{reportId}}\n\nOur team has been notified and will email you when the status changes.",
+    bodyText: "Thanks {{firstName}} - we received your report\nTitle: {{title}}\nCategory: {{category}}\nRef: {{reportId}}\n\nOur team has been notified and will email you when the status changes.",
     variables: ["firstName", "title", "category", "reportId", "appUrl", "logoUrl", "appName", "year"],
     enabled: true,
     description: "Sent to the reporter when their bug report is created.",
@@ -486,7 +486,7 @@ export const DEFAULT_EMAIL_TEMPLATES: EmailTemplate[] = [
 </td></tr>
 <tr><td style="padding:0 32px 8px">
 <p style="font-size:14px;color:#444;margin:0 0 12px;line-height:1.6">Your Along account was permanently deleted on {{completedDate}}. Your profile now appears as "Deleted User" and your likes/bookmarks were removed. Anonymised post data may be retained for platform integrity.</p>
-<p style="font-size:14px;color:#444;margin:0;line-height:1.6">If you requested recovery within 30 days, contact <a href="mailto:{{supportEmail}}" style="color:#00A862">{{supportEmail}}</a> — recovery is handled off-platform from backups where possible.</p>
+<p style="font-size:14px;color:#444;margin:0;line-height:1.6">If you requested recovery within 30 days, contact <a href="mailto:{{supportEmail}}" style="color:#00A862">{{supportEmail}}</a> - recovery is handled off-platform from backups where possible.</p>
 </td></tr>
 <tr><td style="padding:16px 32px 28px;text-align:center;border-top:1px solid #eee">
 <p style="font-size:11px;color:#999;margin:0">&copy; {{year}} {{appName}}. All rights reserved.</p>

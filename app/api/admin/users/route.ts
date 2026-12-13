@@ -190,7 +190,7 @@ export async function PATCH(request: NextRequest) {
     const skippedDeleted = targets.length - liveTargets.length;
     if ((action === "verify" || action === "unverify" || action === "resend-verification" || role) && liveTargets.length === 0) {
       return NextResponse.json(
-        { error: "Deleted accounts are view-only — no changes applied.", skippedDeleted },
+        { error: "Deleted accounts are view-only - no changes applied.", skippedDeleted },
         { status: 422 }
       );
     }
@@ -243,7 +243,7 @@ export async function PATCH(request: NextRequest) {
             errors.push(`${id}: not found`);
             continue;
           }
-          if (target.verified) continue; // already verified — nothing to send
+          if (target.verified) continue; // already verified - nothing to send
           const otp = Math.floor(100000 + Math.random() * 900000).toString();
           const normalizedTargetEmail = target.email.trim().toLowerCase();
           const otpHash = await hashPassword(otp);

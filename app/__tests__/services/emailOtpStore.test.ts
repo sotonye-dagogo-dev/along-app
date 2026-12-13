@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * fix-build: durable EmailOtpToken store — OTP verification must survive
+ * fix-build: durable EmailOtpToken store - OTP verification must survive
  * serverless instance hops (Redis/memory alone read as "expired" seconds
  * after issuance). Mirrors the resetTokenStore durability contract:
  * single-active rows, bcrypt-bound candidates, missing-table swallow.
@@ -108,7 +108,7 @@ describe("emailOtpStore: verification", () => {
     expect(mockStore.deleteMany).toHaveBeenCalled();
   });
 
-  it("returns false when no row exists (never issued) — callers map to the expired copy", async () => {
+  it("returns false when no row exists (never issued) - callers map to the expired copy", async () => {
     await expect(verifyEmailOtpDb("nobody@example.com", "482937", "verify")).resolves.toBe(false);
   });
 

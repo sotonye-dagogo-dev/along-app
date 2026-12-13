@@ -10,7 +10,7 @@
  * **in which order can rows be inserted so no foreign key is violated?**
  * Tables are grouped into strongly-connected components (Tarjan), the
  * components are topologically sorted (dependencies first), and every FK
- * that points into the SAME component is marked cyclic — those columns are
+ * that points into the SAME component is marked cyclic - those columns are
  * written NULL during the insert pass and restored by a second UPDATE pass,
  * which makes `Post.quotedPostId` and `User.invitedById` safe regardless of
  * row order.
@@ -42,7 +42,7 @@ export function quoteLiteral(value: string): string {
  * Tables a restore is allowed to write.
  *
  * Prisma's migration bookkeeping (`_prisma_migrations`) is captured in the
- * backup for completeness but NEVER replayed — the target owns its own
+ * backup for completeness but NEVER replayed - the target owns its own
  * migration history, recreated by `prisma migrate deploy`.
  */
 export function restorableTables(
@@ -56,7 +56,7 @@ export function restorableTables(
  * Introspection
  * ------------------------------------------------------------------ */
 
-/** Minimal structural shape of a `pg` client — keeps this testable. */
+/** Minimal structural shape of a `pg` client - keeps this testable. */
 export interface Queryable {
   query<T = Record<string, unknown>>(
     text: string,
@@ -204,7 +204,7 @@ export async function introspectTables(client: Queryable): Promise<BackupTableSc
 }
 
 /* ------------------------------------------------------------------ *
- * Load planning — Tarjan SCC + topological ordering
+ * Load planning - Tarjan SCC + topological ordering
  * ------------------------------------------------------------------ */
 
 export interface LoadPlan {
@@ -212,7 +212,7 @@ export interface LoadPlan {
   loadOrder: string[];
   /**
    * FK columns that must be deferred (they point into the same cycle).
-   * Non-nullable members are a hard error — the plan throws for them.
+   * Non-nullable members are a hard error - the plan throws for them.
    */
   cyclicFks: Array<{ table: string; columns: string[] }>;
 }

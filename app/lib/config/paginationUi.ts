@@ -5,7 +5,7 @@
  * - Cursor-model APIs (notifications, search, comments, admin lists, reviews)
  *   keep cursor pagination (per the cursor-pagination decision) and gain a
  *   `ViewMoreButton`: "View more" appends the next cursor; the result count
- *   line tells users where they are. No prev/specific-page retrofit — cursor
+ *   line tells users where they are. No prev/specific-page retrofit - cursor
  *   windows are unstable under concurrent writes by design.
  * - Page-model APIs (leaderboard, blog) keep ?page=&limit= and gain a shared
  *   `PageNavigator` (prev / specific numbers with ellipsis / next + jump to a

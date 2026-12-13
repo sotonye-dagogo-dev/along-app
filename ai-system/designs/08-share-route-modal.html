@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="along-route" content="design-system" />
   <meta name="along-component" content="ShareRouteModal, AppModal, AppInput, AppTextarea, AppButton, AppTag, DraftingCoach, RouteMap, AppProgress, AppAlert, VehicleChip" />
-  <title>Share Route Modal — Along Design System</title>
+  <title>Share Route Modal - Along Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -51,7 +51,7 @@
     .device-frame .device-label{padding:8px 16px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-muted);background:var(--color-bg-elevated);border-bottom:1px solid var(--color-border);text-align:center}
 
     /* ═══════════════════════════════════════════════════════════════
-       SHARE ROUTE MODAL — Desktop (DESIGN.md §7.7)
+       SHARE ROUTE MODAL - Desktop (DESIGN.md §7.7)
        AppModal xl (800px), overlay bg, 2-column layout
        ═══════════════════════════════════════════════════════════════ */
 
@@ -59,7 +59,7 @@
     .sr-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.48);display:flex;align-items:center;justify-content:center;z-index:1000;animation:fadeIn 200ms ease-out}
     @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-    /* ── AppModal xl — 800px max, 16px radius, 24px padding ── */
+    /* ── AppModal xl - 800px max, 16px radius, 24px padding ── */
     .sr-modal{width:100%;max-width:800px;max-height:90vh;background:var(--color-bg-card);border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);display:flex;flex-direction:column;overflow:hidden;animation:scaleIn 200ms ease-out}
     @keyframes scaleIn{from{transform:scale(0.95);opacity:0}to{transform:scale(1);opacity:1}}
 
@@ -71,7 +71,7 @@
     .sr-header .sr-close:hover{background:var(--color-bg-elevated)}
     .sr-header .sr-close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-    /* ── Body — 2-column layout ── */
+    /* ── Body - 2-column layout ── */
     .sr-body{display:flex;overflow-y:auto;flex:1}
 
     /* ── Left column: form ── */
@@ -232,11 +232,11 @@
     <p class="section-subtitle">AppModal xl (800px) · Desktop overlay · 2-column layout: form (flex-1) + right panel (280px).</p>
 
     <div class="device-frame">
-      <div class="device-label">🖥️ Desktop — ShareRouteModal Overlay</div>
+      <div class="device-label">🖥️ Desktop - ShareRouteModal Overlay</div>
       <div style="position:relative;min-height:700px;font-family:'Inter',sans-serif;background:var(--color-bg-base)">
 
         <!-- ══════════════════════════════════════════════ -->
-        <!-- §7.7 — ShareRouteModal                        -->
+        <!-- §7.7 - ShareRouteModal                        -->
         <!-- AppModal xl overlay                           -->
         <!-- ══════════════════════════════════════════════ -->
         <div class="sr-overlay">
@@ -260,13 +260,13 @@
               <!-- ── Left column: form ── -->
               <div class="sr-form">
 
-                <!-- §7.7 — 1. Title input -->
+                <!-- §7.7 - 1. Title input -->
                 <div class="sr-field">
                   <label>Route title <span class="required">*</span></label>
-                  <input class="sr-input" type="text" placeholder='e.g. "Marina to Yaba via Obalende"' value="Ikeja to Lekki — Express Route" />
+                  <input class="sr-input" type="text" placeholder='e.g. "Marina to Yaba via Obalende"' value="Ikeja to Lekki - Express Route" />
                 </div>
 
-                <!-- §7.7 — 2. Route builder: 3 steps -->
+                <!-- §7.7 - 2. Route builder: 3 steps -->
                 <div>
                   <label style="font-size:14px;font-weight:500;display:block;margin-bottom:8px">Route steps <span class="required">*</span></label>
                   <div class="sr-route-steps">
@@ -353,7 +353,7 @@
                         </div>
                         <div class="sr-input-wrap">
                           <span class="sr-input-prefix">₦</span>
-                          <input class="sr-input has-prefix" type="text" placeholder="Fare amount" value="—" />
+                          <input class="sr-input has-prefix" type="text" placeholder="Fare amount" value="-" />
                         </div>
                       </div>
                     </div>
@@ -366,19 +366,19 @@
                   </button>
                 </div>
 
-                <!-- §7.7 — 3. Image upload zone -->
+                <!-- §7.7 - 3. Image upload zone -->
                 <div>
                   <label style="font-size:14px;font-weight:500;display:block;margin-bottom:6px">Images <span class="required">*</span></label>
                   <div class="sr-upload-zone">
                     <div class="sr-upload-icon">
                       <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     </div>
-                    <p>Drag & drop or <strong>browse</strong> — Up to 10 images</p>
+                    <p>Drag & drop or <strong>browse</strong> - Up to 10 images</p>
                     <p style="font-size:11px;color:var(--color-text-muted);margin-top:4px">JPEG, PNG, WebP · Max 5MB each</p>
                   </div>
                 </div>
 
-                <!-- §7.7 — 4. Tags tokenized input -->
+                <!-- §7.7 - 4. Tags tokenized input -->
                 <div>
                   <label style="font-size:14px;font-weight:500;display:block;margin-bottom:6px">Tags</label>
                   <div class="sr-tags-wrap">
@@ -389,7 +389,7 @@
                   </div>
                 </div>
 
-                <!-- §7.7 — 5. Submit row -->
+                <!-- §7.7 - 5. Submit row -->
                 <div class="sr-submit-row">
                   <span style="font-size:12px;color:var(--color-text-muted)">Drafts are saved locally</span>
                   <div class="sr-btn-group">
@@ -414,11 +414,11 @@
                         <rect width="280" height="180" fill="url(#rm-grid)"/>
                       </svg>
                     </div>
-                    <!-- Pin 1 — Origin (Ikeja Alausa) -->
+                    <!-- Pin 1 - Origin (Ikeja Alausa) -->
                     <div class="rm-pin origin" style="top:40px;left:35px">A</div>
-                    <!-- Pin 2 — Waypoint (Oshodi) -->
+                    <!-- Pin 2 - Waypoint (Oshodi) -->
                     <div class="rm-pin waypoint" style="top:72px;left:130px">2</div>
-                    <!-- Pin 3 — Destination (Lekki) -->
+                    <!-- Pin 3 - Destination (Lekki) -->
                     <div class="rm-pin dest" style="top:115px;left:210px">B</div>
                     <!-- Polyline connecting pins -->
                     <svg style="position:absolute;inset:0;pointer-events:none;z-index:1" viewBox="0 0 280 180">
@@ -432,7 +432,7 @@
                   </div>
                 </div>
 
-                <!-- §6.11 DraftingCoach panel — expanded state -->
+                <!-- §6.11 DraftingCoach panel - expanded state -->
                 <!-- Header: BarChart2 icon + "Route Quality Score" + collapse chevron -->
                 <div class="sr-drafting-coach">
                   <div class="dc-header">
@@ -455,7 +455,7 @@
                       <div class="sr-progress-fill medium" style="width:45%"></div>
                     </div>
 
-                    <!-- Top nudge: AppAlert info — "Add 2+ images to boost +20 pts" -->
+                    <!-- Top nudge: AppAlert info - "Add 2+ images to boost +20 pts" -->
                     <div class="sr-alert info">
                       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                       <span>Add 2+ images to boost <strong>+20 pts</strong></span>

@@ -9,7 +9,7 @@ import { PWA_TOAST_COPY, PWA_OFFLINE_BANNER, PWA_FAQ_LINKS } from "@/app/lib/con
 import { FLOATING_UI_CONFIG, laneBottom } from "@/app/lib/config/floatingUi";
 
 /**
- * Slim offline banner — renders nothing when online. Collapsible so it never
+ * Slim offline banner - renders nothing when online. Collapsible so it never
  * blocks interaction: collapsed it shrinks to a corner pill that can be
  * re-expanded while still offline. Collapse state persists per device.
  * Copy is config-driven with i18n pidgin variants.
@@ -98,7 +98,7 @@ export function OfflineBanner() {
         position: "fixed",
         left: 12,
         right: 12,
-        // Clears the mobile tab bar (config lane) + device safe-area — the bar
+        // Clears the mobile tab bar (config lane) + device safe-area - the bar
         // used to paint over the Profile tab at bottom:12.
         bottom: laneBottom(FLOATING_UI_CONFIG.lanes.offlineBottomPx),
         zIndex: 60,
@@ -174,7 +174,7 @@ export function OfflineBanner() {
 
 /**
  * Cached-data notice for list/feed surfaces while offline. Sanitized,
- * informational — tells users data may be stale and to refresh when online.
+ * informational - tells users data may be stale and to refresh when online.
  */
 export function CachedDataNotice({ compact = false }: { compact?: boolean }) {
   const { isOnline } = useOnlineStatus();

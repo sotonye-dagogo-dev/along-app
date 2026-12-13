@@ -39,7 +39,7 @@
   --color-success-text: #065F46;
   --color-success-border: #6EE7B7;
   --color-warning: #FEF3C7;
-  /* Opaque banner-surface fill (dark-mode wash-out fix) — never translucent. */
+  /* Opaque banner-surface fill (dark-mode wash-out fix) - never translucent. */
   --color-warning-surface: #FEF3C7;
   --color-warning-text: #92400E;
   --color-warning-border: #FCD34D;
@@ -98,7 +98,7 @@
   --animate-spin-slow: spinSlow 2s linear infinite;
 }
 
-/* Dark Mode — override tokens via class strategy */
+/* Dark Mode - override tokens via class strategy */
 .dark {
   --color-primary: #00A862;
   --color-primary-light: #00C876;
@@ -119,7 +119,7 @@
   --color-success-text: #34D399;
   --color-success-border: #059669;
   --color-warning: rgba(245, 158, 11, 0.15);
-  /* Opaque amber-brown surface — keeps maintenance/offline strips readable
+  /* Opaque amber-brown surface - keeps maintenance/offline strips readable
      in dark theme (the translucent 0.15 wash blended into the page bg). */
   --color-warning-surface: #3B2F14;
   --color-warning-text: #FCD34D;
@@ -260,7 +260,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Design-System Scrollbars (§2) — token-driven, theme-aware.
+/* Design-System Scrollbars (§2) - token-driven, theme-aware.
    Thumb/track colors come from `--color-*` tokens, so the `.dark`
    overrides above automatically restyle scrollbars on theme change.
    Firefox honors `scrollbar-width`/`scrollbar-color`; WebKit/Blink use
@@ -291,7 +291,7 @@ html {
 *::-webkit-scrollbar-corner {
   background: transparent;
 }
-/* Slim variant for compact inner scroll areas — see SCROLLBAR_CONFIG. */
+/* Slim variant for compact inner scroll areas - see SCROLLBAR_CONFIG. */
 .scroll-thin {
   scrollbar-width: thin;
 }
@@ -328,7 +328,7 @@ body {
   border-radius: var(--radius-sm);
 }
 
-/* Blog article CTA buttons — token-driven, theme-aware (light + .dark).
+/* Blog article CTA buttons - token-driven, theme-aware (light + .dark).
    Builder `button` blocks render as `.blog-cta` (same CTA treatment as
    Email Studio), while `link` blocks stay as prose inline links. No inline
    styles: tokens flip under `.dark` automatically. Specificity beats

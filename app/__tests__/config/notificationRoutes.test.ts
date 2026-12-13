@@ -52,7 +52,7 @@ describe("resolveNotificationRoute: assignment deep-link (bugId)", () => {
 });
 
 describe("resolveNotificationRoute: existing destinations unchanged", () => {
-  it("reporter receipt (REPORT + post, NO bugId) opens the post — never /admin", () => {
+  it("reporter receipt (REPORT + post, NO bugId) opens the post - never /admin", () => {
     expect(resolveNotificationRoute({ type: "REPORT", postId: "p1" })).toBe("/posts/p1");
   });
 

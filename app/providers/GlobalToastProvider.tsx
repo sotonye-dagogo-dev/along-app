@@ -9,12 +9,12 @@ import type { ToastOptions } from "@/app/lib/services/toastService";
 export function GlobalToastProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState<ToastOptions | null>(null);
-  // Monotonic id so each new toast remounts GlobalUndoToast — restarting both
+  // Monotonic id so each new toast remounts GlobalUndoToast - restarting both
   // its auto-close timer and its progress-bar animation from zero.
   const [toastId, setToastId] = useState(0);
 
   const close = useCallback(() => {
-    // NOTE: no toastService.close() re-emit here — close() already runs as the
+    // NOTE: no toastService.close() re-emit here - close() already runs as the
     // listener(null) handler, so re-emitting would recurse infinitely.
     setOpen(false);
     setOptions(null);
@@ -47,7 +47,7 @@ export function GlobalToastProvider({ children }: { children: React.ReactNode })
           open={open}
           message={options.message}
           undoLabel={options.undoLabel}
-          // Plain success/error/info toasts carry no undo action — only the
+          // Plain success/error/info toasts carry no undo action - only the
           // explicit `undo()` path renders the Undo button.
           onUndo={options.type === "undo" ? (options.onUndo || (() => {})) : options.onUndo}
           onAutoClose={close}

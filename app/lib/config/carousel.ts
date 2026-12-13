@@ -33,7 +33,7 @@ export interface EndlessCarouselConfig {
   trackClass: string;
   /**
    * Whether synthetic/mock cards may backfill the tape when real data is
-   * empty. Must stay `false` so production never renders mock content —
+   * empty. Must stay `false` so production never renders mock content -
    * an empty real feed renders nothing instead. Dev-only tooling may
    * temporarily flip it locally, never in committed production config.
    */

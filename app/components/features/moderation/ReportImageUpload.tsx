@@ -16,7 +16,7 @@ interface ReportImageUploadProps {
  * dialog and the platform bug-report page). Uploads eagerly to Cloudinary
  * `along/reports` (≤3 files, ≤2MB each per REPORT_ATTACHMENTS_CONFIG);
  * removals purge the orphan via /api/upload/cleanup (report-discard source,
- * best-effort — a failed purge never blocks the report). Never throws.
+ * best-effort - a failed purge never blocks the report). Never throws.
  */
 export function ReportImageUpload({ images, onChange, disabled = false }: ReportImageUploadProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -78,7 +78,7 @@ export function ReportImageUpload({ images, onChange, disabled = false }: Report
       const removed = images[index];
       onChange(images.filter((_, i) => i !== index));
       if (removed) {
-        // Best-effort orphan purge — never blocks the report flow.
+        // Best-effort orphan purge - never blocks the report flow.
         fetch("/api/upload/cleanup", {
           method: "POST",
           headers: { "Content-Type": "application/json" },

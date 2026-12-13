@@ -79,7 +79,7 @@ export interface FeedAlgorithmConfig {
    * Extra weight for open route requests from non-followed users.
    * Keeps feed parity with the suggestions carousel, which always surfaces
    * recent open requests regardless of follow graph. Additive with
-   * discoveryWeight (a request earns both), never a filter — no post is
+   * discoveryWeight (a request earns both), never a filter - no post is
    * ever excluded for being out-of-network.
    */
   openRequestWeight: number;

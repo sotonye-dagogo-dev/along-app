@@ -46,7 +46,7 @@ function ordinal(rank: number): string {
   }
 }
 
-/** Canonical leaderboard face — AppAvatar everywhere (podium + rows). */
+/** Canonical leaderboard face - AppAvatar everywhere (podium + rows). */
 function LeaderboardAvatar({
   entry,
   size,
@@ -68,7 +68,7 @@ function LeaderboardAvatar({
 /**
  * Podium slots in visual order (left → center → right).
  * `entryIndex` points at the points-descending entries array, so the
- * center column is always the top earner — never the runner-up.
+ * center column is always the top earner - never the runner-up.
  * Labels/icons derive from each entry's actual `rank` (competition
  * ranking, ties share a rank), so points and placement always agree.
  */
@@ -242,7 +242,7 @@ export default function LeaderboardPage() {
         )}
       </div>
 
-      {/* Pagination — shared specific-page navigator (prev / numbers / next). */}
+      {/* Pagination - shared specific-page navigator (prev / numbers / next). */}
       {!loading && (
         <PageNavigator
           page={page}

@@ -41,7 +41,7 @@ export default function DashboardNav() {
   const [showShareModal, setShowShareModal] = useState(false)
 
   const mainNavItems = filterNavItems(user?.role ?? "user", "main")
-  // Badge reads the live unread count (0 for guests — no badge, no traffic).
+  // Badge reads the live unread count (0 for guests - no badge, no traffic).
   const unreadCount = useUnreadNotifications(!isGuest && Boolean(user))
   const showBadge = (href: string) =>
     !isGuest && unreadCount > 0 && (BADGED_NAV_HREFS as readonly string[]).includes(href)
@@ -57,7 +57,7 @@ export default function DashboardNav() {
   /**
    * Real POST handler for the sidebar composer. Previously a no-op that just
    * closed the modal (returning void), which the composer treated as success
-   * — drafts cleared, modal closed, but nothing ever reached POST /api/posts
+   * - drafts cleared, modal closed, but nothing ever reached POST /api/posts
    * (the reported "valid post vanished" bug). Now mirrors home `submitPost`:
    * POSTs with the idempotency header and returns an explicit boolean so the
    * modal only clears/closes on `true`.
@@ -139,7 +139,7 @@ export default function DashboardNav() {
             // sidebar uses) instead of navigating to `/home?share=true`.
             // The query-link approach silently no-oped whenever the URL was
             // already `/home?share=true` (e.g. after closing the modal), or
-            // when Next treated the identical href as a no-op — the reported
+            // when Next treated the identical href as a no-op - the reported
             // "bottom Share Route button sometimes does nothing" bug.
             return (
               <button

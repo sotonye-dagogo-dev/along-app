@@ -3,7 +3,7 @@
  * requests, error captures).
  *
  * Policy: exactly ONE admin is assigned per issue and receives the email +
- * in-app notification — notifying every admin wastes email since only one
+ * in-app notification - notifying every admin wastes email since only one
  * admin acts. The assignee is picked by current load with randomization
  * among equals:
  * - load(admin) = OPEN + TRIAGED + IN_PROGRESS BugReports with
@@ -11,7 +11,7 @@
  *   evenly (pendingCount / adminCount, so deletion backlogs also steer).
  * - candidates = admins tied on the lowest load; one is drawn with
  *   crypto.randomInt (uniform). Equal loads degrade to pure rotation-by-luck;
- *   skew drains toward the least-loaded admin. Never throws — callers fall
+ *   skew drains toward the least-loaded admin. Never throws - callers fall
  *   back to the platform inbox when no admin resolves.
  */
 
@@ -63,7 +63,7 @@ export async function assignAdminForIssue(): Promise<AssignedAdmin | null> {
       if (row.reviewerId) bugCountByAdmin.set(row.reviewerId, row._count._all);
     }
     // Pending deletions carry no assignee column, so each admin absorbs an
-    // equal share when comparing loads — a deep deletion backlog still
+    // equal share when comparing loads - a deep deletion backlog still
     // spreads new issues randomly instead of piling onto one admin.
     const sharedDeletionLoad = pendingDeletions / admins.length;
     let minLoad = Infinity;
@@ -76,7 +76,7 @@ export async function assignAdminForIssue(): Promise<AssignedAdmin | null> {
     const candidates = admins.filter((a) => loads.get(a.id) === minLoad);
     return candidates[randomInt(candidates.length)] ?? admins[0];
   } catch {
-    // Load query failed — pure random pick still satisfies single-assignee.
+    // Load query failed - pure random pick still satisfies single-assignee.
     return admins[randomInt(admins.length)] ?? admins[0];
   }
 }

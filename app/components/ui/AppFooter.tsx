@@ -6,7 +6,7 @@ import { useTranslation } from "@/app/providers/I18nProvider";
 import LocaleSwitcher from "./LocaleSwitcher";
 
 export function AppFooter() {
-  // Config-driven links with pidgin overrides — config labels are the
+  // Config-driven links with pidgin overrides - config labels are the
   // fallback so footer links never render raw keys (online or offline).
   const { tf } = useTranslation();
   const tLink = (key: string, fallback: string) => tf(key, fallback);
@@ -31,7 +31,7 @@ export function AppFooter() {
                           try {
                             window.dispatchEvent(new CustomEvent(link.actionEvent as string));
                           } catch {
-                            // Event dispatch is best-effort — never break the footer.
+                            // Event dispatch is best-effort - never break the footer.
                           }
                         }}
                         className="text-left text-xs sm:text-sm text-text-secondary hover:text-text-primary transition-colors duration-base break-words cursor-pointer bg-transparent border-none p-0 font-sans"

@@ -1,5 +1,5 @@
 /**
- * Sprint 72 — stop-assignment picker: config sanity (copy/token classes),
+ * Sprint 72 - stop-assignment picker: config sanity (copy/token classes),
  * the pure "Find on map" focus resolver, the persistent CTA labels, and
  * en + pidgin FAQ coverage for the new map flows.
  */

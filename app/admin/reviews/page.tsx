@@ -22,7 +22,7 @@ interface AdminReview {
   status: string
   createdAt: string
   // Nullable by design: account archiving anonymizes (never hard-deletes),
-  // so these rows survive with "Deleted User" fields — the UI must never
+  // so these rows survive with "Deleted User" fields - the UI must never
   // assume a live profile behind them.
   reviewer: AdminReviewParty | null
   reviewee: AdminReviewParty | null

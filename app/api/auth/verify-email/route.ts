@@ -22,8 +22,8 @@ export const maxDuration = 30;
 export const dynamic = "force-dynamic";
 
 /**
- * POST /api/auth/verify-email — triggerable verification.
- * Body: { email? } — for authed users defaults to their own address.
+ * POST /api/auth/verify-email - triggerable verification.
+ * Body: { email? } - for authed users defaults to their own address.
  * Sends OTP via the verifyEmail template (OTP + link), toggle-respecting.
  * Availability: only when the account's email is unverified OR the caller
  * explicitly passes a different pending address (change-email uses its own
@@ -68,12 +68,12 @@ export async function POST(request: NextRequest) {
     }
     firstName = target.firstName || firstName;
 
-    // Same per-email cooldown as OTP resend — both write `otp:{email}`, so
+    // Same per-email cooldown as OTP resend - both write `otp:{email}`, so
     // both honour the same timer and the client never sees "wasn't sent any".
     // Fail-fast budget: cooldown check + bcrypt hash run concurrently so a
     // slow/deprovisioned Upstash host costs ~800ms (otpStore timeout), not
     // 2.5s+ sequential per op. Writes below are parallel for the same reason
-    // — total Redis worst-case ~1.6s, well inside maxDuration=30.
+    // - total Redis worst-case ~1.6s, well inside maxDuration=30.
     const cooldownKey = cooldownKeyFor(email);
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const [remainingAfter, otpHash] = await Promise.all([
@@ -94,7 +94,7 @@ export async function POST(request: NextRequest) {
       setSendCooldown(cooldownKey, AUTH_VERIFICATION_CONFIG.resendCooldownSeconds),
       // Durable Postgres mirror (see register/otp-resend): without it a
       // just-issued code can read as "expired" on another serverless
-      // instance. Best-effort — never fails the trigger.
+      // instance. Best-effort - never fails the trigger.
       (async () => {
         try {
           const { storeEmailOtpDb, EMAIL_OTP_PURPOSES } = await import(
@@ -128,14 +128,14 @@ export async function POST(request: NextRequest) {
     } catch (e) {
       console.error("[verify-email] send error", e);
       Sentry.captureException(e);
-      sendReason = "Email service error — code saved, delivery uncertain.";
+      sendReason = "Email service error - code saved, delivery uncertain.";
       if (REGISTER_EMAIL_DISPATCH_CONFIG.clearCooldownOnFailure) {
         try { await clearSendCooldown(cooldownKey); } catch { /* best-effort */ }
       }
     }
     return NextResponse.json(
       {
-        message: delivered ? "Verification code sent — use the newest email." : AUTH_VERIFICATION_CONFIG.copy.sendFailed,
+        message: delivered ? "Verification code sent - use the newest email." : AUTH_VERIFICATION_CONFIG.copy.sendFailed,
         sent: delivered,
         ...(sendReason ? { reason: sendReason } : {}),
         expiresIn: AUTH_VERIFICATION_CONFIG.otpTtlSeconds,
@@ -150,7 +150,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-/** PUT /api/auth/verify-email — confirm OTP (delegates to the same store as /api/auth/otp). */
+/** PUT /api/auth/verify-email - confirm OTP (delegates to the same store as /api/auth/otp). */
 const ConfirmSchema = z.object({ email: z.string().email(), otp: z.string().min(4).max(12) });
 
 export async function PUT(request: NextRequest) {
@@ -173,7 +173,7 @@ export async function PUT(request: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: "Email and code are required." }, { status: 400 });
     const { email, otp } = parsed.data;
     const storedHash = await getOtp(`otp:${email}`);
-    // Durable fallback: Redis/memory is per-instance — when it has no hash
+    // Durable fallback: Redis/memory is per-instance - when it has no hash
     // (instance hop, slow Upstash) the Postgres mirror decides, so a fresh
     // code never reads as "expired". A present-but-mismatched hash is still
     // a wrong code (attempt counting below, unchanged).

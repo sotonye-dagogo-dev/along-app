@@ -4,12 +4,12 @@
  * renderer (RouteMap, explore, post detail) paints identical, anchor-stable
  * pins that track their coordinates through pan/zoom.
  *
- * Design tokens only — no hardcoded hex. Route dots use the primary scale,
+ * Design tokens only - no hardcoded hex. Route dots use the primary scale,
  * the user dot uses the info (blue) scale with a white glory ring + radar
  * ping. Sizes stay small but legible; labels are the 1-based route index.
  */
 export interface MapPinsConfig {
-  /** react-map-gl Marker anchoring — `center` keeps the dot over its lngLat at any zoom. */
+  /** react-map-gl Marker anchoring - `center` keeps the dot over its lngLat at any zoom. */
   markerAnchor: "center";
   /** Pixel offset applied to every marker (0 keeps anchor-exact). */
   markerOffset: [number, number];
@@ -69,7 +69,7 @@ export const MAP_PINS_CONFIG: MapPinsConfig = {
   },
 };
 
-/** 1-based label for a route stop — consistent with the step number in the form. */
+/** 1-based label for a route stop - consistent with the step number in the form. */
 export function routePinLabel(index: number): string {
   return String(index + 1);
 }

@@ -1,19 +1,19 @@
 /**
  * Canonical route-pin builder (config-driven, zero app deps).
  * Single source of truth for turning a stored post into the ordered pin
- * list every map renderer consumes — so the post view traces the SAME
+ * list every map renderer consumes - so the post view traces the SAME
  * start → stop(s) → destination sequence the share-preview traced.
  *
  * Stored shape (authoritative):
  * - `startLat/startLng` = origin coord
  * - `waypoints[]`       = INTERMEDIATE stops only (excludes origin +
- *   destination — this is what the composer sends)
+ *   destination - this is what the composer sends)
  * - `endLat/endLng`     = destination coord
  * - `routes[]`          = step metadata (location labels), same order as
  *   pins: [origin, ...intermediates, destination]
  *
  * The previous post-detail builder mapped `waypoints` as the FULL route,
- * which dropped origin/destination whenever waypoints existed — and when
+ * which dropped origin/destination whenever waypoints existed - and when
  * waypoints were absent (dropped server-side) the map fell back to
  * start → destination, silently skipping every intermediate stop. Both
  * failure modes are fixed here: origin + intermediates + destination are
@@ -111,7 +111,7 @@ export function buildTraceInputFromPins(pins: Pick<RoutePinLike, "lat" | "lng">[
 }
 
 export const ROUTE_PINS_CONFIG = {
-  /** Mini/feed maps skip the server trace (perf) — straight-line is enough at 100px. */
+  /** Mini/feed maps skip the server trace (perf) - straight-line is enough at 100px. */
   miniMapLiveTrace: false,
   /** Post-detail maps fetch a road-snapped trace like the composer preview. */
   detailMapLiveTrace: true,

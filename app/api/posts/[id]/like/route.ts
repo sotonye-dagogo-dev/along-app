@@ -29,7 +29,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
             data: type === "LIKE" ? { likes: { decrement: 1 } } : { dislikes: { decrement: 1 } },
           }),
         ]);
-        // Votes feed the community leg of trust — recompute (fire-and-forget).
+        // Votes feed the community leg of trust - recompute (fire-and-forget).
         void qstashService.publishValidityRecompute({ postId: id });
         return NextResponse.json({ liked: false, type: null }, { status: 200 });
       } else {
@@ -79,7 +79,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       qstashService.publishRewardsAward({ userId: post.userId, actionKey: "RECEIVE_LIKE" });
       qstashService.publishFeedInvalidation({ userIds: [post.userId] });
     }
-    // New vote changes the community leg — recompute trust (fire-and-forget).
+    // New vote changes the community leg - recompute trust (fire-and-forget).
     void qstashService.publishValidityRecompute({ postId: id });
 
     return NextResponse.json({ liked: true, type }, { status: 200 });

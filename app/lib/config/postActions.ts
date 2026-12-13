@@ -74,7 +74,7 @@ export interface PostActionsConfig {
   detailDescriptionClass: string;
   detailRouteStepClass: string;
   // --- Post-card navigation quick link (metadata-driven). Rendered only for
-  // route-bearing posts (never ROUTE_REQUEST — requests have no guide).
+  // route-bearing posts (never ROUTE_REQUEST - requests have no guide).
   // Deep-links to the detail view with ?navigate=1 so the live navigation
   // overlay opens on arrival.
   navigateLabel: string;
@@ -100,7 +100,7 @@ export const POST_ACTIONS_CONFIG: PostActionsConfig = {
   reportDetailsPlaceholder: "Add context that helps moderators review…",
   reportSubmitLabel: "Submit report",
   reportCancelLabel: "Cancel",
-  reportSuccess: "Thanks — your report was received",
+  reportSuccess: "Thanks - your report was received",
   reportError: "Couldn't submit the report. Please try again.",
   reportEmptyError: "Please choose a reason for the report.",
   reportReasons: [

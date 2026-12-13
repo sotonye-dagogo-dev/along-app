@@ -4,7 +4,7 @@
  * - FEED_DIVERSITY_CONFIG / applyFeedDiversity: relevance-first shuffle with
  *   no same-poster back-to-back runs (pure, deterministic via injected rand).
  * - SEARCH_CONFIG / tokenizeSearchQuery / levenshteinDistance /
- *   termCoverage / scoreTextRelevance: Spotify-style looseness — tokenized,
+ *   termCoverage / scoreTextRelevance: Spotify-style looseness - tokenized,
  *   order-free, typo-tolerant, exact-first.
  * - SCROLLBAR_CONFIG: canonical scrollbar class names.
  * - TRUST_DISPLAY_CONFIG tooltip knobs: portal geometry + hover bridge.
@@ -47,7 +47,7 @@ describe("feed diversity config", () => {
   });
 
   it("degrades gracefully when separation is mathematically impossible", () => {
-    // 3 alice + 1 bob: some adjacency is unavoidable — assert best effort
+    // 3 alice + 1 bob: some adjacency is unavoidable - assert best effort
     // (the head run is broken) with zero drops.
     const rows = [
       { id: "a1", score: 5, authorId: "alice" },

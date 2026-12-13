@@ -151,7 +151,7 @@ export default function ExplorePage() {
     return () => observer.disconnect()
   }, [])
 
-  // Public route list — shared cache across viewers, SWR so the map pins paint instantly
+  // Public route list - shared cache across viewers, SWR so the map pins paint instantly
   const { data: exploreData } = useCachedFetch<{ posts: ExploreApiPost[] }>(
     "posts:explore",
     `/api/posts?limit=${PAGINATION_CONFIG.explore.defaultLimit}`,
@@ -227,7 +227,7 @@ export default function ExplorePage() {
       )
     }
     // Trust tiers are hierarchical: "trusted" (≥80) outranks "verified"
-    // (≥60), so the Verified filter includes both — otherwise verified
+    // (≥60), so the Verified filter includes both - otherwise verified
     // users lose their best posts from the filtered view.
     if (showVerified) {
       result = result.filter((p) => p.validityTier === "verified" || p.validityTier === "trusted")
@@ -236,7 +236,7 @@ export default function ExplorePage() {
       result = result.filter((p) => p.validityTier === "trusted")
     }
     if (sortBy === "validity") {
-      // Score first, then engagement depth, then recency — mirrors the feed
+      // Score first, then engagement depth, then recency - mirrors the feed
       // tie-break order so Explore and Home agree on what "best" means.
       result = [...result].sort((a, b) => {
         if (b.validityScore !== a.validityScore) return b.validityScore - a.validityScore
@@ -288,10 +288,10 @@ export default function ExplorePage() {
   }
 
   // User location pin: always visible once granted. Requests on mount
-  // (passive — no view jump), keeps a watchPosition subscription so the dot
+  // (passive - no view jump), keeps a watchPosition subscription so the dot
   // tracks movement, and cleans up on unmount. Denials fail softly; the
   // Near-me button re-centres on demand with feedback.
-  // (Now owned by the shared useUserLocation hook above — no local watch.)
+  // (Now owned by the shared useUserLocation hook above - no local watch.)
 
   const handleNearMe = () => {
     if (!("geolocation" in navigator)) {
@@ -333,7 +333,7 @@ export default function ExplorePage() {
   }, [pins, updateUrl, router]);
 
   const handleShareView = async () => {    const url = window.location.href;
-    const title = "Along — explore routes";
+    const title = "Along - explore routes";
     if (sharing) return;
     setSharing(true);
     try {
@@ -348,7 +348,7 @@ export default function ExplorePage() {
       }
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url);
-        toastService.success("Link copied — share it anywhere");
+        toastService.success("Link copied - share it anywhere");
       } else {
         const ta = document.createElement("textarea");
         ta.value = url;
@@ -358,10 +358,10 @@ export default function ExplorePage() {
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        toastService.success("Link copied — share it anywhere");
+        toastService.success("Link copied - share it anywhere");
       }
     } catch {
-      toastService.error("Couldn't share right now — copy the address bar URL");
+      toastService.error("Couldn't share right now - copy the address bar URL");
     } finally {
       setSharing(false);
     }
@@ -518,7 +518,7 @@ export default function ExplorePage() {
         </button>
       )}
 
-      {/* Pin Popup Card — same tooltip card on every viewport: click (desktop)
+      {/* Pin Popup Card - same tooltip card on every viewport: click (desktop)
           and tap (mobile) both open it; only the placement differs
           (config-driven via EXPLORE_PIN_POPUP_CONFIG). */}
       {selectedPin && (

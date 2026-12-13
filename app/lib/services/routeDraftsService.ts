@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Route-drafts service — client-side multi-draft library backed by localStorage.
+ * Route-drafts service - client-side multi-draft library backed by localStorage.
  *
  * Non-breaking by design: the previous single-key draft (`along_route_draft`)
  * is migrated into the collection on first read, so users never lose a saved
@@ -66,7 +66,7 @@ function writeRaw(key: string, value: string): void {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    /* storage full/blocked — drafts stay in memory only */
+    /* storage full/blocked - drafts stay in memory only */
   }
 }
 
@@ -119,7 +119,7 @@ function sanitizeStrings(raw: unknown): string[] {
   return raw.filter((t): t is string => typeof t === "string" && t.trim().length > 0).slice(0, 30);
 }
 
-/** Tag list sanitizer — config-driven count + per-tag length caps. */
+/** Tag list sanitizer - config-driven count + per-tag length caps. */
 function sanitizeTags(raw: unknown): string[] {
   if (!Array.isArray(raw)) return [];
   return raw
@@ -231,7 +231,7 @@ export const routeDraftsService = {
           const draft = legacyToDraft(JSON.parse(raw));
           if (draft) migrated.push(draft);
         } catch {
-          /* corrupt legacy payload — skip */
+          /* corrupt legacy payload - skip */
         }
       }
       if (migrated.length > 0) {
@@ -310,7 +310,7 @@ export const routeDraftsService = {
    * purged best-effort via POST /api/upload/cleanup, which skips any URL
    * still referenced by a live post (publish-then-discard is safe).
    * Pass `{ cleanupAssets: false }` when the draft was just published to skip
-   * the (harmless but wasteful) network call — the server would skip them anyway.
+   * the (harmless but wasteful) network call - the server would skip them anyway.
    */
   deleteDraft(id: string, opts?: { cleanupAssets?: boolean }): RouteDraft[] {
     const existing = this.listDrafts().find((d) => d.id === id) ?? null;
@@ -326,7 +326,7 @@ export const routeDraftsService = {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ urls: images.slice(0, 10), draftId: id }),
         }).catch(() => {
-          /* best-effort — draft row is already gone locally */
+          /* best-effort - draft row is already gone locally */
         });
       }
     } catch {

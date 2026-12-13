@@ -14,7 +14,7 @@
  * table physically stores the rows.
  *
  * Values are tagged (see `codec.ts`) so `timestamp`/`date` travel as raw
- * server text — never as a JS `Date` — which is what keeps the transfer
+ * server text - never as a JS `Date` - which is what keeps the transfer
  * free of timezone corruption.
  */
 
@@ -25,17 +25,17 @@ export type EncodedValue = unknown;
 
 export interface BackupColumnMeta {
   name: string;
-  /** `information_schema.columns.data_type` — drives param handling. */
+  /** `information_schema.columns.data_type` - drives param handling. */
   dataType: string;
-  /** `information_schema.columns.udt_name` — enum/array element names. */
+  /** `information_schema.columns.udt_name` - enum/array element names. */
   udtName: string;
   isNullable: boolean;
   ordinalPosition: number;
-  /** Postgres type OID (from `pg_attribute`) — drives read-side parsing. */
+  /** Postgres type OID (from `pg_attribute`) - drives read-side parsing. */
   oid: number;
   /** Column default is `nextval(...)` ⇒ a sequence must be resynced. */
   hasSerialDefault: boolean;
-  /** Column has ANY default — a target-only column can be filled by it. */
+  /** Column has ANY default - a target-only column can be filled by it. */
   hasDefault: boolean;
 }
 
@@ -43,7 +43,7 @@ export interface BackupForeignKey {
   column: string;
   refTable: string;
   refColumn: string;
-  /** Nullability of the SOURCE column — a cycle needs it to be nullable. */
+  /** Nullability of the SOURCE column - a cycle needs it to be nullable. */
   isNullable: boolean;
 }
 
@@ -58,9 +58,9 @@ export interface BackupTableSchema {
 export interface BackupSourceInfo {
   role: DbRole | "unknown";
   label: string;
-  /** Redacted — safe to print and to store on disk. */
+  /** Redacted - safe to print and to store on disk. */
   connection: string;
-  /** `scheme://host:port/database` — proves which DB the file came from. */
+  /** `scheme://host:port/database` - proves which DB the file came from. */
   fingerprint: string;
 }
 
@@ -94,7 +94,7 @@ export interface BackupFooter {
   totalRows: number;
   rowCounts: Record<string, number>;
   /**
-   * `null` when a table exceeded `verify.maxRowsForContentHash` — that
+   * `null` when a table exceeded `verify.maxRowsForContentHash` - that
    * table then degrades to count-only verification (with a warning).
    */
   contentHashes: Record<string, string | null>;

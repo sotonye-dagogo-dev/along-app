@@ -63,7 +63,7 @@ export const ADMIN_BULK_SELECT_META = {
 /**
  * Admin cursor-pagination meta (config-driven, bulk-safe).
  * Cursor "View more" APPENDS windows so bulk selection (a Set of ids held
- * outside the list) is never lost — page-number replacement is what caused
+ * outside the list) is never lost - page-number replacement is what caused
  * the deferred bulk-select state risk. `defaultLimit`/`maxLimit` mirror the
  * admin API's clamp (`PAGINATION_CONFIG.admin`) so UI and API can never drift.
  */
@@ -74,7 +74,7 @@ export const ADMIN_PAGINATION_META = {
 } as const;
 
 /**
- * Admin table sort meta — every admin table offers asc/desc sort over an
+ * Admin table sort meta - every admin table offers asc/desc sort over an
  * allow-listed field set. `defaultSort` preserves each API's legacy order
  * (non-breaking); the UI sends ?sort=&dir= which APIs validate against
  * `allowed` before applying.
@@ -129,7 +129,7 @@ export const ADMIN_TABLE_SORT_META: Record<string, { options: AdminSortOption[];
 export type AdminBulkActionId = (typeof ADMIN_BULK_SELECT_META.actions)[number];
 
 /**
- * Admin users deletion-lifecycle filters — metadata-driven so the tablist,
+ * Admin users deletion-lifecycle filters - metadata-driven so the tablist,
  * the API `?deletion=` query value, and future filters stay in one place.
  * `active` (non-deleted) is the complement of `pending` + `deleted`: accounts
  * that are neither anonymized nor inside the 7-day grace window.
@@ -162,7 +162,7 @@ export function deletionQueryForFilter(filterId: string): string | null {
 
 /**
  * Per-row admin user action ids. Deleted (fully anonymized) accounts expose
- * view-only — verify / resend-code / role changes cannot revive personal data
+ * view-only - verify / resend-code / role changes cannot revive personal data
  * and recovery is off-platform from backups only.
  */
 export const ADMIN_USER_ROW_ACTIONS = {
@@ -189,7 +189,7 @@ export const ADMIN_USER_ROW_ACTIONS = {
     "deleteNow",
   ],
   viewOnlyFallbackNote:
-    "Deleted accounts are view-only — recovery is handled off-platform from backups.",
+    "Deleted accounts are view-only - recovery is handled off-platform from backups.",
 } as const;
 
 export type AdminUserRowActionId =
@@ -212,7 +212,7 @@ export function isDeletedAdminUser(
 }
 
 /**
- * Pure allow-list for row actions given deletion state. Never throws —
+ * Pure allow-list for row actions given deletion state. Never throws -
  * unknown states fall back to the pre-change (full) set minus nothing, and
  * deleted always collapses to view-only.
  */
@@ -262,7 +262,7 @@ export function canShowUserRowAction(
 }
 
 /**
- * Row-actions dropdown metadata — one compact trigger keeps long action lists
+ * Row-actions dropdown metadata - one compact trigger keeps long action lists
  * from elongating rows and prevents mis-taps. Colors are preserved per item
  * via `className` passthrough (see AppTableRowActions).
  */
@@ -270,11 +270,11 @@ export const ADMIN_TABLE_ACTIONS_META = {
   triggerLabel: "Row actions",
   triggerAriaLabel: "Open row actions",
   align: "end",
-  emptyLabel: "—",
+  emptyLabel: "-",
 } as const;
 
 /**
- * Dashboard data-period toggle — mirrors the user analytics period selector
+ * Dashboard data-period toggle - mirrors the user analytics period selector
  * (7/30/90 days) so overview KPIs + signups chart actualize end-to-end.
  * `GET /api/admin/stats?period=` accepts these values; default keeps the
  * legacy 7-day view.
@@ -309,7 +309,7 @@ export function parseAdminDashboardPeriod(raw: string | null): number {
 }
 
 /**
- * Admin user-deletion copy + behaviour — keeps the 7-day grace request flow
+ * Admin user-deletion copy + behaviour - keeps the 7-day grace request flow
  * and adds the destructive safe path (immediate finalize through the same
  * anonymize pipeline). All UI strings live here so warnings/undo/recovery
  * copy stays consistent across the users table + deletions queue.
@@ -317,28 +317,28 @@ export function parseAdminDashboardPeriod(raw: string | null): number {
 export const ADMIN_USER_DELETION_META = {
   requestTitle: "Request deletion?",
   requestDescription:
-    "The account and its posts are archived immediately and anonymized after the 7-day grace period. Likes and bookmarks are removed; anonymised posts are retained. The user can reverse until then — reversal restores everything.",
+    "The account and its posts are archived immediately and anonymized after the 7-day grace period. Likes and bookmarks are removed; anonymised posts are retained. The user can reverse until then - reversal restores everything.",
   requestConfirmLabel: "Request deletion",
-  requestSuccess: "Deletion requested — 7-day grace started",
+  requestSuccess: "Deletion requested - 7-day grace started",
   requestUndoMessage: "Deletion request started (7-day grace)",
   requestUndoLabel: "Undo",
   cancelTitle: "Reverse this deletion request?",
   cancelDescription:
     "The account and its posts are restored from the archive. The user is notified in-app (no email, per anti-abuse policy).",
   cancelConfirmLabel: "Reverse request",
-  cancelSuccess: "Deletion request reversed — account restored",
+  cancelSuccess: "Deletion request reversed - account restored",
   cancelReRequestLabel: "Re-request",
   deleteNowTitle: "Delete this account now?",
   deleteNowDescription:
-    "This skips the 7-day grace and anonymizes the account immediately through the same safe pipeline (posts retained anonymised; likes, bookmarks, follows and push subscriptions removed). This cannot be undone in-app — recovery within 30 days is only possible off-platform from database backups.",
+    "This skips the 7-day grace and anonymizes the account immediately through the same safe pipeline (posts retained anonymised; likes, bookmarks, follows and push subscriptions removed). This cannot be undone in-app - recovery within 30 days is only possible off-platform from database backups.",
   deleteNowConfirmLabel: "Delete now",
   deleteNowSuccess: "Account deleted and anonymized",
   deleteNowRecoveryNote:
-    "Recovery within 30 days is handled off-platform from backups — contact the original email.",
+    "Recovery within 30 days is handled off-platform from backups - contact the original email.",
   bulkDeleteNowTitle: "Delete selected accounts now?",
   selfDeleteGuard: "Use your profile to delete your own account",
   lastAdminGuard:
-    "Last admin cannot be deleted — promote another admin first",
+    "Last admin cannot be deleted - promote another admin first",
 } as const;
 
 /** Site-config field editor kinds for non-programmer admins (no raw JSON). */
@@ -401,7 +401,7 @@ export const SITE_CONFIG_EDITORS: SiteConfigEditorMeta[] = [
       "After maintenance/deploys, ask clients to refresh so they pick up fresh code + data (keeps sessions and drafts).",
     kind: "boolean",
   },
-  // `announcementBanner` (legacy single-string banner) is DEPRECATED — the
+  // `announcementBanner` (legacy single-string banner) is DEPRECATED - the
   // rich `announcements` list below supersedes it. Kept registered only so
   // stored values + validators stay back-compatible; no admin editor.
   {
@@ -448,13 +448,13 @@ export function formatDelta(deltaPct: number | null, value: number): {
 }
 
 /**
- * Hardcoded admin-config defaults registry — the Config Studio's
+ * Hardcoded admin-config defaults registry - the Config Studio's
  * "shipped defaults" twin of the Email Studio (`DEFAULT_EMAIL_TEMPLATES`)
  * and Blog Studio (`getDefaultBlogPosts`).
  *
  * Contract (mirrors both studios, DB-aware):
  * - Readers merge stored SiteConfig rows OVER these defaults at read time
- *   (`mergeAdminConfigsWithDefaults`) — stored wins per key, new shipped
+ *   (`mergeAdminConfigsWithDefaults`) - stored wins per key, new shipped
  *   defaults backfill automatically without a migration.
  * - Hardcoded updates NEVER overwrite DB-saved versions; the explicit
  *   `restore` path (API `PUT { restore: key }` → row deleted) is the only
@@ -504,7 +504,7 @@ export const ADMIN_CONFIG_DEFAULTS: AdminConfigDefault[] = [
     key: "feedAlgorithm",
     title: "Feed Algorithm Weights",
     description:
-      "Follow / tag / trending / discovery scoring weights. Stored rows merge by spread — partial edits keep working.",
+      "Follow / tag / trending / discovery scoring weights. Stored rows merge by spread - partial edits keep working.",
     kind: "json",
     defaultValue: { ...DEFAULT_FEED_CONFIG },
   },
@@ -534,17 +534,17 @@ export const ADMIN_CONFIG_DEFAULTS: AdminConfigDefault[] = [
     key: "refreshNotice",
     title: "Refresh Notice",
     description:
-      "When on, a 'kindly refresh' strip prompts clients to safely refresh — clears stale caches, reboots the service worker, keeps sessions + drafts. Default off.",
+      "When on, a 'kindly refresh' strip prompts clients to safely refresh - clears stale caches, reboots the service worker, keeps sessions + drafts. Default off.",
     kind: "boolean",
     defaultValue: false,
   },
   {
-    // Deprecated: superseded by the rich `announcements` list. No admin UI —
+    // Deprecated: superseded by the rich `announcements` list. No admin UI -
     // registered so stored rows + merge/validate stay back-compatible.
     key: "announcementBanner",
     title: "Announcement Banner (deprecated)",
     description:
-      "Deprecated — use the Announcements list instead. Kept only for stored-value back-compat; no longer editable.",
+      "Deprecated - use the Announcements list instead. Kept only for stored-value back-compat; no longer editable.",
     kind: "text",
     defaultValue: "",
   },
@@ -597,7 +597,7 @@ export interface MergedAdminConfig {
  * Merge stored SiteConfig rows over the shipped defaults (never throws).
  * Stored wins per key; missing known keys backfill from defaults with
  * `source: "default"`; unknown stored keys pass through as `"custom"`.
- * Pure — safe for API + client + tests.
+ * Pure - safe for API + client + tests.
  */
 export function mergeAdminConfigsWithDefaults(
   stored: { key: string; value: unknown }[]
@@ -644,7 +644,7 @@ function finiteNumber(v: unknown): number | null {
 }
 
 /**
- * Central admin-config validator — one gate for every known key so the
+ * Central admin-config validator - one gate for every known key so the
  * API rejects bad shapes with a clear 400 instead of silently storing a
  * row that degrades to defaults at read time. Unknown (ad-hoc) keys
  * pass (generic kind editors validate them). Never throws.
@@ -742,7 +742,7 @@ function finiteNumber(v: unknown): number | null {
           if (!isSafeAnnouncementHref(item.ctaHref.trim()))
             return `announcement #${index + 1} CTA link must be an internal path (/…) or https:// URL`;
         }
-        // Round-trip through the normalizer — stored rows always match the
+        // Round-trip through the normalizer - stored rows always match the
         // shape the banner island renders (no silent drops at read time).
         if (normalizeAnnouncements([item]).length !== 1)
           return `announcement #${index + 1} is not displayable (empty body?)`;
@@ -762,7 +762,7 @@ function finiteNumber(v: unknown): number | null {
 }
 
 /**
- * No-code card metadata for the Config Studio — every card below renders
+ * No-code card metadata for the Config Studio - every card below renders
  * as toggles / text / number inputs (never raw JSON), so non-programmer
  * admins can configure the platform. Early Adopters + Feed Diversity keep
  * their bespoke cards on the page (same metadata shape, richer editors);
@@ -808,7 +808,7 @@ export const ADMIN_SIMPLE_CONFIG_CARDS: AdminSimpleCardMeta[] = [
     key: "refreshNotice",
     title: "Refresh Notice",
     description:
-      "Post-maintenance strip that asks clients to safely refresh — keeps signed-in sessions and drafts, clears stale caches, reboots the service worker.",
+      "Post-maintenance strip that asks clients to safely refresh - keeps signed-in sessions and drafts, clears stale caches, reboots the service worker.",
     fields: [
       {
         id: "value",
@@ -818,7 +818,7 @@ export const ADMIN_SIMPLE_CONFIG_CARDS: AdminSimpleCardMeta[] = [
       },
     ],
   },
-  // `announcementBanner` card removed — deprecated by the rich Announcements
+  // `announcementBanner` card removed - deprecated by the rich Announcements
   // list editor above (key stays registered in ADMIN_CONFIG_DEFAULTS for
   // back-compat; hidden via ADMIN_DEPRECATED_CONFIG_KEYS).
   {
@@ -841,7 +841,7 @@ export const ADMIN_SIMPLE_CONFIG_CARDS: AdminSimpleCardMeta[] = [
     key: "feedAlgorithm",
     title: "Feed Algorithm Weights",
     description:
-      "Follow / tag / trending / discovery scoring weights. Small numbers tune the mix — the feed never drops rows.",
+      "Follow / tag / trending / discovery scoring weights. Small numbers tune the mix - the feed never drops rows.",
     fields: [
       { id: "followingWeight", label: "Following", hint: "Affinity for followed authors.", type: "number", min: 0, max: 5, step: 0.05 },
       { id: "matchingTagsWeight", label: "Matching tags", hint: "Affinity for your tags.", type: "number", min: 0, max: 5, step: 0.05 },
@@ -869,7 +869,7 @@ export const ADMIN_SIMPLE_CONFIG_CARDS: AdminSimpleCardMeta[] = [
   {
     key: "routeRequestAudience",
     title: "Route Request Audience",
-    description: "Who gets notified on a route request — no code, no JSON.",
+    description: "Who gets notified on a route request - no code, no JSON.",
     fields: [
       { id: "mode", label: "Audience mode", hint: '"community" notifies everyone (followers first); "followers" is legacy.', type: "text", placeholder: "community" },
       { id: "maxRecipients", label: "Max recipients", hint: "Cap on notification rows per request.", type: "number", min: 1, max: 5000, step: 1 },
@@ -879,7 +879,7 @@ export const ADMIN_SIMPLE_CONFIG_CARDS: AdminSimpleCardMeta[] = [
   {
     key: "platformTourConfig",
     title: "Platform Tour",
-    description: "Guided spotlight tour switches — no code, no JSON. Step content ships with the bundle.",
+    description: "Guided spotlight tour switches - no code, no JSON. Step content ships with the bundle.",
     fields: [
       { id: "enabled", label: "Tour enabled", hint: "When on, the guided tour (spotlight + steps) is available.", type: "boolean" },
       { id: "autoStart", label: "Auto-start", hint: "Start the tour once automatically for signed-in users who haven't taken it.", type: "boolean" },
@@ -889,13 +889,13 @@ export const ADMIN_SIMPLE_CONFIG_CARDS: AdminSimpleCardMeta[] = [
 ];
 
 /**
- * Studio-managed SiteConfig keys — blog + email live in their dedicated
+ * Studio-managed SiteConfig keys - blog + email live in their dedicated
  * studios (`/admin/blog`, `/admin/email`), which ship visual builders,
  * previews, and send flows the generic Config page cannot offer. These keys
  * never render as editable cards or raw JSON rows on the Config page;
  * they render as link cards (ADMIN_STUDIO_LINKS) pointing at the studios.
  * The shipped defaults + central validator stay in this module so the API
- * gate and read-time fallbacks keep working — only the Config-page surface
+ * gate and read-time fallbacks keep working - only the Config-page surface
  * is a link, never an editor.
  */
 export const ADMIN_STUDIO_MANAGED_KEYS = [
@@ -925,7 +925,7 @@ export const ADMIN_STUDIO_LINKS: AdminStudioLinkMeta[] = [
     keys: ["emailConfig", "emailTemplates", "emailTemplateToggles"],
     title: "Email Studio",
     description:
-      "Sender identity, templates, and sends — visual builder, live preview, and recipient search live here.",
+      "Sender identity, templates, and sends - visual builder, live preview, and recipient search live here.",
     href: "/admin/email",
     ctaLabel: "Open Email Studio",
   },
@@ -933,25 +933,25 @@ export const ADMIN_STUDIO_LINKS: AdminStudioLinkMeta[] = [
     keys: ["blogPosts"],
     title: "Blog Studio",
     description:
-      "Draft, publish, archive, and edit blog posts — visual builder with preview lives here.",
+      "Draft, publish, archive, and edit blog posts - visual builder with preview lives here.",
     href: "/admin/blog",
     ctaLabel: "Open Blog Studio",
   },
 ];
 
 /**
- * Deprecated config keys — once owned a dedicated admin editor, superseded
+ * Deprecated config keys - once owned a dedicated admin editor, superseded
  * by newer config, and intentionally have NO UI anymore (stored values keep
  * working; validators stay registered). Hidden from every admin surface
  * (simple cards + raw JSON list).
  */
 export const ADMIN_DEPRECATED_CONFIG_KEYS = [
-  // Legacy single-string banner — superseded by the rich `announcements`
+  // Legacy single-string banner - superseded by the rich `announcements`
   // list editor. Never used by an admin in production; safe to hide fully.
   "announcementBanner",
 ] as const;
 
-/** Card keys with dedicated (non-generic) editors — hidden from the raw list. */
+/** Card keys with dedicated (non-generic) editors - hidden from the raw list. */
 export const ADMIN_DEDICATED_CONFIG_KEYS = [
   "earlyAdopterConfig",
   "feedDiversity",

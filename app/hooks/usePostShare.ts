@@ -16,7 +16,7 @@ const SHARE_METHOD: Record<
 };
 
 /**
- * usePostShare — shared share handler for every post surface.
+ * usePostShare - shared share handler for every post surface.
  * Auth-gating stays with the caller (PostCard gates with "share routes";
  * full pages are already behind auth where needed). Toasts are
  * config-driven via POST_ACTIONS_CONFIG.
@@ -26,7 +26,7 @@ export function usePostShare() {
     const outcome = await sharePostLink(postId, title);
     if (outcome.ok) {
       trackAnalyticsEvent("route_shared", { method: SHARE_METHOD[outcome.method] });
-      // Native sheet already gave feedback — only toast for copy fallbacks.
+      // Native sheet already gave feedback - only toast for copy fallbacks.
       if (outcome.method !== "web-share") {
         toastService.success(POST_ACTIONS_CONFIG.copySuccess);
       }

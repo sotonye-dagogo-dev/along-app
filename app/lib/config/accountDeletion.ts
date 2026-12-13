@@ -1,5 +1,5 @@
 /**
- * Account-deletion lifecycle config — all metadata-driven, no hardcoded
+ * Account-deletion lifecycle config - all metadata-driven, no hardcoded
  * policy values in services/routes/components.
  */
 

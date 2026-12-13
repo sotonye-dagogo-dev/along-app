@@ -2,7 +2,7 @@
  * Moderation/report lifecycle configuration (config-driven, zero app deps).
  * Drives the end-to-end report flow: filing (reasons, dedup window), user
  * feedback (receipt + outcome toasts), and admin triage actions. Reporter
- * anonymity is enforced server-side — the reported author never learns who
+ * anonymity is enforced server-side - the reported author never learns who
  * reported, and admin identities are never exposed to reporters.
  */
 
@@ -49,12 +49,12 @@ export interface ModerationConfig {
 export const MODERATION_CONFIG: ModerationConfig = {
   duplicateWindowHours: 24,
   duplicateError: "You've already reported this post for this reason. Our team is reviewing it.",
-  reportReceived: "Thanks — your report was received. We'll notify you once it's reviewed.",
-  reportOutcomeDismissed: "Thanks for reporting — our team reviewed it and found no violation.",
-  reportOutcomeArchived: "Thanks for reporting — the post was hidden from feeds while under review.",
-  reportOutcomeRemoved: "Thanks for reporting — the post was removed for violating community standards.",
+  reportReceived: "Thanks - your report was received. We'll notify you once it's reviewed.",
+  reportOutcomeDismissed: "Thanks for reporting - our team reviewed it and found no violation.",
+  reportOutcomeArchived: "Thanks for reporting - the post was hidden from feeds while under review.",
+  reportOutcomeRemoved: "Thanks for reporting - the post was removed for violating community standards.",
   adminActions: [
-    { value: "DISMISS", label: "Dismiss", description: "No violation — close the report and notify the reporter." },
+    { value: "DISMISS", label: "Dismiss", description: "No violation - close the report and notify the reporter." },
     { value: "ARCHIVE_POST", label: "Hide post", description: "Hide the post from feeds (restorable) and notify the reporter." },
     { value: "REMOVE_POST", label: "Remove post", description: "Permanently delete the post and notify the reporter." },
   ],

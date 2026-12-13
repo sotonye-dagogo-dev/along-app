@@ -4,7 +4,7 @@
  * Config-driven: every chart hover tooltip on the platform (admin overview
  * signups line, top-routes bars, user analytics engagement/follower lines,
  * admin analytics charts) renders through `ChartHoverTooltip` using the
- * copy, colours, and formatting rules below — no hardcoded tooltip text in
+ * copy, colours, and formatting rules below - no hardcoded tooltip text in
  * page components.
  */
 
@@ -22,13 +22,13 @@ export const CHART_TOOLTIP_CONFIG = {
   a11yHint: "Hover or focus a data point to see details",
   emptyLabel: "No data for this period",
   /** Fallback copy when a series has no points at the hovered index. */
-  noValueLabel: "—",
+  noValueLabel: "-",
 } as const;
 
 /**
  * Canonical series colours. Pages resolve colours through this registry so
  * Views/Likes/Bookmarks/Signups/Posts/Followers stay identical everywhere
- * (light + dark themes use CSS vars — never hardcoded hex in components).
+ * (light + dark themes use CSS vars - never hardcoded hex in components).
  */
 export const CHART_SERIES_META = {
   series: [
@@ -88,7 +88,7 @@ export function formatChartDate(dateKey: unknown): string {
 
 /** Compact count formatting shared by tooltips (1200 → "1.2K"). Null-safe. */
 export function formatChartCount(n: unknown): string {
-  // Number(null) === 0 and Number("") === 0 — both must stay "no value",
+  // Number(null) === 0 and Number("") === 0 - both must stay "no value",
   // never a misleading zero.
   if (n === null || n === undefined || n === "") {
     return CHART_TOOLTIP_CONFIG.noValueLabel;
@@ -173,7 +173,7 @@ export const ADMIN_ANALYTICS_CONFIG = {
     topContributorsEmpty: "No contributors yet",
     topContributorsPostsHint: "posts",
     zeroResultsTitle: "Zero-result queries",
-    zeroResultsDescription: "Queries that returned nothing — tune stopwords / fuzzy thresholds from these.",
+    zeroResultsDescription: "Queries that returned nothing - tune stopwords / fuzzy thresholds from these.",
     zeroResultsEmpty: "No zero-result queries in this period.",
     zeroResultsHint: "Repeated terms here are candidates for stopword removal, synonyms, or a lower fuzzy bar.",
   },

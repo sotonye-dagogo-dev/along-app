@@ -61,7 +61,7 @@ describe("SvgChartContainer", () => {
     );
     const host = screen.getByRole("img", { name: /Signups chart/ });
     // jsdom gives zero-size rects; any clientX still resolves to a valid
-    // clamped index — the tooltip must appear and name a known column.
+    // clamped index - the tooltip must appear and name a known column.
     fireEvent.mouseMove(host, { clientX: 5, clientY: 5 });
     expect(screen.getByRole("tooltip")).toBeInTheDocument();
   });

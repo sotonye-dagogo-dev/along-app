@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Session policy (Sprint 80 / issue #25 — fast-expiring sessions):
+ * Session policy (Sprint 80 / issue #25 - fast-expiring sessions):
  * - AUTH_SESSION_CONFIG is the single source of truth (mirror of the
  *   historical hard-coded 1h/7d access, 7d/30d refresh values),
  * - the remember-me flag survives refresh via the `rm` claim on the refresh

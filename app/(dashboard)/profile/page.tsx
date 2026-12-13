@@ -88,7 +88,7 @@ interface PostItem {
   } | null
   createdAt: string
   type?: "ROUTE" | "ROUTE_REQUEST" | "ROUTE_RESPONSE"
-  // Response linkage attached by GET /api/posts — drives the "Responding to"
+  // Response linkage attached by GET /api/posts - drives the "Responding to"
   // marker in PostCard (same as feed). Dropped rows can never show it.
   quotedPostId?: string | null
   quotedPost?: QuotedPostRef | null
@@ -106,7 +106,7 @@ interface PostItem {
 const PROFILE_TABS = ["posts", "routes", "requests", "liked", "bookmarks", "archived", "reviews"] as const
 type ProfileTab = (typeof PROFILE_TABS)[number]
 
-// Secondary account tabs — same tab styling as content tabs; keeps the
+// Secondary account tabs - same tab styling as content tabs; keeps the
 // profile unpacked (connected / points / email-security / danger).
 const ACCOUNT_TABS = [
   { id: "connected", label: "Connected", icon: Link2 },
@@ -129,7 +129,7 @@ export default function OwnProfilePage() {
   // Deep link: /profile#reviews (About CTA panel) opens the Reviews tab;
   // ?tab=security (unverified-login + notification CTA) opens Email & Security.
   // Google account-linking lands here with ?success=google_linked or
-  // ?error=google_already_linked — surface it once, then clean the URL.
+  // ?error=google_already_linked - surface it once, then clean the URL.
   React.useEffect(() => {
     try {
       if (typeof window !== "undefined") {
@@ -141,7 +141,7 @@ export default function OwnProfilePage() {
         const linkError = params.get("error");
         if (linked === "google_linked") {
           setAccountTab("connected");
-          toastService.success("Google connected — you can now sign in either way.");
+          toastService.success("Google connected - you can now sign in either way.");
         } else if (linkError === "google_already_linked") {
           setAccountTab("connected");
           toastService.error("That Google account is already linked to someone else.");
@@ -163,7 +163,7 @@ export default function OwnProfilePage() {
     try {
       await logout()
     } catch {
-      toastService.error("Sign out failed — please try again")
+      toastService.error("Sign out failed - please try again")
       setSigningOut(false)
     }
   }
@@ -182,9 +182,9 @@ export default function OwnProfilePage() {
     { ttlSec: 300, enabled: ready }
   )
   // Per-tab post query URL (posts / routes / requests / liked / bookmarks / archived).
-  // The reviews tab owns no post query — ReviewsPanel fetches its own data.
-  // Page sizes come from PAGINATION_CONFIG — no per-page limit literals.
-  // NOTE: named `tabPostsQuery` (not `tabQuery`) — `tabFilter` owns the search
+  // The reviews tab owns no post query - ReviewsPanel fetches its own data.
+  // Page sizes come from PAGINATION_CONFIG - no per-page limit literals.
+  // NOTE: named `tabPostsQuery` (not `tabQuery`) - `tabFilter` owns the search
   // box state below. A same-name collision here broke the production build.
   const postsLimit = PAGINATION_CONFIG.posts.defaultLimit
   const bookmarksLimit = PAGINATION_CONFIG.bookmarks.defaultLimit
@@ -203,7 +203,7 @@ export default function OwnProfilePage() {
               ? `/api/posts?limit=${postsLimit}&userId=${userId}&archived=true`
               : `/api/posts?limit=${postsLimit}&userId=${userId}`
   // Cursor-paginated list: first page stays cache-keyed per tab; "View more"
-  // appends the next window (list APIs return { posts, nextCursor } — the
+  // appends the next window (list APIs return { posts, nextCursor } - the
   // bookmarks route keys its rows `posts` too).
   const {
     items: posts,
@@ -299,7 +299,7 @@ export default function OwnProfilePage() {
       <div className="relative px-5">
         <div className="flex items-end gap-4 -mt-10 mb-3">
           <div className="relative">
-            {/* Entire avatar triggers the avatar menu (camera badge too) —
+            {/* Entire avatar triggers the avatar menu (camera badge too) -
                 visible on desktop and mobile alike. */}
             <button
               onClick={() => setShowAvatarMenu(true)}
@@ -338,7 +338,7 @@ export default function OwnProfilePage() {
               className="mb-2 inline-flex items-center gap-1.5 px-2.5 py-1 radius-pill bg-warning text-warning-text text-[11px] font-semibold border-none cursor-pointer"
               title="Verify your email in Email & Security"
             >
-              <MailCheck size={12} /> Unverified email — verify now
+              <MailCheck size={12} /> Unverified email - verify now
             </button>
           )}
         </div>
@@ -389,7 +389,7 @@ export default function OwnProfilePage() {
           </AppButton>
         </div>
 
-        {/* Secondary account tabs — same tab pattern as content tabs (connected /
+        {/* Secondary account tabs - same tab pattern as content tabs (connected /
             points / security / danger live here so the profile stays unpacked) */}
         <div id="account" className="mb-4 scroll-mt-20">
           <div
@@ -477,7 +477,7 @@ export default function OwnProfilePage() {
           </div>
         </div>
 
-        {/* Content tabs (posts / routes / …) — account panels live only in the
+        {/* Content tabs (posts / routes / …) - account panels live only in the
             account tab group above; no duplicates. */}
 
         <div

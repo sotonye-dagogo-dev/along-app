@@ -1,6 +1,6 @@
 /**
  * Boat + train vehicle options (execute-feature 2026-10-13): water-vessel and
- * rail transport modes end to end — registry entries, validation acceptance,
+ * rail transport modes end to end - registry entries, validation acceptance,
  * landing-chip parity. Config/metadata-driven: surfaces read VEHICLE_REGISTRY
  * dynamically, so these assertions pin the contract, not each consumer.
  */
@@ -17,7 +17,7 @@ describe("VEHICLE_REGISTRY boat + train options", () => {
   it("boat entry carries the boat label, icon, and water-associated color", () => {
     const boat = VEHICLE_REGISTRY.boat;
     expect(boat.label).toBe("Boat");
-    // Lucide icon component (Ship) — React component (function or memo object), never an emoji string.
+    // Lucide icon component (Ship) - React component (function or memo object), never an emoji string.
     expect(boat.icon).toBeTruthy();
     expect(["function", "object"]).toContain(typeof boat.icon);
     expect(boat.color).toBe("#0E7490");
@@ -32,7 +32,7 @@ describe("VEHICLE_REGISTRY boat + train options", () => {
   it("train entry carries the train label, icon, and rail-associated color", () => {
     const train = VEHICLE_REGISTRY.train;
     expect(train.label).toBe("Train");
-    // Lucide icon component (Train) — React component (function or memo object), never an emoji string.
+    // Lucide icon component (Train) - React component (function or memo object), never an emoji string.
     expect(train.icon).toBeTruthy();
     expect(["function", "object"]).toContain(typeof train.icon);
     expect(train.color).toBe("#6D28D9");
@@ -54,7 +54,7 @@ describe("VEHICLE_REGISTRY boat + train options", () => {
   it("every flag meets the light-theme visibility contract (saturated wash + border)", () => {
     for (const [key, entry] of Object.entries(VEHICLE_REGISTRY)) {
       // No near-white -50 wash (invisible on the white card in light theme)
-      // and no still-pale -100 wash (reads as plain text on the card —
+      // and no still-pale -100 wash (reads as plain text on the card -
       // route-request-flag grade is -200, e.g. bg-warning depth).
       expect(entry.bgClass).not.toMatch(/-(50|100)(\s|$)/);
       // Dark-grade label (-800 or darker -900 for max light-theme contrast)

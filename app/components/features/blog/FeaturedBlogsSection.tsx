@@ -27,7 +27,7 @@ function formatDate(raw: string): string {
     const d = new Date(raw);
     if (Number.isNaN(d.getTime())) return "";
     // Fixed UTC so the server-rendered text and every client timezone agree
-    // (hydration #418 — locale/timezone-dependent text nodes).
+    // (hydration #418 - locale/timezone-dependent text nodes).
     return d.toLocaleDateString("en-US", {
       month: "short",
       day: "numeric",

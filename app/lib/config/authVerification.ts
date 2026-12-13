@@ -1,5 +1,5 @@
 /**
- * Email-verification (OTP) registry — single source of truth for code
+ * Email-verification (OTP) registry - single source of truth for code
  * lifetime, resend throttling, attempt limits, and user-facing copy.
  * Zero app deps (config layer only) so API routes, client hooks, and tests
  * all share the same numbers.
@@ -38,7 +38,7 @@ export interface AuthVerificationConfig {
 }
 
 export const AUTH_VERIFICATION_CONFIG: AuthVerificationConfig = {
-  otpTtlSeconds: 900, // 15 minutes — matches setOtp TTLs in auth routes
+  otpTtlSeconds: 900, // 15 minutes - matches setOtp TTLs in auth routes
   resendCooldownSeconds: 60,
   maxVerifyAttempts: 5,
   keys: {
@@ -49,9 +49,9 @@ export const AUTH_VERIFICATION_CONFIG: AuthVerificationConfig = {
   copy: {
     codeExpiryNote: (minutes) => `Code expires in ${minutes} minutes.`,
     resendCooldown: (seconds) => `Please wait ${seconds}s before requesting another code.`,
-    previousInvalidated: "Requesting a new code invalidates older ones — use the newest email.",
+    previousInvalidated: "Requesting a new code invalidates older ones - use the newest email.",
     rateLimited: (seconds) =>
-      `Too many attempts. Please wait ${seconds}s and try again — your newest code stays valid while you wait.`,
+      `Too many attempts. Please wait ${seconds}s and try again - your newest code stays valid while you wait.`,
     sendFailed:
       "We saved a fresh code but the email could not be delivered. Check spam, then try again after the timer.",
     expired: "That code expired or was replaced by a newer one. Request a new code and use the newest email.",
@@ -59,12 +59,12 @@ export const AUTH_VERIFICATION_CONFIG: AuthVerificationConfig = {
       attemptsLeft > 0
         ? `Incorrect code. ${attemptsLeft} attempt${attemptsLeft === 1 ? "" : "s"} left before a new code is needed.`
         : "Incorrect code.",
-    attemptsExhausted: "Too many wrong attempts — that code is revoked. Request a new code.",
+    attemptsExhausted: "Too many wrong attempts - that code is revoked. Request a new code.",
   },
 };
 
 /**
- * Register-path email dispatch registry — single source of truth for how the
+ * Register-path email dispatch registry - single source of truth for how the
  * signup route delivers its verification + welcome mails.
  *
  * Why this exists: register previously fire-and-forgot its mails
@@ -79,7 +79,7 @@ export const AUTH_VERIFICATION_CONFIG: AuthVerificationConfig = {
  * - `useVerifyTemplate`: register sends the `verifyEmail` template (OTP +
  *   one-tap link + firstName) so the signup mail matches the resend/trigger
  *   mails. `sendVerifyEmail` already falls back to the `otp` template when
- *   the verify template is missing/disabled — non-breaking.
+ *   the verify template is missing/disabled - non-breaking.
  * - Timeouts keep total worst-case well inside the route's maxDuration=30.
  */
 export interface RegisterEmailDispatchConfig {
@@ -101,7 +101,7 @@ export interface RegisterEmailDispatchConfig {
    * verifyEmail template (OTP + one-tap link) as register and the profile
    * trigger, so every verify mail the user ever sees shares one shape.
    * `sendVerifyEmail` falls back to the otp-only template when verifyEmail
-   * is missing/disabled — non-breaking.
+   * is missing/disabled - non-breaking.
    */
   resendUseVerifyTemplate: boolean;
 }
@@ -109,7 +109,7 @@ export interface RegisterEmailDispatchConfig {
 export const REGISTER_EMAIL_DISPATCH_CONFIG: RegisterEmailDispatchConfig = {
   // Patient budgets: the profile verify-email trigger (single send, no outer
   // race, maxDuration=30) consistently delivered while register's 6s/5s
-  // double-race timed out on cold starts — matching the "signup gets nothing,
+  // double-race timed out on cold starts - matching the "signup gets nothing,
   // profile resend works" report. Parallel wall-time max(15,10)=15s < 30s.
   otpTimeoutMs: 15000,
   welcomeTimeoutMs: 10000,

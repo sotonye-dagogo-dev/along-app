@@ -6,7 +6,7 @@
  * guaranteed release/close in `finally` blocks.
  *
  * Importing this module also installs the raw-text time type parsers the
- * codec depends on — done here, once, so every code path that touches the
+ * codec depends on - done here, once, so every code path that touches the
  * database gets them.
  */
 
@@ -15,7 +15,7 @@ import { applyPgTypeOverrides } from "./codec";
 import type { Queryable } from "./introspect";
 
 export interface PoolOptions {
-  /** Concurrent connections. Loads use 1 — a transaction needs one backend. */
+  /** Concurrent connections. Loads use 1 - a transaction needs one backend. */
   max?: number;
   connectionTimeoutMillis?: number;
   idleTimeoutMillis?: number;
@@ -81,7 +81,7 @@ export async function pingDatabase(
   } catch (error) {
     return {
       ok: false,
-      detail: `${label}: CONNECTION FAILED — ${(error as Error).message}`,
+      detail: `${label}: CONNECTION FAILED - ${(error as Error).message}`,
     };
   }
 }

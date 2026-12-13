@@ -3,7 +3,7 @@ import { verifyPassword } from "@/app/lib/utils/security";
 import { normalizeResetEmail } from "@/app/lib/services/resetTokenStore";
 
 /**
- * Durable Postgres store for email-verification OTPs — mirrors
+ * Durable Postgres store for email-verification OTPs - mirrors
  * `resetTokenStore.ts` (which fixed the identical "link expired seconds
  * after mail" class for forgot-password).
  *
@@ -14,7 +14,7 @@ import { normalizeResetEmail } from "@/app/lib/services/resetTokenStore";
  * Every issuance below also writes one DB row (single-active per
  * email+purpose); every verification consults the DB whenever Redis has no
  * hash for the key. All DB calls are best-effort and swallow
- * missing-table errors (P2021/P2022 — migration still rolling out), in
+ * missing-table errors (P2021/P2022 - migration still rolling out), in
  * which case the legacy Redis/memory path behaves exactly as before.
  */
 
@@ -44,7 +44,7 @@ function isMissingTableError(e: unknown): boolean {
 function swallowMissingTable(e: unknown): boolean {
   if (isMissingTableError(e)) {
     console.warn(
-      "[emailOtpStore] EmailOtpToken table unavailable (migration pending?) — using Redis/memory fallback",
+      "[emailOtpStore] EmailOtpToken table unavailable (migration pending?) - using Redis/memory fallback",
       (e as Error).message
     );
     return true;
@@ -60,7 +60,7 @@ export function normalizeOtpEmail(email: unknown): string | null {
  * Persist an OTP hash durably. Single-active: prior rows for the same
  * (email, purpose[, userId]) are replaced so the "use the newest email"
  * copy stays honest and only one code can ever be valid.
- * Never throws for missing-table (migration pending) — callers treat the
+ * Never throws for missing-table (migration pending) - callers treat the
  * Redis/memory write as the primary in that window.
  */
 export async function storeEmailOtpDb(
@@ -74,7 +74,7 @@ export async function storeEmailOtpDb(
   if (!normalized || !otpHash) return;
   const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
   try {
-    // Opportunistic expiry cleanup — never blocks issuance.
+    // Opportunistic expiry cleanup - never blocks issuance.
     await prisma.emailOtpToken
       .deleteMany({ where: { expiresAt: { lt: new Date() } } })
       .catch(() => {});
@@ -136,7 +136,7 @@ export async function verifyEmailOtpDb(
         sawExpired = true;
         continue;
       }
-      // For change-email the row's email IS the new address — an OTP issued
+      // For change-email the row's email IS the new address - an OTP issued
       // for another address must never verify here.
       if (
         purpose === EMAIL_OTP_PURPOSES.change &&
@@ -147,7 +147,7 @@ export async function verifyEmailOtpDb(
       try {
         if (await verifyPassword(candidate, row.otpHash)) return true;
       } catch {
-        // Corrupt hash — treat as non-match, prune below.
+        // Corrupt hash - treat as non-match, prune below.
         sawExpired = true;
       }
     }

@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Sprint 14: the global leaderboard includes every user — there is no
+ * Sprint 14: the global leaderboard includes every user - there is no
  * points floor, so zero-point users appear (ranked below earners).
  * Fix-build 2026-10-11: competition ranking (ties share rank), true
  * total via count, viewer-rank fallback outside the top-500 slice.
@@ -52,7 +52,7 @@ describe("GET /api/leaderboard", () => {
     expect(res.status).toBe(200)
 
     const args = mockFindMany.mock.calls[0][0]
-    // No `where` points floor — every user is ranked, including zero-point.
+    // No `where` points floor - every user is ranked, including zero-point.
     // (isDeleted:false only excludes anonymized accounts, never earners.)
     expect(args.where?.rewardPoints).toBeUndefined()
     expect(args.take).toBe(500)

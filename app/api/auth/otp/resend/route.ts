@@ -42,11 +42,11 @@ export async function POST(request: NextRequest) {
     if (!user) return NextResponse.json({ error: "No account found for this email" }, { status: 404 });
     if (user.verified) return NextResponse.json({ error: "Account already verified" }, { status: 400 });
 
-    // Per-email resend cooldown — surfaced honestly so the client timer and
+    // Per-email resend cooldown - surfaced honestly so the client timer and
     // the server agree (previously the UI counted 45s while the shared auth
     // bucket silently dropped sends, reading as "wasn't sent any").
     // Fail-fast: cooldown read + bcrypt hash run concurrently; writes run in
-    // parallel — total Redis worst-case ~1.6s (800ms/op), inside maxDuration.
+    // parallel - total Redis worst-case ~1.6s (800ms/op), inside maxDuration.
     const cooldownKey = cooldownKeyFor(email);
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const [remaining, otpHash] = await Promise.all([
@@ -65,10 +65,10 @@ export async function POST(request: NextRequest) {
 
     const otpKey = `otp:${email}`;
     // Cooldown starts at issuance (not at delivery) so rapid taps can't stack
-    // overlapping codes — and each resend invalidates the previous code.
+    // overlapping codes - and each resend invalidates the previous code.
     // The Postgres row mirrors the Redis write: without it a just-issued
     // code can read as "expired" on a different serverless instance.
-    // Best-effort — a pending migration never fails the resend.
+    // Best-effort - a pending migration never fails the resend.
     const { storeEmailOtpDb, EMAIL_OTP_PURPOSES } = await import(
       "@/app/lib/services/emailOtpStore"
     );
@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
       ).catch(() => {}),
     ]);
 
-    // Non-blocking send — tightly observed, never a false-positive:
+    // Non-blocking send - tightly observed, never a false-positive:
     // the response reports the real delivery outcome once known.
     // Template parity (config-driven): the OTP screen resend delivers the
     // same verifyEmail template (OTP + one-tap link) as register and the
@@ -115,7 +115,7 @@ export async function POST(request: NextRequest) {
     } catch (e) {
       console.error("[OTP RESEND] failed", e);
       Sentry.captureException(e);
-      sendReason = "Email service error — code saved, delivery uncertain.";
+      sendReason = "Email service error - code saved, delivery uncertain.";
       if (REGISTER_EMAIL_DISPATCH_CONFIG.clearCooldownOnFailure) {
         try { await clearSendCooldown(cooldownKey); } catch { /* best-effort */ }
       }
@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
     // immediate retry instead of a wait for a mail that never sent.
     return NextResponse.json(
       {
-        message: delivered ? "Code sent — use the newest email." : AUTH_VERIFICATION_CONFIG.copy.sendFailed,
+        message: delivered ? "Code sent - use the newest email." : AUTH_VERIFICATION_CONFIG.copy.sendFailed,
         sent: delivered,
         ...(sendReason ? { reason: sendReason } : {}),
         expiresIn: AUTH_VERIFICATION_CONFIG.otpTtlSeconds,

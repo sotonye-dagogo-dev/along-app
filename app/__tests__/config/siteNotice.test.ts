@@ -1,5 +1,5 @@
 /**
- * Site notices (Sprint 75/76) — maintenance/refresh/announcement normalizers,
+ * Site notices (Sprint 75/76) - maintenance/refresh/announcement normalizers,
  * opaque dark-theme surface, CTA href safety, safe-refresh preservation
  * contract (incl. the refresh once-flag), refresh once-flag helper, and
  * config-driven route tag limits.
@@ -97,7 +97,7 @@ describe("normalizeAnnouncements (rich list with CTA)", () => {
       { body: "b", ctaLabel: "Go", ctaHref: "" },
       { body: "c", ctaLabel: "Go", ctaHref: "/y" },
     ]);
-    // Rendered CTA needs both parts — the banner island checks both.
+    // Rendered CTA needs both parts - the banner island checks both.
     expect(out[0].ctaHref).toBeNull();
     expect(out[1].ctaHref).toBeNull();
     expect(out[2].ctaLabel).toBe("Go");

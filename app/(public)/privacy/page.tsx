@@ -20,15 +20,15 @@ We also collect information about your use of the platform, including routes you
 
 ## Location Data
 
-Along stores an optional last-known location per user (nullable, consent-based, used for the feed nearby boost). It is never sold, raw coordinates are never exposed to other members, and it is cleared if you delete your account. Route-request fan-out may attach a one-shot location (your cached fix if permission was already granted, otherwise the request's own start point) that is used only to compute that single fan-out — it is never saved, logged, or shown to anyone. Background location in the installed app is limited, so location-aware filtering is best-effort.
+Along stores an optional last-known location per user (nullable, consent-based, used for the feed nearby boost). It is never sold, raw coordinates are never exposed to other members, and it is cleared if you delete your account. Route-request fan-out may attach a one-shot location (your cached fix if permission was already granted, otherwise the request's own start point) that is used only to compute that single fan-out - it is never saved, logged, or shown to anyone. Background location in the installed app is limited, so location-aware filtering is best-effort.
 
 ## Traffic & Map Data
 
-Route maps may overlay traffic estimates on the route line. Traffic lookups send route coordinates and the base travel time only — no personal information — through our cached proxy, and results are cached on your device (refreshed about every 2 minutes while a map is open, hourly on the server) to stay rate-limit friendly.
+Route maps may overlay traffic estimates on the route line. Traffic lookups send route coordinates and the base travel time only - no personal information - through our cached proxy, and results are cached on your device (refreshed about every 2 minutes while a map is open, hourly on the server) to stay rate-limit friendly.
 
 ## Offline & Device Storage
 
-The installed app (PWA) keeps recently viewed pages, posts, routes, and map tiles in an on-device cache so they remain available offline. Cached data is labelled while offline — refresh when back online to stay updated. Clearing your browser or site data removes this cache.
+The installed app (PWA) keeps recently viewed pages, posts, routes, and map tiles in an on-device cache so they remain available offline. Cached data is labelled while offline - refresh when back online to stay updated. Clearing your browser or site data removes this cache.
 
 ## How We Use Your Information
 

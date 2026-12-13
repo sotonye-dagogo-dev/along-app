@@ -25,7 +25,7 @@ export const POINTS_CONFIG: Record<string, PointsAction> = {
 };
 
 /**
- * Tier shield display registry — light- AND dark-theme-safe pill classes
+ * Tier shield display registry - light- AND dark-theme-safe pill classes
  * for the tier shield badges (RewardsPanel pill, AppUserLabel tier icon).
  *
  * Why this exists: the raw tier hues (`REWARD_TIERS.*.color`) include
@@ -35,7 +35,7 @@ export const POINTS_CONFIG: Record<string, PointsAction> = {
  * `-100` wash + dark `-800`-grade text + matching border in light theme
  * with a `-900/25` wash + `-200` text + `-800` border in dark theme, so
  * the shield pill and its icon always meet WCAG AA against the card.
- * Icons inherit `currentColor` — never the raw metallic hex.
+ * Icons inherit `currentColor` - never the raw metallic hex.
  */
 export interface RewardTierDisplay {
   /** Pill classes (bg + text + border, light + dark variants). */

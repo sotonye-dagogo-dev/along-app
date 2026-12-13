@@ -11,7 +11,7 @@ const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "im
 /**
  * Per-folder upload policy (config-driven). `posts` keeps the legacy limits;
  * `reports` enforces the report-attachment contract (≤3 files, ≤2MB each)
- * from REPORT_ATTACHMENTS_CONFIG. Unknown folders are rejected — uploads can
+ * from REPORT_ATTACHMENTS_CONFIG. Unknown folders are rejected - uploads can
  * only land where the cleanup allowlist can later purge them.
  */
 const FOLDER_POLICIES: Record<string, { folder: string; maxFiles: number; maxBytes: number; allowedTypes: string[] }> = {
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     if (policy.folder === REPORT_ATTACHMENTS_CONFIG.folder && !REPORT_ATTACHMENTS_CONFIG.enabled) {
       return NextResponse.json({ error: "Report attachments are disabled." }, { status: 400 });
     }
-    // Blog uploads back the admin-only Studio — non-admins cannot land assets
+    // Blog uploads back the admin-only Studio - non-admins cannot land assets
     // in the blog folder (keeps the cleanup allowlist + billing disjoint).
     if (policy.folder === BLOG_IMAGE_CONFIG.folder && (user as { role?: string }).role !== "ADMIN") {
       return NextResponse.json({ error: "Not authorized for blog uploads." }, { status: 403 });

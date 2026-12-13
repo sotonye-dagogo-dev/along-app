@@ -1,11 +1,11 @@
 /**
- * Auth offline-session registry — single source of truth for preserving the
+ * Auth offline-session registry - single source of truth for preserving the
  * signed-in identity across offline reloads (airplane mode, flaky networks).
  *
  * Problem: AuthProvider boots with `user: null` and learns the session from
  * `/api/auth/me`. On an offline reload that fetch fails, so `isGuest` flips
  * true and the GuestBanner ("Browse as a guest…") appears even though the
- * user never signed out — purely a connectivity artefact.
+ * user never signed out - purely a connectivity artefact.
  *
  * Fix (display-only, non-authoritative): persist a lightweight snapshot of
  * the last *server-confirmed* session in localStorage. On boot the provider
@@ -13,7 +13,7 @@
  * signed-in UI (no guest banner, no login redirect). The snapshot is:
  * - cleared on genuine 401 (refresh rejected) and on explicit logout,
  * - TTL-bounded (stale snapshots are ignored),
- * - never used for authorization — every API still validates the httpOnly
+ * - never used for authorization - every API still validates the httpOnly
  *   auth cookie server-side; the snapshot only drives UI identity.
  *
  * Zero app deps (config layer only) so AuthProvider, GuestBanner, and tests
@@ -77,7 +77,7 @@ export function writeAuthSnapshot(user: AuthSnapshotUser): void {
     const envelope: AuthSnapshotEnvelope = { user, savedAt: Date.now() };
     window.localStorage.setItem(AUTH_OFFLINE_CONFIG.storageKey, JSON.stringify(envelope));
   } catch {
-    // private-mode / quota — non-critical, session simply won't survive reloads
+    // private-mode / quota - non-critical, session simply won't survive reloads
   }
 }
 

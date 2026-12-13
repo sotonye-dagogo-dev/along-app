@@ -1,6 +1,6 @@
 /**
  * Explore search expansion: routes + users + general posts with suggestions
- * and recents — additive, existing map filter untouched.
+ * and recents - additive, existing map filter untouched.
  */
 import fs from "fs";
 import path from "path";

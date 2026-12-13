@@ -30,7 +30,7 @@ function isUsable(p: TracePin): boolean {
 }
 
 /**
- * Shared road-snapped trace hook — the same pipeline the share-preview
+ * Shared road-snapped trace hook - the same pipeline the share-preview
  * uses (instant client estimate + debounced `/api/routes/trace` with a
  * 10-min memory cache + silent straight-line fallback). Post views pass
  * their canonical pins; the hook returns the live trace (or null while
@@ -92,7 +92,7 @@ export function useRouteTrace(pins: TracePin[] | null | undefined, vehicle?: str
         memoryCache.set(traceCacheKey(sig, mode), entry, TRACE_CACHE_TTL);
         setTrace({ ...entry, sig });
       } catch {
-        // silent — estimate stays on screen
+        // silent - estimate stays on screen
       } finally {
         if (seq === seqRef.current) setTracing(false);
       }

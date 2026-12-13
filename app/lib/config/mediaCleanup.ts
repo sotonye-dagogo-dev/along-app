@@ -1,5 +1,5 @@
 /**
- * Media-cleanup configuration — ACID-safe Cloudinary orphan prevention.
+ * Media-cleanup configuration - ACID-safe Cloudinary orphan prevention.
  *
  * Policy:
  * - DB transactions ALWAYS commit first; Cloudinary destroys run AFTER the
@@ -10,7 +10,7 @@
  *   policy ("anonymised post data may be retained"); only a legacy Cloudinary
  *   avatar (if any) is purged.
  *
- * All values are metadata-driven (env-overridable) — no hardcoded policy in
+ * All values are metadata-driven (env-overridable) - no hardcoded policy in
  * services/routes/components.
  */
 

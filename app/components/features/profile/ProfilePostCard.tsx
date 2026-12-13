@@ -46,7 +46,7 @@ export function ProfilePostCard({ post, onRemoved, onEdited }: ProfilePostCardPr
 
   // Seed from the shared feed interaction cache so a like applied on the
   // feed is already reflected when the same post renders in a profile tab
-  // (and vice versa) — even before the tab list revalidates.
+  // (and vice versa) - even before the tab list revalidates.
   const syncedPost = useMemo(() => {
     try {
       const cached = feedStream.interactionCache$.value.get(livePost.id) as
@@ -131,7 +131,7 @@ export function ProfilePostCard({ post, onRemoved, onEdited }: ProfilePostCardPr
     [requireAuth],
   )
 
-  /** Owner picked Edit — open the matching composer so post nature is preserved. */
+  /** Owner picked Edit - open the matching composer so post nature is preserved. */
   const handleEdit = useCallback((p: React.ComponentProps<typeof PostCard>["post"]) => {
     const typed = p as unknown as AnyPost
     if (typed.type === "ROUTE_REQUEST") {

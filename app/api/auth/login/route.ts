@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
     }
     // Normalize before validation (trim + lowercase email) so mobile
     // keyboards and copy-paste whitespace can never cause a cryptic
-    // "Validation failed" — same treatment as register/OTP/reset.
+    // "Validation failed" - same treatment as register/OTP/reset.
     const raw = (body ?? {}) as Record<string, unknown>;
     const parsed = LOGIN_SCHEMA.safeParse({
       email: typeof raw.email === "string" ? raw.email.trim().toLowerCase() : raw.email,
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
           await createNotification({
             type: "VERIFIED",
             actorId: user.id,
-            message: "Please verify your email — open Profile → Email & Security to enter your code.",
+            message: "Please verify your email - open Profile → Email & Security to enter your code.",
             recipientIds: [user.id],
             allowSelf: true,
           });

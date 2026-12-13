@@ -3,13 +3,13 @@
  * Google OAuth callback) so the invite system behaves identically no matter
  * which auth method a new user picks.
  *
- * Growth policy (see INVITE_CONFIG): linking is UNLIMITED — a valid invite
+ * Growth policy (see INVITE_CONFIG): linking is UNLIMITED - a valid invite
  * code always sets `invitedById`. Points follow the cap rule instead:
- * - INVITE_ACCEPTED (conversion) is always awarded — growth happened.
+ * - INVITE_ACCEPTED (conversion) is always awarded - growth happened.
  * - INVITE_SENT (send credit) is awarded only while the inviter's converted
- *   invite count is still under `maxInvitesPerUser` — the cap applies to the
+ *   invite count is still under `maxInvitesPerUser` - the cap applies to the
  *   cheap send-credit points, never to the ability to invite.
- * Never throws — referrals are non-critical to account creation.
+ * Never throws - referrals are non-critical to account creation.
  */
 
 import { prisma } from "@/app/lib/db/prisma";
@@ -31,7 +31,7 @@ export async function resolveReferral(ref: string | null | undefined): Promise<R
     });
     if (!inviter) return {};
     // Self-referral guard is applied by the caller (new user id unknown here
-    // for the email path, known for OAuth) — see linkReferralRewards.
+    // for the email path, known for OAuth) - see linkReferralRewards.
     const inviteeCount = await prisma.user.count({ where: { invitedById: inviter.id } });
     return { invitedById: inviter.id, inviterInviteeCount: inviteeCount };
   } catch {
@@ -50,7 +50,7 @@ export function linkReferralRewards(
   inviterInviteeCount = 0
 ): string | undefined {
   if (!invitedById || invitedById === newUserId) return undefined;
-  // Conversion always pays — the platform grew by one verified user.
+  // Conversion always pays - the platform grew by one verified user.
   qstashService.publishRewardsAward({ userId: invitedById, actionKey: "INVITE_ACCEPTED" });
   // Send credit pays only inside the cap window.
   if (inviterInviteeCount < INVITE_CONFIG.maxInvitesPerUser) {

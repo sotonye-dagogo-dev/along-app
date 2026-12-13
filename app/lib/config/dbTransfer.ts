@@ -1,5 +1,5 @@
 /**
- * DB transfer registry — single source of truth for the local ⇄ Supabase ⇄
+ * DB transfer registry - single source of truth for the local ⇄ Supabase ⇄
  * legacy-Prisma backup / migration tooling under `scripts/db-*.ts`.
  *
  * Everything that a transfer run decides (which env var resolves a role,
@@ -7,7 +7,7 @@
  * batch gets, which tables are bookkeeping, every line of operator feedback)
  * is declared here so the scripts stay mechanics-only.
  *
- * Pure module: no `pg`, no `fs`, no Node-only APIs — safe to import from
+ * Pure module: no `pg`, no `fs`, no Node-only APIs - safe to import from
  * app code, tests, and scripts alike.
  */
 
@@ -46,7 +46,7 @@ export interface DbRoleConfig {
   envUrlCandidates: string[];
   /**
    * Schemes `pg` can actually speak. `prisma+postgres://` (Prisma
-   * Accelerate) is NOT one of them — it needs `accelerateUrl` on the
+   * Accelerate) is NOT one of them - it needs `accelerateUrl` on the
    * PrismaClient, not a SQL socket.
    */
   allowedSchemes: string[];
@@ -58,7 +58,7 @@ export interface DbRoleConfig {
    * connection but skips chain verification. These are NOT interchangeable:
    * Supabase's pooler sends a self-signed root in its chain that Node
    * cannot validate, so `sslmode=require` there fails outright with
-   * "self-signed certificate in certificate chain" — `no-verify` is the
+   * "self-signed certificate in certificate chain" - `no-verify` is the
    * only mode that both encrypts and works (verified empirically against
    * aws-1-eu-west-2.pooler.supabase.com:5432).
    */
@@ -76,7 +76,7 @@ export interface DbRoleConfig {
  * uses; the journal records which of those have completed, which is what
  * makes an interrupted run resumable instead of restarting from zero.
  *
- * Order matters — `nextStage()` walks this list.
+ * Order matters - `nextStage()` walks this list.
  */
 export const DB_STAGES = [
   /** Source dumped to a local, checksummed, atomically-renamed file. */
@@ -157,12 +157,12 @@ export const DB_TRANSFER_CONFIG = {
         {
           suffix: ".prisma.io",
           mode: "require",
-          note: "Prisma's cert chains to a public root — verified TLS.",
+          note: "Prisma's cert chains to a public root - verified TLS.",
         },
         {
           suffix: ".prisma.data.net",
           mode: "require",
-          note: "Prisma's cert chains to a public root — verified TLS.",
+          note: "Prisma's cert chains to a public root - verified TLS.",
         },
       ],
       appEnvVars: ["PREVIOUS_DIRECT_URL", "PREVIOUS_DATABASE_URL"],
@@ -186,19 +186,19 @@ export const DB_TRANSFER_CONFIG = {
       // Supabase's pooler presents a self-signed root inside its chain.
       // `require`/`verify-ca` therefore FAIL against it (Node rejects the
       // chain), while `no-verify` succeeds over TLS. Plaintext also happens
-      // to be accepted by the pooler, but silently degrades the link — so
+      // to be accepted by the pooler, but silently degrades the link - so
       // this tool forces encrypted `no-verify` rather than leaving the URL
       // untouched.
       sslModes: [
         {
           suffix: ".supabase.com",
           mode: "no-verify",
-          note: "Supabase pooler sends a self-signed root — verified TLS is impossible, encrypted `no-verify` used instead.",
+          note: "Supabase pooler sends a self-signed root - verified TLS is impossible, encrypted `no-verify` used instead.",
         },
         {
           suffix: ".supabase.co",
           mode: "no-verify",
-          note: "Supabase sends a self-signed root — verified TLS is impossible, encrypted `no-verify` used instead.",
+          note: "Supabase sends a self-signed root - verified TLS is impossible, encrypted `no-verify` used instead.",
         },
       ],
       appEnvVars: ["DATABASE_URL", "DIRECT_URL"],
@@ -209,18 +209,18 @@ export const DB_TRANSFER_CONFIG = {
    * Development aliases that `resolveDatabaseUrl()` / `prisma.config.ts`
    * prefer when PROJECT_ENV !== production. If these still point at the
    * legacy DB after cutover, dev runs silently talk to the wrong database
-   * — the scripts warn about it before doing anything.
+   * - the scripts warn about it before doing anything.
    */
   devAliasEnvVars: ["DIRECT_LOCAL_DB", "LOCAL_DB"],
 
-  /** Prisma's own migration bookkeeping — backed up, never restored. */
+  /** Prisma's own migration bookkeeping - backed up, never restored. */
   bookkeepingTables: ["_prisma_migrations"] as const,
   /** Public-schema tables that `prisma migrate deploy` owns. */
   expectedBookkeepingTable: "_prisma_migrations",
 
   resume: {
     /**
-     * "Extremely recent" — a completed-but-unconsumed backup older than
+     * "Extremely recent" - a completed-but-unconsumed backup older than
      * this is ignored and a fresh one is taken instead.
      */
     freshnessMinutes: 120,
@@ -231,7 +231,7 @@ export const DB_TRANSFER_CONFIG = {
   },
 
   dump: {
-    /** Rows per `{"kind":"rows"}` line — bounds peak write buffering. */
+    /** Rows per `{"kind":"rows"}` line - bounds peak write buffering. */
     rowsPerChunk: 500,
   },
 
@@ -248,8 +248,8 @@ export const DB_TRANSFER_CONFIG = {
 
   verify: {
     /**
-     * `full`  — re-read every row and compare per-table content hashes.
-     * `counts` — row counts only (cheap escape hatch for very large tables).
+     * `full`  - re-read every row and compare per-table content hashes.
+     * `counts` - row counts only (cheap escape hatch for very large tables).
      */
     mode: "full" as "full" | "counts",
     envKey: "DB_BACKUP_VERIFY_MODE",
@@ -281,7 +281,7 @@ export const DB_TRANSFER_CONFIG = {
 
   /** Ordered stage plans per command. */
   plans: {
-    /** `db:migrate-supabase` — legacy → Supabase one-shot cutover. */
+    /** `db:migrate-supabase` - legacy → Supabase one-shot cutover. */
     migrate: [
       "backup-created",
       "target-inspected",
@@ -291,9 +291,9 @@ export const DB_TRANSFER_CONFIG = {
       "verified",
       "consumed",
     ] as const satisfies DbStagePlan,
-    /** `db:backup-local` — dump a role to disk, nothing else. */
+    /** `db:backup-local` - dump a role to disk, nothing else. */
     backup: ["backup-created"] as const satisfies DbStagePlan,
-    /** `db:restore-local` — load a file into a role. */
+    /** `db:restore-local` - load a file into a role. */
     restore: [
       "target-inspected",
       "target-safety-backup",
@@ -302,7 +302,7 @@ export const DB_TRANSFER_CONFIG = {
       "verified",
       "consumed",
     ] as const satisfies DbStagePlan,
-    /** `db:backup-supabase` — Supabase → local, then Supabase → legacy. */
+    /** `db:backup-supabase` - Supabase → local, then Supabase → legacy. */
     mirror: [
       "backup-created",
       "target-inspected",
@@ -318,7 +318,7 @@ export const DB_TRANSFER_CONFIG = {
   destructive: {
     /**
      * A non-empty target may only be cleared when the operator passes
-     * this flag — and even then only after its safety backup succeeded.
+     * this flag - and even then only after its safety backup succeeded.
      */
     replaceFlag: "replace",
     /** `--yes` is accepted as an alias so runs stay scriptable. */
@@ -354,7 +354,7 @@ export const DB_TRANSFER_CONFIG = {
     ],
   },
 
-  /** Every operator-facing string — so copy never lives in the scripts. */
+  /** Every operator-facing string - so copy never lives in the scripts. */
   copy: {
     banner: (title: string) => `\n=== ${title} ===`,
     step: (index: number, total: number, label: string) =>
@@ -372,16 +372,16 @@ export const DB_TRANSFER_CONFIG = {
       return `  ${bar} ${String(pct).padStart(3)}%  ${label} (${done}/${total})`;
     },
     resumeFound: (id: string, stage: DbStage, ageMinutes: number) =>
-      `Reusing recent uncorrupted backup "${id}" — resuming at stage "${stage}" (${Math.round(ageMinutes)} min old).`,
+      `Reusing recent uncorrupted backup "${id}" - resuming at stage "${stage}" (${Math.round(ageMinutes)} min old).`,
     resumeNone: (reason: string) =>
-      `No resumable backup found (${reason}) — taking a fresh one.`,
+      `No resumable backup found (${reason}) - taking a fresh one.`,
     integrityOk: (rows: number, tables: number) =>
       `Integrity verified: ${rows} rows across ${tables} tables, sha256 matched.`,
     integrityFail: (detail: string) => `Backup integrity check FAILED: ${detail}`,
     cleared: (tables: number) =>
-      `Target cleared (${tables} tables) inside the load transaction — rollback restores it if anything fails.`,
-    skippedClear: "Target already empty — nothing to clear.",
-    rollback: "Load rolled back — target database is exactly as it was before this run.",
+      `Target cleared (${tables} tables) inside the load transaction - rollback restores it if anything fails.`,
+    skippedClear: "Target already empty - nothing to clear.",
+    rollback: "Load rolled back - target database is exactly as it was before this run.",
     safetyOk: (file: string) => `Safety backup of the target written: ${file}`,
     safetyMissing: "Refusing to clear a non-empty target: no safety backup was taken.",
     waiting: (label: string) => `… ${label}`,
@@ -416,7 +416,7 @@ export function backupFileName(params: {
   return `${source}-to-${target}-${fileSafeTimestamp(params.at)}.jsonl`;
 }
 
-/** Journal entry id — the same value as the file stem, so they pair up. */
+/** Journal entry id - the same value as the file stem, so they pair up. */
 export function backupId(fileName: string): string {
   return fileName.replace(/\.jsonl$/, "");
 }
@@ -463,7 +463,7 @@ export interface ResumeDecision {
  *  1. same direction as the requested run,
  *  2. NOT already `consumed` (that is the "was used" signal),
  *  3. has a dump file recorded,
- *  4. younger than `resume.freshnessMinutes` — "extremely recent",
+ *  4. younger than `resume.freshnessMinutes` - "extremely recent",
  *  5. not already complete (a finished run is never replayed).
  */
 export function evaluateResume(params: {
@@ -518,7 +518,7 @@ export function evaluateResume(params: {
 }
 
 /* ------------------------------------------------------------------ *
- * Redaction / fingerprints (pure string helpers — never log secrets)
+ * Redaction / fingerprints (pure string helpers - never log secrets)
  * ------------------------------------------------------------------ */
 
 /**
@@ -547,7 +547,7 @@ export interface ConnectionFingerprint {
   database: string;
 }
 
-/** Host/db identity of a URL — enough to tell two databases apart, no secrets. */
+/** Host/db identity of a URL - enough to tell two databases apart, no secrets. */
 export function fingerprintConnection(url: string): ConnectionFingerprint | null {
   try {
     const parsed = new URL(url);

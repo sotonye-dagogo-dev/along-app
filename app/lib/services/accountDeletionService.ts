@@ -1,5 +1,5 @@
 /**
- * Safe account-deletion service — request → 7-day archived grace → finalize.
+ * Safe account-deletion service - request → 7-day archived grace → finalize.
  * ACID: every transition runs in a single prisma.$transaction; anonymization
  * preserves post rows (policy: anonymised post data retained) while wiping
  * PII + personalized rows (likes/bookmarks). All side-effects (email,
@@ -94,7 +94,7 @@ export async function requestAccountDeletion(userId: string, reason?: string): P
     if (user.isDeleted) return { ok: false, error: "Account already deleted" };
     if (user.role === "ADMIN") {
       const adminCount = await prisma.user.count({ where: { role: "ADMIN", isDeleted: false } });
-      if (adminCount <= 1) return { ok: false, error: "Last admin cannot request deletion — promote another admin first" };
+      if (adminCount <= 1) return { ok: false, error: "Last admin cannot request deletion - promote another admin first" };
     }
     const existing = await prisma.accountDeletionRequest.findFirst({ where: { userId, status: "PENDING" } });
     if (existing) return { ok: true, scheduledFor: existing.scheduledFor, requestId: existing.id };
@@ -135,7 +135,7 @@ export async function requestAccountDeletion(userId: string, reason?: string): P
       // Single-assignee policy: exactly one admin owns the request and gets
       // the mail + in-app ping (not every admin).
       const assignee = await getAssignedAdmin();
-      // Parallel sends — each has its own 5s provider timeout; sequential
+      // Parallel sends - each has its own 5s provider timeout; sequential
       // awaits previously doubled the worst-case block on this request path.
       const userMail = sendAccountDeletionRequestedEmail(user.email, {
         firstName: user.firstName,
@@ -154,7 +154,7 @@ export async function requestAccountDeletion(userId: string, reason?: string): P
       if (assignee && !(adminRes as { sent: boolean }).sent) console.warn(`[accountDeletion] admin mail not sent: ${(adminRes as { reason?: string }).reason}`);
       await safeNotify({
         type: "ACCOUNT_DELETION_REQUESTED", actorId: userId,
-        message: `Deletion requested — @${user.userName} archived until ${scheduledLabel}`,
+        message: `Deletion requested - @${user.userName} archived until ${scheduledLabel}`,
         recipientIds: [userId], allowSelf: true,
       });
       if (assignee) {
@@ -211,7 +211,7 @@ export async function cancelAccountDeletion(userId: string): Promise<DeletionReq
       const recipients = assignee ? [assignee.id] : await getAdminIds();
       await safeNotify({
         type: "ACCOUNT_DELETION_CANCELLED", actorId: userId,
-        message: "You reversed your deletion request — welcome back!",
+        message: "You reversed your deletion request - welcome back!",
         recipientIds: [userId], allowSelf: true,
       });
       if (recipients.length > 0) {
@@ -282,7 +282,7 @@ async function finalizeOne(requestId: string, completedBy: string) {
   // Capture the pre-anonymization avatar: a legacy Cloudinary avatar URL (if
   // any) becomes an orphan once nulled below and is purged post-commit.
   // Post images are INTENTIONALLY retained (policy: anonymised post data kept
-  // for platform integrity — see MEDIA_CLEANUP_CONFIG.retainPostImagesOnAccountFinalize).
+  // for platform integrity - see MEDIA_CLEANUP_CONFIG.retainPostImagesOnAccountFinalize).
   const legacyAvatarUrl: string | null =
     typeof user.avatar === "string" && user.avatar.length > 0 ? user.avatar : null;
 
@@ -298,7 +298,7 @@ async function finalizeOne(requestId: string, completedBy: string) {
   } catch { interactedPostIds = []; }
 
   await prisma.$transaction(async (tx) => {
-    // Remove personalized rows (likes/bookmarks by the user) — these must
+    // Remove personalized rows (likes/bookmarks by the user) - these must
     // never survive for deleted profiles.
     await tx.like.deleteMany({ where: { userId: user.id } });
     await tx.bookmark.deleteMany({ where: { userId: user.id } });
@@ -317,7 +317,7 @@ async function finalizeOne(requestId: string, completedBy: string) {
         email: anonEmail,
         password: randomSecret,
         avatar: null,
-        // Prisma 7 Json? columns reject a bare `null` literal — DbNull
+        // Prisma 7 Json? columns reject a bare `null` literal - DbNull
         // writes a true SQL NULL (clears any stored avatar config).
         avatarConfig: Prisma.DbNull,
         bio: ACCOUNT_DELETION_CONFIG.deletedBio,
@@ -352,7 +352,7 @@ async function finalizeOne(requestId: string, completedBy: string) {
 
   // Media hygiene (ACID-safe, post-commit): purge a legacy Cloudinary avatar
   // orphan if one existed. Post images are retained by policy. Never fails
-  // finalization — best-effort only.
+  // finalization - best-effort only.
   if (
     legacyAvatarUrl &&
     MEDIA_CLEANUP_CONFIG.enabled &&
@@ -374,7 +374,7 @@ async function finalizeOne(requestId: string, completedBy: string) {
 
   // Counters: likes/bookmarks rows are gone so denormalized counts on
   // affected posts would be stale. Recompute for posts this user interacted
-  // with — best-effort, capped, never fails finalization.
+  // with - best-effort, capped, never fails finalization.
   if (interactedPostIds.length > 0) {
     try {
       const capped = interactedPostIds.slice(0, 200);
@@ -416,7 +416,7 @@ async function finalizeOne(requestId: string, completedBy: string) {
 
 /**
  * Admin: finalize ONE request by id through the same safe anonymize pipeline.
- * Without `force`, only due (scheduledFor <= now) requests finalize — the
+ * Without `force`, only due (scheduledFor <= now) requests finalize - the
  * cron invariant. With `force: true` ("Delete now") the grace wait is skipped
  * but every other safety holds (ACID tx, anonymize-not-drop, counters,
  * final email to the snapshotted address, audit by caller). Irreversible
@@ -434,9 +434,9 @@ export async function finalizeSingleRequest(
     });
     if (!req) return { ok: false, error: "Deletion request not found" };
     if (req.status !== "PENDING")
-      return { ok: false, error: `Request is ${req.status.toLowerCase()} — nothing to finalize` };
+      return { ok: false, error: `Request is ${req.status.toLowerCase()} - nothing to finalize` };
     if (!opts?.force && new Date(req.scheduledFor).getTime() > Date.now()) {
-      return { ok: false, error: "Request is still in its grace period — reverse it or finalize with force" };
+      return { ok: false, error: "Request is still in its grace period - reverse it or finalize with force" };
     }
     await finalizeOne(req.id, completedBy);
     return { ok: true, requestId: req.id, forced: opts?.force === true };
@@ -461,7 +461,7 @@ export async function cancelDeletionRequestById(
     });
     if (!req) return { ok: false, error: "Deletion request not found" };
     if (req.status !== "PENDING")
-      return { ok: false, error: `Request is ${req.status.toLowerCase()} — nothing to reverse` };
+      return { ok: false, error: `Request is ${req.status.toLowerCase()} - nothing to reverse` };
     return await cancelAccountDeletion(req.userId);
   } catch (e) {
     console.error("[accountDeletion] cancelById failed:", e);
@@ -477,10 +477,10 @@ export interface DeleteNowResult extends DeletionRequestResult {
 }
 
 /**
- * Admin: destructive safe deletion for a single user — request (if none
+ * Admin: destructive safe deletion for a single user - request (if none
  * pending) then force-finalize through the SAME pipeline as the cron.
  * Guards: unknown user, already-deleted, self-delete (caller must block with
- * ADMIN_USER_DELETION_META.selfDeleteGuard), last-admin. Never throws —
+ * ADMIN_USER_DELETION_META.selfDeleteGuard), last-admin. Never throws -
  * returns `{ ok, error }` for sanitized API feedback.
  */
 export async function deleteUserNow(
@@ -500,7 +500,7 @@ export async function deleteUserNow(
         where: { role: "ADMIN", isDeleted: false },
       });
       if (adminCount <= 1)
-        return { ok: false, error: "Last admin cannot be deleted — promote another admin first" };
+        return { ok: false, error: "Last admin cannot be deleted - promote another admin first" };
     }
     const pending = await prisma.accountDeletionRequest.findFirst({
       where: { userId, status: "PENDING" },

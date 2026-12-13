@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
       POST_ACTIONS_CONFIG.reportReasons.find((r) => r.value === reason)?.label ?? reason;
     const trimmedDetails = typeof details === "string" ? details.trim() : "";
     // Optional screenshots (Cloudinary along/reports URLs only, ≤3) ride in
-    // metadata.images — no migration; readers tolerate absence.
+    // metadata.images - no migration; readers tolerate absence.
     const reportImages = sanitizeReportImageUrls(images);
     const windowStart = new Date(Date.now() - MODERATION_CONFIG.duplicateWindowHours * 3600_000);
 
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Transaction: per-reporter advisory lock (same lock as /api/bug-reports)
-    // + dedup check + insert are atomic — concurrent double-submits can never
+    // + dedup check + insert are atomic - concurrent double-submits can never
     // interleave between "not a duplicate" and "insert" (the race that handed
     // duplicate rows to two different admins).
     const { acquireBugReportDedupLock } = await import(
@@ -155,18 +155,18 @@ export async function POST(request: NextRequest) {
     }
 
     // Single-admin assignment already resolved BEFORE the tx and written in
-    // the same insert (no separate update — a crash can no longer leave the
+    // the same insert (no separate update - a crash can no longer leave the
     // row unassigned). Fan-out below is non-critical, never fails the request.
     // Resolved once and reused for the in-app ping and the email so both
     // agree on the same assignee.
     try {
       // Actor must be a real user id for the FK; prefer the reporter, else the
-      // post author (message text itself carries no identities — anonymity).
+      // post author (message text itself carries no identities - anonymity).
       const actorId = reporterId ?? post.userId;
       if (assignee) {
         // metadata.bugId deep-links the admin's click to THIS queue entry
         // (/admin/bugs?highlight=). The reporter's receipt below must NOT
-        // carry it — a non-admin reporter would be bounced to /admin.
+        // carry it - a non-admin reporter would be bounced to /admin.
         await createNotification({
           type: "REPORT",
           actorId,
@@ -209,7 +209,7 @@ export async function POST(request: NextRequest) {
       Sentry.captureException(e);
     }
 
-    // A sustained (non-duplicate) report raises report pressure on the post —
+    // A sustained (non-duplicate) report raises report pressure on the post -
     // recompute trust (fire-and-forget, never fails the report).
     try {
       const { qstashService } = await import("@/app/lib/services/qstashService");

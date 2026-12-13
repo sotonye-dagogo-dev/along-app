@@ -4,10 +4,10 @@ import { useState } from "react";
 import { BLOG_VARIABLE_CATALOG } from "@/app/lib/config/blogManagement";
 
 /**
- * BlogVariableInsert — reusable insert-variable picker for Blog Studio.
+ * BlogVariableInsert - reusable insert-variable picker for Blog Studio.
  * Mirrors the Email Studio pattern: catalog select + custom entry + quick
  * inserts, so admins never hand-type `{{identifiers}}`. Only whitelisted
- * catalog names (or sanitized custom names) can be inserted — the block
+ * catalog names (or sanitized custom names) can be inserted - the block
  * renderer + server sanitizer enforce the same allowlist shape.
  */
 export default function BlogVariableInsert({ onInsert }: { onInsert: (token: string) => void }) {
@@ -26,7 +26,7 @@ export default function BlogVariableInsert({ onInsert }: { onInsert: (token: str
   return (
     <div className="flex flex-col gap-1.5 rounded-md border border-border bg-bg-base p-2.5">
       <span className="text-[11px] font-semibold text-text-muted uppercase tracking-wide">
-        Variables — pick or add custom, then insert (guest-safe fallbacks included)
+        Variables - pick or add custom, then insert (guest-safe fallbacks included)
       </span>
       <div className="flex gap-1 flex-wrap items-center text-xs">
         <select
@@ -43,7 +43,7 @@ export default function BlogVariableInsert({ onInsert }: { onInsert: (token: str
           <option value="">Select variable…</option>
           {BLOG_VARIABLE_CATALOG.map((v) => (
             <option key={v.name} value={v.name}>
-              {`{{${v.name}}}`} — {v.label} (fallback: {v.fallback || "none"})
+              {`{{${v.name}}}`} - {v.label} (fallback: {v.fallback || "none"})
             </option>
           ))}
         </select>

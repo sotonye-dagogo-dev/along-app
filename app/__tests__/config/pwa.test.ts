@@ -4,6 +4,7 @@ import {
   PWA_PRECACHE_ROUTES,
   PWA_CACHED_DESTINATIONS,
   PWA_NEVER_CACHE_API,
+  PWA_CACHEABLE_API_PREFIXES,
   PWA_OFFLINE_BANNER,
   PWA_INSTALL_CONFIG,
   PWA_UPDATE_CONFIG,
@@ -15,6 +16,8 @@ import {
   resolvePushPayload,
   PWA_TOAST_COPY,
 } from "@/app/lib/config/pwa";
+import fs from "fs";
+import path from "path";
 
 describe("pwa config", () => {
   it("exposes versioned cache names", () => {
@@ -36,7 +39,7 @@ describe("pwa config", () => {
   it("cached destinations all resolve to precached routes", () => {
     for (const d of PWA_CACHED_DESTINATIONS) {
       // Precached shells resolve on any device; runtime-cached pages
-      // (/profile, /notifications) resolve once visited while online — the
+      // (/profile, /notifications) resolve once visited while online - the
       // SW dynamic cache serves them offline, so they are advertised with
       // honest runtimeCached copy instead of precache membership.
       const entry = d as { href: string; runtimeCached?: boolean };
@@ -71,7 +74,7 @@ describe("pwa config", () => {
   });
 
   it("caches profile + notifications offline surfaces (incl. query-form posts)", () => {
-    // Profile tabs fetch "/api/posts?limit=20&userId=…" (no trailing slash) —
+    // Profile tabs fetch "/api/posts?limit=20&userId=…" (no trailing slash) -
     // the bare "/api/posts" prefix must match or profile tabs go uncached.
     expect(isCacheableApi("/api/posts?limit=20&userId=u1")).toBe(true);
     expect(isCacheableApi("/api/posts/abc")).toBe(true);
@@ -111,6 +114,31 @@ describe("pwa config", () => {
     expect(isCacheableApi("/api/site-config?key=x")).toBe(true);
     expect(isCacheableApi("/api/config")).toBe(true);
     expect(isCacheableApi("/api/reviews?limit=20")).toBe(true);
+  });
+
+  it("caches the approved personal endpoints and purges them on identity change", () => {
+    for (const endpoint of [
+      "/api/suggestions",
+      "/api/analytics/user",
+      "/api/invite",
+      "/api/integrations/transact",
+    ]) {
+      expect(PWA_CACHEABLE_API_PREFIXES).toContain(endpoint);
+      expect(isCacheableApi(endpoint)).toBe(true);
+    }
+    expect(PWA_SW_MESSAGES.clearApiCache).toBe("CLEAR_API_CACHE");
+  });
+
+  it("keeps public/sw.js in sync with the config cache list + version", () => {
+    const sw = fs.readFileSync(
+      path.join(process.cwd(), "public/sw.js"),
+      "utf8",
+    );
+    for (const prefix of PWA_CACHEABLE_API_PREFIXES) {
+      expect(sw).toContain(`"${prefix}"`);
+    }
+    expect(sw).toContain(`const CACHE_VERSION = "${PWA_CACHE_VERSION}"`);
+    expect(sw).toContain(`"${PWA_SW_MESSAGES.clearApiCache}"`);
   });
 
   it("exposes collapsible offline-banner copy + storage key", () => {

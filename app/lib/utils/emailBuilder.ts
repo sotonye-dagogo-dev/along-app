@@ -1,5 +1,5 @@
 /**
- * Email visual-builder model — lossless conversions between
+ * Email visual-builder model - lossless conversions between
  * blocks <-> HTML <-> plain text.
  *
  * The Studio keeps ONE source of truth (blocks). Switching editor modes
@@ -139,11 +139,11 @@ export function blocksToHtml(blocks: EmailBlock[]): string {
  * colors like #444/#1a1a1a that beat `prose-*` classes and break dark mode),
  * this emits plain semantic tags with NO color/font-size inline styles so
  * `BLOG_CONTENT_PROSE_CLASSES` (design tokens, theme-aware via CSS vars)
- * actually applies — the same pattern as terms/privacy (ReactMarkdown output
+ * actually applies - the same pattern as terms/privacy (ReactMarkdown output
  * + prose classes). Text is HTML-escaped ({{variables}} contain no HTML chars
  * so tokens survive verbatim for `renderBlogContent`). Button blocks render
  * as centered CTA anchors (`blog-cta` classes, token-styled via globals.css)
- * — the same CTA treatment as Email Studio, not plain inline links — while
+ * - the same CTA treatment as Email Studio, not plain inline links - while
  * `link` blocks stay as prose-styled inline links. CTA styling lives in
  * CSS (theme-aware tokens), never inline styles, so dark mode keeps working
  * and `sanitizeBlogHtml` preserves it via the blog-cta class allowlist.
@@ -345,7 +345,7 @@ export function htmlToBlocks(html: string): EmailBlock[] {
           if (s) blocks.push({ id: newBlockId(), type: "image", src: s, url: s, text: aM?.[1] ? unesc(aM[1]) : "" });
         }
         // Empty link remnants (e.g. a logo <img> wrapped in <a> that was
-        // lifted above) carry no readable text — drop them so they never
+        // lifted above) carry no readable text - drop them so they never
         // become URL-labelled link blocks.
         const boxRest = boxInner
           .replace(/<img[^>]*>/gi, " ")

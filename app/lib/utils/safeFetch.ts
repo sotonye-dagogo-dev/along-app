@@ -1,5 +1,5 @@
 /**
- * Safe fetch utilities — prevents "Unexpected token '<' / 'An error o...' is not valid JSON"
+ * Safe fetch utilities - prevents "Unexpected token '<' / 'An error o...' is not valid JSON"
  * when the server returns HTML error pages (e.g. 504 Gateway Timeout) instead of JSON.
  * Always returns a sanitized, user-friendly error message.
  */
@@ -57,7 +57,7 @@ export async function safeJsonParse<T = unknown>(res: Response): Promise<{ data:
       error: typeof serverError === "string" ? serverError : null,
     };
   } catch {
-    // Response was not JSON — likely an HTML error page (Vercel 504, etc.)
+    // Response was not JSON - likely an HTML error page (Vercel 504, etc.)
     // Never surface raw HTML / "Unexpected token" to user
     const statusMsg = friendlyMessage(res.status);
     return { data: null, error: statusMsg };

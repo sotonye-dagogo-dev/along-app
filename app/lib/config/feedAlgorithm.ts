@@ -7,7 +7,7 @@ export const DEFAULT_FEED_CONFIG: FeedAlgorithmConfig = {
   /**
    * Own-posts inclusion weight (Sprint 59): the viewer's own posts are
    * fetched as an explicit pool and scored here (following-level) so the
-   * feed never buries — let alone excludes — self posts or non-followed
+   * feed never buries - let alone excludes - self posts or non-followed
    * users' posts (those arrive via trending/tag/recent pools). Stored
    * SiteConfig `feedAlgorithm` rows merge by spread, so rows written before
    * this knob existed keep working (default applies for the missing key).
@@ -72,7 +72,7 @@ export type FeedStreamConfig = typeof FEED_STREAM_CONFIG;
  * and reshuffling it once or twice while the user scrolls: the home page
  * holds the loading skeleton until the single geo-aware initial fetch
  * resolves. The passive geolocation fix arrives asynchronously after mount,
- * so the first load waits for it up to `geoWaitMs` — one scored order ever
+ * so the first load waits for it up to `geoWaitMs` - one scored order ever
  * paints, instead of a non-geo list followed by a silent geo re-rank.
  */
 export const FEED_FIRST_LOAD_CONFIG = {
@@ -87,7 +87,7 @@ export type FeedFirstLoadConfig = typeof FEED_FIRST_LOAD_CONFIG;
 /**
  * Deterministic seeded PRNG (mulberry32 over a string hash). Feeds the
  * diversity jitter so identical score sets produce identical near-tie
- * orders across cached / fresh / geo fetches within the same seed window —
+ * orders across cached / fresh / geo fetches within the same seed window -
  * without it, `Math.random()` reshuffles near-ties on every fetch and the
  * list visibly reorganizes after paint even when nothing changed.
  * Pure and never throws; falls back to a fixed stream on bad input.
@@ -117,14 +117,14 @@ export const FEED_NEW_POSTS_PROMPT_CONFIG = {
 export type FeedNewPostsPromptConfig = typeof FEED_NEW_POSTS_PROMPT_CONFIG;
 
 /**
- * Feed diversity registry — keeps relevance priority while breaking
+ * Feed diversity registry - keeps relevance priority while breaking
  * same-poster back-to-back runs and adding a breath of shuffle.
  *
  * Pipeline (see `applyFeedDiversity` + feedService wiring): a tiny symmetric
  * jitter re-orders near-ties for variety, then a bounded lookahead pass
  * swaps in the nearest different-author post whenever placing the next row
  * would extend a same-author run. Worst case (one author owns the whole
- * window) degrades gracefully to relevance order — never drops rows.
+ * window) degrades gracefully to relevance order - never drops rows.
  * Admin-overridable via SiteConfig key "feedDiversity" (shallow-merged,
  * validated, never throws).
  */
@@ -185,7 +185,7 @@ export const FEED_DIVERSITY_CONFIG_META = {
 } as const;
 
 /**
- * Normalize a stored `feedDiversity` value to valid knobs (never throws —
+ * Normalize a stored `feedDiversity` value to valid knobs (never throws -
  * bad shapes degrade to defaults, never to a crash). Shared by the feed
  * resolver and the admin Studio card so both read the same truth.
  */
@@ -213,7 +213,7 @@ export function normalizeFeedDiversityConfig(raw: unknown): FeedDiversityConfig 
 /**
  * Validate a candidate `feedDiversity` value for admin writes. Returns an
  * error message string when invalid, null when acceptable. Pure, never
- * throws — the API maps non-null to a 400 with this message.
+ * throws - the API maps non-null to a 400 with this message.
  */
 export function validateFeedDiversityConfigValue(raw: unknown): string | null {
   try {
@@ -282,7 +282,7 @@ export function seededRand(seed: unknown): () => number {
  * place rows so no more than `maxConsecutiveFromSameAuthor` adjacent rows
  * share an author (lookahead-bounded swap; original order wins ties).
  * `rand` is injectable so tests stay deterministic. Never throws and never
- * drops or duplicates rows — worst case returns the input order.
+ * drops or duplicates rows - worst case returns the input order.
  */
 export function applyFeedDiversity<T extends DiversityScoredRow>(
   rows: readonly T[],

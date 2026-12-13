@@ -7,9 +7,9 @@ import {
 } from "@/app/lib/config/notificationPreferences";
 
 /**
- * GET /api/notifications/preferences — the caller's effective preferences.
+ * GET /api/notifications/preferences - the caller's effective preferences.
  * Missing row / NULL / partial JSON resolves per-key to `true` (current
- * platform behaviour), so existing users see "everything on" — backward
+ * platform behaviour), so existing users see "everything on" - backward
  * compatible, no backfill. Never 404s for lack of a row.
  */
 export async function GET() {
@@ -48,7 +48,7 @@ export async function GET() {
 }
 
 /**
- * PUT /api/notifications/preferences — upserts the caller's prefs.
+ * PUT /api/notifications/preferences - upserts the caller's prefs.
  * Body: `{ preferences: { <knownKey>: boolean, ... } }` (partial allowed;
  * unknown keys / non-booleans are rejected with 400). Stored JSON is the
  * merged full map so reads stay single-row. Never touches anyone else's row.
@@ -103,7 +103,7 @@ export async function PUT(request: NextRequest) {
       );
     } catch (e) {
       // P2022 (column missing pre-migration) or init failure: fail honestly
-      // but keep the caller's intent visible — return merged defaults.
+      // but keep the caller's intent visible - return merged defaults.
       console.error("Save notification preferences error:", e);
       return NextResponse.json(
         {

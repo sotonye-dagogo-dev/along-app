@@ -4,7 +4,7 @@ import { getEarlyAdopterStatus } from "@/app/lib/services/earlyAdopterService";
 /**
  * GET /api/users/:id/early-adopter
  * Public, config-driven badge status for one user. Rank is derived from the
- * already-recorded User.createdAt (ordered asc, id asc tie-break) — no new
+ * already-recorded User.createdAt (ordered asc, id asc tie-break) - no new
  * columns, no migration. Returns 404 for unknown users.
  */
 export async function GET(

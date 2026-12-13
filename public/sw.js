@@ -1,4 +1,4 @@
-/* Along service worker — offline-first PWA core.
+/* Along service worker - offline-first PWA core.
  *
  * Mirrors app/lib/config/pwa.ts (plain JS here: SW has no bundler).
  * Bump CACHE_VERSION there AND below when the precache list changes.
@@ -11,15 +11,15 @@
  * - First installs (no controller) need no prompt: activate + claim takes
  *   effect immediately and the client reload guard stays clear.
  * - The worker broadcasts SW_UPDATE_READY on install (to controlled
- *   clients) and SW_ACTIVATED on activate, and answers GET_SW_VERSION —
+ *   clients) and SW_ACTIVATED on activate, and answers GET_SW_VERSION -
  *   all carrying CACHE_VERSION so the UI can label the pending update.
  *
  * Strategies:
- * - Precache app shell (install) — guest-accessible routes only, so install
+ * - Precache app shell (install) - guest-accessible routes only, so install
  *   never fails on auth redirects.
  * - Navigations: network-first, cache-fallback, offline.html fallback.
  * - Cacheable GET /api/*: stale-while-revalidate (bounded). Auth/push/admin
- *   APIs are NEVER cached — session integrity first.
+ *   APIs are NEVER cached - session integrity first.
  * - Static assets: cache-first. Images: SWR (bounded). Map tiles (keyless
  *   hosts): SWR opaque (bounded) so maps degrade gracefully offline.
  * - Background sync replays the localStorage offlineQueue (same shape as
@@ -27,7 +27,7 @@
  * - Push mirrors every in-app notification; click focuses/opens the URL.
  */
 
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v8";
 const STATIC_CACHE = `along-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `along-dynamic-${CACHE_VERSION}`;
 const API_CACHE = `along-api-${CACHE_VERSION}`;
@@ -46,7 +46,7 @@ const PRECACHE = [
   "/manifest.json",
   "/offline.html",
   // Config registry: locale dictionaries (I18nProvider fetches these
-  // client-side — precaching stops raw i18n keys leaking while offline).
+  // client-side - precaching stops raw i18n keys leaking while offline).
   "/locales/en.json",
   "/locales/pcm.json",
 ];
@@ -55,7 +55,7 @@ const OFFLINE_FALLBACK = "/offline.html";
 const NEVER_CACHE_API = ["/api/auth/", "/api/push/", "/api/otp", "/api/admin/"];
 const CACHEABLE_API = [
   // Bare "/api/posts" so query-form URLs ("/api/posts?limit=…", used by
-  // profile tabs) match — "/api/posts/" alone never matches via startsWith.
+  // profile tabs) match - "/api/posts/" alone never matches via startsWith.
   "/api/posts",
   "/api/posts/feed",
   "/api/search",
@@ -75,6 +75,12 @@ const CACHEABLE_API = [
   // Platform-tour config (GET-only; the tour runs offline from bundled
   // defaults, this cached copy covers admin overrides while offline).
   "/api/tour",
+  // Signed-in / personal surfaces. Purged on logout and identity change via
+  // CLEAR_API_CACHE so cached responses cannot leak across users.
+  "/api/suggestions",
+  "/api/analytics/user",
+  "/api/invite",
+  "/api/integrations/transact",
 ];
 const MAP_HOSTS = [
   "tiles.openfreemap.org",
@@ -118,7 +124,7 @@ async function trimCache(cacheName, maxItems) {
       return trimCache(cacheName, maxItems);
     }
   } catch (_) {
-    // quota / private-mode — non-critical
+    // quota / private-mode - non-critical
   }
 }
 
@@ -142,7 +148,7 @@ async function broadcast(message) {
       } catch (_) {}
     }
   } catch (_) {
-    // no clients yet (first install) — non-critical
+    // no clients yet (first install) - non-critical
   }
 }
 
@@ -191,6 +197,12 @@ self.addEventListener("message", (event) => {
       if (port) port.postMessage({ type: "SW_VERSION", version: CACHE_VERSION });
       else if (event.source) event.source.postMessage({ type: "SW_VERSION", version: CACHE_VERSION });
     } catch (_) {}
+  }
+  // Drop personalized API responses on logout / identity change. Best-effort:
+  // a missing cache or private-mode failure must never throw.
+  if (type === "CLEAR_API_CACHE") {
+    event.waitUntil(caches.delete(API_CACHE).catch(() => {}));
+    return;
   }
 });
 
@@ -298,7 +310,7 @@ self.addEventListener("fetch", (event) => {
 
   // Config registry (locale dictionaries, site config JSON): cache-first.
   // These are versioned content the client must have even on first offline
-  // load — without them the UI renders raw i18n keys (e.g. guest.signIn).
+  // load - without them the UI renders raw i18n keys (e.g. guest.signIn).
   if (url.pathname.startsWith("/locales/")) {
     event.respondWith(
       (async () => {
@@ -418,7 +430,7 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
-// Push — mirrors in-app + emailed notifications. Payload: {title, body, url, tag}.
+// Push - mirrors in-app + emailed notifications. Payload: {title, body, url, tag}.
 self.addEventListener("push", (event) => {
   let data = {};
   if (event.data) {
@@ -468,7 +480,7 @@ self.addEventListener("notificationclick", (event) => {
   );
 });
 
-// Background sync — replays the localStorage offlineQueue shape
+// Background sync - replays the localStorage offlineQueue shape
 // {id, endpoint, method, body, createdAt} with credentials included so auth
 // cookies travel with the replayed request. Entries that replay OK are
 // removed by the client on next load (server-confirmed via flush response).

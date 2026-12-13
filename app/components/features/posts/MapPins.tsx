@@ -9,7 +9,7 @@ interface MapRoutePinProps {
 }
 
 /**
- * Shared numbered route dot — small, anchor-centered, token-styled.
+ * Shared numbered route dot - small, anchor-centered, token-styled.
  * Rendered inside a react-map-gl `Marker` with `anchor="center"` + zero
  * offset so the dot sits exactly on its lngLat through pan/zoom. The
  * number is the 1-based stop index, matching the step list in the form.
@@ -41,7 +41,7 @@ interface MapUserDotProps {
 }
 
 /**
- * Shared user-location dot — small info-blue core, white glory ring,
+ * Shared user-location dot - small info-blue core, white glory ring,
  * radar ping + accuracy halo, all from design tokens. Anchor-centered
  * like route pins so it tracks the GPS fix exactly.
  */

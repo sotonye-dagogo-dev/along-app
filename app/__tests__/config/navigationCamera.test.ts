@@ -1,5 +1,5 @@
 /**
- * Sprint 91 — live-navigation camera policy.
+ * Sprint 91 - live-navigation camera policy.
  *
  * Covers the pure heading/resume helpers plus source contracts proving the
  * navigation map (and only it) wires the gesture-yield, idle auto-resume,

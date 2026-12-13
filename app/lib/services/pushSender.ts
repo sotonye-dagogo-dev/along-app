@@ -1,6 +1,6 @@
 /**
  * Server-side push fan-out. Sends a Web Push payload to every live
- * subscription of a user. Never throws — push is non-critical and must never
+ * subscription of a user. Never throws - push is non-critical and must never
  * break the in-app notification write that precedes it. Free, keyless-op
  * friendly: only needs the existing VAPID env pair, no third-party API.
  */
@@ -37,7 +37,7 @@ export interface FanOutInput {
 /**
  * Fire-and-forget push mirror for an in-app notification. Resolves the
  * title/body/url from PWA_PUSH_MIRROR (unknown future types use the generic
- * fallback — forward-compatible by design). Prunes 410-gone subscriptions.
+ * fallback - forward-compatible by design). Prunes 410-gone subscriptions.
  */
 export async function fanOutPush(input: FanOutInput): Promise<{ sent: number; failed: number }> {
   try {

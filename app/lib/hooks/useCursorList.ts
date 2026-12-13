@@ -5,7 +5,7 @@
  *
  * - First page is scoped by `cacheKey` and kept in `memoryCache` (same
  *   envelope + retention as `useCachedFetch`) so returning to a tab paints
- *   instantly — and `buildUrl(null)` should therefore return the exact URL
+ *   instantly - and `buildUrl(null)` should therefore return the exact URL
  *   the old cached fetch used.
  * - A `cacheKey` change (profile tab switch) resets items synchronously
  *   during render, so the previous tab's rows never flash.
@@ -27,7 +27,7 @@ interface Envelope<T> {
   fetchedAt: number;
 }
 
-/** Retention window — mirrors useCachedFetch so tab lists stay warm. */
+/** Retention window - mirrors useCachedFetch so tab lists stay warm. */
 const RETENTION_SEC = 1800;
 /** Freshness window for the cached first page (parity with profile tabs). */
 const DEFAULT_TTL_SEC = 120;
@@ -43,7 +43,7 @@ export interface CursorListPage<Item> {
 export interface UseCursorListOptions<Item> {
   /** Skip fetching entirely (auth loading / tab owns its own panel). */
   enabled?: boolean;
-  /** Cache scope — changing it (tab switch) resets the list before paint. */
+  /** Cache scope - changing it (tab switch) resets the list before paint. */
   cacheKey: string | null;
   /** First-page URL when cursor is null; cursor-paged URL otherwise. */
   buildUrl: (cursor: string | null) => string;
@@ -117,7 +117,7 @@ export function useCursorList<Item extends { id: string }>(
   const [loadingMore, setLoadingMore] = useState(false);
   stateRef.current = state;
 
-  // Reset synchronously during render when the scope changes — the previous
+  // Reset synchronously during render when the scope changes - the previous
   // tab's items must not flash for a frame (useCachedFetch resets in effects,
   // which paints one stale frame; this avoids that).
   if (scope.key !== cacheKey || scope.enabled !== enabled) {
@@ -188,7 +188,7 @@ export function useCursorList<Item extends { id: string }>(
       } catch {
         if (seq !== seqRef.current) return;
         // Offline / failure with cached data: stay on stale (parity with
-        // useCachedFetch — the OfflineBanner already explains state).
+        // useCachedFetch - the OfflineBanner already explains state).
         const prev = stateRef.current;
         applyList({ items: prev.items, cursor: prev.cursor }, { persist: false });
       }
@@ -238,7 +238,7 @@ export function useCursorList<Item extends { id: string }>(
       }
       applyList({ items: merged, cursor: page?.nextCursor ?? null });
     } catch {
-      // Silent — the button stays so the user can retry (canonical pattern).
+      // Silent - the button stays so the user can retry (canonical pattern).
     } finally {
       appendInFlightRef.current = false;
       setLoadingMore(false);

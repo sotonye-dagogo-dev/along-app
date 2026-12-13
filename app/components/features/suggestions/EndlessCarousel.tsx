@@ -64,7 +64,7 @@ export function EndlessCarousel({
 
   // Grow the tape until one half exceeds the viewport width (or the cap).
   // Without this, 1–2 cards render narrower than the viewport, scrollLeft
-  // maxes out at 0, and autoplay appears "stuck" — the reported regression.
+  // maxes out at 0, and autoplay appears "stuck" - the reported regression.
   useEffect(() => {
     if (reducedMotion) return
     const viewport = viewportRef.current
@@ -91,7 +91,7 @@ export function EndlessCarousel({
     const resumeSoon = () => pause(ENDLESS_CAROUSEL_CONFIG.resumeDelayMs)
 
     const onPointerEnter = (e: PointerEvent) => {
-      // Touch taps fire pointerenter without a matching pointerleave — pausing
+      // Touch taps fire pointerenter without a matching pointerleave - pausing
       // on them stalled autoplay until the next scroll. Hover-pause is mouse-only.
       if (e.pointerType !== "mouse") return
       if (ENDLESS_CAROUSEL_CONFIG.pauseOnHover && !dragState.current.active) pause()
