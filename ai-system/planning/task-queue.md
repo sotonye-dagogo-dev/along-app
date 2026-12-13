@@ -1,10 +1,28 @@
 # Development Task Queue
 
 > **Metadata**
-> - last-updated-by: update-ai-system 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 wiring)
+> - last-updated-by: plan-feature 2026-12-13 (Sprint 96: Cloudflare migration plan, planning only)
+> - last-synced: 2026-12-13 (Sprint 96 plan appended; no code changed)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
+
+## Sprint 96 - Cloudflare migration + branch preview environments (2026-12-13, plan-feature) [M]
+
+> **Section summary:** Planning only. No application code changed. Produces a phased Vercel -> Cloudflare plan using `@opennextjs/cloudflare` on Workers (Pages adapter is deprecated), with branch previews on PRs to `main`/`develop` and pushes to `develop`. Previews read the real DB and intercept writes through one seam in `app/lib/db/prisma.ts`, gated by `IS_PREVIEW=true`, with one shared banner. Plan is recorded in `checkpoints/session-log.md` (2026-12-13 entry). Open decision points are listed there and must be approved before any implementation sprint.
+
+| Size | Task | Status |
+| ---- | ---- | ------ |
+| [M] | Decision gate: approve adapter (OpenNext/Workers), Workers Paid vs Free (10 ms CPU risk), DB transport (Hyperdrive vs Accelerate), preview store primitive (KV vs Durable Object), and each Node-library replacement (`jsonwebtoken`, `cloudinary`, `web-push`, `@sentry/nextjs`, `node:fs` blog reads). Record in `memory/project-decisions.md` | [ ] |
+| [M] | Phase 0 baseline: capture current Vercel parity metrics (core routes, p95 latency, cron behavior) into `testing/` as the acceptance reference | [ ] |
+| [M] | Phase 1 adapter: add `@opennextjs/cloudflare` + `wrangler`; create `open-next.config.ts`, `wrangler.jsonc`, `worker.ts`; scripts `cf:build`/`cf:preview`/`cf:deploy`; Prisma generator/engine for Workers; keep pages and API untouched | [ ] |
+| [M] | Phase 2 config/secrets: map all `.env.example` keys to `vars` or `secrets.required`; set `nodejs_compat` + `compatibility_date`; make `NEXT_PUBLIC_*` build-time; redact and rotate leaked sample secrets | [ ] |
+| [M] | Phase 3 cron: implement `scheduled()` -> `/api/cron/process-deletions` with `CRON_SECRET`; add `triggers.crons`; disable the Vercel cron in the same cutover; verify CPU | [ ] |
+| [L] | Phase 4 preview: add Prisma `$extends` write-interception seam in `app/lib/db/prisma.ts`; `app/lib/preview/*` store + session id; preview `vars.IS_PREVIEW=true`; `PreviewEnvironmentBanner` mounted once in `app/layout.tsx`; reads stay live | [ ] |
+| [M] | Phase 5 CI/CD: add `.github/workflows/deploy-cloudflare.yml`; PR to `main`/`develop` and push `develop` -> Worker Preview; push `main` -> deploy; gate on tsc/jest/build | [ ] |
+| [M] | Phase 6 cutover: staging soak, parity checklist pass, custom domain/routes, remove `vercel.json`, rollback plan | [ ] |
+
+---
 
 ## Sprint 95 - Session integrity, prompt persistence, navigation speed, GA4 call sites (2026-12-10, cloud-session) [M]
 
