@@ -3960,3 +3960,41 @@ Run the Phase 0 decision gate in `planning/task-queue.md` Sprint 96, then start 
 - chain: plan-feature.md -> checkpoints/in-progress.md | ran
 - chain: plan-feature.md -> planning/task-queue.md | ran
 - chain: plan-feature.md -> checkpoints/session-log.md | ran
+## Session - 2026-12-13 (Sprint 96 continuation: Cloudflare pre-Phase-1 audit)
+
+**Completed:**
+Planning only. No application code changed. Closed the three gaps the directive required before Phase 1: route classification, blog source decision, and PWA caching cross-reference. Also recorded Node swap parity, the preview write-interception gap, and the security gate. Full plan is in `planning/cloudflare-migration.md`.
+
+**Key findings:**
+- Route classification: every page is SSG/ISR or CSR-after-shell. The must-stay-SSR set is empty after the listed changes. Public pages `/`, `/blog`, `/blog/[slug]`, and static public pages become SSG/ISR. Dashboard, profile, feed, and admin pages are already client components and become CSR-after-shell.
+- Rendering caveat: middleware and API route handlers still run per request. The Free 10 ms CPU limit applies to them.
+- Hard Free-tier blocker: `app/lib/utils/security.ts` uses `bcryptjs` cost 10, about 60 ms per hash or compare. Register, login, OTP, verify-email, change-password, reset-password, and change-email exceed 10 ms. This needs an external auth service or Workers Paid. It is a design decision, not a rendering fix.
+- Blog: the only request-time `fs` read is `app/lib/utils/blog.ts` for two MDX seed posts. Managed posts already live in `siteConfig`, and admin writes already use Prisma. Recommend Option 1: seed the two posts and remove the request-time `fs` path. Admin publishing stays redeploy-free.
+- Preview interception: a plain `$extends` query hook does not run for model calls inside interactive `$transaction`. There are 17 `$transaction` sites and 2 raw SQL sites. Recommend a separate preview database, or `$extends` for simple writes plus a hard block on transaction and raw paths.
+- PWA: the SW precaches the guest shell and uses network-first plus cache fallback for allowlisted API GETs. CSR routes already get their data from cached APIs. Gaps to close if offline data is wanted: `/api/suggestions`, `/api/analytics/user`, `/api/invite`, and `/api/integrations/transact`. Any change must update both `public/sw.js` and `app/lib/config/pwa.ts`.
+- Node swaps: parity contracts recorded for `jose`, Cloudinary REST, Web Crypto push, and Sentry Cloudflare. Each stays its own review unit.
+- Security: `.env.example` still contains live-looking Accelerate, Supabase, JWT, Cloudinary, and Upstash values. Phase 2 is blocked until they are rotated and redacted. Add a CI secret scan.
+
+**Decisions proposed (awaiting approval):**
+- Workers Paid, because Free cannot run the password routes. External auth is the Free alternative.
+- Blog source: database first.
+- Preview isolation: separate preview database.
+- Adapter: `@opennextjs/cloudflare` on Workers, unchanged from Sprint 96.
+- `.env.example`: rotate, redact, and scan before Phase 2.
+
+**Files Modified:**
+- `ai-system/planning/cloudflare-migration.md` (new plan and audit)
+- `ai-system/planning/task-queue.md` (Sprint 96 tasks and last-synced marker)
+- `ai-system/memory/project-decisions.md` (Sprint 96 proposed decisions)
+- `ai-system/checkpoints/session-log.md` (this entry)
+- `ai-system/checkpoints/in-progress.md` (preflight receipt, then reset)
+
+**Next Task:**
+Approve the decision gate in `planning/cloudflare-migration.md` section 9. Start Phase 1 only after approval. Do not attempt Free-tier auth without an auth-service decision.
+
+**Chain Ledger:**
+- chain: plan-feature.md -> planning/cloudflare-migration.md | ran
+- chain: plan-feature.md -> planning/task-queue.md | ran
+- chain: plan-feature.md -> memory/project-decisions.md | ran
+- chain: plan-feature.md -> checkpoints/session-log.md | ran
+- chain: plan-feature.md -> checkpoints/in-progress.md | ran
