@@ -3883,3 +3883,80 @@ Pick the next directive from `planning/task-queue.md`.
 - chain: cloud-session.md -> update-ai-system.md | ran
 - chain: sync-context.md -> checkpoints/in-progress.md | ran
 - chain: update-ai-system.md -> None | ran
+## Session - 2026-12-13 (Sprint 96: Cloudflare migration + branch preview plan)
+
+**Completed:**
+Planning only. No application code changed. Produced a phased Vercel -> Cloudflare plan for Along, including branch preview environments that read the real DB and intercept writes. Read the codebase and current Cloudflare/OpenNext docs, then wrote the plan below. Tasks appended to `planning/task-queue.md` as Sprint 96.
+
+**Key findings:**
+- Adapter: `@cloudflare/next-on-pages` is deprecated and archived (Oct 2026) and supports Edge runtime only. It cannot run Prisma, `pg`, `node:fs`, or the Node libraries Along uses. Use `@opennextjs/cloudflare`, which runs the Next.js Node runtime on Workers with `nodejs_compat` and supports App Router, SSR, ISR, Route Handlers, middleware, and image optimization. Along is on Next 15.5.15 (lockfile), a supported minor.
+- Consequence: OpenNext targets Workers, not Pages. Pages native per-PR previews do not apply. Use Worker Previews (`wrangler preview --name pr-<n>`) driven by GitHub Actions. This corrects the directive assumption.
+- `vinext` is Cloudflare's new-app recommendation but is beta and targets Next 16. It is not a drop-in for Along. Revisit later.
+- Free-tier risk: Workers Free allows 10 ms CPU per request. Next.js SSR can exceed that under real load. Workers Paid (~$5/mo) is likely required for functional parity. This conflicts with a strict free-tier premise and needs an explicit decision.
+- Cron: `vercel.json` has exactly one job, `/api/cron/process-deletions` at `0 2 * * *` UTC. One-to-one Worker cron mapping is clean (Free allows 5 per account). Custom `scheduled()` is needed because the OpenNext worker exports only `fetch`. Free cron CPU is 10 ms, which may be too low. QStash is already a dependency and is the fallback.
+- DB: Workers cannot open raw TCP by default. `app/lib/db/prisma.ts` already uses `@prisma/adapter-pg` with an Accelerate branch. Use `nodejs_compat` + `pg` + Hyperdrive for Supabase, or Prisma Accelerate. Hyperdrive exposes its URL through `getCloudflareContext().env.HYPERDRIVE`, not `process.env`. That changes the seam wiring.
+- Write seam: 77 files import `prisma` from `@/app/lib/db/prisma`, and there is no repository base class. Write counts: create 22, update 38, updateMany 10, upsert 10, delete 33, deleteMany 18. Raw/transaction sites: `searchService.ts:188`, `accountDeletionService.ts:106/194/300`, `bugReportDedupService.ts:100`, `rewardsService.ts:77`. Centralize interception with a Prisma Client extension in `app/lib/db/prisma.ts`.
+- Preview store: Workers isolate memory is not shared across requests. A real per-session store needs Durable Objects or KV. Cloudflare disables preview URLs on Workers that export Durable Objects, so use a separate DO Worker or KV. Flag as a decision.
+- Node audit: `app/lib/utils/blog.ts` reads MDX through `node:fs` at request time and is consumed by `blogStore.ts`, `/blog`, `/blog/[slug]`, the landing page, `/api/blog`, `/api/admin/blog`, and `mediaCleanupService`. This is the one true `fs` blocker (Workers has no filesystem). `app/lib/utils/auth.ts` uses `jsonwebtoken` (`jose` is already installed and Worker-safe). `cloudinary` v2 SDK is used in `upload/route.ts` and `mediaCleanupService.ts`. `web-push` is used in `pushSender.ts` and `push/send/route.ts`. `@sentry/nextjs` is in `instrumentation.ts`, `sentry.server.config.ts`, and `emailService.ts`. `node:crypto` (`randomBytes`, `createHash`, `timingSafeEqual`, `randomInt`) should work under `nodejs_compat` but must be verified. `bcryptjs` is pure JS and fine. The native `bcrypt` package must not be imported.
+- Next features: no `runtime = "edge"` exports. Ten files use `dynamic = "force-dynamic"`. No `revalidate` exports. `next/image` is used only in `AppLogo.tsx` and `PlatformTour.tsx`, so the paid Cloudflare Images binding can be avoided with a custom loader or `unoptimized`.
+- Middleware is Edge and imports only `jose` and Upstash Redis. It never imports Prisma. It stays compatible.
+- Secrets: `.env.example` appears to contain live-looking secrets (JWT, Cloudinary, Upstash, Supabase). Treat them as compromised, rotate, and redact the sample.
+- Env: `PROJECT_ENV` drives production behavior. Preview should keep production-like cookie/security behavior and use a separate `IS_PREVIEW=true` flag for the store and banner. Confirm this in Phase 0.
+
+**Plan phases (exact files):**
+- Phase 0, decisions and baseline (no code): `ai-system/memory/project-decisions.md`, `ai-system/testing/` baseline. Approve adapter, plan tier, DB transport, preview store, and Node replacements.
+- Phase 1, adapter: `package.json`, `open-next.config.ts` (new), `wrangler.jsonc` (new), `worker.ts` (new), `next.config.mjs` (image loader only if needed), `prisma/schema.prisma` (generator/engine for Workers), `app/lib/db/prisma.ts` (Hyperdrive/Accelerate resolution), `.gitignore`.
+- Phase 2, config and secrets: `wrangler.jsonc` (`vars`, `secrets.required`, `compatibility_flags: ["nodejs_compat"]`, `compatibility_date`, `observability`, `assets`), `.env.example` (redact, document mapping), `app/lib/config/env.ts` (additive `IS_PREVIEW` only if needed), GitHub Actions build env.
+- Phase 3, cron: `worker.ts` (scheduled -> route with `CRON_SECRET`), `wrangler.jsonc` (`triggers.crons`), `app/api/cron/process-deletions/route.ts` (contract unchanged), `vercel.json` (remove cron only at cutover).
+- Phase 4, preview: `app/lib/db/prisma.ts` (`$extends` seam), `app/lib/preview/previewStore.ts` (new), `app/lib/preview/previewContext.ts` (new), `app/lib/config/preview.ts` (new), `app/components/ui/PreviewEnvironmentBanner.tsx` (new), `app/layout.tsx` (one mount), `wrangler.jsonc` (`previews` block with `IS_PREVIEW=true`).
+- Phase 5, CI/CD: `.github/workflows/deploy-cloudflare.yml` (new), `.github/workflows/ci.yml` (Cloudflare build), Cloudflare API token/account secrets.
+- Phase 6, cutover: `wrangler.jsonc` (custom domain/routes), Cloudflare DNS (dashboard), `vercel.json` (remove), `README.md` and `.env.example` docs, `ai-system` docs.
+
+**Out of scope (unchanged):**
+- Prisma schema, models, and migrations.
+- API request/response contracts.
+- UI behavior and layout, except the single preview banner.
+- Auth rules, feed/scoring, route composer logic, search ranking.
+- Product features, i18n content, and tests unrelated to the migration.
+
+**Acceptance criteria per phase:**
+- Every phase must pass a parity gate against the Vercel baseline: same routes, same auth/cookie behavior, same API envelopes, same cron output, same headers and caching.
+- Phase 1: `cf:build` emits the worker; local `wrangler dev` serves landing, feed, login, and a write route; `tsc`, `jest`, and `next build` stay green.
+- Phase 2: every env key is mapped; production and preview boot with only declared keys; a missing required secret fails the deploy.
+- Phase 3: the scheduled handler runs the deletion job locally and in staging; CPU is measured; Vercel cron is off in the same window.
+- Phase 4: preview reads live data; every write is intercepted; production has no interception; the banner shows only when `IS_PREVIEW`.
+- Phase 5: each PR to `main`/`develop` gets a stable preview URL; `develop` pushes update the develop preview; `main` deploys production; CI gates run first.
+- Phase 6: parity checklist passes; performance is measured (p95 latency, CPU); rollback is a DNS revert with Vercel still live.
+
+**Decisions to review:**
+- Adapter is OpenNext on Workers, not next-on-pages on Pages.
+- Preview uses Worker Previews, not Pages branch previews.
+- Workers Paid is recommended, because 10 ms CPU likely breaks SSR.
+- Preview writes go to KV or a separate Durable Object Worker, not isolate memory.
+- Node-library swaps (`jsonwebtoken` -> `jose`, Cloudinary REST, `web-push` Web Crypto, Sentry Cloudflare) are code changes that cross the "infrastructure only" line and need explicit approval.
+- `fs` blog reads must move to build-time inlining or DB-first reads.
+- `.env.example` secrets must be rotated.
+
+**Assumptions Made:**
+- Lockfile Next 15.5.15 is the real runtime version and is supported by the current OpenNext Cloudflare adapter.
+- Preview should keep production-like security settings and differ only through `IS_PREVIEW`.
+- The reviewer accepts a preview write store that covers common Prisma write shapes and documents relation-heavy read limitations, or chooses a separate preview DB instead.
+
+**Notes / Blockers:**
+- Hard blocker until approved: Workers Free vs Paid, because it changes the feasibility of the whole migration.
+- Open design blocker: preview write store primitive (KV vs separate DO Worker) and its consistency model.
+- Confirm `bcrypt` is never imported and verify `node:crypto` functions under the chosen `compatibility_date`.
+- No implementation should start before the Phase 0 decision gate.
+
+**Files Modified:**
+- `ai-system/checkpoints/in-progress.md` (preflight receipt, then reset)
+- `ai-system/planning/task-queue.md` (Sprint 96 plan added, last-synced marker)
+- `ai-system/checkpoints/session-log.md` (this entry)
+
+**Next Task:**
+Run the Phase 0 decision gate in `planning/task-queue.md` Sprint 96, then start Phase 1 only after approval.
+
+**Chain Ledger:**
+- chain: plan-feature.md -> checkpoints/in-progress.md | ran
+- chain: plan-feature.md -> planning/task-queue.md | ran
+- chain: plan-feature.md -> checkpoints/session-log.md | ran

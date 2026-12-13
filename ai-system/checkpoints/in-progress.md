@@ -2,12 +2,12 @@
 
 > **Metadata**
 >
-> - last-updated-by: cloud-session 2026-12-10 (Sprint 95 closed)
+> - last-updated-by: plan-feature 2026-12-13 (Cloudflare migration plan complete)
 > - status: No active work
 
 ## Active Work
 
-None. Sprint 95 (session integrity, prompt persistence, navigation speed, GA4 call sites) is complete and QA-gated 2026-12-10. See `checkpoints/session-log.md` for the handoff and chain ledger.
+None. Sprint 96 (Cloudflare migration + branch preview plan) is complete and recorded in `planning/task-queue.md` and `checkpoints/session-log.md`. Planning only; no code changed. Implementation waits on the Phase 0 decision gate.
 
 ## Preflight Receipt
 
