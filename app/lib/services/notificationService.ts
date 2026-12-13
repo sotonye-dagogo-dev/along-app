@@ -119,7 +119,7 @@ export async function invalidateNotificationCaches(userIds: string[]): Promise<v
   if (userIds.length === 0) return;
   try {
     const { redis } = await import("@/app/lib/db/redis");
-    const { CACHE_KEYS } = await import("@/app/lib/config");
+    const { CACHE_KEYS } = await import("@/app/lib/config/cache");
     const keys = userIds.flatMap((id) => CACHE_KEYS.notificationsAll(id));
     await redis.del(...keys);
   } catch { /* cache invalidation is non-critical */ }
@@ -313,7 +313,7 @@ export async function notifyReferralConversion(
 ): Promise<string | null> {
   if (!inviterId || inviterId === newUserId) return null;
   try {
-    const { NOTIFICATION_MESSAGES } = await import("@/app/lib/config");
+    const { NOTIFICATION_MESSAGES } = await import("@/app/lib/config/notifications");
     return await createNotification({
       type: "REWARD",
       actorId: newUserId,
@@ -358,7 +358,7 @@ export async function notifyPointsAwarded(input: {
 }): Promise<void> {
   if (input.pointsAwarded <= 0 && !input.tierChanged) return;
   try {
-    const { NOTIFICATION_MESSAGES } = await import("@/app/lib/config");
+    const { NOTIFICATION_MESSAGES } = await import("@/app/lib/config/notifications");
     if (input.pointsAwarded > 0) {
       await createNotification({
         type: "REWARD",

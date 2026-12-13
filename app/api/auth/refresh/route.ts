@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
 
     let payload: { userId: string; role: string; [REFRESH_REMEMBER_CLAIM]?: boolean };
     try {
-      payload = verifyRefreshToken(refreshToken);
+      payload = await verifyRefreshToken(refreshToken);
     } catch {
       await clearAuthCookies();
       return NextResponse.json({ error: "Invalid refresh token" }, { status: 401 });
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     const rememberMe = payload[REFRESH_REMEMBER_CLAIM] === true;
     const legacyToken = payload[REFRESH_REMEMBER_CLAIM] === undefined;
 
-    const newAccessToken = signAccessToken(
+    const newAccessToken = await signAccessToken(
       { userId: payload.userId, role: payload.role },
       rememberMe
     );

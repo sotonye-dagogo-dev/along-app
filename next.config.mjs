@@ -8,6 +8,9 @@ const nextConfig = {
   outputFileTracingExcludes: {
     "*": ["./services/**"],
   },
+  // jose is ESM-only. Next needs to transpile it for the App Router/Workers
+  // build, and next/jest uses this list to transform it for tests.
+  transpilePackages: ["jose"],
   images: {
     remotePatterns: [
       {

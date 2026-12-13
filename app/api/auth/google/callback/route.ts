@@ -122,7 +122,7 @@ export async function GET(request: NextRequest) {
       const token = cookieStore.get("access_token")?.value;
       if (token) {
         try {
-          const payload = verifyAccessToken(token);
+          const payload = await verifyAccessToken(token);
           const existingUser = await prisma.user.findUnique({ where: { id: payload.userId } });
           if (existingUser) {
             // Check if googleId already taken by another user
@@ -142,8 +142,8 @@ export async function GET(request: NextRequest) {
     let user = await prisma.user.findUnique({ where: { googleId } });
 
     if (user) {
-      const accessToken = signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
-      const refreshToken = signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
+      const accessToken = await signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
+      const refreshToken = await signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
 
       await setAuthCookies(accessToken, refreshToken, oauthRememberMe);
 
@@ -181,8 +181,8 @@ export async function GET(request: NextRequest) {
         void notifyReferralConversion(referralUpdate.invitedById, user.id, user.userName);
       }
 
-      const accessToken = signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
-      const refreshToken = signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
+      const accessToken = await signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
+      const refreshToken = await signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
 
       await setAuthCookies(accessToken, refreshToken, oauthRememberMe);
 
@@ -269,8 +269,8 @@ export async function GET(request: NextRequest) {
       void notifyReferralConversion(invitedById, user.id, userName);
     }
 
-    const accessToken = signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
-    const refreshToken = signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
+    const accessToken = await signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
+    const refreshToken = await signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
 
     await setAuthCookies(accessToken, refreshToken, oauthRememberMe);
 

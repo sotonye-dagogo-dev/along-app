@@ -17,6 +17,20 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
 - Approve the internal resend-verification OTP endpoint, protected by
   `INTERNAL_API_SECRET`. Record the `AUTH_SERVICE_URL` same-origin proxy
   contract.
+- Extract all 10 password and OTP route groups into `services/auth` with a
+  self-contained lib and Prisma schema copy. Keep `refresh`, `logout`, `me`,
+  `link/status`, and Google on the main app.
+- Add `app/api/auth/[...path]/route.ts` to proxy the moved paths to
+  `AUTH_SERVICE_URL`. Forward method, query, body, and cookies, preserve every
+  `Set-Cookie`, strip hop-by-hop headers, and return 503 when the URL is
+  missing or unreachable.
+- Add `POST /api/internal/resend-verification` to the auth service and point
+  the admin resend action at it.
+- Replace `jsonwebtoken` with `jose` in the main app. Add cross-issuer tests
+  for both directions plus byte-identical checks for shared auth files.
+- Add `worker.ts` with a `scheduled` handler for `/api/cron/process-deletions`
+  using `CRON_SECRET`, and add `triggers.crons` to `wrangler.jsonc`.
+- Commit the auth service lockfile and verify its TypeScript and Next build.
 - Remove the request-time `node:fs` blog read. Public posts now read from the
   existing SiteConfig store merged over `DEFAULT_BLOG_POSTS`. No route, field,
   or presentation change.

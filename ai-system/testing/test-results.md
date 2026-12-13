@@ -1,11 +1,29 @@
 # Test Results
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 implementation: adapter, blog, PWA, auth scaffold)
-> - last-verified-against-code: 2026-12-13 (tsc 0, lint 0 on touched files, build 0, cf:build 0, jest 123/123 suites 1310/1310)
+> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 auth extraction, proxy, cron, cross-issuer tests)
+> - last-verified-against-code: 2026-12-13 (tsc 0, lint exit 0, build 0, cf:build 0, wrangler dry-run 0, jest 125/125 suites 1326/1326)
 > - staleness-policy: overwritten on every test run - always current
 
-> **Overview:** Latest test run results for Along. Updated by agents after running the test suite. Gives a quick snapshot of current project health. 1310 tests currently exist across 123 suites (verified by a real `npx jest --ci --maxWorkers=2 --silent` run on 2026-12-13).
+> **Overview:** Latest test run results for Along. Updated by agents after running the test suite. Gives a quick snapshot of current project health. 1326 tests currently exist across 125 suites (verified by a real `npx jest --ci --runInBand` run on 2026-12-13).
+
+---
+
+## Sprint 96 auth extraction QA (auth service, proxy, cron, jose)
+
+**Date:** 2026-12-13
+**Run by:** AI agent (opencode - execute-feature)
+
+- `npx tsc --noEmit` (root) - PASS, zero errors.
+- `npm run lint` (root) - exit 0. Two pre-existing repo-wide findings were fixed (require imports in `metadata.test.ts`, explicit `any` in `suggestions`). Remaining output is warnings only.
+- `npx jest --ci --runInBand` - 1326/1326 passing, 125/125 suites. New `authCrossIssuer` and `authProxy` suites pass; the five moved-route source tests now read the service paths.
+- `DATABASE_URL=... DIRECT_URL=... npm run build` (root) - PASS, including `/api/auth/[...path]`, the static auth routes, and middleware.
+- `npm run cf:build` - PASS. OpenNext bundled the middleware, assets, cache, and server function.
+- `npx wrangler deploy --dry-run --outdir /tmp/along-worker-dry` - PASS. Worker bundle is 27.9 MiB uncompressed, under the current 64 MiB limit. `ASSETS` binding detected.
+- `npm install` then `prisma generate` in `services/auth` - PASS. Generated `app/generated/prisma` and `package-lock.json`.
+- `npx tsc --noEmit` in `services/auth` - PASS, zero errors.
+- `npm run build` in `services/auth` - PASS. All 10 auth routes plus `/api/internal/resend-verification` build as dynamic; `/` is static.
+- Zero application test failures introduced.
 
 ---
 

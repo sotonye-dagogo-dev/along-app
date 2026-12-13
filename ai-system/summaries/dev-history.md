@@ -2128,3 +2128,26 @@ Executed the first approved slice of the Cloudflare migration. The main app now 
 - Created: `open-next.config.ts`, `wrangler.jsonc`, `app/lib/pwa/apiCachePurge.ts`, `app/__tests__/config/cloudflareMigration.test.ts`, `.gitleaks.toml`, `services/auth/*`
 - Edited: `package.json`, `package-lock.json`, `next.config.mjs`, `tsconfig.json`, `jest.config.js`, `.gitignore`, `.env.example`, `app/lib/utils/blogStore.ts`, `app/(public)/page.tsx`, `app/(public)/blog/[slug]/page.tsx`, `app/lib/config/pwa.ts`, `public/sw.js`, `app/providers/AuthProvider.tsx`, `app/__tests__/config/pwa.test.ts`, `README.md`, `CHANGELOG.md`, `ai-context.md`
 - Deleted: `app/lib/utils/blog.ts`
+
+## 2026-12-13 - Sprint 96: Cloudflare migration auth extraction and cron slice
+
+**Summary:**
+Moved every bcrypt/OTP auth route group into the standalone Vercel auth service, added a same-origin proxy so browsers keep using `/api/auth/*`, swapped the main app token helper to `jose` with cross-issuer tests, and added the Worker `scheduled` cron handler. Both deployables now build cleanly.
+
+**Completed:**
+- Auth service: 10 route groups plus 36 transitive lib files and the Prisma schema copied into `services/auth`; internal admin resend-verification endpoint guarded by `INTERNAL_API_SECRET`; lockfile committed.
+- Main app: `/api/auth/[...path]` proxy with 503 fail-closed behavior; static auth routes kept local; `jose` token helper; admin route delegates OTP resend to the service.
+- Cron: `worker.ts` adds a `scheduled` handler for `0 2 * * *` calling `/api/cron/process-deletions` with `CRON_SECRET`; `wrangler.jsonc` gains `triggers.crons`.
+- Tests: new `authCrossIssuer` and `authProxy` suites; updated migration, session, register, verify-email, and signup delivery suites.
+- QA: root tsc, lint, full Jest (125 suites / 1326 tests), Next build, `cf:build`, and `wrangler deploy --dry-run` pass. Auth service tsc and Next build pass.
+
+**Key Changes:**
+- The Workers Free CPU budget no longer includes bcrypt or OTP hashing.
+- Browser URLs, cookies, and token claims stay unchanged through the proxy and shared HS256 contract.
+- The auth service can drift only if CI misses it; the contract test fails on non-identical shared files.
+- The Worker owns cron scheduling while the old Vercel cron remains until cutover.
+
+**Files:**
+- Created: `services/auth/lib/**`, `services/auth/app/**`, `services/auth/prisma/**`, `services/auth/prisma.config.ts`, `services/auth/package-lock.json`, `app/api/auth/[...path]/route.ts`, `app/__tests__/config/{authCrossIssuer,authProxy}.test.ts`, `worker.ts`
+- Edited: `app/lib/utils/auth.ts`, `app/api/auth/{refresh,me,google/callback}/route.ts`, `app/api/admin/users/route.ts`, `app/lib/services/{referralService,notificationService}.ts`, `wrangler.jsonc`, `vercel.json`, `next.config.mjs`, `.env.example`, `.gitignore`, moved-route source tests, `app/__tests__/utils/metadata.test.ts`
+- Deleted: the 10 auth route groups from `app/api/auth/`

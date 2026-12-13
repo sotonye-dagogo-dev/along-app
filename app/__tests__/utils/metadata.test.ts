@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { buildMetadata, buildPostMetadata, buildProfileMetadata } from "@/app/lib/utils/metadata";
 import { DEFAULT_META } from "@/app/lib/config";
 
@@ -197,9 +199,6 @@ describe("buildProfileMetadata", () => {
  * "Page | Along | Along" in the browser tab and SERPs.
  */
 describe("title suffix compliance (source scan)", () => {
-  const fs = require("fs");
-  const path = require("path");
-
   function walk(dir: string, out: string[] = []): string[] {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);

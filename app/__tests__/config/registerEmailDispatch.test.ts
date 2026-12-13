@@ -16,7 +16,7 @@ function read(rel: string): string {
 }
 
 describe("register awaits verification email (no fire-and-forget)", () => {
-  const src = read("app/api/auth/register/route.ts");
+  const src = read("services/auth/app/api/auth/register/route.ts");
 
   it("does not use void background / globalThis.waitUntil for dispatch", () => {
     expect(src).not.toContain("sendInBackground");

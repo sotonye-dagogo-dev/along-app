@@ -48,3 +48,5 @@ next-env.d.ts
 
 # seed data backups (produced by npm run db:backup / db:clear-seed)
 /backups/
+# auth service generated Prisma client
+/services/auth/app/generated/

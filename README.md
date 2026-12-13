@@ -273,7 +273,7 @@ backup first. Review `.env.example` for transfer settings and keep
 
 ### Current Phase
 
-- Cloudflare migration in progress: OpenNext Workers adapter, DB-backed blog source, PWA offline allowlist, and the auth service scaffold
+- Cloudflare migration in progress: OpenNext Workers adapter, DB-backed blog source, PWA offline allowlist, extracted auth service on Vercel with a same-origin proxy, and a Worker cron handler
 
 ## Versioning
 
