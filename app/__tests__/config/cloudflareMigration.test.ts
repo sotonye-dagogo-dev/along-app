@@ -33,7 +33,7 @@ describe("cloudflare migration scaffolding", () => {
       expect(pkg.scripts[script]).toBeTruthy();
     }
     const wrangler = read("wrangler.jsonc");
-    expect(wrangler).toContain(".open-next/worker.js");
+    expect(wrangler).toContain("worker.ts");
     expect(wrangler).toContain("nodejs_compat");
     expect(read("open-next.config.ts")).toContain("defineCloudflareConfig");
   });
@@ -49,6 +49,38 @@ describe("cloudflare migration scaffolding", () => {
       expect(source).not.toMatch(/from\s+["'](?:\.\.\/)*services\//);
       expect(source).not.toMatch(/require\(["'](?:\.\.\/)*services\//);
     }
+  });
+
+  it("adds a scheduled handler for the daily deletion cron", () => {
+    const worker = read("worker.ts");
+    expect(worker).toContain("scheduled");
+    expect(worker).toContain("/api/cron/process-deletions");
+    expect(worker).toContain(".open-next/worker.js");
+    const wrangler = read("wrangler.jsonc");
+    expect(wrangler).toContain("triggers");
+    expect(wrangler).toContain("0 2 * * *");
+  });
+
+  it("ships the auth service route extraction and same-origin proxy", () => {
+    expect(fs.existsSync(path.join(root, "app/api/auth/[...path]/route.ts"))).toBe(true);
+    const serviceRoutes = walk(path.join(root, "services/auth/app/api/auth"))
+      .map((file) => path.relative(path.join(root, "services/auth"), file).replace(/\\/g, "/"))
+      .sort();
+    for (const route of [
+      "app/api/auth/register/route.ts",
+      "app/api/auth/login/route.ts",
+      "app/api/auth/change-password/route.ts",
+      "app/api/auth/reset-password/route.ts",
+      "app/api/auth/forgot-password/route.ts",
+      "app/api/auth/otp/route.ts",
+      "app/api/auth/otp/resend/route.ts",
+      "app/api/auth/verify-email/route.ts",
+      "app/api/auth/change-email/route.ts",
+      "app/api/auth/link/password/route.ts",
+    ]) {
+      expect(serviceRoutes).toContain(route);
+    }
+    expect(fs.existsSync(path.join(root, "services/auth/app/api/internal/resend-verification/route.ts"))).toBe(true);
   });
 
   it("has no request-time node:fs read in the blog store", () => {

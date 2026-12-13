@@ -36,14 +36,14 @@ describe("signup verify-email delivery parity + failure fallback", () => {
   });
 
   it("register passes patient budgets and lifts cooldown on failure", () => {
-    const src = read("app/api/auth/register/route.ts");
+    const src = read("services/auth/app/api/auth/register/route.ts");
     expect(src).toContain("clearSendCooldown");
     expect(src).toContain("REGISTER_EMAIL_DISPATCH_CONFIG.otpTimeoutMs");
     expect(src).toContain("cooldown: otpSent ? AUTH_VERIFICATION_CONFIG.resendCooldownSeconds : 0");
   });
 
   it("otp resend sends the verifyEmail template (parity) with failure fallback", () => {
-    const src = read("app/api/auth/otp/resend/route.ts");
+    const src = read("services/auth/app/api/auth/otp/resend/route.ts");
     expect(src).toContain("sendVerifyEmail");
     expect(src).toContain("resendUseVerifyTemplate");
     expect(src).toContain("clearSendCooldown");
@@ -51,7 +51,7 @@ describe("signup verify-email delivery parity + failure fallback", () => {
   });
 
   it("verify-email trigger shares the patient budget + failure fallback", () => {
-    const src = read("app/api/auth/verify-email/route.ts");
+    const src = read("services/auth/app/api/auth/verify-email/route.ts");
     expect(src).toContain("REGISTER_EMAIL_DISPATCH_CONFIG.otpTimeoutMs");
     expect(src).toContain("clearSendCooldown");
     expect(src).toContain("cooldown: delivered ? AUTH_VERIFICATION_CONFIG.resendCooldownSeconds : 0");
@@ -64,9 +64,9 @@ describe("signup verify-email delivery parity + failure fallback", () => {
     // already-verified` short-circuit skips redundant sends; that is
     // correct and not what this guards against.)
     for (const rel of [
-      "app/api/auth/register/route.ts",
-      "app/api/auth/otp/resend/route.ts",
-      "app/api/auth/verify-email/route.ts",
+      "services/auth/app/api/auth/register/route.ts",
+      "services/auth/app/api/auth/otp/resend/route.ts",
+      "services/auth/app/api/auth/verify-email/route.ts",
       "app/lib/services/emailService.ts",
     ]) {
       const src = read(rel);

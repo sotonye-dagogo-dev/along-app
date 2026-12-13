@@ -20,7 +20,7 @@ export async function GET() {
 
     let payload: { userId: string; role: string };
     try {
-      payload = verifyAccessToken(token);
+      payload = await verifyAccessToken(token);
     } catch {
       await clearAuthCookies();
       return NextResponse.json({ error: "Invalid token" }, { status: 401 });

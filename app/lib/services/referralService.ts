@@ -13,7 +13,7 @@
  */
 
 import { prisma } from "@/app/lib/db/prisma";
-import { INVITE_CONFIG } from "@/app/lib/config";
+import { INVITE_CONFIG } from "@/app/lib/config/inviteConfig";
 import { qstashService } from "@/app/lib/services/qstashService";
 
 export interface ReferralResolution {

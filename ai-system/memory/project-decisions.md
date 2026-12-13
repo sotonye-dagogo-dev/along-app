@@ -1456,3 +1456,17 @@ The implementation slice needed to unblock the migration without overclaiming. E
 - **Apply the gitleaks CI job under `.github/workflows/`**: Blocked by the GitHub App `workflows` permission; documented instead.
   **Supersedes:** The open admin OTP and version baseline items.
   **Superseded by:** None
+
+## Sprint 96 auth extraction decisions (2026-12-13, execute-feature)
+
+**Decision (implemented):**
+(1) **The auth service keeps a self-contained copy.** `services/auth/lib/**` holds the 36 transitive auth modules, and `services/auth/prisma/schema.prisma` is copied from the root. `authCrossIssuer.test.ts` asserts byte-identical copies for the shared policy files and the schema, so drift fails CI. (2) **The main app uses `jose`; the service keeps `jsonwebtoken`.** All root sign and verify functions are async, and every caller awaits them. `jose` is listed in `transpilePackages` so Next and Jest transform the ESM package instead of mocking it. (3) **The auth proxy is same-origin and fail-closed.** `app/api/auth/[...path]/route.ts` forwards only the moved paths, preserves every `Set-Cookie`, strips hop-by-hop headers, and returns 503 when `AUTH_SERVICE_URL` is missing or unreachable. (4) **The admin OTP endpoint is internal-only.** `POST /api/internal/resend-verification` requires `INTERNAL_API_SECRET` through `x-internal-secret` or Bearer with a timing-safe compare. (5) **The Worker owns cron.** `worker.ts` adds a `scheduled` handler for `0 2 * * *` and calls `/api/cron/process-deletions` with `CRON_SECRET`. The Vercel cron stays until cutover. (6) **The service build is lockfile-backed.** `services/auth/package-lock.json` is committed so the Vercel `npm ci` install is reproducible.
+**Reason:**
+The extraction moves the 60 ms `bcryptjs` work off the 10 ms Workers Free budget without changing browser URLs, cookies, or client code. The parity test protects the two copies from drift. Transpiling `jose` exercises the real Worker token path in tests. Failing closed on a missing `AUTH_SERVICE_URL` prevents a silent fallback to local hashing.
+**Alternatives Considered:**
+- **A shared `packages/auth-core` package**: Deferred; it needs a workspace decision and the byte-identical copy test already covers drift.
+- **Mocking `jose` in Jest**: Rejected because the cross-issuer contract must exercise the real implementation.
+- **Forwarding every `/api/*` path through the proxy**: Rejected; only `/api/auth/*` is forwarded, and static auth routes win over the catch-all.
+- **Removing the Vercel cron now**: Deferred to cutover so the current production schedule is not interrupted.
+  **Supersedes:** The open auth dependency strategy in section 9.
+  **Superseded by:** None

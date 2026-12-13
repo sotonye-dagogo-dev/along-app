@@ -1,7 +1,7 @@
 # Cloudflare Migration Plan
 
 > **Metadata**
-> - last-updated-by: plan-feature 2026-12-13 (Sprint 96 final round: auth split, decision lock-in, PWA allowlist)
+> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 auth extraction, proxy, cron, cross-issuer tests)
 > - last-verified-against-code: 2026-12-13 (auth routes, cookie and token code, Vercel monorepo docs, PWA cache code, `.env.example`, CI)
 > - staleness-policy: re-verify before Phase 1 and after any route, auth, or data-layer change
 
@@ -419,7 +419,7 @@ Auth-specific checks:
 | PWA allowlist | Add `/api/suggestions`, `/api/analytics/user`, `/api/invite`, and `/api/integrations/transact`, with a logout cache purge and a v7 to v8 version bump. | Approved with the purge. |
 | `.env.example` | Redacted on develop. Add a current-tree secret scan in CI. | Passed for the file. `.gitleaks.toml` added; CI job blocked by workflow permission. |
 | Admin resend-verification OTP | Internal auth-service endpoint protected by `INTERNAL_API_SECRET`. | Approved 2026-12-13. |
-| Auth dependency strategy | Self-contained service plus a CI parity test. | Open. Scaffold uses the self-contained approach. |
+| Auth dependency strategy | Self-contained service plus a CI parity test. | Implemented: copied auth modules, byte-identical contract test, and a self-contained build. |
 
 ---
 
@@ -450,15 +450,37 @@ not change the phase order.
   `.github/workflows/opencode.yml` (workflow permission constraint).
 - App version baseline set to `1.0.0`.
 
+**Auth extraction and cron slice (2026-12-13):**
+
+- Extracted all 10 bcrypt/OTP route groups into `services/auth/app/api/auth/`
+  and copied their transitive libs into `services/auth/lib/`. The root app
+  keeps `google`, `link/status`, `logout`, `me`, and `refresh`.
+- Added `app/api/auth/[...path]/route.ts`, a same-origin proxy to
+  `AUTH_SERVICE_URL` that forwards method, query, body, and cookies, preserves
+  every `Set-Cookie`, strips hop-by-hop headers, and returns 503 when the URL
+  is missing or unreachable.
+- Added `POST /api/internal/resend-verification` in the auth service, guarded
+  by `INTERNAL_API_SECRET`, and pointed the admin resend action at it.
+- Swapped the main app token helper to `jose`. The auth service keeps
+  `jsonwebtoken`. Added `app/__tests__/config/authCrossIssuer.test.ts` for both
+  directions plus byte-identical copies of the shared auth policy files.
+- Added `worker.ts` with the OpenNext `fetch` handler and a `scheduled` handler
+  that calls `/api/cron/process-deletions` with `CRON_SECRET`. Added
+  `triggers.crons: ["0 2 * * *"]` to `wrangler.jsonc`.
+- Verified the auth service with `npm install`, `prisma generate`,
+  `tsc --noEmit`, and `next build`. Added its lockfile so `npm ci` works.
+- Verified the root app with `tsc`, full Jest, `npm run build`, `npm run
+  cf:build`, and a `wrangler deploy --dry-run`. The Worker bundle is 27.9 MiB
+  uncompressed against the current 64 MiB limit.
+
 **Still pending (needs a later session):**
 
 - `/blog` list page: kept as the one SSR page for now. It reads `searchParams`
   for page and category, and its work is a bounded DB read plus slicing, so it
   is acceptable on Workers Free. The client-paging move stays an optional
   follow-up, not a blocker.
-- Auth route extraction and the same-origin proxy route.
-- Auth contract test and cross-issuer token test.
-- Custom domain, cron migration, CI/CD deploy jobs, and cutover.
+- Vercel project settings, the auth CI job, deploy workflows, and cutover.
 - CPU measurement on the real Worker.
+- Preview URL protection.
 - CI secret-scan job (workflow permission).
-- Removing the root `vercel.json` (cutover only).
+- Disabling the root `vercel.json` cron and removing that file (cutover only).

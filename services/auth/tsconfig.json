@@ -16,6 +16,8 @@
     "incremental": true,
     "plugins": [{ "name": "next" }],
     "paths": {
+      "@/app/lib/*": ["./lib/*"],
+      "@/app/generated/*": ["./app/generated/*"],
       "@/*": ["./*"]
     }
   },

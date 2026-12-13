@@ -4088,3 +4088,45 @@ Approve the two open sub-decisions in `planning/cloudflare-migration.md` section
 - chain: execute-feature.md -> testing/test-results.md | ran
 - chain: execute-feature.md -> summaries/dev-history.md | ran
 - chain: execute-feature.md -> index/state.md | ran
+
+## Session - 2026-12-13 (Sprint 96 implementation: auth extraction, proxy, cron, cross-issuer tests)
+
+**Completed:**
+- Refactored two root barrel imports (`referralService`, `notificationService`) so the copied auth closure does not pull the full config barrel into the service.
+- Copied 36 transitive lib files and the Prisma schema into `services/auth`, including `pagination` and `notificationRoutes` discovered by the service typecheck.
+- Moved all 10 bcrypt/OTP route groups to `services/auth/app/api/auth/` and deleted them from the root app. Kept `google`, `link/status`, `logout`, `me`, and `refresh` local.
+- Added `app/api/auth/[...path]/route.ts` with method/query/body/cookie forwarding, `Set-Cookie` preservation, hop-by-hop stripping, and 503 on missing or unreachable `AUTH_SERVICE_URL`.
+- Added `services/auth/app/api/internal/resend-verification/route.ts`, protected by `INTERNAL_API_SECRET`, and rewired the admin resend action to call it.
+- Replaced `jsonwebtoken` with `jose` in `app/lib/utils/auth.ts` and updated every async caller and the auth session tests. Added `transpilePackages: ["jose"]` for the Workers/Next build and Jest.
+- Added `worker.ts` with the OpenNext `fetch` handler and a `scheduled` handler that calls `/api/cron/process-deletions` with `CRON_SECRET`. Added `triggers.crons: ["0 2 * * *"]` to `wrangler.jsonc`.
+- Added `authCrossIssuer.test.ts` and `authProxy.test.ts`; updated `cloudflareMigration.test.ts`, `authSession.test.ts`, `registerEmailDispatch.test.ts`, `verifyEmailFlow.test.ts`, and `signupVerifyDelivery.test.ts` for the new paths.
+- Generated `services/auth/package-lock.json` and ignored its generated Prisma client.
+- Fixed two pre-existing repo-wide lint errors (`metadata.test.ts` require imports, `suggestions` explicit `any`) so `npm run lint` exits 0.
+
+**Decisions:**
+- The auth service remains self-contained with copied modules and a byte-identical contract test, matching the approved dependency strategy.
+- `jose` is transpiled for both Next and Jest instead of mocking it, so tests exercise the real Worker token implementation.
+- The root `vercel.json` cron stays until cutover; the Worker trigger is additive for now.
+- Worker bundle size is safe under the 2026-09-04 Cloudflare limit of 64 MiB uncompressed.
+
+**Open items / Next:**
+- Vercel project setup with Root Directory `services/auth`, the Ignored Build Step, and auth CI.
+- Worker CPU measurement, preview URL protection, deploy workflows, and cutover.
+- CI secret-scan job (requires a maintainer token with `workflows` permission).
+- `/blog` client-paging move remains an optional follow-up.
+
+**Files Modified:**
+- Auth service: `services/auth/package.json`, `package-lock.json`, `tsconfig.json`, `prisma.config.ts`, `prisma/schema.prisma`, `app/layout.tsx`, `app/page.tsx`, `app/api/auth/**`, `app/api/internal/resend-verification/route.ts`, `lib/**`
+- Root app: `app/api/auth/[...path]/route.ts`, `app/api/admin/users/route.ts`, `app/api/auth/{refresh,me,google/callback}/route.ts`, `app/lib/utils/auth.ts`, `app/lib/services/{referralService,notificationService}.ts`, `worker.ts`, `wrangler.jsonc`, `vercel.json`, `next.config.mjs`, `.env.example`, `.gitignore`
+- Tests: `app/__tests__/config/{authCrossIssuer,authProxy,cloudflareMigration,authSession,registerEmailDispatch,verifyEmailFlow,signupVerifyDelivery}.test.ts`, `app/__tests__/utils/metadata.test.ts`
+- Docs: `ai-system/planning/cloudflare-migration.md`, `planning/task-queue.md`, `memory/project-decisions.md`, `checkpoints/in-progress.md`, `checkpoints/session-log.md`, `testing/test-results.md`, `summaries/dev-history.md`, `index/state.md`
+
+**Chain Ledger:**
+- chain: execute-feature.md -> planning/cloudflare-migration.md | ran
+- chain: execute-feature.md -> planning/task-queue.md | ran
+- chain: execute-feature.md -> memory/project-decisions.md | ran
+- chain: execute-feature.md -> checkpoints/session-log.md | ran
+- chain: execute-feature.md -> checkpoints/in-progress.md | ran
+- chain: execute-feature.md -> testing/test-results.md | ran
+- chain: execute-feature.md -> summaries/dev-history.md | ran
+- chain: execute-feature.md -> index/state.md | ran

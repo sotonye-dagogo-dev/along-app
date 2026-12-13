@@ -33,12 +33,14 @@ describe("fix-build: /verify-email route exists and is reachable", () => {
 
   it("every verify-email link builder uses the ?email= form the page reads", () => {
     for (const rel of [
-      "app/api/auth/verify-email/route.ts",
+      "services/auth/app/api/auth/verify-email/route.ts",
       "app/lib/services/emailService.ts",
-      "app/api/admin/users/route.ts",
     ]) {
       expect(read(rel)).toContain("/verify-email?email=");
     }
+    // The admin route no longer builds links itself; it delegates to the auth
+    // service's internal resend endpoint.
+    expect(read("app/api/admin/users/route.ts")).toContain("/api/internal/resend-verification");
   });
 });
 
@@ -60,17 +62,17 @@ describe("fix-build: durable EmailOtpToken store is schema-backed", () => {
 
   it("all OTP issuance paths write the durable mirror", () => {
     for (const rel of [
-      "app/api/auth/register/route.ts",
-      "app/api/auth/otp/resend/route.ts",
-      "app/api/auth/verify-email/route.ts",
-      "app/api/auth/change-email/route.ts",
+      "services/auth/app/api/auth/register/route.ts",
+      "services/auth/app/api/auth/otp/resend/route.ts",
+      "services/auth/app/api/auth/verify-email/route.ts",
+      "services/auth/app/api/auth/change-email/route.ts",
     ]) {
       expect(read(rel)).toContain("storeEmailOtpDb");
     }
   });
 
   it("both OTP verify paths consult the durable mirror on a Redis miss", () => {
-    for (const rel of ["app/api/auth/otp/route.ts", "app/api/auth/verify-email/route.ts"]) {
+    for (const rel of ["services/auth/app/api/auth/otp/route.ts", "services/auth/app/api/auth/verify-email/route.ts"]) {
       expect(read(rel)).toContain("verifyEmailOtpDb");
     }
   });

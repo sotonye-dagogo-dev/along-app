@@ -1,15 +1,15 @@
 # Development Task Queue
 
 > **Metadata**
-> - last-updated-by: plan-feature 2026-12-13 (Sprint 96 final round: auth split, decision lock-in, PWA allowlist)
-> - last-synced: 2026-12-13 (Sprint 96 decisions and auth split recorded in `planning/cloudflare-migration.md`; no code changed)
+> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 auth extraction, proxy, cron, cross-issuer tests)
+> - last-synced: 2026-12-13 (Sprint 96 auth extraction, proxy, internal OTP endpoint, and cron handler implemented and verified)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
 
 ## Sprint 96 - Cloudflare migration, auth service split, branch previews (2026-12-13, plan-feature) [L]
 
-> **Section summary:** Planning locked on 2026-12-13, then a first implementation slice executed the same day. Done: OpenNext adapter scaffolding with a verified local `cf:build`, Workers build exclusion, DB-backed blog source, ISR on the landing and blog detail pages, PWA allowlist additions with a logout purge and a v8 bump, the `services/auth` scaffold, the `.gitleaks.toml` config, the OTP decision, the em-dash cleanup, and the `1.0.0` version baseline. The blog source change removes the request-time `node:fs` read. Pending: auth route extraction and proxy, auth contract and cross-issuer tests, Vercel project setup, auth CI, Worker CPU measurement, cron, preview protection, deploy workflows, and cutover. The full plan and status are in `planning/cloudflare-migration.md`.
+> **Section summary:** Planning locked on 2026-12-13, then a first implementation slice executed the same day. Done: the OpenNext adapter with a verified local `cf:build` and Workers build exclusion. Done: DB-backed blog source, ISR, and PWA allowlist with logout purge and v8. Done: the `services/auth` scaffold, `.gitleaks.toml`, OTP decision, em-dash cleanup, and `1.0.0` baseline. Done: auth route extraction with a same-origin proxy and the internal admin OTP endpoint. Done: the `jose` swap with cross-issuer tests and the Worker `scheduled` cron handler. Pending: Vercel project setup, auth CI, Worker CPU measurement, preview protection, deploy workflows, and cutover. The full plan is in `planning/cloudflare-migration.md`.
 
 | Size | Task | Status |
 | ---- | ---- | ------ |
@@ -20,10 +20,10 @@
 | [M] | Node swap parity: record the contract for `jose`, Cloudinary REST, Web Crypto push, and Sentry Cloudflare (payloads, counters, payload shape, error structure) | [x] |
 | [M] | Preview decision: no write isolation. Previews use the production DB. Remove `$extends`, the preview DB, `IS_PREVIEW`, and the preview banner from the plan | [x] |
 | [M] | Auth service scaffold: create `services/auth/` as a standalone Next.js app with its own package, Prisma schema copy, `vercel.json`, `.vercelignore`, and env sample. Follow `services/auth/` in section 0 of the plan. Scaffold done; schema copy pending with route extraction | [x] |
-| [L] | Auth route extraction: move register, login, change-password, reset-password, forgot-password, otp, otp/resend, verify-email, change-email, and link/password, plus their auth helpers, into `services/auth`. Keep refresh, logout, me, link/status, and Google on the main app | [ ] |
+| [L] | Auth route extraction: move register, login, change-password, reset-password, forgot-password, otp, otp/resend, verify-email, change-email, and link/password, plus their auth helpers, into `services/auth`. Keep refresh, logout, me, link/status, and Google on the main app | [x] |
 | [S] | Auth contract test: assert token claims, TTLs, cookie attributes, OTP key shapes, and the Prisma schema copy match the main app. Add cross-issuer tests (jsonwebtoken to jose and back) | [ ] |
-| [S] | Auth proxy: add `app/api/auth/[...path]/route.ts` for the moved paths. Read `AUTH_SERVICE_URL` on the server, forward method/body/cookies, and pass `Set-Cookie` through unchanged. Return 503 when the URL is missing | [ ] |
-| [S] | Admin OTP endpoint: add the internal auth-service endpoint for admin resend-verification, protected by `INTERNAL_API_SECRET`, and point `app/api/admin/users/route.ts` at it | [ ] |
+| [S] | Auth proxy: add `app/api/auth/[...path]/route.ts` for the moved paths. Read `AUTH_SERVICE_URL` on the server, forward method/body/cookies, and pass `Set-Cookie` through unchanged. Return 503 when the URL is missing | [x] |
+| [S] | Admin OTP endpoint: add the internal auth-service endpoint for admin resend-verification, protected by `INTERNAL_API_SECRET`, and point `app/api/admin/users/route.ts` at it | [x] |
 | [M] | Vercel project: set Root Directory to `services/auth` in the project settings (not `vercel.json`), add build/install/function config, and add the Ignored Build Step for `services/auth` | [ ] |
 | [S] | Workers build exclusion: add `services` to `tsconfig` exclude, add `outputFileTracingExcludes`, update `.gitignore` and Jest ignores, and add a guard test that blocks `app/**` imports from `services/**` | [x] |
 | [M] | Auth CI: add a job or workflow for `services/auth` that runs install, tsc, tests, and build on auth changes | [ ] |
@@ -36,7 +36,7 @@
 | [S] | Phase 1 blog source: remove request-time `node:fs` from `blogStore.ts`; seed the two MDX posts into DB or `DEFAULT_BLOG_POSTS`; keep admin publish without a redeploy | [x] |
 | [S] | Phase 1 CPU profile: measure middleware, the auth proxy, and every remaining API route on the real Worker. Measure the moved bcrypt routes on Vercel. Free is safe only if the remaining Worker paths fit under 10 ms | [ ] |
 | [M] | Phase 2 config/secrets: map all `.env.example` keys to `vars` or `secrets.required`; set `nodejs_compat` + `compatibility_date`; make `NEXT_PUBLIC_*` build-time; keep `AUTH_SERVICE_URL` server-only; rotate any secret that was ever committed | [ ] |
-| [M] | Phase 3 cron: implement `scheduled()` -> `/api/cron/process-deletions` with `CRON_SECRET`; add `triggers.crons`; disable the Vercel cron in the same cutover; verify CPU | [ ] |
+| [M] | Phase 3 cron: implement `scheduled()` -> `/api/cron/process-deletions` with `CRON_SECRET`; add `triggers.crons`; disable the Vercel cron in the same cutover; verify CPU | [x] Triggers added; Vercel cron removal waits for cutover |
 | [S] | Phase 4 preview: remove the old write-isolation work and the preview banner. Confirm previews use the production DB and protect preview URLs with Cloudflare Access or Vercel deployment protection. Document that preview writes persist | [ ] |
 | [S] | Phase 4 offline/PWA: add `/api/suggestions`, `/api/analytics/user`, `/api/invite`, and `/api/integrations/transact` to both allowlists; add the logout cache purge and `CLEAR_API_CACHE` message; bump v7 to v8; add one assertion per endpoint plus a sw.js/config drift test; rerun the offline checklist | [x] |
 | [M] | Phase 5 CI/CD: add `.github/workflows/deploy-cloudflare.yml` and the Vercel auth deploy job. PR to `main`/`develop` and push `develop` -> both previews; push `main` -> both production deploys. Pass the auth preview URL into `AUTH_SERVICE_URL` for the Cloudflare preview | [ ] |
