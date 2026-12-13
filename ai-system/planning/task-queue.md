@@ -1,24 +1,35 @@
 # Development Task Queue
 
 > **Metadata**
-> - last-updated-by: plan-feature 2026-12-13 (Sprint 96: Cloudflare migration plan, planning only)
-> - last-synced: 2026-12-13 (Sprint 96 plan appended; no code changed)
+> - last-updated-by: plan-feature 2026-12-13 (Sprint 96 continuation: route, blog, PWA, preview, security)
+> - last-synced: 2026-12-13 (Sprint 96 decision inputs recorded in `planning/cloudflare-migration.md`; no code changed)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
 
 ## Sprint 96 - Cloudflare migration + branch preview environments (2026-12-13, plan-feature) [M]
 
-> **Section summary:** Planning only. No application code changed. Produces a phased Vercel -> Cloudflare plan using `@opennextjs/cloudflare` on Workers (Pages adapter is deprecated), with branch previews on PRs to `main`/`develop` and pushes to `develop`. Previews read the real DB and intercept writes through one seam in `app/lib/db/prisma.ts`, gated by `IS_PREVIEW=true`, with one shared banner. Plan is recorded in `checkpoints/session-log.md` (2026-12-13 entry). Open decision points are listed there and must be approved before any implementation sprint.
+> **Section summary:** Planning only. No application code changed. Produces a phased Vercel -> Cloudflare plan using `@opennextjs/cloudflare` on Workers (Pages adapter is deprecated), with branch previews on PRs to `main`/`develop` and pushes to `develop`. The full plan and the Phase 1 inputs live in `planning/cloudflare-migration.md`: route classification, CSR UX contract, blog decision, Node swap parity, preview write-interception gap, PWA caching cross-reference, and the security gate. Open decisions are listed there and in `checkpoints/session-log.md`. No implementation starts before approval.
 
 | Size | Task | Status |
 | ---- | ---- | ------ |
-| [M] | Decision gate: approve adapter (OpenNext/Workers), Workers Paid vs Free (10 ms CPU risk), DB transport (Hyperdrive vs Accelerate), preview store primitive (KV vs Durable Object), and each Node-library replacement (`jsonwebtoken`, `cloudinary`, `web-push`, `@sentry/nextjs`, `node:fs` blog reads). Record in `memory/project-decisions.md` | [ ] |
+| [M] | Decision gate: approve adapter (OpenNext/Workers), Workers Paid vs Free (10 ms CPU risk, plus the bcrypt cost 10 blocker), DB transport (Hyperdrive vs Accelerate), preview isolation (separate preview DB vs `$extends` with a transaction guard), blog source (DB first vs build-time fs), and each Node-library replacement (`jsonwebtoken`, `cloudinary`, `web-push`, `@sentry/nextjs`, `node:fs`). Record in `memory/project-decisions.md` | [ ] |
+| [M] | Route classification: audit every page into SSG/ISR, CSR-after-shell, or must-stay-SSR; record the table and justifications in `planning/cloudflare-migration.md`. Result: must-stay-SSR set is empty pending CPU proof for middleware and API routes | [x] |
+| [M] | Blog source decision: recommend database reads through `siteConfig`/`prisma` and remove request-time `node:fs`; seed the two MDX posts into DB or `DEFAULT_BLOG_POSTS`. No user-facing change | [x] |
+| [M] | PWA caching cross-reference: document current SW strategies, map them to the route classes, and list the API allowlist gaps (`/api/suggestions`, `/api/analytics/user`, `/api/invite`, `/api/integrations/transact`) | [x] |
+| [M] | Node swap parity: record the contract for `jose`, Cloudinary REST, Web Crypto push, and Sentry Cloudflare (payloads, counters, payload shape, error structure) | [x] |
+| [M] | Preview write-interception verification: confirm `$extends` misses interactive `$transaction`, nested writes, and raw SQL; recommend a separate preview DB. Update the Phase 4 task below | [x] |
+| [S] | Security gate: confirm `.env.example` redaction. Failed: live-looking DB, JWT, Cloudinary, and Upstash values remain. Rotate, redact, and add a CI secret scan before Phase 2 | [ ] |
 | [M] | Phase 0 baseline: capture current Vercel parity metrics (core routes, p95 latency, cron behavior) into `testing/` as the acceptance reference | [ ] |
 | [M] | Phase 1 adapter: add `@opennextjs/cloudflare` + `wrangler`; create `open-next.config.ts`, `wrangler.jsonc`, `worker.ts`; scripts `cf:build`/`cf:preview`/`cf:deploy`; Prisma generator/engine for Workers; keep pages and API untouched | [ ] |
+| [S] | Phase 1 rendering: add `revalidate` to `/` and `/blog/[slug]`; make `/blog` static by moving paging and category to the client, or record it as the one must-stay-SSR page; remove page-level `force-dynamic`; keep middleware auth unchanged | [ ] |
+| [M] | Phase 1 CSR shell: render dashboard and admin chrome before auth resolves; add one shared skeleton and prefetch pattern from `AppSkeleton.tsx` and `useCachedFetch`; no personalized data before `sessionResolved` | [ ] |
+| [S] | Phase 1 blog source: remove request-time `node:fs` from `blogStore.ts`; seed the two MDX posts into DB or `DEFAULT_BLOG_POSTS`; keep admin publish without a redeploy | [ ] |
+| [S] | Phase 1 CPU profile: measure middleware plus every API route on the real Worker; resolve the `bcryptjs` cost 10 blocker before claiming Free is safe | [ ] |
 | [M] | Phase 2 config/secrets: map all `.env.example` keys to `vars` or `secrets.required`; set `nodejs_compat` + `compatibility_date`; make `NEXT_PUBLIC_*` build-time; redact and rotate leaked sample secrets | [ ] |
 | [M] | Phase 3 cron: implement `scheduled()` -> `/api/cron/process-deletions` with `CRON_SECRET`; add `triggers.crons`; disable the Vercel cron in the same cutover; verify CPU | [ ] |
-| [L] | Phase 4 preview: add Prisma `$extends` write-interception seam in `app/lib/db/prisma.ts`; `app/lib/preview/*` store + session id; preview `vars.IS_PREVIEW=true`; `PreviewEnvironmentBanner` mounted once in `app/layout.tsx`; reads stay live | [ ] |
+| [L] | Phase 4 preview: isolate writes with a separate preview DB (recommended) or keep `$extends` for simple writes plus a hard guard for `$transaction` and raw SQL. Wire `IS_PREVIEW=true`, a preview session id, and `PreviewEnvironmentBanner` mounted once in `app/layout.tsx`. Reads may stay live | [ ] |
+| [S] | Phase 4 offline/PWA: update `public/sw.js` `CACHEABLE_API` and `app/lib/config/pwa.ts` `PWA_CACHEABLE_API_PREFIXES` together for any newly cached CSR endpoint; add assertions to `app/__tests__/config/pwa.test.ts`; rerun the offline checklist | [ ] |
 | [M] | Phase 5 CI/CD: add `.github/workflows/deploy-cloudflare.yml`; PR to `main`/`develop` and push `develop` -> Worker Preview; push `main` -> deploy; gate on tsc/jest/build | [ ] |
 | [M] | Phase 6 cutover: staging soak, parity checklist pass, custom domain/routes, remove `vercel.json`, rollback plan | [ ] |
 

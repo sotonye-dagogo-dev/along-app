@@ -1419,3 +1419,17 @@ The reported symptoms shared one root cause class: a transient or expected condi
 - **Cache RSC payloads in the SW**: Rejected, Next already manages RSC data and the interception caused the reported tap lag.
   **Supersedes:** None
   **Superseded by:** None
+
+## Sprint 96 decisions (2026-12-13, Cloudflare pre-Phase-1 audit)
+
+**Decision (proposed, awaiting approval):**
+(1) **No page needs per-request SSR after the rendering restructure.** Public pages become SSG or ISR, and every auth or personalized page is CSR-after-shell. The must-stay-SSR set is empty. Only middleware and API route handlers stay dynamic. (2) **The Free tier is not safe for auth routes as written.** `bcryptjs` cost 10 uses about 60 ms CPU per hash or compare, and Workers Free allows 10 ms. Register, login, OTP, verify-email, change-password, reset-password, and change-email all exceed the limit. The fix is an external auth service or Workers Paid, not a code tweak. (3) **Blog content moves to the database.** The only request-time `fs` read is the two MDX seed posts. Managed posts are already in `siteConfig`, and admin publishing already writes to the database. Seed the two posts and remove the request-time `fs` path. (4) **A plain `$extends` preview seam is insufficient.** Query hooks do not run for model calls inside an interactive `$transaction`, and they do not cover raw SQL. Use a separate preview database, or keep `$extends` for simple writes plus a hard block on transaction and raw paths. (5) **PWA caching already covers the CSR data layer.** Allowlisted API GETs are network-first with cache fallback. Extend the allowlist in both `public/sw.js` and `app/lib/config/pwa.ts` for any new CSR endpoint. (6) **`.env.example` is not redacted.** Live-looking DB, JWT, Cloudinary, and Upstash values remain committed. Treat them as compromised, rotate, redact, and add a CI secret scan before Phase 2.
+**Reason:**
+The directive asked for route classification, a blog decision, and a PWA cross-reference before Phase 1. The code shows the rendering change is feasible, but the Free CPU budget is a runtime property of the auth routes, not a page-rendering property. Recording both prevents a plan that looks green on pages and fails on login. The blog and preview findings close the two silent-data risks: a request-time filesystem call that cannot run on Workers, and a write-interception hook that can leak preview writes into production.
+**Alternatives Considered:**
+- **Keep `/blog` as SSR for searchParams paging**: Rejected for the Free target; it would be the one must-stay-SSR page and needs CPU proof.
+- **Build-time blog static generation from `fs`**: Rejected because admin publishing would require a redeploy, which changes current behavior.
+- **`$extends`-only preview store with in-memory writes**: Rejected after finding 17 `$transaction` sites and 2 raw SQL sites; the isolation would be incomplete.
+- **Workers Paid as the working assumption**: Rejected for this phase per the directive; kept as the documented fallback.
+  **Supersedes:** None
+  **Superseded by:** None
