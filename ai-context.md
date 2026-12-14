@@ -28,7 +28,7 @@
 | Error Tracking   | Sentry 10.51.0                             |
 | Images           | Cloudinary                                 |
 | Deployment       | Cloudflare Workers via OpenNext (main app); auth service on Vercel (migration in progress) |
-| App Version      | 1.0.0 (`package.json`)                     |
+| App Version      | 1.0.1 (`package.json`)                     |
 
 ---
 

@@ -73,6 +73,7 @@ If the team rejects the copy, the fallback is a `packages/auth-core` package sha
 
 - The Vercel project Root Directory is a project setting, not a `vercel.json` key. Source: Vercel monorepos docs, last updated 2026-08-11. Create a Vercel project for the auth service and set its Root Directory to `services/auth`.
 - Add `services/auth/vercel.json` for `installCommand`, `buildCommand`, `framework`, and `functions.maxDuration`. Keep the same duration caps as the current root `vercel.json` for the moved routes.
+- Both the root app and `services/auth` keep every build-time package in `dependencies`, not `devDependencies`. A production-only install (`npm ci --omit=dev`) must still resolve PostCSS, Tailwind, TypeScript, Prisma, Wrangler, and the type packages. A guard test in `app/__tests__/config/cloudflareMigration.test.ts` asserts this so the misclassification cannot recur.
 - Use the Vercel Ignored Build Step to skip auth builds when `services/auth` did not change. Run `git diff --quiet HEAD^ HEAD -- .` from the project root, or `git diff --quiet HEAD^ HEAD -- services/auth` from the repo root. The docs describe this as the general monorepo option when workspace auto-skip does not apply.
 - Add `services/auth/.vercelignore` for tests, local env files, and build output.
 - Remove the moved auth entries from the root `vercel.json`. That file is removed at cutover. Until then, dead entries imply the main Vercel project still serves those routes.
@@ -97,6 +98,16 @@ The main app must not bundle or type-check `services/auth`.
 Local dev: run the auth app on `http://localhost:3001` and set `AUTH_SERVICE_URL` in `.env.local`. The root app proxies to it. If the service is not running, the proxy returns a clear 503.
 
 **Fallback if the proxy is rejected:** call `https://auth.alongng.com` directly with `credentials: "include"`. Add CORS with an origin allowlist and `Access-Control-Allow-Credentials: true`. Set cookies with `Domain=.alongng.com`. This changes the cookie domain and adds CORS, so it is not the recommended path.
+
+**CORS fallback implemented (2026-12-14).** The auth service now ships
+`services/auth/middleware.ts` and `services/auth/lib/cors.ts`. The allowlist
+reads `AUTH_ALLOWED_ORIGINS` (comma separated) and merges the origin of
+`NEXT_PUBLIC_APP_URL`. Localhost is always allowed for development. No
+production domain or `.vercel.app` host is hardcoded, so the move to
+`auth.alongng.com` or a deployment-specific preview URL is a configuration
+change. Preflight returns 204, credentials are allowed only by echoing an
+allowlisted origin, and `Vary: Origin` is set. The same-origin proxy remains
+the primary path, so this does not change browser cookies or client code.
 
 ### 0.8 Session, cookie, and token parity
 
@@ -410,7 +421,7 @@ Auth-specific checks:
 | --- | --- | --- |
 | Workers Free or Paid | Workers Free for the main app. Password and OTP hashing move to `services/auth` on Vercel. | Approved. Supersedes Workers Paid as the auth answer. |
 | Auth service location | `services/auth/`, a standalone Next.js app on Vercel. | Approved. |
-| Auth client routing | Same-origin `/api/auth/*` proxy to `AUTH_SERVICE_URL`. No CORS. Cookies stay host-only. | Approved. |
+| Auth client routing | Same-origin `/api/auth/*` proxy to `AUTH_SERVICE_URL`. Cookies stay host-only. An env-driven CORS allowlist remains only as a direct-call fallback. | Approved. |
 | Auth token library | Keep `jsonwebtoken` on Vercel, use `jose` on Workers, and add a cross-issuer test. | Approved for Phase 1. |
 | Blog source | Option 1, database with a build-time seed import. | Approved. |
 | Preview isolation | None. Previews use the production database for reads and writes. Remove `$extends`, the preview database, and the banner. | Approved. |
@@ -472,6 +483,23 @@ not change the phase order.
 - Verified the root app with `tsc`, full Jest, `npm run build`, `npm run
   cf:build`, and a `wrangler deploy --dry-run`. The Worker bundle is 27.9 MiB
   uncompressed against the current 64 MiB limit.
+
+**Build fix and CORS fallback (2026-12-14):**
+
+- Root cause of the Cloudflare build failure: the build install is
+  production-only, so `@tailwindcss/postcss` and the other build-time packages
+  were absent. Moved `@tailwindcss/postcss`, `tailwindcss`, `autoprefixer`,
+  `postcss`, `typescript`, `prisma`, `wrangler`, and the build-needed `@types`
+  packages from `devDependencies` to `dependencies`. The same classification
+  was applied to `services/auth`.
+- Reproduced the production install with `npm ci --omit=dev`, then ran
+  `npm run cf:build` end to end. The Next build, Prisma generate, and OpenNext
+  bundle all completed with exit 0.
+- Added a guard test for the dependency classification and updated the
+  existing migration test that expected `wrangler` under devDependencies.
+- Added the env-driven auth-service CORS fallback (`AUTH_ALLOWED_ORIGINS`,
+  `NEXT_PUBLIC_APP_URL` origin merge, localhost defaults) plus contract tests.
+  The same-origin proxy remains the primary path.
 
 **Still pending (needs a later session):**
 
