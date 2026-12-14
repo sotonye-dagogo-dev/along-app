@@ -1,15 +1,15 @@
 # Development Task Queue
 
 > **Metadata**
-> - last-updated-by: resume-session 2026-12-14 (resumed WIP PR #269; build dependency fix and auth CORS fallback verified)
-> - last-synced: 2026-12-14 (build-time deps reclassified; CORS guard test fixed; production-install cf:build green)
+> - last-updated-by: execute-feature 2026-12-14 (Worker Previews config and Edge-safe imports)
+> - last-synced: 2026-12-14 (previews block added; jose subpaths and Upstash Cloudflare export; cf:build warning-free)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
 
 ## Sprint 96 - Cloudflare migration, auth service split, branch previews (2026-12-13, plan-feature) [L]
 
-> **Section summary:** Planning locked on 2026-12-13, then a first implementation slice executed the same day. Done: the OpenNext adapter with a verified local `cf:build` and Workers build exclusion. Done: DB-backed blog source, ISR, and PWA allowlist with logout purge and v8. Done: the `services/auth` scaffold, `.gitleaks.toml`, OTP decision, em-dash cleanup, and `1.0.0` baseline. Done: auth route extraction with a same-origin proxy and the internal admin OTP endpoint. Done: the `jose` swap with cross-issuer tests and the Worker `scheduled` cron handler. Done on 2026-12-14: the build-time dependency reclassification and the auth-service CORS fallback, both re-verified by `resume-session` (fresh tsc, full Jest, production-install `cf:build`). Pending: Vercel project setup, auth CI, Worker CPU measurement, preview protection, deploy workflows, and cutover. The full plan is in `planning/cloudflare-migration.md`.
+> **Section summary:** Planning locked on 2026-12-13, then a first implementation slice executed the same day. Done: the OpenNext adapter with a verified local `cf:build` and Workers build exclusion. Done: DB-backed blog source, ISR, and PWA allowlist with logout purge and v8. Done: the `services/auth` scaffold, `.gitleaks.toml`, OTP decision, em-dash cleanup, and `1.0.0` baseline. Done: auth route extraction with a same-origin proxy and the internal admin OTP endpoint. Done: the `jose` swap with cross-issuer tests and the Worker `scheduled` cron handler. Done on 2026-12-14: the build-time dependency reclassification and the auth-service CORS fallback, both re-verified by `resume-session` (fresh tsc, full Jest, production-install `cf:build`). Done on 2026-12-14: the Worker Previews config plus the Edge-safe jose and Upstash imports, with a warning-free `cf:build`. Pending: Vercel project setup, auth CI, Worker CPU measurement, preview protection, deploy workflows, Node swap implementation (Cloudinary, web-push, Sentry), and cutover. The full plan is in `planning/cloudflare-migration.md`.
 
 | Size | Task | Status |
 | ---- | ---- | ------ |
@@ -31,6 +31,9 @@
 | [S] | Secret scan: add a gitleaks or equivalent current-tree scan to CI with a fixtures-only allowlist. Fail the job on a match. `.gitleaks.toml` added; CI job still blocked by workflow permission | [ ] |
 | [S] | Build dependency fix: move `@tailwindcss/postcss`, `tailwindcss`, `autoprefixer`, `postcss`, `typescript`, `prisma`, `wrangler`, and build-needed `@types` packages to `dependencies` in both root and `services/auth`. Verify with `npm ci --omit=dev` then `npm run cf:build`. Add a guard test | [x] |
 | [S] | Auth CORS fallback: add an env-driven `AUTH_ALLOWED_ORIGINS` allowlist to `services/auth` with credentials, preflight, and `Vary: Origin`. Keep the same-origin proxy primary and add contract tests | [x] |
+| [S] | Worker Previews config: add the required `previews: {}` block to `wrangler.jsonc` for `wrangler preview` (Workers Builds preview builds), keep production `triggers.crons` at the top level, and document that Previews do not support crons and do not inherit production secrets. Verify config with `wrangler deploy --dry-run` | [x] |
+| [S] | Edge-safe imports: switch middleware and `app/lib/utils/auth.ts` to `jose/jwt/sign` and `jose/jwt/verify` subpaths, and `app/lib/db/redis.ts` to `@upstash/redis/cloudflare`. Confirm the middleware bundle drops `CompressionStream` and `process.version` and that `cf:build` logs no Edge Runtime warnings. Add guard tests | [x] |
+| [M] | Node swap implementation: Cloudinary SDK to REST, `web-push` to Web Crypto, and `@sentry/nextjs` to `@sentry/cloudflare` with the section 4 parity tests. `jsonwebtoken` to `jose` is done in the main app | [ ] |
 | [M] | Phase 0 baseline: capture current Vercel parity metrics (core routes, auth routes, p95 latency, cron behavior) into `testing/` as the acceptance reference | [ ] |
 | [M] | Phase 1 adapter: add `@opennextjs/cloudflare` + `wrangler`; create `open-next.config.ts`, `wrangler.jsonc`, `worker.ts`; scripts `cf:build`/`cf:preview`/`cf:deploy`; Prisma generator/engine for Workers; keep pages and API untouched. Adapter scaffold + local `cf:build` verified; Prisma engine and Worker CPU pending | [ ] |
 | [S] | Phase 1 rendering: add `revalidate` to `/` and `/blog/[slug]`; make `/blog` static by moving paging and category to the client, or record it as the one must-stay-SSR page; remove page-level `force-dynamic`; keep middleware auth unchanged. Revalidate added; `/blog` recorded as the one SSR page for now | [x] |

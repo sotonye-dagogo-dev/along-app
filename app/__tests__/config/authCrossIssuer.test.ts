@@ -122,7 +122,7 @@ describe("auth service contract copies", () => {
   });
 
   it("uses jose in the main app and jsonwebtoken in the Vercel service", () => {
-    expect(read("app/lib/utils/auth.ts")).toMatch(/from ["']jose["']/);
+    expect(read("app/lib/utils/auth.ts")).toMatch(/from ["']jose(\/[^"']*)?["']/);
     expect(read("app/lib/utils/auth.ts")).not.toMatch(/from ["']jsonwebtoken["']/);
     expect(read("services/auth/lib/utils/auth.ts")).toMatch(
       /from ["']jsonwebtoken["']/

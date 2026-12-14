@@ -7,6 +7,28 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
 
 ## Along Application Releases
 
+### [1.0.2] - 2026-12-14 - Worker Previews config and Edge-safe imports
+
+- Add the required `previews` block to `wrangler.jsonc` so `npx wrangler
+  preview` (Cloudflare Worker Previews, including Workers Builds preview
+  builds) succeeds. Cron triggers stay production-only because Previews do
+  not support them, and preview secrets are applied with
+  `wrangler preview secret put` because Previews do not inherit production
+  settings.
+- Remove the Next.js Edge Runtime warnings from the middleware build:
+  `middleware.ts` and `app/lib/utils/auth.ts` now import the `jose/jwt/sign`
+  and `jose/jwt/verify` subpaths instead of the package barrel, dropping the
+  unused JWE decompression path.
+- Import `Redis` from `@upstash/redis/cloudflare` in `app/lib/db/redis.ts` so
+  the edge bundle uses the Workers build instead of the Node build that reads
+  `process.version`.
+- Document that the build-time Redis timeouts for `siteConfig:blogPosts` are
+  expected when the build environment cannot reach Upstash. The read falls
+  back to Prisma and then to the shipped defaults, so it does not mask a
+  runtime failure.
+- Add regression tests for the Previews block, the jose subpath imports, and
+  the Cloudflare Redis export.
+
 ### [1.0.1] - 2026-12-14 - Cloudflare build fix and auth CORS fallback
 
 - Fix the Cloudflare build failure (`Cannot find module

@@ -507,15 +507,53 @@ not change the phase order.
   hidden. Lint, full Jest (126 suites / 1332 tests), and the
   production-install `cf:build` pass locally.
 
+**Worker Previews and Edge warnings (2026-12-14):**
+
+- Root cause of the deploy failure: `npx wrangler preview` requires a
+  `previews` block in `wrangler.jsonc`. Cloudflare Worker Previews are the
+  Git-integration preview flow (Workers Builds Preview Builds runs
+  `wrangler preview`); the block is required even when empty because Previews
+  do not inherit production settings. Added an empty `previews: {}` block.
+- Confirmed production cron config is unchanged at the top level
+  (`triggers.crons: ["0 2 * * *"]`). Cron triggers are not supported in Worker
+  Previews, so scheduled runs stay production-only; this limitation is
+  documented in `wrangler.jsonc` and here. Preview secrets do not inherit
+  production secrets, so set them with `wrangler preview secret put <NAME>`
+  (or `wrangler preview base-config secret put <NAME>` for all new Previews).
+- Resolved both Next.js Edge Runtime warnings. They come from Next's generic
+  Edge Runtime check on the middleware bundle, not from the Cloudflare Workers
+  compat layer. `middleware.ts` and `app/lib/utils/auth.ts` now import the
+  `jose/jwt/sign` and `jose/jwt/verify` subpaths, removing the unused JWE
+  `deflate.js` (`CompressionStream`/`DecompressionStream`) path from the
+  barrel. `app/lib/db/redis.ts` now imports `Redis` from
+  `@upstash/redis/cloudflare`, the Workers build that does not read
+  `process.version`. Verified the middleware bundle no longer references
+  either API and `cf:build` logs no Edge Runtime warnings.
+- `nodejs_compat` does cover `process.version` and the Compression Streams
+  APIs on Workers, so the warnings were a Next.js build-time false positive
+  for the Worker target; the subpath and platform-export changes are still
+  correct because they drop dead code and pick the intended runtime build.
+- Build-time Redis timeouts for `siteConfig:blogPosts`: expected when the build
+  environment has Upstash credentials but cannot reach the REST endpoint.
+  `getSiteConfig` is best-effort: it tries Redis with a 1200 ms timeout, then
+  Prisma, then returns the caller default; the blog store then merges over
+  `DEFAULT_BLOG_POSTS`. The timeout adds build latency and log noise only. It
+  is not masking a runtime problem because the deployed Worker reaches Upstash
+  on the normal network path, and a runtime miss falls back the same way.
+
 **Still pending (needs a later session):**
 
 - `/blog` list page: kept as the one SSR page for now. It reads `searchParams`
   for page and category, and its work is a bounded DB read plus slicing, so it
   is acceptable on Workers Free. The client-paging move stays an optional
   follow-up, not a blocker.
-- Cloudflare Workers Builds log for the WIP commit `622e9ac`: the external
-  build is still red even though the local production-install path is green.
-  The dashboard log is needed to tell whether a new cause remains.
+- Cloudflare Workers Builds: re-run after the `previews` block addition and
+  confirm the preview deploy succeeds end to end, not just the build. Set the
+  preview secrets in the Cloudflare dashboard first.
+- Node swap implementations: `jsonwebtoken` to `jose` is done in the main app.
+  Cloudinary SDK to REST, `web-push` to Web Crypto, and `@sentry/nextjs` to
+  `@sentry/cloudflare` are still approved but not implemented; add each as its
+  own review unit with the parity test from section 4.
 - Vercel project settings, the auth CI job, deploy workflows, and cutover.
 - CPU measurement on the real Worker.
 - Preview URL protection.

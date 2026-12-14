@@ -124,4 +124,25 @@ describe("cloudflare migration scaffolding", () => {
     expect(store).not.toMatch(/from\s+["']fs["']/);
     expect(fs.existsSync(path.join(root, "app/lib/utils/blog.ts"))).toBe(false);
   });
+
+  it("declares a Worker Previews block while keeping the production cron", () => {
+    const wrangler = read("wrangler.jsonc");
+    expect(wrangler).toMatch(/"previews"\s*:\s*\{/);
+    expect(wrangler).toMatch(/"crons"\s*:\s*\[[^\]]*"0 2 \* \* \*"/);
+  });
+
+  it("uses edge-safe jose subpaths instead of the full barrel", () => {
+    for (const rel of ["middleware.ts", "app/lib/utils/auth.ts"]) {
+      const source = read(rel);
+      expect(source).toMatch(/from\s+["']jose\/jwt\/sign["']/);
+      expect(source).toMatch(/from\s+["']jose\/jwt\/verify["']/);
+      expect(source).not.toMatch(/from\s+["']jose["']/);
+    }
+  });
+
+  it("uses the Workers/Edge Upstash export rather than the Node build", () => {
+    const source = read("app/lib/db/redis.ts");
+    expect(source).toMatch(/from\s+["']@upstash\/redis\/cloudflare["']/);
+    expect(source).not.toMatch(/from\s+["']@upstash\/redis["']/);
+  });
 });

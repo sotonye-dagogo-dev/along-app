@@ -17,5 +17,13 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  // Worker Previews (npx wrangler preview, also used by Workers Builds Preview
+  // Builds). The block is required even when empty. Previews do not inherit
+  // production settings, so any preview-only vars or bindings belong here.
+  // Cron triggers are not supported in Previews - the production schedule
+  // above is the only place crons run. Secrets are set per preview with
+  // `wrangler preview secret put <NAME>` because previews do not inherit
+  // production secrets.
+  "previews": {}
 }
