@@ -540,6 +540,12 @@ not change the phase order.
   `DEFAULT_BLOG_POSTS`. The timeout adds build latency and log noise only. It
   is not masking a runtime problem because the deployed Worker reaches Upstash
   on the normal network path, and a runtime miss falls back the same way.
+- Resume verification (2026-12-14): `resume-session` re-ran the gate on the WIP
+  commit. Fresh `tsc` 0; lint exit 0 (warnings only); full Jest 126 suites /
+  1335 tests; `DIRECT_LOCAL_DB=... NODE_ENV=production npm run cf:build` exit 0
+  with no Edge Runtime, `CompressionStream`, or `process.version` warnings;
+  `npx wrangler deploy --dry-run` exit 0 (27.9 MiB); `services/auth`
+  `npm run typecheck` exit 0. The external preview deploy still needs a re-run.
 
 **Still pending (needs a later session):**
 
