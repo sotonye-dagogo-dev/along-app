@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 implementation: adapter, blog, PWA, auth scaffold, docs)
-> - last-verified-against-code: 2026-12-13 (tsc 0, next lint 0 on touched files, npm build 0, cf:build 0, jest 123/1310)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
+> - last-verified-against-code: 2026-12-14 (tsc 0, lint 0, jest 126/1336, npm run build 0, wrangler dry-run 0)
 > - staleness-policy: append-only - never modify past entries
 
 > **Overview:** Append-only running log of development sessions. Each entry records what was completed, what comes next, and which files were modified. Agents write here at the end of every session so work can be resumed without re-reading the entire codebase. This file is the **append-only historical record** - use `checkpoints/in-progress.md` for current in-progress work.
@@ -4163,3 +4163,140 @@ Approve the two open sub-decisions in `planning/cloudflare-migration.md` section
 - chain: resume-session.md -> sync-context.md | ran
 - chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
 - chain: sync-context.md -> checkpoints/in-progress.md | ran
+
+## Session - 2026-12-14 (resume-session: interrupted Sprint 96 build fix and auth CORS WIP PR #269)
+
+**Completed:**
+- Resumed the cancelled run for #261 (PR #269). The prior `execute-feature` slice had committed the build-time dependency reclassification, the auth-service CORS fallback, the guard test, and the plan/changelog updates as `622e9ac7`. It was interrupted before the final verification and docs pass.
+- Ran the mandatory drift check via `sync-context.md`. `git status` was clean and the WIP artifacts match the checkpoint claims. Found two defects the WIP had not verified: the new `authCors` guard failed because it scanned doc comments containing `.vercel.app`, and a fresh `tsc` failed on a pre-existing `Buffer.toString("base64")` narrowing error in `scripts/lib/dbTransfer/codec.ts` that a stale `.tsbuildinfo` had hidden.
+- Fixed the CORS guard to strip comments before the hardcoded-domain scan, so it checks executable code rather than explanatory copy. Fixed the Buffer narrowing with a type-only cast.
+- Restored dependencies and verified: `npx tsc --noEmit --incremental false` exit 0; `npm run lint` exit 0 (warnings only); full Jest 126 suites / 1332 tests pass; `npm ci --omit=dev` then `DIRECT_LOCAL_DB=... NODE_ENV=production npm run cf:build` exit 0. The auth service also passes `npm ci --omit=dev` then `npm run typecheck`.
+- No production behavior changed. The same-origin proxy stays the primary auth path and the CORS allowlist stays env-driven.
+
+**Drift:** minor (an unverified WIP test, a pre-existing type error, and missing final docs). No architecture change, so `update-ai-system.md` was not invoked.
+
+**Files Modified:**
+- `app/__tests__/config/authCors.test.ts` - comment-stripping helper before the hardcoded-domain guard.
+- `scripts/lib/dbTransfer/codec.ts` - type-only Buffer cast, no runtime change.
+- `ai-system/checkpoints/in-progress.md` - resumption preflight receipt and idle status.
+- `ai-system/checkpoints/session-log.md` - this entry.
+- `ai-system/index/state.md` - refreshed status and QA counts.
+- `ai-system/index/file-summaries.md` - Sprint 96 build-fix and CORS file summaries.
+- `ai-system/index/repo-map.md` - Sprint 96 paths and metadata.
+- `ai-system/planning/task-queue.md` - last-updated marker and verification note.
+- `ai-system/planning/cloudflare-migration.md` - section 10 resume verification and the open Cloudflare log item.
+
+**Next Task:**
+- Operational items that need credentials or dashboard access: Vercel project setup (Root Directory `services/auth`, Ignored Build Step), auth CI, Worker CPU measurement, preview URL protection, deploy workflows, cutover.
+- Code-only follow-ups if resuming without credentials: Phase 1 CSR shell, Phase 2 config/secrets mapping in `wrangler.jsonc`, Phase 1 Prisma engine for Workers.
+- Read the Cloudflare Workers Builds log for `622e9ac`. The local production-install path is green, but the external build was still red; the dashboard log is needed to tell whether a new cause remains.
+
+**Assumptions Made:**
+- The interrupted run finished its code edits before cancellation, so the WIP commit is complete work plus two unverified defects, not a half-written slice.
+- The type-only Buffer cast does not change runtime behavior; the `codec` tests still pass.
+- A local production-only install plus `cf:build` is a valid proxy for the Cloudflare build install. The external build status still needs its own log.
+
+**Notes / Blockers:**
+- Cloudflare Workers Builds reported failure for `622e9ac`. No build log is available in this runner.
+- CI secret-scan job still needs a maintainer token with `workflows` permission.
+- Root `vercel.json` cron stays until cutover.
+
+**Chain Ledger:**
+- chain: resume-session.md -> sync-context.md | ran
+- chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
+- chain: sync-context.md -> checkpoints/in-progress.md | ran
+
+## Session - 2026-12-14 (resume-session: interrupted Sprint 96 Worker Previews and Edge-safe imports WIP PR #270)
+
+**Completed:**
+- Resumed the cancelled run for #261 (PR #270). The prior `execute-feature` slice had committed the `1.0.2` version bump, the `previews: {}` block in `wrangler.jsonc`, the `jose/jwt/sign` and `jose/jwt/verify` subpath imports, the `@upstash/redis/cloudflare` import, and the regression tests as `dab8ffc3`. It was interrupted before the final verification and docs pass.
+- Ran the mandatory drift check via `sync-context.md`. `git status` was clean and the WIP artifacts match the checkpoint claims: both `package.json` and both lockfiles at `1.0.2`, the README and CHANGELOG entries, the `previews` block with the top-level production cron, the Edge-safe imports, and the three new test assertions.
+- Verified the slice end to end: `npx tsc --noEmit --incremental false` exit 0; `npx next lint` exit 0 (warnings only); full Jest 126 suites / 1335 tests pass; `DIRECT_LOCAL_DB=... NODE_ENV=production npm run cf:build` exit 0 with no Edge Runtime, `CompressionStream`, or `process.version` warnings; `npx wrangler deploy --dry-run` exit 0 (27.9 MiB); `services/auth` `npm run typecheck` exit 0.
+- Reconciled the documentation drift: refreshed `index/state.md` to `1.0.2` with the Worker Previews and Edge-safe bullets and the new QA counts, added a `1.0.2` section to `index/file-summaries.md`, updated `index/repo-map.md`, recorded the verification in `planning/cloudflare-migration.md`, and refreshed `checkpoints/in-progress.md`.
+- No production behavior changed beyond the intended config and import changes.
+
+**Drift:** minor (documentation only: stale `state.md` version and next action, missing file summaries and repo-map entries). No architecture change, so `update-ai-system.md` was not invoked.
+
+**Files Modified:**
+- `wrangler.jsonc` - required `previews: {}` block; production `triggers.crons` unchanged (WIP commit).
+- `middleware.ts`, `app/lib/utils/auth.ts` - `jose/jwt/sign` and `jose/jwt/verify` subpath imports (WIP commit).
+- `app/lib/db/redis.ts` - `@upstash/redis/cloudflare` export (WIP commit).
+- `package.json`, `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json` - version `1.0.2` (WIP commit).
+- `CHANGELOG.md`, `README.md` - `1.0.2` release notes and baseline (WIP commit).
+- `app/__tests__/config/cloudflareMigration.test.ts`, `app/__tests__/config/authCrossIssuer.test.ts` - regression assertions (WIP commit).
+- `ai-system/checkpoints/in-progress.md` - resumption preflight receipt and idle status.
+- `ai-system/checkpoints/session-log.md` - this entry.
+- `ai-system/index/state.md` - `1.0.2` status, Worker Previews and Edge-safe bullets, QA counts, next action.
+- `ai-system/index/file-summaries.md` - `1.0.2` file summaries and metadata.
+- `ai-system/index/repo-map.md` - `1.0.2` paths and metadata.
+- `ai-system/planning/cloudflare-migration.md` - resume verification note.
+- `ai-system/planning/task-queue.md` - `1.0.2` rows (WIP commit).
+
+**Next Task:**
+- Re-run Cloudflare Workers Builds to confirm the preview deploy succeeds end to end after the `previews` block. Set preview secrets first.
+- Operational items that need credentials or dashboard access: Vercel project setup (Root Directory `services/auth`, Ignored Build Step), auth CI, Worker CPU measurement, preview URL protection, deploy workflows, cutover.
+- Code-only follow-ups: Node swap implementations (Cloudinary SDK to REST, `web-push` to Web Crypto, `@sentry/nextjs` to `@sentry/cloudflare`), Phase 1 CSR shell, Phase 2 config/secrets mapping, Phase 1 Prisma engine for Workers.
+
+**Assumptions Made:**
+- The interrupted run finished its code edits before cancellation, so the WIP commit is complete work that only needed verification and docs.
+- The `jose` subpath and `@upstash/redis/cloudflare` exports resolve as expected on both Next and Jest; both the build and the full suite confirm it.
+- `wrangler deploy --dry-run` is a valid config check for the `previews` block; the external preview deploy still needs its own run.
+
+**Notes / Blockers:**
+- Cloudflare Workers Builds still needs an external re-run; the dashboard log is not available in this runner.
+- CI secret-scan job still needs a maintainer token with `workflows` permission.
+- Root `vercel.json` cron stays until cutover.
+
+**Chain Ledger:**
+- chain: resume-session.md -> sync-context.md | ran
+- chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
+- chain: sync-context.md -> checkpoints/in-progress.md | ran
+
+---
+
+## Session - 2026-12-14 (OpenNext build-step fix, 1.0.3)
+
+**Completed:**
+- Root cause: the Cloudflare build command is `npm run build`, which was `prisma generate && next build`. `next build` emits only `.next`; the OpenNext adapter transform that creates `.open-next/worker.js` never ran, so `wrangler preview` could not resolve the `worker.ts` import. The build looked green because Next compiled.
+- Fixed the pipeline: `build` now runs `opennextjs-cloudflare build`. The Next build moved to `next:build` (`prisma generate && next build`), and `open-next.config.ts` sets `buildCommand: "npm run next:build"` so the OpenNext CLI still drives the Next build, sets standalone mode, and does not recurse.
+- Chained the build in `cf:preview` and `cf:deploy` because the OpenNext preview/deploy commands only read the compiled config and do not build. `cf:build` aliases `npm run build`. `vercel-build` is unchanged.
+- Confirmed `wrangler.jsonc` `main` (`./worker.ts`) imports `./.open-next/worker.js`; the path matches the output, no stale path.
+- Added a guard test in `app/__tests__/config/cloudflareMigration.test.ts`.
+- Pipeline audit: `prisma generate` -> `next build` -> OpenNext transform all run; no other required deploy step was missing.
+- Bumped the app to `1.0.3` (both packages, both lockfiles, README, CHANGELOG).
+
+**QA gate (all run in-runner):**
+- `npx tsc --noEmit --incremental false`: exit 0.
+- `npm run lint`: exit 0 (pre-existing warnings only).
+- `npx jest --ci --maxWorkers=2 --silent`: 126/126 suites, 1336/1336 tests.
+- `npm run build` (full OpenNext): exit 0, produced `.open-next/worker.js` (2.2K) and `.open-next/assets` (405 files); log shows "OpenNext build complete" with no Edge Runtime warnings.
+- `npx wrangler deploy --dry-run`: exit 0, 27.9 MiB uncompressed / 5.6 MiB gzip.
+
+**Files Modified:**
+- `package.json` - build pipeline scripts; version `1.0.3`.
+- `open-next.config.ts` - `buildCommand: "npm run next:build"`.
+- `app/__tests__/config/cloudflareMigration.test.ts` - build-pipeline guard.
+- `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json` - version `1.0.3`.
+- `README.md`, `CHANGELOG.md` - build note and `1.0.3` release notes.
+- `ai-system/planning/cloudflare-migration.md` - flagged-gap section and pending note.
+- `ai-system/planning/task-queue.md` - OpenNext build-step row and metadata.
+- `ai-system/index/state.md`, `ai-system/index/file-summaries.md`, `ai-system/index/repo-map.md` - status and entries.
+- `ai-system/system-architecture.md`, `ai-context.md` - build-chain note and version.
+- `ai-system/summaries/dev-history.md` - session entry.
+- `ai-system/checkpoints/in-progress.md` - reset to idle.
+
+**Next Task:**
+- Re-run Cloudflare Workers Builds now that `npm run build` produces `.open-next/worker.js`; confirm the preview deploy resolves the import end to end.
+- Then Vercel auth project settings, auth CI, Worker CPU measurement, preview protection, deploy workflows, Node swaps, cutover, and the CI secret-scan job.
+
+**Assumptions Made:**
+- The Cloudflare build command is `npm run build` (per the failing log), so fixing that script is the repo-side fix. If the dashboard is later pointed at `opennextjs-cloudflare build` directly, `buildCommand` keeps it correct and non-recursive.
+- OpenNext 1.21.0 `build` invokes `package.json` `build` and honors `buildCommand`; verified in the package source and by the successful build.
+
+**Notes / Blockers:**
+- The external Cloudflare Workers Builds re-run needs dashboard access and credentials; not available in this runner.
+- CI secret-scan job still needs a maintainer token with `workflows` permission.
+
+**Chain Ledger:**
+- chain: execute-feature.md -> sync-context.md | ran
+- chain: execute-feature.md -> update-ai-system.md | skipped(no-architecture-impact; S-sized build-script fix; index/state/architecture/queue docs refreshed inline)

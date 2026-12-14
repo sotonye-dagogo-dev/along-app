@@ -1,8 +1,8 @@
 # Cloudflare Migration Plan
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 auth extraction, proxy, cron, cross-issuer tests)
-> - last-verified-against-code: 2026-12-13 (auth routes, cookie and token code, Vercel monorepo docs, PWA cache code, `.env.example`, CI)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
+> - last-verified-against-code: 2026-12-14 (build pipeline scripts, open-next config, wrangler main, guard test)
 > - staleness-policy: re-verify before Phase 1 and after any route, auth, or data-layer change
 
 > **Overview:** Planning only. No application code changed. This document records the approved Sprint 96 decisions. The main Along app stays on Cloudflare Workers Free. Password and OTP hashing move to a separate auth service on Vercel. Preview environments use the production database with no write isolation. Blog content moves to the database. The PWA allowlist gains four endpoints under a logout purge. Phase 1 code changes wait for approval of this document.
@@ -73,6 +73,7 @@ If the team rejects the copy, the fallback is a `packages/auth-core` package sha
 
 - The Vercel project Root Directory is a project setting, not a `vercel.json` key. Source: Vercel monorepos docs, last updated 2026-08-11. Create a Vercel project for the auth service and set its Root Directory to `services/auth`.
 - Add `services/auth/vercel.json` for `installCommand`, `buildCommand`, `framework`, and `functions.maxDuration`. Keep the same duration caps as the current root `vercel.json` for the moved routes.
+- Both the root app and `services/auth` keep every build-time package in `dependencies`, not `devDependencies`. A production-only install (`npm ci --omit=dev`) must still resolve PostCSS, Tailwind, TypeScript, Prisma, Wrangler, and the type packages. A guard test in `app/__tests__/config/cloudflareMigration.test.ts` asserts this so the misclassification cannot recur.
 - Use the Vercel Ignored Build Step to skip auth builds when `services/auth` did not change. Run `git diff --quiet HEAD^ HEAD -- .` from the project root, or `git diff --quiet HEAD^ HEAD -- services/auth` from the repo root. The docs describe this as the general monorepo option when workspace auto-skip does not apply.
 - Add `services/auth/.vercelignore` for tests, local env files, and build output.
 - Remove the moved auth entries from the root `vercel.json`. That file is removed at cutover. Until then, dead entries imply the main Vercel project still serves those routes.
@@ -97,6 +98,16 @@ The main app must not bundle or type-check `services/auth`.
 Local dev: run the auth app on `http://localhost:3001` and set `AUTH_SERVICE_URL` in `.env.local`. The root app proxies to it. If the service is not running, the proxy returns a clear 503.
 
 **Fallback if the proxy is rejected:** call `https://auth.alongng.com` directly with `credentials: "include"`. Add CORS with an origin allowlist and `Access-Control-Allow-Credentials: true`. Set cookies with `Domain=.alongng.com`. This changes the cookie domain and adds CORS, so it is not the recommended path.
+
+**CORS fallback implemented (2026-12-14).** The auth service now ships
+`services/auth/middleware.ts` and `services/auth/lib/cors.ts`. The allowlist
+reads `AUTH_ALLOWED_ORIGINS` (comma separated) and merges the origin of
+`NEXT_PUBLIC_APP_URL`. Localhost is always allowed for development. No
+production domain or `.vercel.app` host is hardcoded, so the move to
+`auth.alongng.com` or a deployment-specific preview URL is a configuration
+change. Preflight returns 204, credentials are allowed only by echoing an
+allowlisted origin, and `Vary: Origin` is set. The same-origin proxy remains
+the primary path, so this does not change browser cookies or client code.
 
 ### 0.8 Session, cookie, and token parity
 
@@ -410,7 +421,7 @@ Auth-specific checks:
 | --- | --- | --- |
 | Workers Free or Paid | Workers Free for the main app. Password and OTP hashing move to `services/auth` on Vercel. | Approved. Supersedes Workers Paid as the auth answer. |
 | Auth service location | `services/auth/`, a standalone Next.js app on Vercel. | Approved. |
-| Auth client routing | Same-origin `/api/auth/*` proxy to `AUTH_SERVICE_URL`. No CORS. Cookies stay host-only. | Approved. |
+| Auth client routing | Same-origin `/api/auth/*` proxy to `AUTH_SERVICE_URL`. Cookies stay host-only. An env-driven CORS allowlist remains only as a direct-call fallback. | Approved. |
 | Auth token library | Keep `jsonwebtoken` on Vercel, use `jose` on Workers, and add a cross-issuer test. | Approved for Phase 1. |
 | Blog source | Option 1, database with a build-time seed import. | Approved. |
 | Preview isolation | None. Previews use the production database for reads and writes. Remove `$extends`, the preview database, and the banner. | Approved. |
@@ -473,12 +484,121 @@ not change the phase order.
   cf:build`, and a `wrangler deploy --dry-run`. The Worker bundle is 27.9 MiB
   uncompressed against the current 64 MiB limit.
 
+**Build fix and CORS fallback (2026-12-14):**
+
+- Root cause of the Cloudflare build failure: the build install is
+  production-only, so `@tailwindcss/postcss` and the other build-time packages
+  were absent. Moved `@tailwindcss/postcss`, `tailwindcss`, `autoprefixer`,
+  `postcss`, `typescript`, `prisma`, `wrangler`, and the build-needed `@types`
+  packages from `devDependencies` to `dependencies`. The same classification
+  was applied to `services/auth`.
+- Reproduced the production install with `npm ci --omit=dev`, then ran
+  `npm run cf:build` end to end. The Next build, Prisma generate, and OpenNext
+  bundle all completed with exit 0.
+- Added a guard test for the dependency classification and updated the
+  existing migration test that expected `wrangler` under devDependencies.
+- Added the env-driven auth-service CORS fallback (`AUTH_ALLOWED_ORIGINS`,
+  `NEXT_PUBLIC_APP_URL` origin merge, localhost defaults) plus contract tests.
+  The same-origin proxy remains the primary path.
+- Resume verification (2026-12-14): the CORS contract guard now strips comments
+  before its hardcoded-domain scan, so explanatory copy cannot trip it. A fresh
+  `tsc` pass also fixed a pre-existing `Buffer.toString("base64")` narrowing
+  error in `scripts/lib/dbTransfer/codec.ts` that a stale build cache had
+  hidden. Lint, full Jest (126 suites / 1332 tests), and the
+  production-install `cf:build` pass locally.
+
+**Worker Previews and Edge warnings (2026-12-14):**
+
+- Root cause of the deploy failure: `npx wrangler preview` requires a
+  `previews` block in `wrangler.jsonc`. Cloudflare Worker Previews are the
+  Git-integration preview flow (Workers Builds Preview Builds runs
+  `wrangler preview`); the block is required even when empty because Previews
+  do not inherit production settings. Added an empty `previews: {}` block.
+- Confirmed production cron config is unchanged at the top level
+  (`triggers.crons: ["0 2 * * *"]`). Cron triggers are not supported in Worker
+  Previews, so scheduled runs stay production-only; this limitation is
+  documented in `wrangler.jsonc` and here. Preview secrets do not inherit
+  production secrets, so set them with `wrangler preview secret put <NAME>`
+  (or `wrangler preview base-config secret put <NAME>` for all new Previews).
+- Resolved both Next.js Edge Runtime warnings. They come from Next's generic
+  Edge Runtime check on the middleware bundle, not from the Cloudflare Workers
+  compat layer. `middleware.ts` and `app/lib/utils/auth.ts` now import the
+  `jose/jwt/sign` and `jose/jwt/verify` subpaths, removing the unused JWE
+  `deflate.js` (`CompressionStream`/`DecompressionStream`) path from the
+  barrel. `app/lib/db/redis.ts` now imports `Redis` from
+  `@upstash/redis/cloudflare`, the Workers build that does not read
+  `process.version`. Verified the middleware bundle no longer references
+  either API and `cf:build` logs no Edge Runtime warnings.
+- `nodejs_compat` does cover `process.version` and the Compression Streams
+  APIs on Workers, so the warnings were a Next.js build-time false positive
+  for the Worker target; the subpath and platform-export changes are still
+  correct because they drop dead code and pick the intended runtime build.
+- Build-time Redis timeouts for `siteConfig:blogPosts`: expected when the build
+  environment has Upstash credentials but cannot reach the REST endpoint.
+  `getSiteConfig` is best-effort: it tries Redis with a 1200 ms timeout, then
+  Prisma, then returns the caller default; the blog store then merges over
+  `DEFAULT_BLOG_POSTS`. The timeout adds build latency and log noise only. It
+  is not masking a runtime problem because the deployed Worker reaches Upstash
+  on the normal network path, and a runtime miss falls back the same way.
+- Resume verification (2026-12-14): `resume-session` re-ran the gate on the WIP
+  commit. Fresh `tsc` 0; lint exit 0 (warnings only); full Jest 126 suites /
+  1335 tests; `DIRECT_LOCAL_DB=... NODE_ENV=production npm run cf:build` exit 0
+  with no Edge Runtime, `CompressionStream`, or `process.version` warnings;
+  `npx wrangler deploy --dry-run` exit 0 (27.9 MiB); `services/auth`
+  `npm run typecheck` exit 0. The external preview deploy still needs a re-run.
+
+**Missing OpenNext build step (2026-12-14, flagged gap):**
+
+- Root cause of the deploy failure after the Previews fix: `wrangler preview`
+  (the Cloudflare build deploy command) could not resolve
+  `./.open-next/worker.js`. The Cloudflare build command is `npm run build`,
+  and that script was `prisma generate && next build`. `next build` only emits
+  `.next`; it never runs the OpenNext adapter transform that creates
+  `.open-next/worker.js` and the rest of the Workers bundle. The build
+  therefore "succeeded" in the narrow sense that Next compiled, while never
+  producing anything Cloudflare could run.
+- Fix: `npm run build` now runs `opennextjs-cloudflare build` (confirmed binary
+  in `@opennextjs/cloudflare@1.21.0`). The Next.js build moved to
+  `npm run next:build` (`prisma generate && next build`), and
+  `open-next.config.ts` sets `buildCommand: "npm run next:build"`.
+- Why not the literal `... && opennextjs-cloudflare build` chain: the OpenNext
+  build command invokes the `package.json` `build` script itself. Putting it in
+  `build` would recurse. It also calls `setStandaloneBuildMode`
+  (`NEXT_PRIVATE_STANDALONE`) before running the inner build, so a bare
+  `next build` followed by `--skipNextBuild` would miss standalone output. The
+  `buildCommand` indirection keeps the CLI in charge of the Next build and runs
+  it exactly once.
+- `cf:build` is now `npm run build`. `cf:preview` and `cf:deploy` run the build
+  first because the OpenNext `preview`/`deploy` commands do not build; they
+  read the compiled config that the build writes.
+- `vercel-build` is unchanged (it stays `next build`; Vercel uses it for the
+  root app until cutover and for `services/auth`).
+- `wrangler.jsonc` `main` stays `./worker.ts`; that wrapper imports
+  `./.open-next/worker.js` (it adds the cron `scheduled` handler). The path
+  matches the OpenNext output after the build. No stale path existed.
+- Pipeline audit: the full chain is now `prisma generate` (inside
+  `next:build`) -> `next build` (inside `next:build`) -> OpenNext transform
+  (inside `build`). No other required deploy step was missing. `wrangler`
+  deploy/preview only consume the built output.
+- Guard: `app/__tests__/config/cloudflareMigration.test.ts` asserts that
+  `build` invokes OpenNext, `next:build` runs the Next build, and the config
+  points at `next:build`.
+
 **Still pending (needs a later session):**
+
 
 - `/blog` list page: kept as the one SSR page for now. It reads `searchParams`
   for page and category, and its work is a bounded DB read plus slicing, so it
   is acceptable on Workers Free. The client-paging move stays an optional
   follow-up, not a blocker.
+- Cloudflare Workers Builds: re-run after the OpenNext build-step fix and the
+  `previews` block addition. Confirm the build produces `.open-next/worker.js`
+  and the preview deploy succeeds end to end, not just the Next compile. Set
+  the preview secrets in the Cloudflare dashboard first.
+- Node swap implementations: `jsonwebtoken` to `jose` is done in the main app.
+  Cloudinary SDK to REST, `web-push` to Web Crypto, and `@sentry/nextjs` to
+  `@sentry/cloudflare` are still approved but not implemented; add each as its
+  own review unit with the parity test from section 4.
 - Vercel project settings, the auth CI job, deploy workflows, and cutover.
 - CPU measurement on the real Worker.
 - Preview URL protection.

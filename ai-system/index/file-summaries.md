@@ -1,11 +1,51 @@
 # File Summaries
 
 > **Metadata**
-> - last-updated-by: sync-context 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 wiring)
-> - last-verified-against-code: 2026-12-10 (tsc 0, jest 122/122 suites 1303/1303, build clean with CI fake DB URLs)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
+> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/126 suites 1336/1336, npm run build 0, wrangler dry-run 0)
 > - staleness-policy: refresh 1–3 lines per changed file on every sync; flag entries older than the file's last git commit
 
 > **Overview:** Compact per-file summaries for recently changed files (v4 index). Auto-derivable from git - prefer `git log -1 --format=%ad -- <file>` for ground truth.
+
+---
+
+## Sprint 96 - OpenNext build-step fix (2026-12-14, execute-feature, 1.0.3)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `package.json` | `build` now runs `opennextjs-cloudflare build`; the Next.js build moved to `next:build` (`prisma generate && next build`). `cf:preview`/`cf:deploy` build first. `vercel-build` unchanged. Version `1.0.3`. | 2026-12-14 |
+| `open-next.config.ts` | Sets `buildCommand: "npm run next:build"` so OpenNext drives the Next build (setting standalone mode) and `npm run build` does not recurse. | 2026-12-14 |
+| `app/__tests__/config/cloudflareMigration.test.ts` | New guard: `build` invokes OpenNext, `next:build` runs Next, and the config points at `next:build`. | 2026-12-14 |
+| `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json` | Version `1.0.3`. | 2026-12-14 |
+| `README.md`, `CHANGELOG.md` | Build pipeline note and `1.0.3` release notes. | 2026-12-14 |
+
+---
+
+## Sprint 96 - Worker Previews config and Edge-safe imports (2026-12-14, execute-feature)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `wrangler.jsonc` | Adds the required `previews: {}` block for `wrangler preview` / Workers Builds previews; production `triggers.crons` stays top level. Comments note Previews do not support crons or inherit production secrets. | 2026-12-14 |
+| `middleware.ts`, `app/lib/utils/auth.ts` | Import `jose/jwt/sign` and `jose/jwt/verify` subpaths instead of the barrel, dropping the unused JWE decompression path from the Edge bundle. | 2026-12-14 |
+| `app/lib/db/redis.ts` | Imports `Redis` from `@upstash/redis/cloudflare`, the Workers build that does not read `process.version`. | 2026-12-14 |
+| `package.json`, `package-lock.json` | Version `1.0.2`. | 2026-12-14 |
+| `services/auth/package.json`, `services/auth/package-lock.json` | Version `1.0.2`; lockfile matches. | 2026-12-14 |
+| `app/__tests__/config/cloudflareMigration.test.ts` | New guards for the `previews` block plus production cron, the `jose` subpaths, and the `@upstash/redis/cloudflare` export. | 2026-12-14 |
+| `app/__tests__/config/authCrossIssuer.test.ts` | Accepts `jose` subpath imports while still rejecting `jsonwebtoken` in the main app. | 2026-12-14 |
+
+---
+
+## Sprint 96 - Cloudflare build fix and auth CORS fallback (2026-12-14, resume-session)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `package.json`, `package-lock.json` | Build-time packages move to `dependencies` so a production-only install can build. Version `1.0.1`. | 2026-12-14 |
+| `services/auth/package.json`, `services/auth/package-lock.json` | Same dependency reclassification for the auth service; version `1.0.1`. | 2026-12-14 |
+| `services/auth/lib/cors.ts` | Env-driven origin allowlist (`AUTH_ALLOWED_ORIGINS` plus the `NEXT_PUBLIC_APP_URL` origin, localhost defaults). No production host is hardcoded. | 2026-12-14 |
+| `services/auth/middleware.ts` | Applies the allowlist to `/api/auth/:path*`: 204 preflight, echoed allowlisted origin, credentials, `Vary: Origin`. | 2026-12-14 |
+| `app/__tests__/config/authCors.test.ts` | CORS contract test; strips comments before the hardcoded-domain guard so doc copy cannot trip it. | 2026-12-14 |
+| `app/__tests__/config/cloudflareMigration.test.ts` | Adds the production-dependency guard and expects `wrangler` under `dependencies`. | 2026-12-14 |
+| `scripts/lib/dbTransfer/codec.ts` | Type-only `Buffer` cast so a fresh `tsc` passes under `@types/node` 24 with TypeScript 5.6. No runtime change. | 2026-12-14 |
 
 ---
 

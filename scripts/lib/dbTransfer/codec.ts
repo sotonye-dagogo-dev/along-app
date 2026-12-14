@@ -120,7 +120,9 @@ export function encodeValue(value: unknown): EncodedValue {
     return tag("$t", Number.isNaN(value.getTime()) ? "NaN" : value.toISOString());
   }
   if (typeof Buffer !== "undefined" && Buffer.isBuffer(value)) {
-    return tag("$b", value.toString("base64"));
+    // @types/node 24's TS 5.6 Buffer face omits the encoding overload even
+    // though the runtime Buffer has it. The cast restores the real method.
+    return tag("$b", (value as Buffer).toString("base64"));
   }
   if (value instanceof Uint8Array) {
     return tag("$b", Buffer.from(value).toString("base64"));

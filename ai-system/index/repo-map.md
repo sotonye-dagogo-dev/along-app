@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: sync-context 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 call sites)
-> - last-verified-against-code: 2026-12-10 (14 changed source files reviewed; tsc 0, jest 122/122 suites 1303/1303, build clean)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; full build chain documented)
+> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/1336, npm run build 0, wrangler dry-run 0)
 > - staleness-policy: auto-regenerable - can be derived from `Get-ChildItem -Recurse` or `tree` command. Manual content only where intent cannot be derived from structure.
 
 > **Overview:** Complete folder structure of the Along monorepo with purpose descriptions for each directory. This file is **auto-regenerable** - use tool-based discovery (filesystem MCP, git ls-tree) for ground truth, and treat manual entries here as supplementary context, not primary navigation.
@@ -130,6 +130,23 @@ along-app/
 ├── package.json             → Project manifest and scripts
 └── README.md                → Project overview
 ```
+
+---
+
+## Sprint 96 additions (2026-12-13 and 2026-12-14)
+
+| Path | Purpose |
+| ---- | ------- |
+| `services/auth/` | Standalone Next.js auth service for Vercel. Owns the 10 bcrypt/OTP route groups, copied auth libs, a Prisma schema copy, `vercel.json`, and an env sample. |
+| `services/auth/middleware.ts`, `services/auth/lib/cors.ts` | Env-driven CORS fallback for direct browser calls. The same-origin proxy stays primary. |
+| `open-next.config.ts` | OpenNext Cloudflare adapter config. |
+| `wrangler.jsonc` | Worker name, `main`, `nodejs_compat`, assets, observability, the daily cron trigger, and the required `previews: {}` block for Worker Previews. |
+| `worker.ts` | Worker entry that wraps the generated OpenNext `fetch` handler and adds the `scheduled` deletion sweep. |
+| `middleware.ts`, `app/lib/utils/auth.ts` | Edge-safe `jose/jwt/sign` and `jose/jwt/verify` subpath imports (no JWE barrel path). |
+| `app/lib/db/redis.ts` | `@upstash/redis/cloudflare` export, the Workers build without `process.version`. |
+| `.gitleaks.toml` | Current-tree secret-scan config with a fixtures-only allowlist. |
+| `app/api/auth/[...path]/route.ts` | Same-origin proxy to `AUTH_SERVICE_URL` for the moved auth paths; 503 fail-closed. |
+| `app/lib/pwa/apiCachePurge.ts` | Clears the API cache on logout and identity change through `CLEAR_API_CACHE`. |
 
 ---
 

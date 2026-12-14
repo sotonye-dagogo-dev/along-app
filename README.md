@@ -182,13 +182,19 @@ npm run build
 npm start
 ```
 
+`npm run build` runs the OpenNext Cloudflare build (`opennextjs-cloudflare
+build`), which runs the Next.js build (`npm run next:build`) and then produces
+the Workers bundle at `.open-next/worker.js`. Running `next build` alone does
+not create that output, so do not use it as the deploy build command.
+
 ### Additional Commands
 
 ```bash
 npm run lint         # Run ESLint
-npm run cf:build      # Next build + OpenNext Cloudflare bundle
-npm run cf:preview    # Preview the Worker locally
-npm run cf:deploy     # Deploy to Cloudflare Workers
+npm run next:build   # Next.js build only (no Cloudflare bundle)
+npm run cf:build     # Full OpenNext Cloudflare build (alias of npm run build)
+npm run cf:preview   # Build, then preview the Worker locally
+npm run cf:deploy    # Build, then deploy to Cloudflare Workers
 ```
 
 ## ðŸ“š Documentation
@@ -278,7 +284,7 @@ backup first. Review `.env.example` for transfer settings and keep
 ## Versioning
 
 The application version is tracked in `package.json` and follows Semantic
-Versioning. The current baseline is `1.0.0`, which marks the Cloudflare
+Versioning. The current baseline is `1.0.3`, which marks the Cloudflare
 migration. Use major for breaking platform or data changes, minor for
 features, and patch for fixes. `ai-system/VERSION` tracks the separate
 framework kit version and is not the application version.

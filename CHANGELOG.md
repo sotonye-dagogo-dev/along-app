@@ -7,6 +7,62 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
 
 ## Along Application Releases
 
+### [1.0.3] - 2026-12-14 - Run the OpenNext build before the Wrangler deploy
+
+- Fix the deploy failure where `worker.ts` could not resolve
+  `./.open-next/worker.js`. The Cloudflare build command runs `npm run build`,
+  which was only `prisma generate && next build`; that compiles Next.js but
+  never produces the Workers bundle the Wrangler `main` entry imports.
+- `npm run build` now runs `opennextjs-cloudflare build`. The Next.js build
+  moved to `npm run next:build`, and `open-next.config.ts` sets
+  `buildCommand: "npm run next:build"` so OpenNext still drives the Next build
+  (and sets standalone mode) without recursing.
+- `cf:build`, `cf:preview`, and `cf:deploy` now build before preview/deploy,
+  because the OpenNext CLI does not build those commands.
+- Add a guard test that the build pipeline invokes OpenNext, the inner script
+  runs the Next build, and the config points at the inner script. This is the
+  flagged gap: the build looked green while never producing deployable output.
+
+### [1.0.2] - 2026-12-14 - Worker Previews config and Edge-safe imports
+
+- Add the required `previews` block to `wrangler.jsonc` so `npx wrangler
+  preview` (Cloudflare Worker Previews, including Workers Builds preview
+  builds) succeeds. Cron triggers stay production-only because Previews do
+  not support them, and preview secrets are applied with
+  `wrangler preview secret put` because Previews do not inherit production
+  settings.
+- Remove the Next.js Edge Runtime warnings from the middleware build:
+  `middleware.ts` and `app/lib/utils/auth.ts` now import the `jose/jwt/sign`
+  and `jose/jwt/verify` subpaths instead of the package barrel, dropping the
+  unused JWE decompression path.
+- Import `Redis` from `@upstash/redis/cloudflare` in `app/lib/db/redis.ts` so
+  the edge bundle uses the Workers build instead of the Node build that reads
+  `process.version`.
+- Document that the build-time Redis timeouts for `siteConfig:blogPosts` are
+  expected when the build environment cannot reach Upstash. The read falls
+  back to Prisma and then to the shipped defaults, so it does not mask a
+  runtime failure.
+- Add regression tests for the Previews block, the jose subpath imports, and
+  the Cloudflare Redis export.
+
+### [1.0.1] - 2026-12-14 - Cloudflare build fix and auth CORS fallback
+
+- Fix the Cloudflare build failure (`Cannot find module
+  '@tailwindcss/postcss'`). The deploy install is production-only, so move
+  every build-time package to `dependencies`: `@tailwindcss/postcss`,
+  `tailwindcss`, `autoprefixer`, `postcss`, `typescript`, `prisma`, `wrangler`,
+  and the `@types` packages the build type-check needs. Apply the same
+  classification to `services/auth`.
+- Verify the fix against the real install path: `npm ci --omit=dev` followed by
+  `npm run cf:build`, both exit 0.
+- Add a guard test so a build-time package cannot drift back into
+  `devDependencies`.
+- Add an env-driven CORS allowlist to the auth service for the direct-call
+  fallback. `AUTH_ALLOWED_ORIGINS` and `NEXT_PUBLIC_APP_URL` drive it, localhost
+  is the only built-in default, and the same-origin proxy stays primary.
+- Confirm the preview write-isolation removal is complete in code and plan.
+  Previews use the production database and need URL protection only.
+
 ### [1.0.0] - 2026-12-13 - Cloudflare migration baseline
 
 - Adopt `@opennextjs/cloudflare` with Wrangler. Add `open-next.config.ts`,

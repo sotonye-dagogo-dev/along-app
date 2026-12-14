@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: cloud-session 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 call sites)
-> - last-verified-against-code: 2026-12-10 (tsc 0, jest 122/122 suites 1303/1303, build clean with CI fake DB URLs)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix, 1.0.3)
+> - last-verified-against-code: 2026-12-14 (tsc 0, jest 126/1336, npm run build 0, wrangler dry-run 0)
 > - staleness-policy: historical entries do not go stale
 
 > **Overview:** Chronological log of completed development work for Along. Each sprint ends with a summary entry. Agents add entries after completing tasks. Useful for understanding what has been built and when decisions were made.
@@ -2151,3 +2151,25 @@ Moved every bcrypt/OTP auth route group into the standalone Vercel auth service,
 - Created: `services/auth/lib/**`, `services/auth/app/**`, `services/auth/prisma/**`, `services/auth/prisma.config.ts`, `services/auth/package-lock.json`, `app/api/auth/[...path]/route.ts`, `app/__tests__/config/{authCrossIssuer,authProxy}.test.ts`, `worker.ts`
 - Edited: `app/lib/utils/auth.ts`, `app/api/auth/{refresh,me,google/callback}/route.ts`, `app/api/admin/users/route.ts`, `app/lib/services/{referralService,notificationService}.ts`, `wrangler.jsonc`, `vercel.json`, `next.config.mjs`, `.env.example`, `.gitignore`, moved-route source tests, `app/__tests__/utils/metadata.test.ts`
 - Deleted: the 10 auth route groups from `app/api/auth/`
+
+## 2026-12-14 - Sprint 96: OpenNext build step before Wrangler deploy (1.0.3)
+
+**Summary:**
+The Cloudflare build was invoking `npm run build`, which only ran `prisma generate && next build`. That never ran the OpenNext adapter transform, so `.open-next/worker.js` was missing when `worker.ts` tried to import it. The build was green while producing nothing Cloudflare could run. The build pipeline now runs the OpenNext build and produces the Workers bundle.
+
+**Completed:**
+- `npm run build` now runs `opennextjs-cloudflare build`; the Next.js build moved to `npm run next:build`.
+- `open-next.config.ts` sets `buildCommand: "npm run next:build"` so OpenNext drives the Next build (standalone mode set), avoiding recursion.
+- `cf:preview` and `cf:deploy` build first because the OpenNext CLI preview/deploy commands do not build. `cf:build` aliases `npm run build`.
+- Confirmed `wrangler.jsonc` `main` (`./worker.ts`) resolves `./.open-next/worker.js` after the build.
+- Added a guard test; audited the pipeline for other missing steps (none).
+- Version bumped to `1.0.3`.
+- QA: tsc 0; lint 0 (warnings only); Jest 126 suites / 1336 tests; `npm run build` exit 0 with `.open-next/worker.js`; `wrangler deploy --dry-run` exit 0.
+
+**Key Changes:**
+- The deploy build command and the Next build command are now distinct; the deploy command drives the adapter.
+- A bare `next build` no longer produces deployable output, which is now documented and guarded by a test.
+
+**Files:**
+- Created: none.
+- Edited: `package.json`, `open-next.config.ts`, `app/__tests__/config/cloudflareMigration.test.ts`, `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json`, `README.md`, `CHANGELOG.md`, and the ai-system state/plan/queue/index/log docs.

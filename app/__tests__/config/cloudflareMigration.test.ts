@@ -28,7 +28,7 @@ describe("cloudflare migration scaffolding", () => {
   it("declares the adapter, build scripts, and worker config", () => {
     const pkg = JSON.parse(read("package.json"));
     expect(pkg.dependencies["@opennextjs/cloudflare"]).toBeTruthy();
-    expect(pkg.devDependencies.wrangler).toBeTruthy();
+    expect(pkg.dependencies.wrangler).toBeTruthy();
     for (const script of ["cf:build", "cf:preview", "cf:deploy"]) {
       expect(pkg.scripts[script]).toBeTruthy();
     }
@@ -36,6 +36,52 @@ describe("cloudflare migration scaffolding", () => {
     expect(wrangler).toContain("worker.ts");
     expect(wrangler).toContain("nodejs_compat");
     expect(read("open-next.config.ts")).toContain("defineCloudflareConfig");
+  });
+
+  it("runs the OpenNext build in the npm build pipeline", () => {
+    const pkg = JSON.parse(read("package.json"));
+    expect(pkg.scripts.build).toContain("opennextjs-cloudflare build");
+    expect(pkg.scripts["next:build"]).toContain("next build");
+    expect(pkg.scripts["next:build"]).toContain("prisma generate");
+    expect(pkg.scripts["cf:build"]).toBeTruthy();
+    const config = read("open-next.config.ts");
+    expect(config).toContain("buildCommand");
+    expect(config).toContain("npm run next:build");
+  });
+
+  it("keeps every build-time package in production dependencies", () => {
+    const pkg = JSON.parse(read("package.json"));
+    const service = JSON.parse(read("services/auth/package.json"));
+    const rootBuildPackages = [
+      "@tailwindcss/postcss",
+      "@types/js-cookie",
+      "@types/mapbox__polyline",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@types/web-push",
+      "autoprefixer",
+      "postcss",
+      "prisma",
+      "tailwindcss",
+      "typescript",
+      "wrangler",
+    ];
+    for (const name of rootBuildPackages) {
+      expect(pkg.dependencies[name]).toBeTruthy();
+      expect(pkg.devDependencies[name]).toBeUndefined();
+    }
+    for (const name of [
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@types/web-push",
+      "prisma",
+      "typescript",
+    ]) {
+      expect(service.dependencies[name]).toBeTruthy();
+      expect(service.devDependencies[name]).toBeUndefined();
+    }
   });
 
   it("keeps services out of the Next output trace", () => {
@@ -88,5 +134,26 @@ describe("cloudflare migration scaffolding", () => {
     expect(store).not.toMatch(/from\s+["']node:fs["']/);
     expect(store).not.toMatch(/from\s+["']fs["']/);
     expect(fs.existsSync(path.join(root, "app/lib/utils/blog.ts"))).toBe(false);
+  });
+
+  it("declares a Worker Previews block while keeping the production cron", () => {
+    const wrangler = read("wrangler.jsonc");
+    expect(wrangler).toMatch(/"previews"\s*:\s*\{/);
+    expect(wrangler).toMatch(/"crons"\s*:\s*\[[^\]]*"0 2 \* \* \*"/);
+  });
+
+  it("uses edge-safe jose subpaths instead of the full barrel", () => {
+    for (const rel of ["middleware.ts", "app/lib/utils/auth.ts"]) {
+      const source = read(rel);
+      expect(source).toMatch(/from\s+["']jose\/jwt\/sign["']/);
+      expect(source).toMatch(/from\s+["']jose\/jwt\/verify["']/);
+      expect(source).not.toMatch(/from\s+["']jose["']/);
+    }
+  });
+
+  it("uses the Workers/Edge Upstash export rather than the Node build", () => {
+    const source = read("app/lib/db/redis.ts");
+    expect(source).toMatch(/from\s+["']@upstash\/redis\/cloudflare["']/);
+    expect(source).not.toMatch(/from\s+["']@upstash\/redis["']/);
   });
 });

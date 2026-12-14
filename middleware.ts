@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { jwtVerify, SignJWT } from "jose";
+import { jwtVerify } from "jose/jwt/verify";
+import { SignJWT } from "jose/jwt/sign";
 import { redis } from "@/app/lib/db/redis";
 import { CACHE_KEYS } from "@/app/lib/config/cache";
 import {
