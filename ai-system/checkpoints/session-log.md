@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 implementation: adapter, blog, PWA, auth scaffold, docs)
-> - last-verified-against-code: 2026-12-13 (tsc 0, next lint 0 on touched files, npm build 0, cf:build 0, jest 123/1310)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
+> - last-verified-against-code: 2026-12-14 (tsc 0, lint 0, jest 126/1336, npm run build 0, wrangler dry-run 0)
 > - staleness-policy: append-only - never modify past entries
 
 > **Overview:** Append-only running log of development sessions. Each entry records what was completed, what comes next, and which files were modified. Agents write here at the end of every session so work can be resumed without re-reading the entire codebase. This file is the **append-only historical record** - use `checkpoints/in-progress.md` for current in-progress work.
@@ -4251,3 +4251,52 @@ Approve the two open sub-decisions in `planning/cloudflare-migration.md` section
 - chain: resume-session.md -> sync-context.md | ran
 - chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
 - chain: sync-context.md -> checkpoints/in-progress.md | ran
+
+---
+
+## Session - 2026-12-14 (OpenNext build-step fix, 1.0.3)
+
+**Completed:**
+- Root cause: the Cloudflare build command is `npm run build`, which was `prisma generate && next build`. `next build` emits only `.next`; the OpenNext adapter transform that creates `.open-next/worker.js` never ran, so `wrangler preview` could not resolve the `worker.ts` import. The build looked green because Next compiled.
+- Fixed the pipeline: `build` now runs `opennextjs-cloudflare build`. The Next build moved to `next:build` (`prisma generate && next build`), and `open-next.config.ts` sets `buildCommand: "npm run next:build"` so the OpenNext CLI still drives the Next build, sets standalone mode, and does not recurse.
+- Chained the build in `cf:preview` and `cf:deploy` because the OpenNext preview/deploy commands only read the compiled config and do not build. `cf:build` aliases `npm run build`. `vercel-build` is unchanged.
+- Confirmed `wrangler.jsonc` `main` (`./worker.ts`) imports `./.open-next/worker.js`; the path matches the output, no stale path.
+- Added a guard test in `app/__tests__/config/cloudflareMigration.test.ts`.
+- Pipeline audit: `prisma generate` -> `next build` -> OpenNext transform all run; no other required deploy step was missing.
+- Bumped the app to `1.0.3` (both packages, both lockfiles, README, CHANGELOG).
+
+**QA gate (all run in-runner):**
+- `npx tsc --noEmit --incremental false`: exit 0.
+- `npm run lint`: exit 0 (pre-existing warnings only).
+- `npx jest --ci --maxWorkers=2 --silent`: 126/126 suites, 1336/1336 tests.
+- `npm run build` (full OpenNext): exit 0, produced `.open-next/worker.js` (2.2K) and `.open-next/assets` (405 files); log shows "OpenNext build complete" with no Edge Runtime warnings.
+- `npx wrangler deploy --dry-run`: exit 0, 27.9 MiB uncompressed / 5.6 MiB gzip.
+
+**Files Modified:**
+- `package.json` - build pipeline scripts; version `1.0.3`.
+- `open-next.config.ts` - `buildCommand: "npm run next:build"`.
+- `app/__tests__/config/cloudflareMigration.test.ts` - build-pipeline guard.
+- `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json` - version `1.0.3`.
+- `README.md`, `CHANGELOG.md` - build note and `1.0.3` release notes.
+- `ai-system/planning/cloudflare-migration.md` - flagged-gap section and pending note.
+- `ai-system/planning/task-queue.md` - OpenNext build-step row and metadata.
+- `ai-system/index/state.md`, `ai-system/index/file-summaries.md`, `ai-system/index/repo-map.md` - status and entries.
+- `ai-system/system-architecture.md`, `ai-context.md` - build-chain note and version.
+- `ai-system/summaries/dev-history.md` - session entry.
+- `ai-system/checkpoints/in-progress.md` - reset to idle.
+
+**Next Task:**
+- Re-run Cloudflare Workers Builds now that `npm run build` produces `.open-next/worker.js`; confirm the preview deploy resolves the import end to end.
+- Then Vercel auth project settings, auth CI, Worker CPU measurement, preview protection, deploy workflows, Node swaps, cutover, and the CI secret-scan job.
+
+**Assumptions Made:**
+- The Cloudflare build command is `npm run build` (per the failing log), so fixing that script is the repo-side fix. If the dashboard is later pointed at `opennextjs-cloudflare build` directly, `buildCommand` keeps it correct and non-recursive.
+- OpenNext 1.21.0 `build` invokes `package.json` `build` and honors `buildCommand`; verified in the package source and by the successful build.
+
+**Notes / Blockers:**
+- The external Cloudflare Workers Builds re-run needs dashboard access and credentials; not available in this runner.
+- CI secret-scan job still needs a maintainer token with `workflows` permission.
+
+**Chain Ledger:**
+- chain: execute-feature.md -> sync-context.md | ran
+- chain: execute-feature.md -> update-ai-system.md | skipped(no-architecture-impact; S-sized build-script fix; index/state/architecture/queue docs refreshed inline)

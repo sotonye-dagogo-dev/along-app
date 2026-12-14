@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: resume-session 2026-12-13 (Sprint 96: second implementation slice reconciliation)
-> - last-verified-against-code: 2026-12-13 (tsc 0; targeted auth drift suites 8/8, 70/70; full run 125/1326)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
+> - last-verified-against-code: 2026-12-14 (tsc 0; Jest 126/1336; npm run build 0; wrangler dry-run 0)
 > - staleness-policy: re-verify before trusting if any architecture-affecting commits have been made since last-verified-against-code
 
 > **Overview:** Along is a single Next.js 15 application serving both frontend and API routes. The architecture follows a layered pattern: Next.js App Router (pages + layouts) on top of API routes, which delegate to an OOP service layer using the repository pattern, backed by PostgreSQL via Prisma and Redis for caching. The frontend uses a universal component library (App\* wrappers around Ant Design) with context-driven state management. The application is PWA-enabled with offline support and push notifications.
@@ -25,9 +25,12 @@ Adopted: adapter scaffold (`open-next.config.ts`,
 with ISR, PWA cache v8 with an API purge on logout, the auth service scaffold,
 auth route extraction behind the same-origin proxy, the internal
 `resend-verification` endpoint, the `jose` swap with cross-issuer tests, and the
-Worker `scheduled` cron handler. Pending: Vercel project setup and auth CI,
-Worker CPU measurement, preview protection, deploy workflows, and cutover.
-Runtime cost guidance below still describes the Vercel baseline until cutover.
+Worker `scheduled` cron handler. The deploy build chain is
+`npm run build` -> `opennextjs-cloudflare build` -> `npm run next:build`
+(`prisma generate && next build`), so the build emits `.open-next/worker.js`.
+Pending: Vercel project setup and auth CI, Worker CPU measurement, preview
+protection, deploy workflows, and cutover. Runtime cost guidance below still
+describes the Vercel baseline until cutover.
 
 ---
 

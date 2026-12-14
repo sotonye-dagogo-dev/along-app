@@ -38,6 +38,17 @@ describe("cloudflare migration scaffolding", () => {
     expect(read("open-next.config.ts")).toContain("defineCloudflareConfig");
   });
 
+  it("runs the OpenNext build in the npm build pipeline", () => {
+    const pkg = JSON.parse(read("package.json"));
+    expect(pkg.scripts.build).toContain("opennextjs-cloudflare build");
+    expect(pkg.scripts["next:build"]).toContain("next build");
+    expect(pkg.scripts["next:build"]).toContain("prisma generate");
+    expect(pkg.scripts["cf:build"]).toBeTruthy();
+    const config = read("open-next.config.ts");
+    expect(config).toContain("buildCommand");
+    expect(config).toContain("npm run next:build");
+  });
+
   it("keeps every build-time package in production dependencies", () => {
     const pkg = JSON.parse(read("package.json"));
     const service = JSON.parse(read("services/auth/package.json"));

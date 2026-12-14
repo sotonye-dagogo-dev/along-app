@@ -2,16 +2,15 @@
 
 > **Metadata**
 >
-> - last-updated-by: resume-session 2026-12-14 (resumed interrupted WIP PR #270; verified Worker Previews and Edge-safe imports)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
 > - status: No active work
 
 ## Active Work
 
-None. The 2026-12-14 `1.0.2` slice is complete and verified: `wrangler.jsonc`
-has the required `previews: {}` block (production cron unchanged), and the
-Edge-safe imports use `jose/jwt/sign`, `jose/jwt/verify`, and
-`@upstash/redis/cloudflare`. The regression tests pass and `cf:build` logs no
-Edge Runtime warnings.
+None. The `1.0.3` slice is complete and verified: `npm run build` runs
+`opennextjs-cloudflare build`, which invokes `npm run next:build` through
+`open-next.config.ts` `buildCommand` and emits `.open-next/worker.js`. The QA
+gate passed (tsc 0, lint 0, Jest 126/1336, full build 0, wrangler dry-run 0).
 
 The prior 2026-12-14 slice is complete and verified: build-time packages are
 reclassified into `dependencies` for both the root app and `services/auth`, the

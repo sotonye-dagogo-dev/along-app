@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 implementation: adapter, blog, PWA, auth scaffold)
-> - last-verified-against-code: 2026-12-13 (tsc 0, lint 0 on touched files, build 0, cf:build 0, jest 123/1310)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
+> - last-verified-against-code: 2026-12-14 (tsc 0, lint 0, build 0 with .open-next/worker.js, jest 126/1336)
 > - installed-ai-system-version: 4.2.0
 > - staleness-policy: re-verify before trusting if project structure has changed
 
@@ -28,7 +28,7 @@
 | Error Tracking   | Sentry 10.51.0                             |
 | Images           | Cloudinary                                 |
 | Deployment       | Cloudflare Workers via OpenNext (main app); auth service on Vercel (migration in progress) |
-| App Version      | 1.0.1 (`package.json`)                     |
+| App Version      | 1.0.3 (`package.json`)                     |
 
 ---
 

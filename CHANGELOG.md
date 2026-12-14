@@ -7,6 +7,22 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
 
 ## Along Application Releases
 
+### [1.0.3] - 2026-12-14 - Run the OpenNext build before the Wrangler deploy
+
+- Fix the deploy failure where `worker.ts` could not resolve
+  `./.open-next/worker.js`. The Cloudflare build command runs `npm run build`,
+  which was only `prisma generate && next build`; that compiles Next.js but
+  never produces the Workers bundle the Wrangler `main` entry imports.
+- `npm run build` now runs `opennextjs-cloudflare build`. The Next.js build
+  moved to `npm run next:build`, and `open-next.config.ts` sets
+  `buildCommand: "npm run next:build"` so OpenNext still drives the Next build
+  (and sets standalone mode) without recursing.
+- `cf:build`, `cf:preview`, and `cf:deploy` now build before preview/deploy,
+  because the OpenNext CLI does not build those commands.
+- Add a guard test that the build pipeline invokes OpenNext, the inner script
+  runs the Next build, and the config points at the inner script. This is the
+  flagged gap: the build looked green while never producing deployable output.
+
 ### [1.0.2] - 2026-12-14 - Worker Previews config and Edge-safe imports
 
 - Add the required `previews` block to `wrangler.jsonc` so `npx wrangler
