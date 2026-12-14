@@ -7,6 +7,24 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
 
 ## Along Application Releases
 
+### [1.0.1] - 2026-12-14 - Cloudflare build fix and auth CORS fallback
+
+- Fix the Cloudflare build failure (`Cannot find module
+  '@tailwindcss/postcss'`). The deploy install is production-only, so move
+  every build-time package to `dependencies`: `@tailwindcss/postcss`,
+  `tailwindcss`, `autoprefixer`, `postcss`, `typescript`, `prisma`, `wrangler`,
+  and the `@types` packages the build type-check needs. Apply the same
+  classification to `services/auth`.
+- Verify the fix against the real install path: `npm ci --omit=dev` followed by
+  `npm run cf:build`, both exit 0.
+- Add a guard test so a build-time package cannot drift back into
+  `devDependencies`.
+- Add an env-driven CORS allowlist to the auth service for the direct-call
+  fallback. `AUTH_ALLOWED_ORIGINS` and `NEXT_PUBLIC_APP_URL` drive it, localhost
+  is the only built-in default, and the same-origin proxy stays primary.
+- Confirm the preview write-isolation removal is complete in code and plan.
+  Previews use the production database and need URL protection only.
+
 ### [1.0.0] - 2026-12-13 - Cloudflare migration baseline
 
 - Adopt `@opennextjs/cloudflare` with Wrangler. Add `open-next.config.ts`,

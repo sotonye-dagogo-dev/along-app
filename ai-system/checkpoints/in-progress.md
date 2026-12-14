@@ -2,17 +2,19 @@
 
 > **Metadata**
 >
-> - last-updated-by: resume-session 2026-12-13 (resumed interrupted WIP PR #267; verified, docs reconciled)
+> - last-updated-by: resume-session 2026-12-14 (resumed interrupted WIP PR #269; fixed failing CORS guard, verified)
 > - status: No active work
 
 ## Active Work
 
-None. The second Sprint 96 implementation slice is complete: all 10 bcrypt/OTP
-route groups moved to `services/auth` with their transitive libs, the
-same-origin `/api/auth/[...path]` proxy, the internal admin resend-verification
-endpoint, the `jose` swap with cross-issuer tests, and the Worker `scheduled`
-cron handler with `triggers.crons`. Both the root app and the auth service
-build cleanly.
+None. The interrupted 2026-12-14 slice is complete and verified: build-time
+packages are reclassified into `dependencies` for both the root app and
+`services/auth`, the auth service has an env-driven CORS fallback, and the
+guard tests pass. The second Sprint 96 implementation slice remains complete:
+all 10 bcrypt/OTP route groups live in `services/auth` with their transitive
+libs, the same-origin `/api/auth/[...path]` proxy, the internal admin
+resend-verification endpoint, the `jose` swap with cross-issuer tests, and the
+Worker `scheduled` cron handler with `triggers.crons`.
 
 The first slice remains complete: OpenNext adapter scaffolding, Workers build
 exclusion, DB-backed blog source, ISR, PWA allowlist with logout purge and v8
@@ -45,7 +47,22 @@ section 10.
 - Verification: `npx tsc --noEmit` exit 0; targeted auth/cloudflare suites 8/8, 70/70 pass. Full run previously recorded 125/1326.
 - Drift: `minor` (documentation only). Fixed `system-architecture.md` stale "pending" list and metadata; checked the completed auth contract test row in `task-queue.md`. No code changes.
 
+### Resumption 2026-12-14 (resume-session)
+
+- Commands: `resume-session.md`, then mandatory drift check via `sync-context.md`.
+- Files read: `checkpoints/in-progress.md`, `checkpoints/session-log.md`, `planning/task-queue.md`, `index/state.md`, `planning/cloudflare-migration.md` section 10, `package.json`, the WIP diff, `services/auth/lib/cors.ts`, `services/auth/middleware.ts`, `app/__tests__/config/authCors.test.ts`.
+- Drift check: `git status` clean at HEAD `622e9ac7` (the interrupted WIP commit). The build-time dependency reclassification, CORS fallback, guard test, and plan/changelog updates are present. Both lockfiles match their `package.json`.
+- Drift found: the new `authCors` test failed because its hardcoded-domain guard scanned doc comments that name `.vercel.app`. A fresh `tsc` also surfaced a pre-existing `Buffer.toString("base64")` narrowing error in `scripts/lib/dbTransfer/codec.ts` that a stale `.tsbuildinfo` had hidden.
+- Environment: restored with root `npm ci` (1746 packages); Node 24, Linux headless, no database or deploy credentials.
+- Verification: `npx tsc --noEmit --incremental false` exit 0; `npm run lint` exit 0 (warnings only); full Jest 126 suites / 1332 tests pass; production-install reproduction (`npm ci --omit=dev`, then `DIRECT_LOCAL_DB=... NODE_ENV=production npm run cf:build`) exit 0. The auth service also passes `npm ci --omit=dev` then `npm run typecheck`.
+- Drift: `minor` (unverified WIP test, pre-existing type error, missing final docs). No architecture change, so `update-ai-system.md` was not invoked.
+
 ## Runner Interruption (added by CI)
 - Tool: opencode. Outcome: cancelled. Time: 2026-12-13T20:39:32Z.
 - Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49154857106
+- Resume with: Execute command: resume-session.md
+
+## Runner Interruption (added by CI)
+- Tool: opencode. Outcome: cancelled. Time: 2026-12-14T13:44:38Z.
+- Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49293444439
 - Resume with: Execute command: resume-session.md

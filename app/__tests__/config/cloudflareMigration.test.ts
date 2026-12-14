@@ -28,7 +28,7 @@ describe("cloudflare migration scaffolding", () => {
   it("declares the adapter, build scripts, and worker config", () => {
     const pkg = JSON.parse(read("package.json"));
     expect(pkg.dependencies["@opennextjs/cloudflare"]).toBeTruthy();
-    expect(pkg.devDependencies.wrangler).toBeTruthy();
+    expect(pkg.dependencies.wrangler).toBeTruthy();
     for (const script of ["cf:build", "cf:preview", "cf:deploy"]) {
       expect(pkg.scripts[script]).toBeTruthy();
     }
@@ -36,6 +36,41 @@ describe("cloudflare migration scaffolding", () => {
     expect(wrangler).toContain("worker.ts");
     expect(wrangler).toContain("nodejs_compat");
     expect(read("open-next.config.ts")).toContain("defineCloudflareConfig");
+  });
+
+  it("keeps every build-time package in production dependencies", () => {
+    const pkg = JSON.parse(read("package.json"));
+    const service = JSON.parse(read("services/auth/package.json"));
+    const rootBuildPackages = [
+      "@tailwindcss/postcss",
+      "@types/js-cookie",
+      "@types/mapbox__polyline",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@types/web-push",
+      "autoprefixer",
+      "postcss",
+      "prisma",
+      "tailwindcss",
+      "typescript",
+      "wrangler",
+    ];
+    for (const name of rootBuildPackages) {
+      expect(pkg.dependencies[name]).toBeTruthy();
+      expect(pkg.devDependencies[name]).toBeUndefined();
+    }
+    for (const name of [
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@types/web-push",
+      "prisma",
+      "typescript",
+    ]) {
+      expect(service.dependencies[name]).toBeTruthy();
+      expect(service.devDependencies[name]).toBeUndefined();
+    }
   });
 
   it("keeps services out of the Next output trace", () => {
