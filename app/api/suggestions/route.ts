@@ -44,6 +44,7 @@ export async function GET(_request: NextRequest) {
     // route working if the moderation migration has not applied yet. The
     // author-visibility filter is stripped in the same fallback so legacy
     // DBs (pre account-deletion columns) keep serving instead of 500ing.
+    /* eslint-disable @typescript-eslint/no-explicit-any -- Prisma args are widened for the P2022 legacy-schema fallback */
     const safePostList = async (args: Record<string, unknown>): Promise<Array<{ id: string } & Record<string, any>>> => {
       try {
         return await (prisma.post.findMany as any)({ ...args, where: { ...(args.where as object), isArchived: false } });
@@ -56,11 +57,12 @@ export async function GET(_request: NextRequest) {
         throw e;
       }
     };
+    /* eslint-enable @typescript-eslint/no-explicit-any */
 
     const [routeRequests, routes, suggestedUsers] = await Promise.all([
       // Open route requests from others, most recent first. Deleted and
       // archived (pending-deletion) authors never surface on user-facing
-      // discovery — their accounts are unavailable until restored.
+      // discovery - their accounts are unavailable until restored.
       safePostList({
         where: { type: "ROUTE_REQUEST", userId: { not: userId }, user: { ...visibleUserWhere } },
         include: {
@@ -93,7 +95,7 @@ export async function GET(_request: NextRequest) {
           });
         } catch (e) {
           // Pre account-deletion columns: serve without the visibility filter.
-          if (e instanceof Error && ((e as any).code === "P2022" || e.name === "PrismaClientKnownRequestError")) {
+          if (e instanceof Error && ((e as { code?: string }).code === "P2022" || e.name === "PrismaClientKnownRequestError")) {
             const { isDeleted: _del, deletionScheduledFor: _sched, ...restSelect } = USER_SELECT;
             void _del; void _sched;
             return await prisma.user.findMany({

@@ -17,7 +17,7 @@ export const DEFAULT_VALIDITY_CONFIG: ValidityConfig = {
 };
 
 /**
- * Corroboration evidence blend — single place to tune what drives the
+ * Corroboration evidence blend - single place to tune what drives the
  * corroboration row of the trust breakdown. All weights are fractions that
  * sum to 1; all scores are 0-100.
  *
@@ -27,10 +27,10 @@ export const DEFAULT_VALIDITY_CONFIG: ValidityConfig = {
  *   overlap + start/end geo proximity + region match + stop/vehicle/fare
  *   agreement). Scaled by coverage so one matching post counts but three+
  *   count fully.
- * - endorsement: the post's own likes/dislikes relative to views — agreement
+ * - endorsement: the post's own likes/dislikes relative to views - agreement
  *   readers expressed with actions available on the platform.
  * - responseLinkage: explicit ROUTE_RESPONSE rows quoting this post (or
- *   sharing its request) — somebody rode it and reported back.
+ *   sharing its request) - somebody rode it and reported back.
  */
 export const CORROBORATION_CONFIG = {
   /** Days either side of the post to look for corroborating posts. */
@@ -41,7 +41,7 @@ export const CORROBORATION_CONFIG = {
   matchThreshold: 30,
   /** Matches needed for full coverage scaling (diminishing beyond). */
   fullCoverageMatches: 3,
-  /** Blend weights — must sum to 1. */
+  /** Blend weights - must sum to 1. */
   routeEvidenceWeight: 0.55,
   endorsementWeight: 0.25,
   responseWeight: 0.2,

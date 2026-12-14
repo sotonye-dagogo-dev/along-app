@@ -1,4 +1,4 @@
-# PROMPTS.md — Along AI Tool Prompts
+# PROMPTS.md - Along AI Tool Prompts
 
 > Feed these prompts in sequence. Each section is labelled by tool and stage.
 > Always attach the files listed under "Attach" before submitting the prompt.
@@ -8,34 +8,34 @@
 
 ## ─── OPEN DESIGN ──────────────────────────────────────────────────────────────
 
-### PROMPT OD-1 — Design System Bootstrap
+### PROMPT OD-1 - Design System Bootstrap
 
 **Attach:** `DESIGN.md`
 **Purpose:** Establish the full Along design system before generating any screens.
 
 ```
-You are a senior UI/UX designer working on Along — a social travel-intelligence platform for urban commuters in Nigeria and West Africa. Think Twitter × Google Maps: users share, validate, and discover real transport routes in their city.
+You are a senior UI/UX designer working on Along - a social travel-intelligence platform for urban commuters in Nigeria and West Africa. Think Twitter × Google Maps: users share, validate, and discover real transport routes in their city.
 
 Read the attached DESIGN.md in full before doing anything. This is the single source of truth for all visual and interaction design decisions.
 
 Your task: Generate a complete Along design system including:
 
-1. COLOUR STYLES — all tokens from DESIGN.md §2 as named styles: Light and Dark themes.
-   Name convention: {theme}/{category}/{name} — e.g. light/brand/primary, dark/text/muted
+1. COLOUR STYLES - all tokens from DESIGN.md §2 as named styles: Light and Dark themes.
+   Name convention: {theme}/{category}/{name} - e.g. light/brand/primary, dark/text/muted
    Include trust level colours (§2.3) and vehicle type colours (§2.4) as named styles.
 
-2. TEXT STYLES — all type styles from DESIGN.md §3. Font: Inter only.
-   Name convention: {role}/{weight} — e.g. display-xl/extrabold, body-md/regular, label-sm/medium
+2. TEXT STYLES - all type styles from DESIGN.md §3. Font: Inter only.
+   Name convention: {role}/{weight} - e.g. display-xl/extrabold, body-md/regular, label-sm/medium
 
-3. EFFECT STYLES — all shadow tokens from DESIGN.md §4.3. Glass morphism recipe as reusable background style (light and dark variants from DESIGN.md §2.5).
+3. EFFECT STYLES - all shadow tokens from DESIGN.md §4.3. Glass morphism recipe as reusable background style (light and dark variants from DESIGN.md §2.5).
 
-4. SPACING & GRID — spacing scale and border radius tokens from DESIGN.md §4.
+4. SPACING & GRID - spacing scale and border radius tokens from DESIGN.md §4.
    Grids: 1-column (375px mobile), 2-column (768px tablet), 3-column (1280px desktop).
 
-5. ICON SYSTEM — document the Lucide React icon map from DESIGN.md §5 as annotated icon swatches. Groups: Navigation, Actions, Vehicles, Trust Levels, Status.
+5. ICON SYSTEM - document the Lucide React icon map from DESIGN.md §5 as annotated icon swatches. Groups: Navigation, Actions, Vehicles, Trust Levels, Status.
    Note: ZERO emoji are used anywhere in Along. All iconography is Lucide stroke icons at 20px or 24px.
 
-6. COMPONENT LIBRARY (Base — these map to the App* universal components built in code):
+6. COMPONENT LIBRARY (Base - these map to the App* universal components built in code):
    - AppButton: 5 variants (Primary, Secondary, Ghost, Destructive, Icon-only) × all states (default, hover, active, disabled, loading). Per DESIGN.md §6.1.
    - AppCard: 5 variants (default, elevated, glass, flat, suggestion) with hover lift. Per DESIGN.md §6.2.
    - AppInput / AppSelect / AppTextarea: default / focus / error / disabled. Per DESIGN.md §6.3.
@@ -47,11 +47,11 @@ Your task: Generate a complete Along design system including:
    - AppEmptyState: sm / default / lg sizes with action button. Per DESIGN.md §6.6.
    - AppTable: header, row states (default, hover, selected, clickable), empty state, loading skeleton. Per DESIGN.md §6.4.
    - Navigation: DashboardSidebar (240px desktop), MobileTopBar, MobileBottomNav with FAB. Per DESIGN.md §6.13.
-   - PostCard: full spec per DESIGN.md §6.9 — all zones, numbered connector list, image grids (1/2/3-up), action bar, Along Suggestion variant.
+   - PostCard: full spec per DESIGN.md §6.9 - all zones, numbered connector list, image grids (1/2/3-up), action bar, Along Suggestion variant.
    - VehicleChip: all 7 types (Taxi, Bike, Keke, Bus, Trekking, Car, Bolt) with Lucide icon + label + colour per DESIGN.md §2.4.
    - DraftingCoach panel: collapsed and expanded states, score bar, nudge alert, completed chips. Per DESIGN.md §6.11.
 
-All components must use the colour and text styles above — no raw hex values.
+All components must use the colour and text styles above - no raw hex values.
 Annotate every component with token references (e.g. "bg: light/brand/primary-muted").
 Organise into pages: 🎨 Tokens | 🧱 Components | 🗺️ Patterns
 
@@ -59,7 +59,7 @@ EXPORT REQUIREMENT:
 Export each page as a self-contained HTML file:
 - Fully self-contained (inline CSS, no external dependencies)
 - CSS variables must use the exact names from DESIGN.md §2 (e.g. --color-primary, --color-text-secondary)
-- Annotate major sections with comments: <!-- §6.9 PostCard — default variant -->
+- Annotate major sections with comments: <!-- §6.9 PostCard - default variant -->
 - Interactive states via CSS :hover / :focus-visible / [data-state] attribute selectors
 - Include in each file's <head>:
   <meta name="along-route" content="design-system">
@@ -70,7 +70,7 @@ Create ai-system/designs/README.md with index table: | File | Screen | Component
 
 ---
 
-### PROMPT OD-2 — Landing Page + Auth Flow
+### PROMPT OD-2 - Landing Page + Auth Flow
 
 **Attach:** `DESIGN.md`
 **Purpose:** Generate the public entry points.
@@ -80,17 +80,17 @@ Using the Along design system from OD-1 and the attached DESIGN.md, design two p
 
 PAGE GROUP A: Landing Page (/)
 Design all three:
-1. Mobile Portrait (375px) — Light Theme
-2. Mobile Portrait (375px) — Dark Theme
-3. Desktop (1280px) — Light Theme
+1. Mobile Portrait (375px) - Light Theme
+2. Mobile Portrait (375px) - Dark Theme
+3. Desktop (1280px) - Light Theme
 
-Context: Along is a social travel platform for Nigerian urban commuters. Landing page must feel energetic and trustworthy — like a modern fintech, not a generic travel app. Big bold green. Community energy. Route intelligence as the differentiator.
+Context: Along is a social travel platform for Nigerian urban commuters. Landing page must feel energetic and trustworthy - like a modern fintech, not a generic travel app. Big bold green. Community energy. Route intelligence as the differentiator.
 
 Required zones in order (DESIGN.md §7.1):
 1. TopNav: Along logo + wordmark left, "Sign In" ghost + "Get Started" primary right. Glass on scroll.
-2. Hero: Full-viewport green gradient (linear-gradient(135deg, #004A2C 0%, #00623B 50%, #00A862 100%)). Along logo white centred. Tagline "Navigate Together." display-xl white. Subheadline + CTA row (Get Started primary, Sign In secondary — inverted on dark bg). Decorative SVG: abstract map pins connected by route lines in lighter green tones.
+2. Hero: Full-viewport green gradient (linear-gradient(135deg, #004A2C 0%, #00623B 50%, #00A862 100%)). Along logo white centred. Tagline "Navigate Together." display-xl white. Subheadline + CTA row (Get Started primary, Sign In secondary - inverted on dark bg). Decorative SVG: abstract map pins connected by route lines in lighter green tones.
 3. Feature grid: 3 AppCard flat (desktop row / mobile stack). "Share Routes" Route icon, "Trust Scores" ShieldCheck icon, "Community" Users icon. Icon on primary-muted bg, title, 2-line description.
-4. Social proof strip: glass surface — "10,000+ Routes · 50,000+ Commuters · Nigeria"
+4. Social proof strip: glass surface - "10,000+ Routes · 50,000+ Commuters · Nigeria"
 5. Sample feed preview: 2 PostCard previews (actual component spec, not placeholder box). One standard, one Along Suggestion variant. TrustBadge visible on each.
 6. CTA section: "Start navigating smarter" heading + "Create Free Account" AppButton primary.
 7. AppFooter: brand, link columns, social Lucide icons, dev credit "Built by S.D".
@@ -101,7 +101,7 @@ Split layout desktop: brand panel left 45% (green gradient, white logo, tagline,
 Mobile: logo top, form below.
 
 Design rules:
-- No hardcoded text — use placeholder variables: {{hero_headline}}, {{cta_label}}, {{placeholder_email}}
+- No hardcoded text - use placeholder variables: {{hero_headline}}, {{cta_label}}, {{placeholder_email}}
 - Vehicle chips on sample PostCard: annotate Lucide icon names (no emoji)
 - TrustBadge on sample PostCard: show "Verified" level (CheckCircle, green)
 - OTP: 6 individual input boxes, paste fills all, annotated
@@ -114,28 +114,28 @@ Annotate sections with <!-- §7.x Zone --> comments. Update README.md index.
 
 ---
 
-### PROMPT OD-3 — Home Feed + PostCard System + ShareRouteModal
+### PROMPT OD-3 - Home Feed + PostCard System + ShareRouteModal
 
 **Attach:** `DESIGN.md`
-**Purpose:** Design the core social feed — the heart of the product.
+**Purpose:** Design the core social feed - the heart of the product.
 
 ```
 Using the Along design system and DESIGN.md, design the authenticated Home Feed page and ShareRouteModal.
 
-Context: This is the main screen post-login. Twitter equivalent of Along — a social feed of route posts. TrustBadge and VehicleChips are the key differentiators from a generic social feed. Every route step has a numbered connector — like a transit diagram.
+Context: This is the main screen post-login. Twitter equivalent of Along - a social feed of route posts. TrustBadge and VehicleChips are the key differentiators from a generic social feed. Every route step has a numbered connector - like a transit diagram.
 
 Design three viewports:
-1. Mobile Portrait (375px) — Light Theme
-2. Mobile Portrait (375px) — Dark Theme
-3. Desktop (1280px) — Light Theme
+1. Mobile Portrait (375px) - Light Theme
+2. Mobile Portrait (375px) - Dark Theme
+3. Desktop (1280px) - Light Theme
 
 Required layout (DESIGN.md §7.3):
 - Mobile: MobileTopBar + single-column feed + MobileBottomNav with green FAB
 - Desktop: DashboardSidebar (240px fixed) + centre feed (max 640px) + right sidebar (280px)
 
 Feed centre column:
-1. Compose card: AppCard flat — AppAvatar 32px (user's) + "Share a route..." ghost input style
-2. "New posts available" pill: fixed below topbar, primary bg, RefreshCw icon, "3 new posts" — annotate slide-down animation
+1. Compose card: AppCard flat - AppAvatar 32px (user's) + "Share a route..." ghost input style
+2. "New posts available" pill: fixed below topbar, primary bg, RefreshCw icon, "3 new posts" - annotate slide-down animation
 3. THREE PostCard samples:
    - PostCard A: 3-step route (Bus step 1, Keke step 2, Trekking step 3). 2 images, 4 tags, TrustBadge "Verified" score 72. Show full connector list: numbered circles (primary bg white text), step text, vehicle chips (Lucide icon annotated, colours from §2.4), fare chips (Coins icon).
    - PostCard B: 2-step route (Taxi). 3 images, TrustBadge "Trusted" score 88. Filled Heart icon (liked state, error-text colour). High like count.
@@ -143,28 +143,28 @@ Feed centre column:
 4. PostCardSkeleton: shimmer state shown between cards
 
 Right sidebar (desktop):
-- "Who to follow": 3 user rows — AppUserLabel (40px) + "Follow" AppButton secondary sm
+- "Who to follow": 3 user rows - AppUserLabel (40px) + "Follow" AppButton secondary sm
 - "Trending tags": 8 AppTag chips
 - "Events near you": placeholder Tega widget (2 event rows)
 
-ShareRouteModal (DESIGN.md §7.7) — show as overlay in a 4th desktop frame:
+ShareRouteModal (DESIGN.md §7.7) - show as overlay in a 4th desktop frame:
 - AppModal xl. 2-column layout: form left (flex-1), right panel (320px: RouteMap placeholder + DraftingCoach)
-- Form sections: title AppInput, route builder (3 steps — each: location input MapPin prefix, text AppTextarea, vehicle chip selector row from VEHICLE_REGISTRY, fare AppInput ₦ prefix, GripVertical drag handle, × remove). Image upload zone (dashed border, Upload icon, "Up to 10 images"). Tags tokenized input.
+- Form sections: title AppInput, route builder (3 steps - each: location input MapPin prefix, text AppTextarea, vehicle chip selector row from VEHICLE_REGISTRY, fare AppInput ₦ prefix, GripVertical drag handle, × remove). Image upload zone (dashed border, Upload icon, "Up to 10 images"). Tags tokenized input.
 - DraftingCoach: score 45/100 (AppProgress orange fill), AppAlert info nudge ("Add 2+ images to boost +20 pts"), 2 completed chips (has-title CheckCircle, min-routes CheckCircle)
 - RouteMap preview: map placeholder with 3 numbered pins connected by green polyline
 
 Design rules:
-- Action bar icons: Heart (outline → filled on like), ThumbsDown, MessageCircle, Bookmark (outline → filled), Share2 — all Lucide at 16px
+- Action bar icons: Heart (outline → filled on like), ThumbsDown, MessageCircle, Bookmark (outline → filled), Share2 - all Lucide at 16px
 - Annotate every subtle link: "title links to /posts/[id]", "tag chips link to /explore?tag=", "avatar links to /profile/[userName]"
 - Back-to-top FAB: AppButton icon ArrowUp, primary bg, fixed bottom-right in desktop frame
 
 EXPORT: Save as 06-home-feed-light.html, 07-home-feed-dark.html, 08-share-route-modal.html to ai-system/designs/
-Annotate with <!-- §6.9 PostCard — [variant] --> and <!-- §7.3 [Zone] --> comments. Update README.md.
+Annotate with <!-- §6.9 PostCard - [variant] --> and <!-- §7.3 [Zone] --> comments. Update README.md.
 ```
 
 ---
 
-### PROMPT OD-4 — Explore Map + Post Detail
+### PROMPT OD-4 - Explore Map + Post Detail
 
 **Attach:** `DESIGN.md`
 **Purpose:** Design the map discovery experience and full route detail view.
@@ -172,8 +172,8 @@ Annotate with <!-- §6.9 PostCard — [variant] --> and <!-- §7.3 [Zone] --> co
 ```
 Using the Along design system and DESIGN.md, design two core pages:
 
-PAGE A: Explore Page (/explore) — DESIGN.md §7.4
-Mobile Portrait (375px) + Desktop (1280px) — Light theme.
+PAGE A: Explore Page (/explore) - DESIGN.md §7.4
+Mobile Portrait (375px) + Desktop (1280px) - Light theme.
 
 Full-viewport MapLibre map as base layer. All UI overlaid.
 
@@ -188,20 +188,20 @@ Mobile:
 2. Full-screen map behind
 3. Bottom sheet: drag handle (40px wide bar, 4px tall, rounded, border-color) + collapsed post list 40vh. Show 2 mini PostCards.
 
-PAGE B: Post Detail (/posts/[id]) — DESIGN.md §7.5
-Mobile Portrait (375px) + Desktop (1280px) — Light + Dark themes.
+PAGE B: Post Detail (/posts/[id]) - DESIGN.md §7.5
+Mobile Portrait (375px) + Desktop (1280px) - Light + Dark themes.
 
 Full layout in order:
 1. Back ArrowLeft + breadcrumb "Routes" + share + bookmark actions (top bar)
 2. Post title (display-md, 28px/700)
 3. AppUserLabel large (40px avatar, full name, @handle, timestamp)
-4. TrustBadge default size — full label + score + annotate "tooltip shows breakdown"
+4. TrustBadge default size - full label + score + annotate "tooltip shows breakdown"
 5. Tag row: 4 AppTag default + 1 AppTag primary (MapPin icon "Lagos Island" region link)
 6. RouteMap 280px: 3 numbered pins (green origin, white border waypoint, dark green destination) + polyline + glass summary card bottom-left ("4.2 km · ~18 min · ₦450–₦700")
-7. Route steps (full): 3 steps — numbered connector, full text, VehicleChips, fare AppTag Coins icon
+7. Route steps (full): 3 steps - numbered connector, full text, VehicleChips, fare AppTag Coins icon
 8. Image gallery: 3 images, left 50% + right 2-stacked, click-to-lightbox indicator
-9. Engagement bar: Heart 42, ThumbsDown 3, MessageCircle 12, Bookmark, Share2 — full-width
-10. Transact CTA: AppCard elevated — "Buy Route Guide" heading, "₦2,500" AppTag primary, "Get Full Access" AppButton primary
+9. Engagement bar: Heart 42, ThumbsDown 3, MessageCircle 12, Bookmark, Share2 - full-width
+10. Transact CTA: AppCard elevated - "Buy Route Guide" heading, "₦2,500" AppTag primary, "Get Full Access" AppButton primary
 11. Comments section: CommentInput (AppTextarea + Send AppButton primary sm) + 3 comment rows (AppUserLabel 32px + comment text with "@mention" in primary colour + timestamp + delete icon)
 12. "Related Routes" heading + 3 mini PostCards horizontal scroll
 
@@ -213,7 +213,7 @@ Annotate with <!-- §7.4/§7.5 [Zone] --> comments. Update README.md.
 
 ---
 
-### PROMPT OD-5 — Profile + Notifications + Bookmarks
+### PROMPT OD-5 - Profile + Notifications + Bookmarks
 
 **Attach:** `DESIGN.md`
 **Purpose:** Design user identity and social notification surfaces.
@@ -221,8 +221,8 @@ Annotate with <!-- §7.4/§7.5 [Zone] --> comments. Update README.md.
 ```
 Using the Along design system and DESIGN.md, design three pages:
 
-PAGE A: Profile Page (/profile/[username]) — DESIGN.md §7.6
-Mobile (375px) + Desktop (1280px) — Light theme.
+PAGE A: Profile Page (/profile/[username]) - DESIGN.md §7.6
+Mobile (375px) + Desktop (1280px) - Light theme.
 Show two variants: OWN profile and OTHER user's profile.
 
 Layout:
@@ -231,31 +231,31 @@ Layout:
 3. Name title-lg + BadgeCheck icon (primary colour) inline
 4. @handle body-sm text-secondary
 5. Bio body-md max 2 lines
-6. Stats row: [Posts 47] · [Followers 1.2K] · [Following 284] · [Avg Score 74] — bold number + muted label, | dividers
+6. Stats row: [Posts 47] · [Followers 1.2K] · [Following 284] · [Avg Score 74] - bold number + muted label, | dividers
 7. Own: "Edit Profile" AppButton secondary + camera on avatar
    Other: "Follow" AppButton primary (show alternative "Following" state with hover showing "Unfollow" + UserMinus icon annotated). "12 mutual follows" muted text.
-8. RewardsPanel (own only): AppCard flat — Gold shield AppTag, "2,140 pts" large, AppProgress bar to Platinum (5,000 pts), recent activity row
-9. Tabs: Posts · Liked · Bookmarks (own only) · Routes — active tab indicator (underline + primary text)
+8. RewardsPanel (own only): AppCard flat - Gold shield AppTag, "2,140 pts" large, AppProgress bar to Platinum (5,000 pts), recent activity row
+9. Tabs: Posts · Liked · Bookmarks (own only) · Routes - active tab indicator (underline + primary text)
 10. Tab content: 2× PostCard at feed width
 
-PAGE B: Notifications (/notifications) — DESIGN.md §7.9
-Mobile (375px) + Desktop (1280px) — Light theme.
+PAGE B: Notifications (/notifications) - DESIGN.md §7.9
+Mobile (375px) + Desktop (1280px) - Light theme.
 
 1. Page heading "Notifications" + "Mark all as read" AppButton ghost right
 2. Tabs: All · Unread · Rewards
-3. Six notification rows — one per type:
-   - LIKE: Heart 16px red circle badge — "@chioma_travel liked your route"
-   - COMMENT: MessageCircle blue circle — "@kolade_goes commented: 'This helped...'"
-   - FOLLOW: UserPlus green circle — "@routes_ng started following you"
-   - MENTION: AtSign purple circle — "@lagos_rider mentioned you in a comment"
-   - ROUTE_VERIFIED: CheckCircle green circle — "Your route reached Verified status"
-   - REWARD: Star amber circle — "You earned 100 pts! Gold tier approaching."
+3. Six notification rows - one per type:
+   - LIKE: Heart 16px red circle badge - "@chioma_travel liked your route"
+   - COMMENT: MessageCircle blue circle - "@kolade_goes commented: 'This helped...'"
+   - FOLLOW: UserPlus green circle - "@routes_ng started following you"
+   - MENTION: AtSign purple circle - "@lagos_rider mentioned you in a comment"
+   - ROUTE_VERIFIED: CheckCircle green circle - "Your route reached Verified status"
+   - REWARD: Star amber circle - "You earned 100 pts! Gold tier approaching."
    Each row: AppAvatar 40px (actor, links to profile) + type icon badge overlay 16px + message text (actor name bold) + timestamp + unread blue dot
    Entire row: pointer cursor, hover bg-elevated
 4. AppEmptyState noNotifications in empty Rewards tab
 
 PAGE C: Bookmarks (/bookmarks)
-Mobile (375px) — Light theme only.
+Mobile (375px) - Light theme only.
 Page heading + 2 PostCards + dimmed AppEmptyState noBookmarks at bottom (for reference).
 
 EXPORT: Save as 12-profile-page.html, 13-notifications.html, 14-bookmarks.html to ai-system/designs/
@@ -264,7 +264,7 @@ Annotate with <!-- §7.6/§7.9 [Zone] --> comments. Update README.md.
 
 ---
 
-### PROMPT OD-6 — Admin Dashboard + Analytics + Public Pages
+### PROMPT OD-6 - Admin Dashboard + Analytics + Public Pages
 
 **Attach:** `DESIGN.md`
 **Purpose:** Admin-facing surfaces, analytics, and public informational pages.
@@ -272,41 +272,41 @@ Annotate with <!-- §7.6/§7.9 [Zone] --> comments. Update README.md.
 ```
 Using the Along design system and DESIGN.md, design three sections:
 
-SECTION A: Admin Dashboard (/admin) — DESIGN.md §7.8
-Desktop (1280px) — Light theme. Admin is desktop-primary.
+SECTION A: Admin Dashboard (/admin) - DESIGN.md §7.8
+Desktop (1280px) - Light theme. Admin is desktop-primary.
 
 Layout: DashboardSidebar (240px) with Admin section visible (thin divider + "Admin" label 12px muted + Shield + admin nav items listed below) + main content.
 
 Dashboard (Bento grid, 2-col):
-1. 4-stat AppCard row: Total Users (Users icon), Posts Today (FileText), Avg Validity Score (ShieldCheck), Open Bug Reports (Bug) — each: large bold number + muted label + trend delta text
+1. 4-stat AppCard row: Total Users (Users icon), Posts Today (FileText), Avg Validity Score (ShieldCheck), Open Bug Reports (Bug) - each: large bold number + muted label + trend delta text
 2. Signups line chart: AppCard elevated (7-day, primary green line, @ant-design/charts style)
 3. Top Routes by Validity: horizontal bar chart AppCard elevated, 5 routes
 4. Users AppTable: AppUserLabel, email, role AppTag (User/Moderator/Admin), reward tier AppTag (Bronze/Gold), post count, joined date, Actions AppDropdown (•••). Show one row with role dropdown open. Show AppStatusDot (green active, red banned).
 
-SECTION B: Analytics Page (/analytics) — DESIGN.md §7.12
-Desktop (1280px) — Light theme.
+SECTION B: Analytics Page (/analytics) - DESIGN.md §7.12
+Desktop (1280px) - Light theme.
 
 Bento grid, 2-col:
-1. Engagement over time: line chart (views, likes, bookmarks — 3 lines). AppCard elevated.
+1. Engagement over time: line chart (views, likes, bookmarks - 3 lines). AppCard elevated.
 2. Top 5 posts by validity: horizontal bar chart. AppCard elevated.
 3. Follower growth: area chart. AppCard flat.
 4. Tag distribution: donut chart. AppCard flat.
-5. KPI row: 4 AppCard flat — total views, total likes, avg score, total posts. Large number + Lucide icon.
+5. KPI row: 4 AppCard flat - total views, total likes, avg score, total posts. Large number + Lucide icon.
 
 SECTION C: Public Pages
-About (/about) — Desktop (1280px) — Light theme (DESIGN.md §7.10):
+About (/about) - Desktop (1280px) - Light theme (DESIGN.md §7.10):
 1. Hero: green gradient, "Our Story" heading
-2. Team grid: 3-col AppCard elevated — AppAvatar 80px circle, name, role AppTag, bio 2 lines, social Lucide icon links
-3. Reviews carousel: 3 AppCard glass on subtle green-tinted bg — quote text, 5 filled Star icons, reviewer AppUserLabel. Dot indicators + prev/next arrow buttons.
+2. Team grid: 3-col AppCard elevated - AppAvatar 80px circle, name, role AppTag, bio 2 lines, social Lucide icon links
+3. Reviews carousel: 3 AppCard glass on subtle green-tinted bg - quote text, 5 filled Star icons, reviewer AppUserLabel. Dot indicators + prev/next arrow buttons.
 
-Contact (/contact) — Mobile (375px) — Light theme:
+Contact (/contact) - Mobile (375px) - Light theme:
 1. "Get in touch" heading
 2. Form: Name AppInput, Email AppInput, Subject AppInput, Message AppTextarea 4 rows, "Send Message" AppButton primary full-width
 3. Success state: AppEmptyState CheckCircle icon "Message sent!"
 
 EXPORT: Save as 15-admin-dashboard.html, 16-analytics.html, 17-about-contact.html to ai-system/designs/
 Annotate with <!-- §7.8/§7.12/§7.10 [Zone] --> comments.
-Update README.md — verify the index table is complete with all 17 files (01 through 17).
+Update README.md - verify the index table is complete with all 17 files (01 through 17).
 ```
 
 ---
@@ -320,7 +320,7 @@ After completing all Open Design prompts (OD-1 through OD-6):
 1. All HTML exports must be in `ai-system/designs/` with the naming convention above
 2. `ai-system/designs/README.md` must be fully populated with the 17-file index table
 3. When running Open Code prompts, **always attach the relevant HTML files** from `ai-system/designs/` alongside `DESIGN.md` and `ROADMAP.md`
-4. Open Code treats the attached HTML files as the pixel-precise reference — DESIGN.md prose is secondary
+4. Open Code treats the attached HTML files as the pixel-precise reference - DESIGN.md prose is secondary
 5. The HTML annotations (`<!-- §7.x Zone -->`, token references) are what Open Code reads to extract exact values
 
 **File attachment guide per Open Code prompt:**
@@ -338,28 +338,28 @@ After completing all Open Design prompts (OD-1 through OD-6):
 
 ## ─── OPEN CODE ────────────────────────────────────────────────────────────────
 
-### PROMPT OC-1 — Project Bootstrap + ai-system Verification
+### PROMPT OC-1 - Project Bootstrap + ai-system Verification
 
 **Attach:** `ROADMAP.md`, `DESIGN.md`, `ai-context.md`
 **Purpose:** Verify the ai-system is correctly configured and the project foundation is solid before writing any feature code.
 
 ```
 Read the following files before anything else, in this order:
-1. ai-context.md — project identity and stack
-2. ROADMAP.md — full architecture, file structure, phases, and principles
-3. DESIGN.md — design system (required before any UI work)
-4. ai-system/agents/general-instructions.md — coding standards
-5. ai-system/planning/task-queue.md — current sprint tasks
-6. ai-system/checkpoints/session-log.md — what was last completed
+1. ai-context.md - project identity and stack
+2. ROADMAP.md - full architecture, file structure, phases, and principles
+3. DESIGN.md - design system (required before any UI work)
+4. ai-system/agents/general-instructions.md - coding standards
+5. ai-system/planning/task-queue.md - current sprint tasks
+6. ai-system/checkpoints/session-log.md - what was last completed
 
 Report what you find in each file. Then execute:
 
-TASK 1 — Dependency audit
+TASK 1 - Dependency audit
 Compare package.json against ROADMAP.md §DEPENDENCY CHECKLIST.
 List every package that is missing, outdated, or needs removal.
 Run `npm install`. Resolve peer conflicts. Document resolutions in ai-system/memory/project-decisions.md.
 
-TASK 2 — Tailwind v4 migration
+TASK 2 - Tailwind v4 migration
 Check globals.css for `@import "tailwindcss"` and `@theme {}` block.
 If missing or incomplete, implement the full token system from DESIGN.md §2 and §4:
 - All --color-* tokens (§2.1, §2.2, §2.3 trust levels, §2.4 vehicle colours)
@@ -368,27 +368,27 @@ If missing or incomplete, implement the full token system from DESIGN.md §2 and
 - Global :focus-visible rule and prefers-reduced-motion media query
 - Inter font via next/font/google
 
-TASK 3 — Config registry
+TASK 3 - Config registry
 Check app/lib/config/ for completeness against ROADMAP.md §0.2 table.
 Create every missing config file. Rewrite every existing file that has emoji, raw hex values, or non-Lucide icon references.
 Show which files were created, rewritten, or already correct.
 
-TASK 4 — Prisma schema
+TASK 4 - Prisma schema
 Compare prisma/schema.prisma against ROADMAP.md §0.3.
 Add any missing enum, model, field, or index.
 Run: `npx prisma migrate dev --name verify-schema` then `npx prisma generate`.
 
-TASK 5 — Quality gate
+TASK 5 - Quality gate
 Run: `npm run build && npx tsc --noEmit && npx next lint`
 Fix every error. Show the final clean output of all three commands.
 
 Log everything in ai-system/checkpoints/session-log.md.
-Update ai-system/planning/task-queue.md — mark Phase 0 tasks complete.
+Update ai-system/planning/task-queue.md - mark Phase 0 tasks complete.
 ```
 
 ---
 
-### PROMPT OC-2 — Universal Component Library
+### PROMPT OC-2 - Universal Component Library
 
 **Attach:** `ROADMAP.md`, `DESIGN.md`, `01-design-system-tokens.html`, `02-design-system-components.html`
 **Purpose:** Build the complete App\* component library. All feature code consumes these wrappers exclusively.
@@ -403,26 +403,26 @@ ICON RULE: Every icon in every component uses a Lucide React import. Zero emoji 
 
 Build all components in app/components/ui/ per ROADMAP.md §0.4. In order:
 
-BATCH 1 — Primitives:
+BATCH 1 - Primitives:
 AppButton (5 variants × all states), AppInput, AppTextarea, AppSelect, AppProgress, AppAlert, AppDivider, AppSpinner, AppPageLoader, AppStatusDot
 
-BATCH 2 — Layout containers:
+BATCH 2 - Layout containers:
 AppCard (5 variants + hover lift), AppModal (5 sizes), AppEmptyState (all presets from EMPTY_STATES config), AppTooltip, AppDropdown, AppPagination, AppTag
 
-BATCH 3 — Skeleton loaders:
+BATCH 3 - Skeleton loaders:
 AppSkeleton with named presets: PostCardSkeleton, UserCardSkeleton, TableRowSkeleton, StatCardSkeleton, MapSkeleton
 
-BATCH 4 — Social components:
+BATCH 4 - Social components:
 AppAvatar (DiceBear URL, fallback, verified badge, linkToProfile default true), AppUserLabel (profile link, reward tier badge), AppTable (generic, rowHref subtle linking, selectable, sticky header, empty state)
 
-BATCH 5 — Form infrastructure:
+BATCH 5 - Form infrastructure:
 ConfigDrivenForm (typed FieldConfig[], renders App* inputs per type, Zod inline errors), ConfigDrivenList (renderItem, skeleton, empty state, pagination)
 
-BATCH 6 — Global overlays:
+BATCH 6 - Global overlays:
 GlobalConfirmModal (consumes ModalService, AlertTriangle / HelpCircle icon, destructive and sensitive variants), GlobalUndoToast (countdown bar, Undo button, slide-up/down animation), CookieConsent (bottom fixed, "Along uses necessary cookies", Privacy Policy link, "Got it" button, cookie persistence)
 
-BATCH 7 — Domain components:
-TrustBadge (4 trust levels, sm/default sizes, AppTooltip breakdown with 4 AppProgress bars, colours from DESIGN.md §2.3), VehicleChip (icon from VEHICLE_REGISTRY, colour from config, Lucide icon — no emoji), AppFooter (config-driven from FOOTER_CONFIG, devCredit: "Built by S.D" → https://sotonye-dagogo.is-a.dev, text-xs opacity-60), StructuredData (JSON-LD script injector)
+BATCH 7 - Domain components:
+TrustBadge (4 trust levels, sm/default sizes, AppTooltip breakdown with 4 AppProgress bars, colours from DESIGN.md §2.3), VehicleChip (icon from VEHICLE_REGISTRY, colour from config, Lucide icon - no emoji), AppFooter (config-driven from FOOTER_CONFIG, devCredit: "Built by S.D" → https://sotonye-dagogo.is-a.dev, text-xs opacity-60), StructuredData (JSON-LD script injector)
 
 Create app/components/ui/index.ts barrel exporting everything.
 Run `npm run build && npx tsc --noEmit`. Fix all errors.
@@ -431,10 +431,10 @@ Log in ai-system/checkpoints/session-log.md. Update task-queue.md.
 
 ---
 
-### PROMPT OC-3 — Authentication System
+### PROMPT OC-3 - Authentication System
 
 **Attach:** `ROADMAP.md`, `DESIGN.md`, `05-auth-flow.html`
-**Purpose:** Complete auth — API, pages, context, and middleware.
+**Purpose:** Complete auth - API, pages, context, and middleware.
 
 ```
 Read ROADMAP.md, DESIGN.md, and ai-system/planning/task-queue.md.
@@ -466,7 +466,7 @@ FRONTEND:
 - app/(dashboard)/layout.tsx: useRequireAuth guard + DashboardSidebar + MobileTopBar + MobileBottomNav + skip-to-content link + <main id="main-content">
 - app/(admin)/layout.tsx: role guard (role !== 'admin' → /home) + admin nav visible from NAV_REGISTRY
 
-Global services — implement if not done:
+Global services - implement if not done:
 - app/lib/services/modalService.ts + app/providers/GlobalModalProvider.tsx
 - app/lib/services/toastService.ts + app/providers/GlobalToastProvider.tsx
 - app/lib/services/undoService.ts
@@ -480,14 +480,14 @@ Log in ai-system/checkpoints/session-log.md. Update task-queue.md.
 
 ---
 
-### PROMPT OC-4 — Posts, Feed + Core Social Interactions
+### PROMPT OC-4 - Posts, Feed + Core Social Interactions
 
 **Attach:** `ROADMAP.md`, `DESIGN.md`, `06-home-feed-light.html`, `07-home-feed-dark.html`, `08-share-route-modal.html`, `10-post-detail-light.html`, `11-post-detail-dark.html`, `13-notifications.html`, `14-bookmarks.html`
-**Purpose:** Build the entire post system — the core product loop.
+**Purpose:** Build the entire post system - the core product loop.
 
 ```
 Read ROADMAP.md, DESIGN.md, and ai-system/planning/task-queue.md.
-Open all attached HTML files. These are pixel-precise references — extract exact values from their annotations.
+Open all attached HTML files. These are pixel-precise references - extract exact values from their annotations.
 
 DESIGN REPLICATION:
 - PostCard connector line, numbered circles, vehicle chip layout, action bar spacing: from 06-home-feed-light.html
@@ -501,7 +501,7 @@ LINK RULE: Every user name/avatar → /profile/[userName]. Every post title → 
 
 BACKEND:
 - app/lib/schemas/post.ts: CREATE_POST_SCHEMA, UPDATE_POST_SCHEMA, COMMENT_SCHEMA (Zod)
-- app/lib/services/feedService.ts: FeedService class, full weighted algorithm (weights from getSiteConfig), Redis cache feed:{userId}:{cursor} TTL 5min, bulk enrichment (zero N+1 — single query per resource type)
+- app/lib/services/feedService.ts: FeedService class, full weighted algorithm (weights from getSiteConfig), Redis cache feed:{userId}:{cursor} TTL 5min, bulk enrichment (zero N+1 - single query per resource type)
 - app/lib/services/ValidityEngine.ts: full implementation (likeRatio, detailScore, similarityRatio, recency). getTrustLevel(). Export singleton.
 - app/lib/services/DraftingCoachService.ts: evaluate(), getScore(), getNextSuggestion(). Implement evaluateFn for all 8 QUALITY_CHECKPOINTS. Export singleton.
 - /api/posts: POST (ACID: create + UserActivity + invalidate cache + points stub) + GET (filtered)
@@ -513,13 +513,13 @@ BACKEND:
 
 FRONTEND:
 - components/features/posts/PostCard.tsx: full pixel-precise to 06-home-feed-light.html. All zones from DESIGN.md §6.9. optimistic interactions via hooks/useFeedInteractions.ts. ModalService.confirm before delete. UndoService(10s) after delete. AppDropdown (•••): Edit, Delete, Report, Copy Link.
-- components/features/posts/ShareRouteModal.tsx: full 2-col layout, pixel-precise to 08-share-route-modal.html. RouteStepInput (location + vehicle chips + fare). DraftingCoach. LiveRouteMap placeholder (MapSkeleton — will be replaced in OC-5). Cloudinary image upload.
+- components/features/posts/ShareRouteModal.tsx: full 2-col layout, pixel-precise to 08-share-route-modal.html. RouteStepInput (location + vehicle chips + fare). DraftingCoach. LiveRouteMap placeholder (MapSkeleton - will be replaced in OC-5). Cloudinary image upload.
 - components/features/posts/DraftingCoach.tsx: pixel-precise to 08-share-route-modal.html annotations.
 - hooks/useFeedInteractions.ts: optimistic like/dislike/bookmark with rollback + UndoService.
 - app/(dashboard)/home/page.tsx: 3-panel layout pixel-precise to 06-home-feed-light.html + 07-home-feed-dark.html. Compose card, new-posts banner (IntersectionObserver-based), infinite scroll, Along Suggestion every 8th item (AppCard suggestion variant), right sidebar, back-to-top FAB.
 - app/(dashboard)/posts/[id]/page.tsx: pixel-precise to 10-post-detail-light.html + 11-post-detail-dark.html. generateMetadata, StructuredData Article, RouteMap (placeholder), image gallery with lightbox AppModal, engagement bar, CommentInput + CommentList with @mentions.
 - components/features/comments/CommentInput.tsx: @mention trigger → search dropdown → insert @username.
-- app/lib/utils/commentParser.tsx: renderCommentWithMentions() — @username → primary Link.
+- app/lib/utils/commentParser.tsx: renderCommentWithMentions() - @username → primary Link.
 - app/(dashboard)/notifications/page.tsx: pixel-precise to 13-notifications.html. All 6 NotificationType variants.
 - app/(dashboard)/bookmarks/page.tsx: pixel-precise to 14-bookmarks.html.
 
@@ -529,7 +529,7 @@ Fix every error. Log in ai-system/checkpoints/session-log.md. Update task-queue.
 
 ---
 
-### PROMPT OC-5 — Maps, Explore + User Profiles
+### PROMPT OC-5 - Maps, Explore + User Profiles
 
 **Attach:** `ROADMAP.md`, `DESIGN.md`, `09-explore-map.html`, `12-profile-page.html`
 **Purpose:** MapLibre migration, explore page, user profile system, and avatar editor.
@@ -542,7 +542,7 @@ DESIGN REPLICATION:
 - Explore: glass overlay bar blur/opacity from 09-explore-map.html annotations. Pin popup exact dimensions and glass card style. Bottom sheet drag handle and snap points. Side panel width.
 - Profile: cover gradient values. Avatar border width and overlap. Stats row divider style. RewardsPanel layout. Tab active indicator.
 
-MAPLIBRE: All map components: dynamic(() => import(...), { ssr: false }) — mandatory, no exceptions.
+MAPLIBRE: All map components: dynamic(() => import(...), { ssr: false }) - mandatory, no exceptions.
 Add to next.config.ts if missing:
   webpack: (config) => { config.resolve.alias = { ...config.resolve.alias, 'maplibre-gl': 'maplibre-gl/dist/maplibre-gl.js' }; return config; }
 
@@ -574,7 +574,7 @@ Log in ai-system/checkpoints/session-log.md. Update task-queue.md.
 
 ---
 
-### PROMPT OC-6 — Admin, Analytics, Rewards + Invite
+### PROMPT OC-6 - Admin, Analytics, Rewards + Invite
 
 **Attach:** `ROADMAP.md`, `DESIGN.md`, `15-admin-dashboard.html`, `16-analytics.html`
 **Purpose:** Admin surface, analytics, rewards engine, invite system.
@@ -587,7 +587,7 @@ DESIGN REPLICATION: Extract Bento grid cell sizes, chart card proportions, table
 ADMIN RULE: All AppTable in admin use rowHref for subtle row navigation. All destructive actions use ModalService.confirm(destructive). Role guard in layout.
 
 REWARDS ENGINE:
-- app/lib/services/rewardsService.ts: full — awardPoints(userId, action, meta) ACID (increment + tier check + REWARD notification if tier upgrades), computeTier(points), checkTierUpgrade(userId)
+- app/lib/services/rewardsService.ts: full - awardPoints(userId, action, meta) ACID (increment + tier check + REWARD notification if tier upgrades), computeTier(points), checkTierUpgrade(userId)
 - Wire into: /api/posts (PUBLISH_POST), /api/posts/[id]/like (RECEIVE_LIKE), /api/posts/[id]/bookmark (RECEIVE_BOOKMARK), ValidityEngine tier-change event (VALIDITY_TIER_CHANGE)
 - components/features/profile/RewardsPanel.tsx: tier badge AppTag, points, AppProgress to next tier, 10-item history, "Invite friends" CTA
 
@@ -615,7 +615,7 @@ Log in ai-system/checkpoints/session-log.md. Update task-queue.md.
 
 ---
 
-### PROMPT OC-7 — Public Pages, Footer + SEO Completion
+### PROMPT OC-7 - Public Pages, Footer + SEO Completion
 
 **Attach:** `ROADMAP.md`, `DESIGN.md`, `03-landing-light.html`, `04-landing-dark.html`, `17-about-contact.html`
 **Purpose:** All public pages, footer, complete SEO, cookie consent.
@@ -624,7 +624,7 @@ Log in ai-system/checkpoints/session-log.md. Update task-queue.md.
 Read ROADMAP.md, DESIGN.md, and ai-system/planning/task-queue.md.
 Open 03-landing-light.html, 04-landing-dark.html, 17-about-contact.html as pixel-precise references.
 
-DESIGN REPLICATION: Hero gradient exact values, decorative SVG style, feature card dimensions, review carousel glass card, contact form layout — all from HTML annotations.
+DESIGN REPLICATION: Hero gradient exact values, decorative SVG style, feature card dimensions, review carousel glass card, contact form layout - all from HTML annotations.
 SEO RULE: Every public page must have unique title, description, OG tags. Dynamic pages use generateMetadata(). No page without metadata.
 
 PUBLIC PAGES:
@@ -654,7 +654,7 @@ Log in ai-system/checkpoints/session-log.md. Update task-queue.md.
 
 ---
 
-### PROMPT OC-8 — Performance, Testing + Production Hardening
+### PROMPT OC-8 - Performance, Testing + Production Hardening
 
 **Attach:** `ROADMAP.md`, all `ai-system/designs/*.html` files
 **Purpose:** Design-to-code delta, performance, tests, PWA, final gate.
@@ -664,7 +664,7 @@ Read ROADMAP.md. Open ai-system/designs/README.md and verify all 17 HTML files a
 Design-to-code delta check: for each HTML file, compare annotated sections against the implemented pages. Log every gap in ai-system/checkpoints/session-log.md. Fix every gap before continuing.
 Read ai-system/agents/repair-system.md and fix all known patterns logged there.
 
-1. EMOJI AUDIT — final sweep
+1. EMOJI AUDIT - final sweep
    Grep entire codebase for any emoji (Unicode ranges or literal emoji characters). Replace every one with the Lucide icon from DESIGN.md §5.1. List every file changed.
 
 2. COMPONENT COMPLIANCE AUDIT
@@ -703,29 +703,29 @@ Read ai-system/agents/repair-system.md and fix all known patterns logged there.
 7. FINAL GATE
    Run: `npm run build && npx tsc --noEmit && npm test && npx next lint`
    All must pass with zero errors and zero warnings.
-   Update ai-system/agents/system-architecture.md — current live state.
-   Update ai-system/memory/project-decisions.md — all architectural decisions.
-   Update ai-system/planning/task-queue.md — all tasks marked [x].
-   Write final entry in ai-system/checkpoints/session-log.md: "OC-8 COMPLETE — Production ready."
+   Update ai-system/agents/system-architecture.md - current live state.
+   Update ai-system/memory/project-decisions.md - all architectural decisions.
+   Update ai-system/planning/task-queue.md - all tasks marked [x].
+   Write final entry in ai-system/checkpoints/session-log.md: "OC-8 COMPLETE - Production ready."
 ```
 
 ---
 
 ## ─── SESSION CONTINUITY PROMPT (use at the start of every new session) ────────
 
-### PROMPT SC-1 — Resume Session
+### PROMPT SC-1 - Resume Session
 
 **Attach:** `ROADMAP.md`, `DESIGN.md`, `ai-context.md`, plus the `ai-system/designs/*.html` files relevant to your current task
 
 ```
 Read the following files before anything else, in this order:
-1. ai-context.md — project identity and stack
-2. ROADMAP.md — architecture, patterns, conventions, phases
-3. DESIGN.md — design system (before any UI work)
-4. ai-system/agents/general-instructions.md — coding standards
-5. ai-system/planning/task-queue.md — current sprint tasks
-6. ai-system/checkpoints/session-log.md — what was last completed and any blockers
-7. ai-system/designs/README.md — design index (open the relevant HTML files for your current task)
+1. ai-context.md - project identity and stack
+2. ROADMAP.md - architecture, patterns, conventions, phases
+3. DESIGN.md - design system (before any UI work)
+4. ai-system/agents/general-instructions.md - coding standards
+5. ai-system/planning/task-queue.md - current sprint tasks
+6. ai-system/checkpoints/session-log.md - what was last completed and any blockers
+7. ai-system/designs/README.md - design index (open the relevant HTML files for your current task)
 
 Report:
 - What is the current task from task-queue.md?
@@ -751,17 +751,17 @@ COMPONENTS:
 - All destructive/sensitive actions: ModalService.confirm() before execution.
 
 DESIGN:
-- CSS variables only — never raw hex values in component or style files.
-- Zero emoji — Lucide React per DESIGN.md §5.1 exclusively.
+- CSS variables only - never raw hex values in component or style files.
+- Zero emoji - Lucide React per DESIGN.md §5.1 exclusively.
 - Role-aware not role-specific: filterNavItems() from nav config.
 - ai-system/designs/*.html is the pixel-precise reference. DESIGN.md prose is secondary.
 
 QUALITY:
 - npm run build passes before marking any task done.
-- npx tsc --noEmit — zero TypeScript errors.
-- npx next lint — zero warnings.
+- npx tsc --noEmit - zero TypeScript errors.
+- npx next lint - zero warnings.
 - Log session in ai-system/checkpoints/session-log.md.
-- Update ai-system/planning/task-queue.md — mark [x] on completed tasks.
+- Update ai-system/planning/task-queue.md - mark [x] on completed tasks.
 ```
 
 ---

@@ -40,18 +40,18 @@ function writePersistent(key: string, value: TrafficResult, ttlSec: number): voi
     const payload: StoredTraffic = { value, expiresAt: Date.now() + ttlSec * 1000 };
     window.localStorage.setItem(key, JSON.stringify(payload));
   } catch {
-    // Quota/private-mode — memory cache still covers the session.
+    // Quota/private-mode - memory cache still covers the session.
   }
 }
 
 /**
- * Shared traffic hook — debounced `POST /api/maps/traffic` with a layered
+ * Shared traffic hook - debounced `POST /api/maps/traffic` with a layered
  * cache + silent fallback (the route renders untrafficked when offline,
  * rate-limited, or failed).
  *
  * Caching strategy (config-driven via TRAFFIC_CONFIG):
  * - memory (per-session, `clientCacheTtlSec`) + localStorage (survives
- *   remounts/back-nav, same TTL) serve instant hits — revisiting the same map
+ *   remounts/back-nav, same TTL) serve instant hits - revisiting the same map
  *   seconds later renders traffic immediately instead of flashing the bare
  *   line while the refetch flies (the reported bug).
  * - stale-while-revalidate: results up to `clientStaleSec` old still render
@@ -141,7 +141,7 @@ export function useRouteTraffic(
       }
     }
     // NOTE: a previous good result for another geometry is intentionally KEPT
-    // while the refetch for the new geometry is in flight — the map remaps
+    // while the refetch for the new geometry is in flight - the map remaps
     // the old chunks proportionally so colors persist instead of flashing off.
 
     let cancelled = false;
@@ -159,14 +159,14 @@ export function useRouteTraffic(
             ...(mode ? { vehicle: mode } : {}),
           }),
         });
-        if (!res.ok) return; // silent — last good stays on screen
+        if (!res.ok) return; // silent - last good stays on screen
         const data = (await res.json()) as TrafficResult;
         if (cancelled || seq !== seqRef.current || !Array.isArray(data?.segments)) return;
         memoryCache.set(cacheKey, data, ttl);
         writePersistent(cacheKey, data, ttl);
         setTraffic(data);
       } catch {
-        // silent — offline/failed keeps the base route (+ stale overlay).
+        // silent - offline/failed keeps the base route (+ stale overlay).
         if (!isBackground && staleEntry) setTraffic(rebase(staleEntry));
       }
     };
@@ -176,7 +176,7 @@ export function useRouteTraffic(
     // bucket + maps rate-limit bucket upstream).
     if (TRAFFIC_CONFIG.refreshIntervalSec > 0) {
       interval = setInterval(() => {
-        // Never refresh traffic from a hidden tab — no user benefit, and each
+        // Never refresh traffic from a hidden tab - no user benefit, and each
         // call invokes the rate-limited maps proxy (Fluid Active CPU).
         if (typeof document !== "undefined" && document.hidden) return;
         void fetchOnce(true);
@@ -190,7 +190,7 @@ export function useRouteTraffic(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sig, mode]);
 
-  // Base-only changes re-derive minutes locally — no network.
+  // Base-only changes re-derive minutes locally - no network.
   useEffect(() => {
     setTraffic((prev) => {
       if (!prev || base <= 0 || prev.baseDurationMins === base) return prev;

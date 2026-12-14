@@ -58,7 +58,7 @@ export default function RegisterPage() {
     setLoading(true)
     try {
       // Referral codes arrive as ?ref= on the invite link (/register?ref=…).
-      // Forward them to the API so email+password signups link the inviter —
+      // Forward them to the API so email+password signups link the inviter -
       // Google signups carry the same code via OAuth `state` (see below).
       const registerUrl = refCode
         ? `/api/auth/register?ref=${encodeURIComponent(refCode)}`
@@ -70,7 +70,7 @@ export default function RegisterPage() {
         // the link survives clients/proxies that strip URL params.
         body: JSON.stringify(refCode ? { ...form, ref: refCode } : form),
       })
-      // Parse once (body can only be read once) — success carries the
+      // Parse once (body can only be read once) - success carries the
       // server cooldown so the OTP timer and throttle agree from the start,
       // plus an honest `sent` flag (the code IS saved even when delivery
       // failed, so we still advance to the OTP screen with a warning).
@@ -79,7 +79,7 @@ export default function RegisterPage() {
         const text = await res.text()
         successData = text ? JSON.parse(text) as { error?: string; fieldErrors?: Record<string, string>; cooldown?: number } : null
       } catch {
-        // Non-JSON body (gateway timeout page etc.) — handled by status below.
+        // Non-JSON body (gateway timeout page etc.) - handled by status below.
         successData = null
       }
       if (!res.ok) {
@@ -96,7 +96,7 @@ export default function RegisterPage() {
       }
       if (successData && successData.sent === false) {
         toastService.info(
-          successData.message ?? "Account created, but the email could not be delivered. Use Resend after the timer — your newest code stays valid."
+          successData.message ?? "Account created, but the email could not be delivered. Use Resend after the timer - your newest code stays valid."
         )
       } else {
         toastService.success("Account created! Check your email for the verification code.")

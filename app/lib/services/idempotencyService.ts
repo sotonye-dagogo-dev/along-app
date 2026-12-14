@@ -9,7 +9,7 @@ import { POST_SUBMIT_CONFIG } from "@/app/lib/config/postSubmit";
  * original response instead of inserting a second row.
  *
  * Process-local by design (serverless-safe: a replay that lands on a cold
- * instance simply misses and creates once — the client-side submit guard is
+ * instance simply misses and creates once - the client-side submit guard is
  * the primary dedup, this is the second layer). Entries expire after
  * `POST_SUBMIT_CONFIG.idempotencyTtlMs`; expiry is lazy on access plus an
  * opportunistic sweep on write.
@@ -34,7 +34,7 @@ class IdempotencyService {
   claim(rawKey: string, now: number = Date.now()): boolean {
     try {
       const key = rawKey.trim();
-      if (!key) return true; // no key — nothing to dedup, allow through
+      if (!key) return true; // no key - nothing to dedup, allow through
       const namespaced = this.namespaced(key);
       const existing = this.store.get(namespaced);
       if (existing && existing.expiresAt > now) return false;

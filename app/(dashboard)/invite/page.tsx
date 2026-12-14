@@ -59,7 +59,7 @@ export default function InvitePage() {
   const inviteUrl = data ? buildInviteUrl(window.location.origin, data.inviteCode) : ""
 
   // Send-credit bonus window: the first `maxInvites` converted invites also
-  // earn send points — inviting itself is unlimited (see INVITE_CONFIG).
+  // earn send points - inviting itself is unlimited (see INVITE_CONFIG).
   const bonusLeft = data ? Math.max(0, data.maxInvites - data.inviteCount) : 0
 
   const handleCopy = useCallback(() => {
@@ -103,7 +103,7 @@ export default function InvitePage() {
               {tf("invite.perInvite", "{sent} pts per invite sent · {accepted} pts per accepted invite", { sent: data.pointsPerInvite, accepted: data.pointsPerAccepted })}
             </div>
             <div className="text-xs text-text-muted mt-0.5">
-              {tf("invite.bonusNote", "Invite as many friends as you like — bonus send points cover your first {max} accepted invites.", { max: data.maxInvites })}
+              {tf("invite.bonusNote", "Invite as many friends as you like - bonus send points cover your first {max} accepted invites.", { max: data.maxInvites })}
             </div>
           </div>
         </div>
@@ -175,7 +175,7 @@ export default function InvitePage() {
                   #{entry.rank}
                 </span>
                 <Link href={`/profile/${entry.userName}`} className="no-underline shrink-0">
-                  {/* Canonical face — same AppAvatar as leaderboard/notifications. */}
+                  {/* Canonical face - same AppAvatar as leaderboard/notifications. */}
                   <AppAvatar
                     src={entry.avatar ?? undefined}
                     alt={`${entry.firstName} ${entry.lastName}`}

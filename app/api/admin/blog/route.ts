@@ -5,11 +5,11 @@ import { getManagedPosts, sanitizeBlogPost, getDefaultBlogPosts } from "@/app/li
 import { logAudit } from "@/app/lib/services/auditService";
 
 /**
- * Admin blog management — draft / publish / archive / edit lifecycle.
+ * Admin blog management - draft / publish / archive / edit lifecycle.
  * SiteConfig-backed (no migration); public pages merge with filesystem seeds.
  * Body PUT: { post: ManagedBlogPost } (upsert, sanitized).
  * Body PUT: { status, slugs: string[] } (bulk status change).
- * DELETE ?slug= — removes a managed post (seeds are read-only).
+ * DELETE ?slug= - removes a managed post (seeds are read-only).
  */
 export async function GET() {
   try {
@@ -18,7 +18,7 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
     const posts = await getManagedPosts();
     // Defaults ship alongside so the Studio can offer per-slug rollback
-    // without a second round-trip (DB rows still win — see blogStore merge).
+    // without a second round-trip (DB rows still win - see blogStore merge).
     const defaults = getDefaultBlogPosts();
     return NextResponse.json({ posts, defaults }, { status: 200 });
   } catch (e) {

@@ -15,7 +15,7 @@ interface EarlyAdopterBadgeProps {
 }
 
 /**
- * "First N Users #n" profile badge. Purely presentational — visibility is
+ * "First N Users #n" profile badge. Purely presentational - visibility is
  * decided server-side (EarlyAdopterStatus) and the caller renders nothing
  * when the badge is disabled or the user doesn't qualify.
  */

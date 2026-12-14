@@ -9,7 +9,7 @@
  *   repeat keystrokes never touch geolocation.
  * - Callers append `&lat=&lng=` to `/api/maps/geocode`; the server only
  *   RE-RANKS (nearby first, never filtered), so a missing/stale bias degrades
- *   to the unranked list — never to an error or an empty list.
+ *   to the unranked list - never to an error or an empty list.
  */
 
 export interface BiasCoords {
@@ -118,7 +118,7 @@ export async function getBiasCoords(): Promise<BiasCoords | null> {
   }
 }
 
-/** `&lat=..&lng=..` suffix for geocode URLs ("" when no bias — callers stay valid). */
+/** `&lat=..&lng=..` suffix for geocode URLs ("" when no bias - callers stay valid). */
 export function biasQuerySuffix(coords: BiasCoords | null): string {
   if (!coords) return "";
   return `&lat=${coords.lat}&lng=${coords.lng}`;

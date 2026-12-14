@@ -22,7 +22,7 @@ function currentPermission(): NotificationPermission | null {
 }
 
 /**
- * Environment check — safe to call anywhere (SSR, insecure contexts, old
+ * Environment check - safe to call anywhere (SSR, insecure contexts, old
  * browsers). Never throws; reports a stable reason instead.
  */
 export function getPushSupport(): PushSupport {
@@ -34,7 +34,7 @@ export function getPushSupport(): PushSupport {
       return { supported: false, reason: "unsupported" };
     }
     // Web Push requires a secure context (https or localhost). Without it,
-    // subscribe() rejects — report it instead of failing silently.
+    // subscribe() rejects - report it instead of failing silently.
     const isSecure =
       window.isSecureContext ??
       (typeof window.location !== "undefined" &&
@@ -72,7 +72,7 @@ export async function registerServiceWorker(): Promise<ServiceWorkerRegistration
 }
 
 /**
- * Explicit permission request — must run inside a user gesture on most
+ * Explicit permission request - must run inside a user gesture on most
  * browsers. Returns the resulting permission (never throws).
  */
 export async function ensurePushPermission(): Promise<NotificationPermission | null> {
@@ -89,7 +89,7 @@ export async function ensurePushPermission(): Promise<NotificationPermission | n
 }
 
 /**
- * Detailed subscribe — every failure maps to a stable reason + current
+ * Detailed subscribe - every failure maps to a stable reason + current
  * permission so the UI can instruct instead of going silent. Never throws.
  */
 export async function subscribeToPushDetailed(): Promise<PushSubscribeResult> {

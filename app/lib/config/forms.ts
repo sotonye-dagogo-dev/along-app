@@ -16,7 +16,7 @@ export const LOGIN_FIELDS: FieldConfig[] = [
 
 export const EDIT_PROFILE_FIELDS: FieldConfig[] = [
   { name: "userName", label: "Username", type: "text", placeholder: "Choose a unique username", required: true, icon: User },
-  // NOTE: phone was removed — the User model has no phone column, register
+  // NOTE: phone was removed - the User model has no phone column, register
   // never collected it, and PATCH never persisted it, so the input could
   // never save (dead UI). See PROFILE_VALIDATION_CONFIG for name rules.
   { name: "firstName", label: "First Name", type: "text", required: true, icon: User, validation: { minLength: 1, maxLength: 50 } },

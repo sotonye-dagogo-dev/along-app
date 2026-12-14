@@ -100,7 +100,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       _isBookmarked = !!bookmark;
     }
 
-    // Responses to a ROUTE_REQUEST (linked via quotedPostId) — shown as
+    // Responses to a ROUTE_REQUEST (linked via quotedPostId) - shown as
     // comment-like entries with links when the request is viewed expanded.
     let responses: any[] = [];
     try {
@@ -144,7 +144,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
     // Live trust breakdown via the canonical service shared with every list
     // surface (feed/search/profile/suggestions). Same inputs, same engine,
-    // same numbers — so the feed card and the detail view can never disagree
+    // same numbers - so the feed card and the detail view can never disagree
     // on corroboration (or any other row). Best-effort, never fails the read.
     let validityBreakdown: Record<string, number> | undefined;
     let liveScore: number | undefined;
@@ -248,7 +248,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     // Post nature is immutable: `type`/`quotedPostId` (see
     // MODERATION_CONFIG.immutablePostFields) are stripped so an edit can
     // never morph a ROUTE into a ROUTE_REQUEST (or re-parent a response).
-    // Archive state is equally untouched here — archiving has its own path
+    // Archive state is equally untouched here - archiving has its own path
     // above and never alters content or type.
     const parsed = UPDATE_POST_SCHEMA.safeParse(body);
     if (!parsed.success) {
@@ -262,7 +262,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     for (const field of MODERATION_CONFIG.immutablePostFields) {
       delete editable[field];
     }
-    // Destination is the final stop — strip any fare/vehicle it carries so
+    // Destination is the final stop - strip any fare/vehicle it carries so
     // an edit can never attach a leg beyond the destination.
     if (Array.isArray(editable.routes)) {
       editable.routes = normalizeRouteSteps(
@@ -294,7 +294,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       });
     }
 
-    // Edited content can change the detail leg — recompute (fire-and-forget).
+    // Edited content can change the detail leg - recompute (fire-and-forget).
     try {
       void qstashService.publishValidityRecompute({ postId: id });
     } catch { /* non-critical */ }
@@ -341,7 +341,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
       return NextResponse.json({ error: "Not authorized" }, { status: 403 });
     }
 
-    // Single atomic delete — cascades (likes/bookmarks/comments/notifications)
+    // Single atomic delete - cascades (likes/bookmarks/comments/notifications)
     // are enforced by the Prisma relations, so no partial state survives.
     // Asset images are captured BEFORE the delete; Cloudinary cleanup runs
     // AFTER the commit (best-effort, never fails the delete).

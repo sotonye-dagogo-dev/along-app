@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Sprint 72 — vehicle-aware route tracing:
+ * Sprint 72 - vehicle-aware route tracing:
  * profile resolution (road vehicles = legacy chain, keyed walking/cycling),
  * cache-slug gating (legacy keys never invalidate), URL parity between
  * routingBases + legacy upstreams, and the mode-aware traceRoute pass.
@@ -37,7 +37,7 @@ describe("Sprint 72: vehicle routing profile resolution", () => {
       const profiles = resolveRoutingProfiles(vehicle as string | null | undefined);
       expect(profiles).toEqual(MAP_STACK_CONFIG.defaultRoutingProfiles);
       expect(isDefaultRoutingProfiles(profiles)).toBe(true);
-      // Legacy cache key — existing driving traces keep their entries.
+      // Legacy cache key - existing driving traces keep their entries.
       expect(routingProfileSlug(profiles)).toBeNull();
     }
   });
@@ -104,7 +104,7 @@ describe("Sprint 72: traceRoute mode-aware pass", () => {
     if (savedOrs === undefined) delete process.env.OPEN_ROUTE_SERVICE_KEY;
     else process.env.OPEN_ROUTE_SERVICE_KEY = savedOrs;
     jest.restoreAllMocks();
-    // restoreAllMocks can strip the factory implementations — re-arm them
+    // restoreAllMocks can strip the factory implementations - re-arm them
     // so later tests still hit the (miss → fetch → write) path.
     (redis.get as jest.Mock).mockResolvedValue(null);
     (redis.set as jest.Mock).mockResolvedValue(undefined);

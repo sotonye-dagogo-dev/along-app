@@ -1,5 +1,5 @@
 /**
- * Runtime performance registry — single source of truth for the client-side
+ * Runtime performance registry - single source of truth for the client-side
  * cadences and CDN cache windows that keep Vercel Fluid Active CPU
  * consumption bounded.
  *

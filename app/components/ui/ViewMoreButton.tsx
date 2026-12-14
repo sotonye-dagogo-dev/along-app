@@ -19,7 +19,7 @@ interface ViewMoreButtonProps {
 /**
  * Shared "View more" control for cursor-paginated surfaces (notifications,
  * search, comments, reviews, admin lists). Cursor windows are unstable under
- * concurrent writes by design, so this appends forward only — no prev/page
+ * concurrent writes by design, so this appends forward only - no prev/page
  * retrofit. Count copy comes from PAGINATION_UI_CONFIG.
  */
 export function ViewMoreButton({ onViewMore, loading = false, shown, total = null, hasMore = true }: ViewMoreButtonProps) {

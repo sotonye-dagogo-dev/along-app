@@ -3,7 +3,7 @@ import { getUserFromRequest } from "@/app/lib/utils/auth";
 import { clampPageLimit } from "@/app/lib/config";
 import { queryAudit } from "@/app/lib/services/auditService";
 
-/** Admin audit trail — GET ?action=&entity=&actorId=&cursor=&limit= */
+/** Admin audit trail - GET ?action=&entity=&actorId=&cursor=&limit= */
 export async function GET(request: NextRequest) {
   try {
     const user = await getUserFromRequest();

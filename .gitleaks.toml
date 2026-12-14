@@ -1,0 +1,21 @@
+# Secret scanning for the current tree.
+#
+# Run: gitleaks dir . --redact --exit-code 1
+# Full history is intentionally not scanned: rotated values remain in old
+# commits and would fail forever. Add fingerprints only if history scanning
+# becomes a requirement after rotation is confirmed out of band.
+title = "Along secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated files and test fixtures with fake values"
+paths = [
+  '''node_modules''',
+  '''\.next''',
+  '''\.open-next''',
+  '''package-lock\.json''',
+  '''app/__tests__/.*''',
+  '''services/auth/\.env\.example''',
+]

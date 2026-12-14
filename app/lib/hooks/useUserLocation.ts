@@ -19,7 +19,7 @@ interface UseUserLocationOptions {
 
 /**
  * Shared passive user-location hook (config-driven, reusable).
- * Requests a one-shot fix on mount (no view jump — callers decide whether
+ * Requests a one-shot fix on mount (no view jump - callers decide whether
  * to centre) and keeps a watchPosition subscription so the user dot tracks
  * movement. Denials/unavailability resolve to null and fail softly; callers
  * surface feedback on explicit "locate me" actions instead.
@@ -44,7 +44,7 @@ export function useUserLocation({ enabled = true, watch = true }: UseUserLocatio
             heading: pos.coords.heading,
           });
         },
-        () => { /* silent — explicit locate buttons explain on demand */ },
+        () => { /* silent - explicit locate buttons explain on demand */ },
         { enableHighAccuracy, timeout: timeoutMs, maximumAge: maximumAgeMs }
       );
       if (watch) {

@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Session policy (Sprint 80 / issue #25 — fast-expiring sessions):
+ * Session policy (Sprint 80 / issue #25 - fast-expiring sessions):
  * - AUTH_SESSION_CONFIG is the single source of truth (mirror of the
  *   historical hard-coded 1h/7d access, 7d/30d refresh values),
  * - the remember-me flag survives refresh via the `rm` claim on the refresh
@@ -66,32 +66,32 @@ describe("AUTH_SESSION_CONFIG", () => {
 describe("remember-me claim survives the refresh JWT", () => {
   const payload = { userId: "u1", role: "USER" };
 
-  it("reflected as an explicit boolean on sign", () => {
+  it("reflected as an explicit boolean on sign", async () => {
     expect(REFRESH_REMEMBER_CLAIM).toBe("rm");
-    const remember = verifyRefreshToken(signRefreshToken(payload, true));
-    const fresh = verifyRefreshToken(signRefreshToken(payload, false));
+    const remember = await verifyRefreshToken(await signRefreshToken(payload, true));
+    const fresh = await verifyRefreshToken(await signRefreshToken(payload, false));
     expect(remember[REFRESH_REMEMBER_CLAIM]).toBe(true);
     expect(fresh[REFRESH_REMEMBER_CLAIM]).toBe(false);
   });
 
-  it("drives the refresh token lifetime (7d vs 30d)", () => {
-    const seconds = (token: string) => {
-      const { iat, exp } = verifyRefreshToken(token) as unknown as { iat: number; exp: number };
+  it("drives the refresh token lifetime (7d vs 30d)", async () => {
+    const seconds = async (token: Promise<string>) => {
+      const { iat, exp } = (await verifyRefreshToken(await token)) as unknown as { iat: number; exp: number };
       return exp - iat;
     };
-    expect(seconds(signRefreshToken(payload, false))).toBe(7 * 24 * 3600);
-    expect(seconds(signRefreshToken(payload, true))).toBe(30 * 24 * 3600);
+    expect(await seconds(signRefreshToken(payload, false))).toBe(7 * 24 * 3600);
+    expect(await seconds(signRefreshToken(payload, true))).toBe(30 * 24 * 3600);
   });
 
-  it("drives the access token lifetime (1h vs 7d) and stays off the access token", () => {
-    const seconds = (token: string) => {
-      const { iat, exp } = verifyAccessToken(token) as unknown as { iat: number; exp: number };
+  it("drives the access token lifetime (1h vs 7d) and stays off the access token", async () => {
+    const seconds = async (token: Promise<string>) => {
+      const { iat, exp } = (await verifyAccessToken(await token)) as unknown as { iat: number; exp: number };
       return exp - iat;
     };
-    expect(seconds(signAccessToken(payload, false))).toBe(3600);
-    expect(seconds(signAccessToken(payload, true))).toBe(7 * 24 * 3600);
+    expect(await seconds(signAccessToken(payload, false))).toBe(3600);
+    expect(await seconds(signAccessToken(payload, true))).toBe(7 * 24 * 3600);
     // The claim lives on the REFRESH token only.
-    const access = signAccessToken(payload, true);
+    const access = await signAccessToken(payload, true);
     const decoded = JSON.parse(Buffer.from(access.split(".")[1], "base64").toString()) as Record<
       string,
       unknown
@@ -99,9 +99,9 @@ describe("remember-me claim survives the refresh JWT", () => {
     expect(decoded[REFRESH_REMEMBER_CLAIM]).toBeUndefined();
   });
 
-  it("round-trips through both verifiers", () => {
-    expect(verifyRefreshToken(signRefreshToken(payload, true)).userId).toBe("u1");
-    expect(verifyAccessToken(signAccessToken(payload, false)).role).toBe("USER");
+  it("round-trips through both verifiers", async () => {
+    expect((await verifyRefreshToken(await signRefreshToken(payload, true))).userId).toBe("u1");
+    expect((await verifyAccessToken(await signAccessToken(payload, false))).role).toBe("USER");
   });
 });
 

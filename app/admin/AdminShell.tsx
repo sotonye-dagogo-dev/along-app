@@ -43,7 +43,7 @@ function NavLink({ href, label, Icon, active, collapsed }: {
   active: boolean; collapsed: boolean;
 }) {
   // Collapsed rail (72px): tight margins/padding so the 20px icon always
-  // fits — previously `px-4` + `mx-3` + icon overflowed the rail and the
+  // fits - previously `px-4` + `mx-3` + icon overflowed the rail and the
   // `overflow-hidden` aside clipped the icons out of view.
   return (
     <Link
@@ -124,7 +124,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <AppLogo size="md" showText={!isCollapsed || isMobile} variant="icon" />
       </Link>
 
-      {/* Scrollable links region — grows/shrinks with the viewport so the
+      {/* Scrollable links region - grows/shrinks with the viewport so the
           nav never overflows the sidebar no matter how many items exist. */}
       <div className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col ${SCROLLBAR_CONFIG.classes.thin}`}>
         {topNavItems.map((item) => (
@@ -146,7 +146,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </div>
 
       {/* Platform-consistent identity: AppAvatar/AppUserLabel (links to the
-          user's profile) with the admin tag — one modular component owns
+          user's profile) with the admin tag - one modular component owns
           avatar + profile-link behaviour everywhere. */}
       <div className={`mt-auto shrink-0 border-t border-border px-5 py-4 flex items-center gap-2.5 overflow-hidden ${isCollapsed && !isMobile ? "justify-center px-2" : ""}`}>
         {isCollapsed && !isMobile ? (
@@ -183,7 +183,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="flex min-h-screen max-w-[1280px] mx-auto bg-bg-base">
-      {/* Desktop sidebar — collapsible, sticky */}
+      {/* Desktop sidebar - collapsible, sticky */}
       <aside
         className="hidden lg:flex shrink-0 bg-bg-card border-r border-border flex-col sticky top-0 h-screen transition-[width] duration-200 overflow-hidden"
         style={{ width: sidebarWidth }}

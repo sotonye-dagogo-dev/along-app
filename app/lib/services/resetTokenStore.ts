@@ -32,7 +32,7 @@ function isMissingTableError(e: unknown): boolean {
 function swallowMissingTable(e: unknown): boolean {
   if (isMissingTableError(e)) {
     console.warn(
-      "[resetTokenStore] PasswordResetToken table unavailable (migration pending?) — using Redis/memory fallback",
+      "[resetTokenStore] PasswordResetToken table unavailable (migration pending?) - using Redis/memory fallback",
       (e as Error).message
     );
     return true;
@@ -52,7 +52,7 @@ export async function storeResetTokenDb(
 ): Promise<{ tokenHash: string; expiresAt: Date }> {
   const tokenHash = sha256Hex(token);
   const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
-  // Opportunistic cleanup of expired rows — never let it block issuance.
+  // Opportunistic cleanup of expired rows - never let it block issuance.
   // Prior tokens for the same email are intentionally KEPT so requesting
   // twice does not instantly invalidate the first link.
   try {

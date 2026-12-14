@@ -2,12 +2,12 @@
 
 > **Metadata**
 >
-> - last-updated-by: pull-template-update + execute-feature 2026-12-10 (kit 4.0.0 -> 4.2.0)
-> - last-verified-against-code: 2026-12-10 (framework files byte-matched against upstream `sotonye-dagogo-dev/default-template` 4.2.0)
+> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 implementation: adapter, blog, PWA, auth scaffold)
+> - last-verified-against-code: 2026-12-13 (tsc 0, lint 0 on touched files, build 0, cf:build 0, jest 123/1310)
 > - installed-ai-system-version: 4.2.0
 > - staleness-policy: re-verify before trusting if project structure has changed
 
-> **Overview:** Along is a social travel-intelligence platform — "Twitter x Google Maps" — for sharing, verifying, and discovering transport routes. It targets Nigerian/West African urban commuters, providing real-time route info, user-generated route reports, and community-driven transit intelligence. Built with Next.js 15 (App Router), TypeScript, Ant Design 5, and Tailwind CSS 4, backed by PostgreSQL via Prisma 7, Upstash Redis, and MapLibre GL.
+> **Overview:** Along is a social travel-intelligence platform - "Twitter x Google Maps" - for sharing, verifying, and discovering transport routes. It targets Nigerian/West African urban commuters, providing real-time route info, user-generated route reports, and community-driven transit intelligence. Built with Next.js 15 (App Router), TypeScript, Ant Design 5, and Tailwind CSS 4, backed by PostgreSQL via Prisma 7, Upstash Redis, and MapLibre GL.
 
 ---
 
@@ -27,7 +27,8 @@
 | Auth             | JWT (httpOnly cookies) + bcrypt            |
 | Error Tracking   | Sentry 10.51.0                             |
 | Images           | Cloudinary                                 |
-| Deployment       | (not yet configured)                       |
+| Deployment       | Cloudflare Workers via OpenNext (main app); auth service on Vercel (migration in progress) |
+| App Version      | 1.0.0 (`package.json`)                     |
 
 ---
 
@@ -55,8 +56,8 @@ The AI system documentation lives in `ai-system/`.
 Start with: `ai-system/protocols/entry-protocol.md`
 
 Two catalogs worth knowing exist (read on demand, not up front):
-- Skills catalog: `ai-system/skills/README.md` (Tier 3 — load a skill's `SKILL.md` when its trigger matches)
-- Tool/resource registry: `ai-system/tools/registry.md` (Tier 3 — check before doing by hand what a registered tool does)
+- Skills catalog: `ai-system/skills/README.md` (Tier 3 - load a skill's `SKILL.md` when its trigger matches)
+- Tool/resource registry: `ai-system/tools/registry.md` (Tier 3 - check before doing by hand what a registered tool does)
 
 ---
 

@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * searchService — normalization, short-query guard, cache read-through,
+ * searchService - normalization, short-query guard, cache read-through,
  * loose tokenized recall + relevance ranking, tag aggregation, and
  * index-based cursor pagination.
  */

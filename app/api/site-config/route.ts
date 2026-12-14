@@ -14,7 +14,7 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * Public site-notice surface — `{ maintenanceMode, refreshNotice,
+ * Public site-notice surface - `{ maintenanceMode, refreshNotice,
  * announcementBanner, announcements }`.
  *
  * Consumed by the `<SiteNotices />` banner island (mount + online/focus +
@@ -35,7 +35,7 @@ export async function GET() {
       await Promise.all([
         getSiteConfig<unknown>(
           SITE_NOTICE_CONFIG.siteConfigKeys.maintenance,
-          // Missing config must never imply maintenance is ON — a cache/DB
+          // Missing config must never imply maintenance is ON - a cache/DB
           // miss would otherwise block every mutating API for everyone.
           false,
         ),
@@ -53,7 +53,7 @@ export async function GET() {
       {
         status: 200,
         headers: {
-          // Public read polled by every client — let the Vercel edge absorb
+          // Public read polled by every client - let the Vercel edge absorb
           // the 60s cadence (short window keeps admin toggles prompt). The
           // fallback below stays no-store so transient errors are never cached.
           "Cache-Control": publicReadCacheControl(PUBLIC_READ_CACHE_CONFIG.siteConfig),

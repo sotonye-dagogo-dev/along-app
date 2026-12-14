@@ -6,14 +6,14 @@ import { filterCleanableUrls } from "@/app/lib/utils/cloudinaryUrls";
 import { cleanupImagesByUrls, filterUnreferencedUrls } from "@/app/lib/services/mediaCleanupService";
 
 /**
- * POST /api/upload/cleanup — destroy orphaned Cloudinary uploads.
+ * POST /api/upload/cleanup - destroy orphaned Cloudinary uploads.
  *
  * Used by client-side draft discards AND single-photo removes in the
  * share-route composer (drafts live in localStorage but their
  * images were eagerly uploaded). ACID-safe:
  * - Auth required; URLs capped + restricted to allowlisted `along/*` assets.
  * - URLs still referenced by ANY live post are skipped (publish-then-discard
- *   reuses the same URLs — deleting them would break the new post; the same
+ *   reuses the same URLs - deleting them would break the new post; the same
  *   guard protects edit-originals removed in the composer before PATCH).
  * - Cloudinary failures never fail the request (best-effort); the draft row
  *   (localStorage) is already gone client-side regardless.
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
     // Guard: never delete an asset still referenced by a live post.
     // (Draft published → same URLs now live on the post; discard must keep them.)
     // Blog assets are SiteConfig-backed (not Post rows), so blog references are
-    // checked too — a cover/inline URL reused by any managed post is kept.
+    // checked too - a cover/inline URL reused by any managed post is kept.
     // Delegates to the shared service helper (single source of truth; the
     // service re-checks just before destroy to close the TOCTOU window).
     const isBlogSource =

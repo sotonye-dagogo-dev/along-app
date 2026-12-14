@@ -16,7 +16,7 @@
  *
  * The fix: never let `Date` objects cross the wire. Type parsers are
  * overridden to return the RAW SERVER TEXT, that text is tagged, and the
- * exact same text is handed back to Postgres on insert — so the value that
+ * exact same text is handed back to Postgres on insert - so the value that
  * lands in the target is byte-identical to the value that left the source.
  *
  * Everything else is tagged too, because JSON cannot natively hold Buffers,
@@ -35,7 +35,7 @@ export const TIME_TYPE_OIDS = {
 
 const TIME_OIDS = Object.values(TIME_TYPE_OIDS);
 
-/** Structural shape of `pg.types` — keeps this module free of a `pg` import. */
+/** Structural shape of `pg.types` - keeps this module free of a `pg` import. */
 export interface PgTypeRegistry {
   setTypeParser(oid: number, parseFn: (value: string) => unknown): void;
 }
@@ -61,7 +61,7 @@ export function applyPgTypeOverrides(types: PgTypeRegistry): void {
   overridesApplied = true;
 }
 
-/** Test seam — lets a suite re-install the parsers after mutating them. */
+/** Test seam - lets a suite re-install the parsers after mutating them. */
 export function __resetPgTypeOverridesForTests(): void {
   overridesApplied = false;
 }
@@ -103,7 +103,7 @@ export function encodeValue(value: unknown): EncodedValue {
   const t = typeof value;
   if (t === "string" || t === "boolean") return value;
   if (t === "number") {
-    // JSON has no NaN/Infinity — they would silently become `null`.
+    // JSON has no NaN/Infinity - they would silently become `null`.
     if (!Number.isFinite(value as number)) {
       return tag("$n", String(value));
     }
@@ -127,7 +127,7 @@ export function encodeValue(value: unknown): EncodedValue {
   }
   if (Array.isArray(value)) return tag("$r", value.map(encodeValue));
   if (t === "object") return tag("$j", stableJsonStringify(value));
-  // function/symbol/unknown — not reachable from `pg`, but never crash.
+  // function/symbol/unknown - not reachable from `pg`, but never crash.
   return tag("$j", JSON.stringify(String(value)));
 }
 
@@ -137,7 +137,7 @@ export function encodeRow(row: readonly unknown[]): EncodedValue[] {
 }
 
 /**
- * Canonical, order-independent representation of a row — used for content
+ * Canonical, order-independent representation of a row - used for content
  * hashing. Stable for a given logical row regardless of which database
  * produced it.
  */
@@ -152,13 +152,13 @@ export function canonicalRowString(row: readonly unknown[]): string {
 function decodeTagged(key: string, payload: unknown): unknown {
   switch (key) {
     case "$t":
-      // Raw server text — Postgres casts it with the target column's own
+      // Raw server text - Postgres casts it with the target column's own
       // input function, so no timezone interpretation happens in JS.
       return typeof payload === "string" ? payload : String(payload);
     case "$b":
       return Buffer.from(String(payload), "base64");
     case "$i":
-      // `pg` cannot serialize BigInt — hand back a numeric string.
+      // `pg` cannot serialize BigInt - hand back a numeric string.
       return String(payload);
     case "$n":
       return Number(payload);
@@ -202,7 +202,7 @@ export function decodeValue(value: EncodedValue): unknown {
 /**
  * Final shaping of a decoded cell into a `pg` bind parameter.
  * `pg` cannot bind: BigInt, Date-from-JSON, or bare nested objects for
- * non-json columns — each is converted to the representation the wire
+ * non-json columns - each is converted to the representation the wire
  * protocol accepts while Postgres performs the actual cast.
  */
 export function toParam(value: unknown): unknown {
@@ -210,7 +210,7 @@ export function toParam(value: unknown): unknown {
   if (typeof value === "string" || typeof value === "boolean") return value;
   if (typeof value === "number") {
     // `pg` serialises numbers via JSON.stringify, which turns NaN/Infinity
-    // into the literal `null` — silent data loss. Hand Postgres its own
+    // into the literal `null` - silent data loss. Hand Postgres its own
     // text literals instead, which `double precision` parses correctly.
     return Number.isFinite(value) ? value : String(value);
   }
@@ -249,7 +249,7 @@ export function rowToParams(row: EncodedValue[], options: ParamOptions = {}): un
 
 /**
  * Order-independent sha256 over a table's canonical row strings.
- * Returns `null` for an empty set ONLY when explicitly asked to — an empty
+ * Returns `null` for an empty set ONLY when explicitly asked to - an empty
  * table still hashes (over the empty string) so "0 rows" on both sides
  * still matches.
  */

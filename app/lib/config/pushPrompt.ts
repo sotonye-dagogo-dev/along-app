@@ -1,10 +1,10 @@
 /**
- * Push-prompt registry — single source of truth for the enable-push notice:
+ * Push-prompt registry - single source of truth for the enable-push notice:
  * persistence keys, copy per environment outcome, and platform guidance.
  * Zero app deps (config layer only).
  *
  * The notice must (a) actually subscribe on click, (b) explain itself when
- * the device/browser cannot comply, and (c) stay hidden once resolved —
+ * the device/browser cannot comply, and (c) stay hidden once resolved -
  * via local flags, not just server state (which is unreachable offline).
  */
 
@@ -63,7 +63,7 @@ export const PUSH_PROMPT_CONFIG: PushPromptConfig = {
     prompt: "Enable push notifications to never miss replies, mentions, and rewards.",
     enable: "Enable",
     enabling: "Enabling…",
-    enabledToast: "Push notifications on — you're all set.",
+    enabledToast: "Push notifications on - you're all set.",
     dismissed: "Dismiss push prompt",
     offline: "Connect to the internet to enable notifications.",
     denied: "Notifications are blocked for this site.",

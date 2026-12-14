@@ -107,7 +107,7 @@ describe("normalizeProfilePatch + validateProfilePatch", () => {
     expect(validateProfilePatch(patch)).toBeNull();
   });
 
-  it("empty patch (no display fields) is valid — PATCH falls back to no-fields check", () => {
+  it("empty patch (no display fields) is valid - PATCH falls back to no-fields check", () => {
     expect(validateProfilePatch(normalizeProfilePatch({}))).toBeNull();
   });
 });

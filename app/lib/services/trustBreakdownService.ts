@@ -13,7 +13,7 @@ import {
 import { CORROBORATION_CONFIG } from "@/app/lib/config/validityConfig";
 
 /**
- * Canonical live trust-breakdown service — the single source of truth every
+ * Canonical live trust-breakdown service - the single source of truth every
  * read surface (feed cards, post detail, search, profile tabs, suggestions)
  * uses to build `validityBreakdown`.
  *
@@ -28,7 +28,7 @@ import { CORROBORATION_CONFIG } from "@/app/lib/config/validityConfig";
  * geo corridor (start/end proximity + region) + route-content agreement
  * (stops/vehicle/fare-band, destination legs excluded) + endorsement
  * (likes/dislikes relative to views) + explicit ROUTE_RESPONSE linkage.
- * Every leg is best-effort — a failing lookup degrades that leg to 0, never
+ * Every leg is best-effort - a failing lookup degrades that leg to 0, never
  * the whole read.
  */
 
@@ -57,12 +57,12 @@ export type TrustPostLike = Record<string, any> & {
   shares?: number;
   routes?: unknown;
   tags?: string[];
-  // Post-richness fields for the detail leg (all optional — absent legs
+  // Post-richness fields for the detail leg (all optional - absent legs
   // contribute 0, so rows without them score exactly as before).
   images?: unknown;
   description?: unknown;
   createdAt?: string | Date;
-  // Corroboration evidence fields (all optional — absent legs score 0).
+  // Corroboration evidence fields (all optional - absent legs score 0).
   startLat?: number | null;
   startLng?: number | null;
   endLat?: number | null;
@@ -157,17 +157,17 @@ export async function evaluateLiveTrust(input: {
  * Corroboration evidence for ONE post → 0-100 (see CORROBORATION_CONFIG).
  *
  * Three legs, each best-effort and independent:
- * 1. routeEvidence — candidate posts in ±windowDays are pair-scored
+ * 1. routeEvidence - candidate posts in ±windowDays are pair-scored
  *    (normalized tags + geo corridor + stop/vehicle/fare agreement);
  *    matches above threshold scale the best similarity by coverage.
- * 2. endorsement — the post's own likes/dislikes relative to views, so a
+ * 2. endorsement - the post's own likes/dislikes relative to views, so a
  *    liked post never sits at a permanent zero even before a matching
  *    route exists.
- * 3. responseLinkage — explicit ROUTE_RESPONSE rows quoting this post (or,
+ * 3. responseLinkage - explicit ROUTE_RESPONSE rows quoting this post (or,
  *    for a response, siblings quoting the same request).
  *
  * Replaces the old tag-exact ±7d `N*10` count, which sat at zero whenever
- * tags were absent, cased differently, or older than a week — even for
+ * tags were absent, cased differently, or older than a week - even for
  * identical itineraries. The legacy `computeSimilarityRatio` count is kept
  * as the last-resort fallback when candidate rows can't be read.
  */
@@ -257,7 +257,7 @@ export async function computeCorroborationForPost(
       }
     }
   } catch {
-    // Keep whatever legs already resolved — never fail the read.
+    // Keep whatever legs already resolved - never fail the read.
   }
 
   return computeCorroborationScore({
@@ -269,7 +269,7 @@ export async function computeCorroborationForPost(
 }
 
 /**
- * Live breakdown for ONE post (detail view). Best-effort — returns null
+ * Live breakdown for ONE post (detail view). Best-effort - returns null
  * instead of throwing so reads never fail because of trust.
  */
 export async function getLiveBreakdownForPost(
@@ -321,7 +321,7 @@ export async function getLiveBreakdownForPost(
 
 /**
  * Fields attached to each post by attachLiveBreakdownsToPosts. Partial
- * because the per-post evaluation is best-effort — a failing post keeps its
+ * because the per-post evaluation is best-effort - a failing post keeps its
  * stored shape with none of these set.
  */
 export interface LiveBreakdownAttachment {
@@ -340,7 +340,7 @@ export interface LiveBreakdownAttachment {
 /**
  * Batched corroboration for list surfaces. Uses ONE shared candidate pool
  * (union of every post's ±window) plus grouped response counts, then scores
- * per post in memory with the same pair scorers as the single path — same
+ * per post in memory with the same pair scorers as the single path - same
  * inputs, same engine, same numbers. Falls back to per-post evaluation when
  * the batched reads are unavailable (or fail), so results stay identical to
  * the detail path either way.
@@ -460,8 +460,8 @@ async function computeBatchedCorroboration<T extends TrustPostLike>(
 }
 /**
  * Batched live breakdowns for list surfaces (feed, search, profile tabs,
- * explore). Same per-post computation as the detail path — same inputs,
- * same engine, same numbers — with batched author/follower/report lookups
+ * explore). Same per-post computation as the detail path - same inputs,
+ * same engine, same numbers - with batched author/follower/report lookups
  * so a 10-50 row list stays cheap. Best-effort per post: failures keep the
  * stored score/breakdown instead of failing the read.
  */
@@ -511,7 +511,7 @@ export async function attachLiveBreakdownsToPosts<T extends TrustPostLike>(
     }
 
     // Corroboration evidence per post (route/tag/geo blend + endorsement +
-    // response linkage) — identical computation to the detail path. One
+    // response linkage) - identical computation to the detail path. One
     // shared candidate pool covers the whole list so this stays at a
     // constant handful of queries instead of N per-post lookups.
     const corroborationScores = await computeBatchedCorroboration(prisma, posts, now);

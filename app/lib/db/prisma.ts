@@ -33,7 +33,7 @@ function createPrismaClient(): PrismaClient {
   // One-time production signal: a session-mode pooler caps concurrent clients
   // at the dashboard Pool Size (EMAXCONNSESSION under serverless fan-out).
   // DATABASE_URL (transaction mode, port 6543) is the runtime URL per
-  // .env.example — this warn makes a mis-set Vercel var obvious in logs.
+  // .env.example - this warn makes a mis-set Vercel var obvious in logs.
   if (isProduction() && !warnedSessionMode && isSessionModePoolerUrl(dbUrl)) {
     warnedSessionMode = true;
     console.warn(
@@ -49,7 +49,7 @@ function createPrismaClient(): PrismaClient {
 
 // Cache the singleton on globalThis in EVERY environment (not just dev): a
 // second module copy (route-split chunks, dual ESM/CJS evaluation) would
-// otherwise open a second pg pool against the same database — multiplying
+// otherwise open a second pg pool against the same database - multiplying
 // connections per warm instance, which is exactly the EMAXCONNSESSION class.
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
 globalForPrisma.prisma = prisma;

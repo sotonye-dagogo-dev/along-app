@@ -4,7 +4,7 @@ import { LOCATION_SUGGESTIONS_CONFIG } from "@/app/lib/config/locationSuggestion
 import { checkRateLimit } from "@/app/lib/utils/rateLimit";
 
 /**
- * GET /api/maps/geocode?q=&limit=&lat=&lng= — forward geocode proxy.
+ * GET /api/maps/geocode?q=&limit=&lat=&lng= - forward geocode proxy.
  * Broad by design: fast keyless providers (Nominatim with server identity
  * headers + Photon + Open-Meteo) fan out in parallel and merge server-side,
  * with Overpass landmark/building fallback + token-reorder retry only when
@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
       Math.max(Number(searchParams.get("limit")) || LOCATION_SUGGESTIONS_CONFIG.limit, 1),
       10
     );
-    // Optional viewer bias — validated, never throws, never required.
+    // Optional viewer bias - validated, never throws, never required.
     const rawLat = Number(searchParams.get("lat"));
     const rawLng = Number(searchParams.get("lng") ?? searchParams.get("lon"));
     const near =

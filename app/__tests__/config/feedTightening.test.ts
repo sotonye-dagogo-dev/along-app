@@ -45,7 +45,7 @@ describe("avg score source of truth", () => {
     const serverAvg = 82;
     const rewardPoints = 250;
     const postCount = 2;
-    const wrongTotal = Math.round(rewardPoints / postCount); // 125 — the reported bug
+    const wrongTotal = Math.round(rewardPoints / postCount); // 125 - the reported bug
     const resolved =
       typeof serverAvg === "number" && Number.isFinite(serverAvg)
         ? Math.round(serverAvg)

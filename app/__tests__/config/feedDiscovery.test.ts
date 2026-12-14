@@ -1,5 +1,5 @@
 /**
- * Sprint 60 — feed out-of-network discovery guarantee.
+ * Sprint 60 - feed out-of-network discovery guarantee.
  *
  * Regression: a route request from a user outside the viewer's network
  * appeared in the suggestions carousel (which surfaces recent open requests
@@ -12,7 +12,7 @@
  * - Weights sit below followingWeight (affinity preserved) and above
  *   trendingWeight (discovery actually surfaces).
  * - feedService resolves non-finite stored values to the hardcoded
- *   defaults — never to zero, which would silently re-exclude strangers.
+ *   defaults - never to zero, which would silently re-exclude strangers.
  */
 import { DEFAULT_FEED_CONFIG } from "@/app/lib/config/feedAlgorithm";
 

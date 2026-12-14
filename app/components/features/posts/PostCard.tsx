@@ -125,7 +125,7 @@ function formatCount(n: number): string {
 function extractVehicles(routes: unknown): string[] {
   if (!Array.isArray(routes)) return []
   const vehicles = new Set<string>()
-  // Destination is the final stop — its vehicle (if a legacy row carries
+  // Destination is the final stop - its vehicle (if a legacy row carries
   // one) never describes an onward leg, so it is excluded here.
   for (let i = 0; i < routes.length; i++) {
     const step = routes[i]
@@ -344,7 +344,7 @@ export default function PostCard({ post, onLike, onDislike, onBookmark, onShare,
         <div className="px-4 pt-1">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 radius-pill text-[11px] font-semibold bg-bg-elevated text-text-secondary border border-border">
             <Archive size={11} />
-            Archived — only you can see this
+            Archived - only you can see this
           </span>
         </div>
       )}
@@ -518,7 +518,7 @@ export default function PostCard({ post, onLike, onDislike, onBookmark, onShare,
         </div>
       )}
 
-      {/* Only render the map when real coords exist — never plot 0,0 pins (ocean).
+      {/* Only render the map when real coords exist - never plot 0,0 pins (ocean).
           Route requests are not routes, so they never render a map. */}
       {showMap && post.startLat != null && post.startLng != null && (
         <div className="px-4 pb-2">
@@ -544,7 +544,7 @@ export default function PostCard({ post, onLike, onDislike, onBookmark, onShare,
             postTitle={post.title}
           />
           {/* Quick link to the navigation/route guide (route-bearing posts
-              only — never on ROUTE_REQUEST cards, which have no guide).
+              only - never on ROUTE_REQUEST cards, which have no guide).
               Deep-links to the detail view with ?navigate=1 so the live
               navigation overlay opens on arrival. */}
           <Link

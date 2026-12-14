@@ -1,10 +1,10 @@
 /**
- * Loose search registry — single source of truth for how user queries are
+ * Loose search registry - single source of truth for how user queries are
  * tokenized, recalled, and relevance-ranked.
  *
  * Philosophy (Spotify-style): a query like "Lekki to Ajah" must match a post
  * titled "Ajah from Lekki", tolerate typos ("Leki" → "Lekki"), and consider
- * locations + stop names + descriptions + titles + tags — while exact,
+ * locations + stop names + descriptions + titles + tags - while exact,
  * high-quality matches still rank first.
  *
  * Pipeline (see searchService):
@@ -12,13 +12,13 @@
  *     (lowercased, punctuation-stripped, stopwords + sub-min-length dropped).
  *  2. Recall ORs every term across title/description/region/tags (+ a
  *     head-prefix clause per long term so single-typo queries still recall,
- *     + bounded routes-JSON stop-name ids) — broad on purpose.
+ *     + bounded routes-JSON stop-name ids) - broad on purpose.
  *  3. `scoreTextRelevance` ranks the recalled set in memory (deterministic):
  *     whole-phrase hit > per-term exact > per-term fuzzy (Levenshtein) >
  *     validity > recency. No rows are ever dropped by ranking alone.
  *
  * Queries that tokenize to nothing (e.g. "A to B" with single-letter stops)
- * fall back to whole-phrase recall — the legacy exact behaviour.
+ * fall back to whole-phrase recall - the legacy exact behaviour.
  */
 export const SEARCH_CONFIG = {
   /**
@@ -54,7 +54,7 @@ export const SEARCH_CONFIG = {
   /** Minimum similarity (1 - dist/maxLen) for a fuzzy term to count. */
   fuzzyMinSimilarity: 0.6,
   /**
-   * Relevance weights — exact/high-quality matches always outrank loose ones:
+   * Relevance weights - exact/high-quality matches always outrank loose ones:
    * whole-phrase ≫ all-terms-covered > per-term exact > per-term fuzzy.
    */
   rankWeights: {
@@ -73,7 +73,7 @@ export interface TokenizedQuery {
 }
 
 /**
- * Pure query tokenizer. Never throws — garbage in yields empty terms (the
+ * Pure query tokenizer. Never throws - garbage in yields empty terms (the
  * caller falls back to phrase recall), never an exception.
  */
 export function tokenizeSearchQuery(raw: string): TokenizedQuery {
@@ -94,7 +94,7 @@ export function tokenizeSearchQuery(raw: string): TokenizedQuery {
 
 /**
  * Pure Levenshtein distance with early exit past `maxDistance`.
- * Never throws — failures resolve to maxDistance + 1 (no match).
+ * Never throws - failures resolve to maxDistance + 1 (no match).
  */
 export function levenshteinDistance(a: string, b: string, maxDistance: number = SEARCH_CONFIG.fuzzyMaxDistance): number {
   try {
@@ -169,7 +169,7 @@ export function termCoverage(term: string, bag: SearchTextBag): TermCoverage {
     let best = 0;
     for (const w of words) {
       // Length pre-filter: pairs differing by more than the distance ceiling
-      // can never match — skips the O(n·m) comparison cheaply.
+      // can never match - skips the O(n·m) comparison cheaply.
       if (Math.abs(w.length - needle.length) > SEARCH_CONFIG.fuzzyMaxDistance) continue;
       const dist = levenshteinDistance(needle, w);
       if (dist > SEARCH_CONFIG.fuzzyMaxDistance) continue;
@@ -224,7 +224,7 @@ export function scoreTextRelevance(bag: SearchTextBag, query: TokenizedQuery): R
 }
 
 /**
- * Zero-result query analytics registry — tunes stopwords/fuzzy thresholds
+ * Zero-result query analytics registry - tunes stopwords/fuzzy thresholds
  * over time. When a first-page search returns no posts/users/tags, the
  * service logs one `AnalyticsEvent` (`search_zero_results`) with the
  * normalized query + tokenized terms + active filters. The admin analytics
@@ -241,7 +241,7 @@ export const SEARCH_ANALYTICS_CONFIG = {
   /** Copy for the admin analytics section (config-owned, no hardcoding). */
   sectionTitle: "Zero-result queries",
   sectionDescription:
-    "Queries that returned nothing — tune stopwords / fuzzy thresholds from these.",
+    "Queries that returned nothing - tune stopwords / fuzzy thresholds from these.",
   emptyLabel: "No zero-result queries in this period.",
 } as const;
 
@@ -255,7 +255,7 @@ export interface ZeroResultQueryFilters {
 
 /**
  * Normalize a raw query for analytics storage (lowercase, trim, capped).
- * Pure, never throws — garbage yields "" (the caller skips empty).
+ * Pure, never throws - garbage yields "" (the caller skips empty).
  */
 export function normalizeAnalyticsQuery(raw: unknown): string {
   try {
@@ -270,7 +270,7 @@ export function normalizeAnalyticsQuery(raw: unknown): string {
 
 /**
  * Build the AnalyticsEvent payload for a zero-result search. Pure, never
- * throws — always returns a JSON-safe object (possibly with empty fields).
+ * throws - always returns a JSON-safe object (possibly with empty fields).
  */
 export function buildZeroResultPayload(
   rawQuery: unknown,

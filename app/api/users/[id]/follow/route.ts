@@ -5,7 +5,7 @@ import { qstashService } from "@/app/lib/services/qstashService";
 
 /**
  * Enqueue trust recomputes for the followed/unfollowed author's most recent
- * posts (bounded — follower count feeds the reputation leg, and queuing the
+ * posts (bounded - follower count feeds the reputation leg, and queuing the
  * whole back-catalogue would spam the worker on popular authors).
  * Fire-and-forget; never fails the follow itself.
  */
@@ -26,7 +26,7 @@ async function enqueueAuthorTrustRefresh(authorId: string): Promise<void> {
 }
 
 /**
- * GET /api/users/[id]/follow — lightweight follow-status check.
+ * GET /api/users/[id]/follow - lightweight follow-status check.
  * Returns `{ following: boolean }` for the viewer → target pair.
  * Additive (Sprint 59): powers the inline post-card follow affordance so
  * cards can hide the button when the viewer already follows. Guest-safe:
@@ -82,7 +82,7 @@ export async function POST(
     }
 
     // Deleted or archived (pending-deletion) accounts cannot gain followers
-    // until restored — 410 signals "gone, possibly temporary" (vs 404).
+    // until restored - 410 signals "gone, possibly temporary" (vs 404).
     try {
       const { DELETED_USER_COPY } = await import("@/app/lib/config/userVisibility");
       const t = targetUser as unknown as { isDeleted?: boolean; deletionScheduledFor?: Date | null };
@@ -90,7 +90,7 @@ export async function POST(
         return NextResponse.json({ error: DELETED_USER_COPY.followUnavailable }, { status: 410 });
       }
     } catch {
-      /* visibility check is best-effort — a legacy row without the columns stays followable */
+      /* visibility check is best-effort - a legacy row without the columns stays followable */
     }
 
     const existing = await prisma.follow.findUnique({

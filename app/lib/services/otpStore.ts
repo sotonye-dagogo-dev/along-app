@@ -70,7 +70,7 @@ export async function setOtp(key: string, hash: string, ttlSeconds = 900): Promi
       console.warn("[otpStore] redis set failed, falling back to memory", msg);
       // Memory fallback is per-instance only; warn in production so ops can fix Upstash config
       if (msg.includes("timeout")) {
-        console.warn("[otpStore] Redis timeout suggests Upstash latency or misconfig — token stored in memory (non-durable across serverless instances)");
+        console.warn("[otpStore] Redis timeout suggests Upstash latency or misconfig - token stored in memory (non-durable across serverless instances)");
       }
     }
   }
@@ -116,7 +116,7 @@ export async function setResetToken(key: string, hash: string, ttlSeconds = 3600
       const msg = (e as Error).message;
       console.warn("[otpStore] redis set reset failed, falling back to memory", msg);
       if (msg.includes("timeout")) {
-        console.warn("[otpStore] Redis timeout on reset token — memory fallback is non-durable across serverless instances; verify UPSTASH_REDIS_REST_URL/TOKEN");
+        console.warn("[otpStore] Redis timeout on reset token - memory fallback is non-durable across serverless instances; verify UPSTASH_REDIS_REST_URL/TOKEN");
       }
     }
   }
@@ -167,7 +167,7 @@ export function __resetOtpStoreForTests() {
  * Resend-cooldown helpers (additive, non-breaking). A cooldown key holds a
  * unix-ms "not before" timestamp with the same TTL as the cooldown window.
  * Redis-backed when available, per-instance memory otherwise (same durability
- * caveat as OTP memory fallback — the API always returns the remaining
+ * caveat as OTP memory fallback - the API always returns the remaining
  * seconds so the UI can display an honest timer either way).
  */
 export async function setSendCooldown(key: string, windowSeconds: number): Promise<void> {

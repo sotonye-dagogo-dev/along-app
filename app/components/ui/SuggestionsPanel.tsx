@@ -104,7 +104,7 @@ export function SuggestionsPanel() {
           Who to follow
         </div>
         {users.length === 0 ? (
-          <p className="px-4 py-3 text-xs text-text-muted">No suggestions right now — check back soon.</p>
+          <p className="px-4 py-3 text-xs text-text-muted">No suggestions right now - check back soon.</p>
         ) : (
           users.map((u) => (
             <div key={u.id} className="flex items-center gap-3 px-4 py-2.5 hover:bg-bg-elevated transition-colors">
@@ -133,7 +133,7 @@ export function SuggestionsPanel() {
         )}
       </div>
 
-      {/* Open route requests — single stays a static row; 2+ scroll in the shared endless tape */}
+      {/* Open route requests - single stays a static row; 2+ scroll in the shared endless tape */}
       <div className="bg-bg-card border border-border rounded-xl overflow-hidden shadow-sm">
         <div className="px-4 py-3 text-sm font-semibold border-b border-border flex items-center gap-1.5">
           <ClipboardList size={14} className="text-secondary" />

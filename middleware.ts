@@ -35,7 +35,7 @@ function resolveJwtSecret(): Uint8Array {
   const raw = process.env.JWT_SECRET || process.env.JWT_ACCESS_SECRET;
   if (!raw) {
     if (process.env.NODE_ENV === "production") {
-      console.error("JWT_SECRET missing in production — auth will fail. Set JWT_SECRET env var.");
+      console.error("JWT_SECRET missing in production - auth will fail. Set JWT_SECRET env var.");
     }
     return new TextEncoder().encode("dev-jwt-secret");
   }
@@ -44,7 +44,7 @@ function resolveJwtSecret(): Uint8Array {
 const JWT_SECRET = resolveJwtSecret();
 
 /**
- * Refresh-token secret — mirrors `utils/auth.ts` resolution order exactly
+ * Refresh-token secret - mirrors `utils/auth.ts` resolution order exactly
  * (JWT_REFRESH_SECRET → JWT_SECRET → JWT_ACCESS_SECRET → dev default) so a
  * token minted by a route handler always verifies here in Edge.
  */
@@ -53,7 +53,7 @@ function resolveRefreshSecret(): Uint8Array {
     process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET || process.env.JWT_ACCESS_SECRET;
   if (!raw) {
     if (process.env.NODE_ENV === "production") {
-      console.error("JWT_REFRESH_SECRET missing in production — session grace disabled. Set JWT_REFRESH_SECRET env var.");
+      console.error("JWT_REFRESH_SECRET missing in production - session grace disabled. Set JWT_REFRESH_SECRET env var.");
     }
     return new TextEncoder().encode("dev-refresh-secret");
   }
@@ -83,7 +83,7 @@ type RefreshGrace = { token: string; rememberMe: boolean };
  * still verifies → mint a fresh access token in Edge and let the request
  * through. Without this, an installed PWA relaunched after the 1h access TTL
  * bounced straight to /login even though a valid 7d/30d refresh session
- * existed — the "sessions expiring too quickly" symptom. Falls back to
+ * existed - the "sessions expiring too quickly" symptom. Falls back to
  * `null` (caller falls through to the legacy redirect/401) on ANY error, and
  * never touches the refresh cookie itself.
  */
@@ -108,12 +108,12 @@ async function refreshAccessGrace(request: NextRequest): Promise<RefreshGrace | 
       .sign(JWT_SECRET);
     return { token, rememberMe };
   } catch {
-    // Expired/invalid refresh cookie — legacy behaviour (redirect/401) applies.
+    // Expired/invalid refresh cookie - legacy behaviour (redirect/401) applies.
     return null;
   }
 }
 
-/** Cookie flags — mirror `utils/cookies.ts` (Edge-safe, no next/headers). */
+/** Cookie flags - mirror `utils/cookies.ts` (Edge-safe, no next/headers). */
 function setAccessCookie(response: NextResponse, grace: RefreshGrace): void {
   response.cookies.set("access_token", grace.token, {
     httpOnly: true,
@@ -129,7 +129,7 @@ function setAccessCookie(response: NextResponse, grace: RefreshGrace): void {
 /**
  * Continue the request with the re-issued access token FORWARDED downstream
  * (replacing only `access_token`, preserving every other cookie). Set-Cookie
- * alone only reaches the browser AFTER this response — without forwarding,
+ * alone only reaches the browser AFTER this response - without forwarding,
  * the route handler / RSC render in the SAME request would still read the
  * expired token and 401 (defeating the grace for this hop).
  */
@@ -159,7 +159,7 @@ function clearStaleAuthCookies(response: NextResponse): void {
 
 
 /**
- * Maintenance flag, Redis-only (never prisma — Edge runtime). Module-scope
+ * Maintenance flag, Redis-only (never prisma - Edge runtime). Module-scope
  * memo bounds staleness after an admin toggle; any failure fails open so a
  * broken cache or unreadable value can never block traffic.
  */
@@ -181,7 +181,7 @@ async function maintenanceEnabled(): Promise<boolean> {
     maintenanceMemo = { value, at: now };
     return value;
   } catch {
-    // Fail open — never block mutating traffic on a cache error.
+    // Fail open - never block mutating traffic on a cache error.
     return false;
   }
 }
@@ -216,7 +216,7 @@ export async function middleware(request: NextRequest) {
   const localeCookie = request.cookies.get("along-locale")?.value;
   const { pathname } = request.nextUrl;
 
-  // Maintenance enforcement — mutating /api traffic only, fail-open, admin +
+  // Maintenance enforcement - mutating /api traffic only, fail-open, admin +
   // auth/cron exempt. Runs before the /api short-circuit below.
   if (pathname.startsWith("/api") && isBlockedMutationMethod(request.method)) {
     if (await maintenanceBlocksMutation(pathname, accessToken)) {
@@ -237,7 +237,7 @@ export async function middleware(request: NextRequest) {
   if (pathname.startsWith("/api")) {
     // Session grace for API traffic: an expired access cookie silently
     // re-issues before the route handler runs (routes stay the source of
-    // truth — they still 401 on their own when BOTH tokens are dead).
+    // truth - they still 401 on their own when BOTH tokens are dead).
     // Repair endpoints are excluded: refresh/login must see the raw cookie
     // state they are fixing. `/api/auth/me` keeps the grace so the probe
     // returns 200 for a valid refresh session instead of bouncing the client

@@ -1,5 +1,5 @@
 /**
- * postShareService — unit tests for the shared post-share utility.
+ * postShareService - unit tests for the shared post-share utility.
  * Covers URL building + the Web Share → clipboard → legacy fallback chain.
  */
 import { buildPostUrl, sharePostLink } from "@/app/lib/services/postShareService";
@@ -74,14 +74,14 @@ describe("postShareService", () => {
       expect(writeText).toHaveBeenCalledWith(expect.stringContaining("/posts/post-2"));
     });
 
-    it("never throws — resolves ok:false when nothing is available", async () => {
+    it("never throws - resolves ok:false when nothing is available", async () => {
       Object.defineProperty(global, "navigator", {
         value: {},
         configurable: true,
       });
       const outcome = await sharePostLink("post-3");
       // jsdom has no execCommand path wired here; either legacy copy works or
-      // we get a structured failure — both are acceptable, never a throw.
+      // we get a structured failure - both are acceptable, never a throw.
       expect(typeof outcome.ok).toBe("boolean");
     });
   });

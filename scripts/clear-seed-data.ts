@@ -1,5 +1,5 @@
 /**
- * Clear SEED data only — never user-created data.
+ * Clear SEED data only - never user-created data.
  *
  * Safety rules (hard guarantees):
  *  1. A backup JSON is ALWAYS written to backups/ before any delete runs.
@@ -37,7 +37,7 @@ async function main() {
     return;
   }
 
-  // 1. Backup first — refuse to delete without one.
+  // 1. Backup first - refuse to delete without one.
   const file = writeBackup(backup);
   console.log(`\nBackup written: ${file}`);
 
@@ -112,7 +112,7 @@ async function main() {
 
 main()
   .catch((error) => {
-    console.error("Clear failed — no partial rollback was issued; restore from the backup if needed:", error);
+    console.error("Clear failed - no partial rollback was issued; restore from the backup if needed:", error);
     process.exit(1);
   })
   .finally(() => prisma.$disconnect());

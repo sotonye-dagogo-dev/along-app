@@ -1,5 +1,5 @@
 /**
- * Sprint 72 — deferred baseline recenter: pure fit-gate + config sanity for
+ * Sprint 72 - deferred baseline recenter: pure fit-gate + config sanity for
  * the post-card / post-detail map (GPS ticks must never yank a pan).
  */
 import { MAP_VIEW_CONFIG, shouldDeferFit } from "@/app/lib/config/mapView";

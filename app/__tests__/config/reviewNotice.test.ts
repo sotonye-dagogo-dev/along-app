@@ -1,5 +1,5 @@
 /**
- * Review notice — eligibility gate + registration contract (Sprint 82).
+ * Review notice - eligibility gate + registration contract (Sprint 82).
  * Keeps the floating review prompt's gating matrix exact, lane/spacing
  * registered, admin parity honored, and FAQ/PCM documented.
  */
@@ -57,7 +57,7 @@ describe("review notice gate matrix", () => {
   it("done outranks dismissal and review probes", () => {
     expect(shouldShowReviewNotice(gateInput({ state: { doneAt: 1, dismissedAt: NOW } })).reason).toBe("done");
     expect(shouldShowReviewNotice(gateInput({ hasExistingReview: true })).reason).toBe("already-reviewed");
-    // Unknown review state (API unavailable / offline) stays hidden — fail-safe.
+    // Unknown review state (API unavailable / offline) stays hidden - fail-safe.
     expect(shouldShowReviewNotice(gateInput({ hasExistingReview: null })).reason).toBe("unknown-review-status");
   });
 

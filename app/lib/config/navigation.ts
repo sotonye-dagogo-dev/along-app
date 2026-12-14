@@ -24,7 +24,7 @@ export const NAV_REGISTRY: NavItem[] = [
 
 /**
  * Canonical admin check. The DB enum is uppercase (`USER` | `ADMIN`), but
- * older client code compared against lowercase `"admin"` — which silently
+ * older client code compared against lowercase `"admin"` - which silently
  * hid every admin entry point. Compare case-insensitively so one helper
  * owns the rule everywhere (sidebar, profile quick links, admin shell).
  */
@@ -48,7 +48,7 @@ export function filterNavItems(role: string, section?: "main" | "admin"): NavIte
  * - `pollMs`: how often the nav re-reads the unread count (60s mirrors the
  *   server notifications cache TTL so polls stay cheap).
  * - `maxDisplay`: counts above this render as "99+".
- * - `endpoint`: unread source — limit=1 keeps the payload tiny; the
+ * - `endpoint`: unread source - limit=1 keeps the payload tiny; the
  *   `unreadCount` field is what the badge reads.
  */
 export const NOTIFICATION_BADGE_CONFIG = {
@@ -64,7 +64,7 @@ export const BADGED_NAV_HREFS: readonly string[] = ["/notifications"] as const;
 /**
  * Live-navigation overlay policy (config-driven, zero app deps).
  * When the user starts navigation, the map + step guide open together in
- * a floating modal that takes up most of the screen over a dimmed page —
+ * a floating modal that takes up most of the screen over a dimmed page -
  * so the moving user dot and the turn-by-turn instructions stay in view
  * hand-in-hand on any screen size.
  */

@@ -6,9 +6,9 @@
 export interface RouteDraftsConfig {
   /** localStorage key holding the drafts collection (JSON array). */
   collectionKey: string;
-  /** Legacy single-draft key — migrated into the collection on first read. */
+  /** Legacy single-draft key - migrated into the collection on first read. */
   legacyKey: string;
-  /** Legacy response-mode single-draft key — migrated the same way. */
+  /** Legacy response-mode single-draft key - migrated the same way. */
   legacyResponseKey: string;
   /** Max drafts kept; oldest overflow is pruned on save. */
   maxDrafts: number;
@@ -47,18 +47,18 @@ export const ROUTE_DRAFTS_CONFIG: RouteDraftsConfig = {
   emptyText: "No saved drafts yet. Tap Save Draft while composing to park your progress here.",
   saveLabel: "Save Draft",
   savedToast: "Draft saved locally",
-  saveEmptyError: "Nothing to save yet — add a title or at least one route step.",
+  saveEmptyError: "Nothing to save yet - add a title or at least one route step.",
   updateLabel: "Update draft",
   updatedToast: "Draft updated",
   saveAsNewLabel: "Save as new",
-  updatePromptText: "You're editing a saved draft — update it in place or save as a new entry.",
+  updatePromptText: "You're editing a saved draft - update it in place or save as a new entry.",
   restoreLabel: "Restore",
   continueLabel: "Continue to upload",
   deleteLabel: "Delete draft",
-  restoredToast: "Draft restored — review and share when ready",
+  restoredToast: "Draft restored - review and share when ready",
   deletedToast: "Draft deleted",
   resumeChipLabel: (count: number) =>
-    count === 1 ? "1 saved draft — continue" : `${count} saved drafts — continue`,
+    count === 1 ? "1 saved draft - continue" : `${count} saved drafts - continue`,
   draftsCountLabel: (count: number) => (count === 1 ? "1 draft" : `${count} drafts`),
   responseBadgeLabel: (title: string) =>
     title ? `Response to "${title.slice(0, 60)}"` : "Response to a request",

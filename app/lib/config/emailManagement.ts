@@ -1,5 +1,5 @@
 /**
- * Email management config — mirrors the crellab email/template builder shape:
+ * Email management config - mirrors the crellab email/template builder shape:
  * every template is config-driven (enabled toggle, subject, HTML/text bodies,
  * variables), custom templates can be added, and sends support dynamic
  * recipient selection. Wired-in transactional sends respect the toggle:
@@ -67,7 +67,7 @@ export const EMAIL_MANAGEMENT_CONFIG = {
 } as const;
 
 /**
- * Visual-builder catalog — block types + variable catalog (selects with
+ * Visual-builder catalog - block types + variable catalog (selects with
  * options + custom entries). The Studio renders these; nothing is hardcoded
  * in the page component.
  */
@@ -87,7 +87,7 @@ export const EMAIL_BUILDER_CONFIG = {
     { id: "greeting", label: "Greeting", snippet: "Hi {{firstName}}," },
     { id: "cta-explore", label: "CTA: Start exploring", snippet: "[Start exploring]({{appUrl}}/home)" },
     { id: "cta-verify", label: "CTA: Verify email", snippet: "[Verify email]({{verifyLink}})" },
-    { id: "signoff", label: "Sign-off", snippet: "— The {{appName}} team" },
+    { id: "signoff", label: "Sign-off", snippet: "- The {{appName}} team" },
   ],
   /** Variable catalog: curated selects + free custom entries. */
   variableCatalog: [

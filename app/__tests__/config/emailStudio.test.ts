@@ -3,7 +3,7 @@
  * its `@upstash/redis → uncrypto` ESM chain cannot be parsed by the jest
  * transform in this repo ("Unexpected token 'export'"). The stub mirrors
  * the safe-wrapper's no-op-when-unconfigured behaviour (get → null,
- * set/del → no-op), which is exactly what these pure-helper tests need —
+ * set/del → no-op), which is exactly what these pure-helper tests need -
  * production code is untouched.
  */
 jest.mock("@/app/lib/db/redis", () => ({
@@ -216,7 +216,7 @@ describe("env differentiation", () => {
   afterEach(() => { process.env = { ...OLD }; });
   it("PROJECT_ENV wins over NODE_ENV", () => {
     process.env.PROJECT_ENV = "production";
-    // `NODE_ENV` is typed readonly in recent @types/node — write through a
+    // `NODE_ENV` is typed readonly in recent @types/node - write through a
     // mutable view instead (test-only, same runtime behaviour).
     (process.env as Record<string, string | undefined>).NODE_ENV = "development";
     expect(getEffectiveEnv()).toBe("production");

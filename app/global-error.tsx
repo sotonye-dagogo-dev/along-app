@@ -20,7 +20,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
   const [recovering, setRecovering] = useState(false)
   const toastFired = useRef(false)
 
-  // Sanitized prefill (message/stack/route/digest — PII redacted, capped) so
+  // Sanitized prefill (message/stack/route/digest - PII redacted, capped) so
   // the bug-report CTA carries solid context the reporter can extend with
   // their own details above or below it.
   const bugReportUrl = useMemo(
@@ -30,7 +30,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
   useEffect(() => {
     Sentry.captureException(error)
-    // Chunk-load failures are usually stale tabs after a deploy — try ONE
+    // Chunk-load failures are usually stale tabs after a deploy - try ONE
     // silent reload (session-guarded) before filing a bug report. If the
     // guard is spent (reload didn't fix it), fall through to normal flow.
     if (isChunkLoadError(error) && attemptChunkLoadRecovery()) {
@@ -50,7 +50,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
       if (!cancelled) setReported(reported)
     })
     // Toast CTA to the prefilled bug-report page (best-effort, once per
-    // error instance — never throws, never blocks the error UI).
+    // error instance - never throws, never blocks the error UI).
     if (!toastFired.current) {
       toastFired.current = true
       try {
@@ -63,7 +63,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
             try {
               window.location.assign(url)
             } catch {
-              /* navigation unavailable — inline CTA remains */
+              /* navigation unavailable - inline CTA remains */
             }
           },
         })

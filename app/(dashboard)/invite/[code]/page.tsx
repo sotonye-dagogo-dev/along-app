@@ -9,7 +9,7 @@ import { sanitizeInviteCode } from "@/app/lib/config/inviteConfig";
  * Legacy / friendly invite-code entry point.
  *
  * Accepts /invite/<code> (hand-typed, older shares, or a miscopied URL) and
- * forwards to the canonical /register?ref=<code> page route — so invitees
+ * forwards to the canonical /register?ref=<code> page route - so invitees
  * never land on, share, or refresh an /api route. Non-breaking additive
  * route; the canonical /register?ref= flow is unchanged.
  */

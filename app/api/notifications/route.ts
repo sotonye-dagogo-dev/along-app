@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     const limit = clampPageLimit(searchParams.get("limit"), "notifications");
     const userId = user.id as string;
 
-    // First-page reads are cached (60s) — invalidation happens on every write.
+    // First-page reads are cached (60s) - invalidation happens on every write.
     // The key carries the effective limit (the badge poller's `?limit=1`
     // payload must never be served to the page) and only sizes that
     // `notificationsAll` enumerates are cached, so every write can bust

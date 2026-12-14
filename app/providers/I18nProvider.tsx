@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react"
 import type { Locale, TranslationMap } from "@/app/lib/config/i18n"
 import { DEFAULT_LOCALE, STORAGE_KEY } from "@/app/lib/config/i18n"
-// Bundled English fallback — guarantees the UI never renders raw i18n keys
+// Bundled English fallback - guarantees the UI never renders raw i18n keys
 // (e.g. guest.signIn) when the /locales/*.json fetch fails offline. The SW
 // also precaches both dictionaries; this is the last-resort layer.
 import bundledEn from "@/public/locales/en.json"
@@ -94,7 +94,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
         }
         try {
           localStorage.setItem(LAST_GOOD_KEY("en"), JSON.stringify(flat))
-        } catch { /* quota/private-mode — non-critical */ }
+        } catch { /* quota/private-mode - non-critical */ }
         return
       }
       setIsLoading(true)
@@ -109,7 +109,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
           localStorage.setItem(LAST_GOOD_KEY(locale), JSON.stringify(flat))
         } catch { /* non-critical */ }
       } catch {
-        // Offline / fetch failure: keep last-good, else bundled English —
+        // Offline / fetch failure: keep last-good, else bundled English -
         // never an empty map (which renders raw keys).
         if (!cancelled) {
           setTranslations((prev) =>

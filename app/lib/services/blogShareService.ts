@@ -1,5 +1,5 @@
 /**
- * Blog share service (config-driven, zero app deps) — mirrors postShareService:
+ * Blog share service (config-driven, zero app deps) - mirrors postShareService:
  * Web Share API → clipboard → legacy textarea. Never throws.
  * URL shape comes from BLOG_SHARE_CONFIG.postPath.
  */
@@ -25,7 +25,7 @@ export function resolveBlogShareOrigin(): string {
       return window.location.origin;
     }
   } catch {
-    /* SSR — fall through */
+    /* SSR - fall through */
   }
   return "";
 }

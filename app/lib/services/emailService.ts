@@ -19,7 +19,7 @@ async function getResend() {
   if (!apiKey) {
     const msg = "RESEND_API_KEY not configured";
     if (isProduction()) {
-      console.error(`[EMAIL CONFIG] ${msg} — email delivery will fail`);
+      console.error(`[EMAIL CONFIG] ${msg} - email delivery will fail`);
       Sentry.captureMessage(msg, "error");
     }
     return null;
@@ -85,10 +85,10 @@ export async function sendEmail(options: {
     if (!isProduction()) console.log(`[EMAIL SKIPPED] ${type} to ${to}: ${subject}`);
     if (!isProduction()) console.log(`[EMAIL BODY]\n${text}`);
     await logEmail({ to, subject, type, status: "failed", error: "RESEND_API_KEY not configured", metadata });
-    return { sent: false, reason: "Email service not configured — RESEND_API_KEY missing" };
+    return { sent: false, reason: "Email service not configured - RESEND_API_KEY missing" };
   }
 
-  // Recipient guard — never attempt clearly-invalid addresses.
+  // Recipient guard - never attempt clearly-invalid addresses.
   const cleanTo = to.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanTo) || cleanTo.length > 254) {
     await logEmail({ to, subject, type, status: "failed", error: "invalid recipient", metadata });
@@ -97,7 +97,7 @@ export async function sendEmail(options: {
 
   try {
     const config = await getEmailConfig();
-    // Validate from address — Resend rejects unverified domains silently in dashboard
+    // Validate from address - Resend rejects unverified domains silently in dashboard
     if (!config.fromEmail || !config.fromEmail.includes("@") || config.fromEmail === "mail@alongng.com") {
       console.warn(`[EMAIL WARN] fromEmail looks unverified/default: ${config.fromEmail}`);
     }
@@ -327,7 +327,7 @@ export async function sendBugReportNotification(title: string, category: string,
     category: sanitizeVarText(category, 80),
     description: sanitizeVarText(description, 5000),
     // CTA target: the exact queue entry when the id is known, else the queue
-    // root (template renders {{appUrl}}{{reportLink}} — path only, so the
+    // root (template renders {{appUrl}}{{reportLink}} - path only, so the
     // stored href stays a safe relative link through Studio sanitisation).
     reportLink: reportId
       ? `/admin/bugs?highlight=${sanitizeVarText(reportId, 64)}`
@@ -347,7 +347,7 @@ export async function sendBugReportNotification(title: string, category: string,
  * Generic config-driven send for any template (system or admin-created
  * custom). Respects the enabled toggle: disabled templates skip with an
  * EmailLog entry recording the toggle transition (posting from one state
- * to another) without throwing — wired-in callers treat skip as non-fatal.
+ * to another) without throwing - wired-in callers treat skip as non-fatal.
  */
 export async function sendTemplatedEmail(templateName: string, to: string, vars: Record<string, string>, type?: string) {
   const enabled = await isTemplateEnabled(templateName);
@@ -410,8 +410,8 @@ export async function sendAdminDeletionAlertEmail(to: string, vars: { displayNam
  * Variable source classification for the composer (config-driven).
  * - platform: always auto (appUrl/appName/logoUrl/supportEmail/year).
  * - user: auto from the recipient's user row (firstName/lastName/userName/email/displayName).
- * - generated: platform-generated per send (otp/verifyLink/resetLink/confirmLink/cancelLink/changedAt/scheduledDate/completedDate) — auto where derivable, else manual.
- * - manual: everything else (custom template vars, message/title/category/...) — manual entry only when sending to addresses with no user row.
+ * - generated: platform-generated per send (otp/verifyLink/resetLink/confirmLink/cancelLink/changedAt/scheduledDate/completedDate) - auto where derivable, else manual.
+ * - manual: everything else (custom template vars, message/title/category/...) - manual entry only when sending to addresses with no user row.
  */
 export const EMAIL_VAR_SOURCES: Record<string, "platform" | "user" | "generated" | "manual"> = {
   appUrl: "platform", appName: "platform", logoUrl: "platform", supportEmail: "platform", year: "platform",
@@ -457,14 +457,14 @@ export async function resolveVarsForRecipient(
     }
     if (!out.cancelLink?.trim()) out.cancelLink = `${getAppUrl()}/profile`;
     if (!out.changedAt?.trim()) out.changedAt = new Date().toUTCString();
-  } catch { /* non-critical — fall back to base vars */ }
+  } catch { /* non-critical - fall back to base vars */ }
   return out;
 }
 
 /**
  * Dynamic recipient resolution for the admin composer (config-driven caps).
  * Never includes deleted users; admins mode pulls ADMIN role only.
- * Unverified emails are filtered OUT by default (resource-wastage guard —
+ * Unverified emails are filtered OUT by default (resource-wastage guard -
  * unverified addresses often bounce); pass includeUnverified:true to opt in.
  */
 export async function resolveEmailRecipients(sel: {

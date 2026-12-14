@@ -186,7 +186,7 @@ export default function PostDetailPage() {
     { ttlSec: 60, enabled: ready }
   )
 
-  // Cursor "View more" — appended windows live outside the cached first page
+  // Cursor "View more" - appended windows live outside the cached first page
   // (cache stays first-page-only per the API contract); a post switch resets.
   const [moreComments, setMoreComments] = useState<Comment[]>([])
   const [moreCursor, setMoreCursor] = useState<string | null | undefined>(undefined)
@@ -352,7 +352,7 @@ export default function PostDetailPage() {
   }
 
   const handleDeleteComment = (commentId: string) => {
-    // Appended windows hold older pages — keep them in sync too.
+    // Appended windows hold older pages - keep them in sync too.
     setMoreComments((prev) => prev.filter((c) => c.id !== commentId))
     mutateComments((prev) => ({ comments: (prev?.comments ?? []).filter((c) => c.id !== commentId) }))
     if (postData) {
@@ -378,7 +378,7 @@ export default function PostDetailPage() {
     } catch { /* keep cached list */ }
   }
 
-  /** Cursor "View more" — appends the next (older) comment window, deduped with existing items first. */
+  /** Cursor "View more" - appends the next (older) comment window, deduped with existing items first. */
   const handleViewMoreComments = async () => {
     if (!commentsNextCursor || loadingMoreComments) return
     setLoadingMoreComments(true)
@@ -398,7 +398,7 @@ export default function PostDetailPage() {
       })
       setMoreCursor(payload.nextCursor ?? null)
     } catch {
-      // Silent — the button stays so the user can retry.
+      // Silent - the button stays so the user can retry.
     } finally {
       setLoadingMoreComments(false)
     }
@@ -491,7 +491,7 @@ export default function PostDetailPage() {
 
   const baseRoutePins: RoutePin[] = useMemo(() => {
     // Canonical builder: origin + intermediate waypoints + destination in
-    // step order — identical sequencing to the share-preview, so the post
+    // step order - identical sequencing to the share-preview, so the post
     // view traces start → stop(s) → destination instead of skipping stops.
     if (!post) return []
     return buildRoutePinsFromPost({
@@ -503,8 +503,8 @@ export default function PostDetailPage() {
       waypoints: post.waypoints,
     }) as RoutePin[]
   }, [post])
-  // Legacy/partial backfill: rows stored before waypoints were persisted —
-  // or edits saved while a stop had no fix — carry fewer pins than the
+  // Legacy/partial backfill: rows stored before waypoints were persisted -
+  // or edits saved while a stop had no fix - carry fewer pins than the
   // `routes` definition lists. Geocode the intermediate stop labels
   // (bounded, best-effort, cached by the geocode proxy) and rebuild the full
   // origin → stop(s) → destination sequence, so every defined stop renders
@@ -524,7 +524,7 @@ export default function PostDetailPage() {
         for (const step of missing) {
           try {
             const res = await fetch(`/api/maps/geocode?q=${encodeURIComponent(step.location!)}&limit=1`)
-            if (!res.ok) return // abort backfill — keep start/end rather than partial
+            if (!res.ok) return // abort backfill - keep start/end rather than partial
             const data = (await res.json()) as { results?: { lat: string; lon: string }[] }
             const first = Array.isArray(data.results) ? data.results[0] : undefined
             if (!first) return
@@ -550,7 +550,7 @@ export default function PostDetailPage() {
           dest,
         ])
       } catch {
-        // silent — start/end remain on screen
+        // silent - start/end remain on screen
       }
     })()
     return () => {
@@ -558,13 +558,13 @@ export default function PostDetailPage() {
     }
   }, [post, baseRoutePins, routes])
   const routePins = backfilledPins ?? baseRoutePins
-  // Dominant vehicle across the legs that travel (destination excluded) —
+  // Dominant vehicle across the legs that travel (destination excluded) -
   // drives mode-aware durations + traffic sensitivity (a trek keeps walking
   // pace and shrugs off road traffic; a ferry ignores it entirely).
   const detailVehicle = useMemo(() => dominantVehicleForSteps(routes), [routes])
   // Road-snapped trace for the full stop sequence (same pipeline as the
   // composer preview). Silent straight-line fallback when offline/tracing
-  // fails — RouteMap draws through all pins either way.
+  // fails - RouteMap draws through all pins either way.
   const { liveTrace } = useRouteTrace(routePins, detailVehicle)
   // Traffic overlay coords: the snapped polyline when available (same
   // geometry RouteMap renders, so chunk indices agree), else the pins.
@@ -649,7 +649,7 @@ export default function PostDetailPage() {
     )
   }
 
-  // Archived posts: direct links don't 404 — other viewers get a tombstone.
+  // Archived posts: direct links don't 404 - other viewers get a tombstone.
   if (postData?.archived) {
     return (
       <div className="max-w-[680px] mx-auto px-4 py-8 flex flex-col items-center gap-3 text-center">
@@ -754,7 +754,7 @@ export default function PostDetailPage() {
         <div className="mb-3">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 radius-pill text-[11px] font-semibold bg-bg-elevated text-text-secondary border border-border">
             <Archive size={11} />
-            Archived — only you can see this
+            Archived - only you can see this
           </span>
         </div>
       )}
@@ -871,7 +871,7 @@ export default function PostDetailPage() {
                 <div className="text-sm text-text-muted italic mb-1.5">Stop {index + 1}</div>
               )}
               <div className="flex items-center gap-2 flex-wrap mb-1">
-                {/* Destination is the final stop — no fare/vehicle there
+                {/* Destination is the final stop - no fare/vehicle there
                     (also stripped server-side; this hides legacy rows too). */}
                 {showFare && showStepFare(index, routes.length) && step.fare !== undefined && step.fare !== null && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 radius-pill text-xs font-medium bg-bg-elevated text-text-secondary">
@@ -990,7 +990,7 @@ export default function PostDetailPage() {
           </h3>
           {responses.length === 0 ? (
             <p className="text-sm text-text-secondary bg-bg-elevated border border-border radius-md px-4 py-3">
-              No responses yet — be the first to share this route.
+              No responses yet - be the first to share this route.
             </p>
           ) : (
             <div className="flex flex-col">

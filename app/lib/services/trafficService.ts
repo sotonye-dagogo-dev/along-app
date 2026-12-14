@@ -72,7 +72,7 @@ function validCoords(coords: TrafficCoord[]): boolean {
         c.lat <= 90 &&
         c.lng >= -180 &&
         c.lng <= 180 &&
-        // Null-island (0,0) is never a real stop — legacy rows that predate
+        // Null-island (0,0) is never a real stop - legacy rows that predate
         // coordinate capture (or carry placeholder zeros) must not reach
         // upstream providers; they fall through to the heuristic/base map.
         !(c.lat === 0 && c.lng === 0)
@@ -83,7 +83,7 @@ function validCoords(coords: TrafficCoord[]): boolean {
 /**
  * Strip null-island points from a coordinate list (pure). Legacy routes
  * made before traffic existed may carry (0,0) placeholders alongside real
- * stops — dropping just the placeholders keeps the real geometry (and its
+ * stops - dropping just the placeholders keeps the real geometry (and its
  * traffic overlay) instead of discarding the whole route.
  */
 export function stripNullIsland(coords: TrafficCoord[]): TrafficCoord[] {
@@ -226,7 +226,7 @@ async function viaTomtom(coords: TrafficCoord[]): Promise<TrafficLevel[] | null>
         const cur = data?.flowSegmentData?.currentSpeed;
         const free = data?.flowSegmentData?.freeFlowSpeed;
         // Sanity: speeds must be non-negative with a positive free-flow
-        // baseline, otherwise the ratio is meaningless — skip the sample.
+        // baseline, otherwise the ratio is meaningless - skip the sample.
         if (
           typeof cur === "number" &&
           typeof free === "number" &&
@@ -262,11 +262,11 @@ async function viaTomtom(coords: TrafficCoord[]): Promise<TrafficLevel[] | null>
 /**
  * Keyless-first traffic for a route: Mapbox congestion (keyed) → TomTom
  * flow (keyed) → deterministic heuristic estimate (always). Redis
- * read-through on an hourly bucket; never throws — falls back to an
+ * read-through on an hourly bucket; never throws - falls back to an
  * all-`low` heuristic shape so callers can always render.
  *
  * Legacy guarantee (Sprint 59): routes/posts made before traffic existed
- * carry no stored traffic — traffic is computed live per view from the
+ * carry no stored traffic - traffic is computed live per view from the
  * route geometry, so they are never excluded. Degenerate inputs (fewer
  * than 2 usable coords after null-island stripping, undecodable polylines)
  * return the empty heuristic shape and the caller renders the base

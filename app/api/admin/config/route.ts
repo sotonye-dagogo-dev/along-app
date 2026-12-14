@@ -30,7 +30,7 @@ async function syncMaintenanceCache(value: boolean): Promise<void> {
       { ex: CACHE_TTL.siteConfig },
     );
   } catch {
-    /* best-effort — the middleware memo TTL still bounds staleness */
+    /* best-effort - the middleware memo TTL still bounds staleness */
   }
 }
 
@@ -48,7 +48,7 @@ export async function GET() {
     // DB-aware merge (Email/Blog Studio parity): stored rows win per key,
     // shipped defaults backfill for every known key with no row, so a fresh
     // database still renders a fully configurable board. Hardcoded updates
-    // never overwrite DB rows — `configs` keeps the legacy shape (plus an
+    // never overwrite DB rows - `configs` keeps the legacy shape (plus an
     // additive `source` flag), `defaults` ships the fallback catalog.
     const merged = mergeAdminConfigsWithDefaults(
       stored.map((c) => ({ key: c.key, value: c.value }))
@@ -57,7 +57,7 @@ export async function GET() {
     const configs = merged.map((m) => {
       const row = byKey.get(m.key);
       if (row) return { ...row, source: m.source };
-      // Virtual row for a shipped default with no DB entry yet — the page
+      // Virtual row for a shipped default with no DB entry yet - the page
       // keys on `key` (never `id`), and saving it creates the real row.
       const now = new Date().toISOString();
       return {
@@ -92,7 +92,7 @@ export async function PUT(request: NextRequest) {
 
     // Restore-to-default: removes the DB-saved override for one key so the
     // hardcoded fallback shines through again (Email/Blog Studio parity).
-    // Hardcoded updates NEVER overwrite DB-saved versions automatically —
+    // Hardcoded updates NEVER overwrite DB-saved versions automatically -
     // restore is the explicit opt-in path back. Unknown keys without a
     // shipped default fall back to plain delete semantics.
     const restoreKey = typeof body?.restore === "string" ? body.restore.trim() : "";
@@ -104,7 +104,7 @@ export async function PUT(request: NextRequest) {
       try {
         await prisma.siteConfig.delete({ where: { key: restoreKey } });
       } catch {
-        /* already at default — nothing to remove */
+        /* already at default - nothing to remove */
       }
       if (restoreKey === MAINTENANCE_KEY) {
         await syncMaintenanceCache(
@@ -203,7 +203,7 @@ export async function DELETE(request: NextRequest) {
     try {
       await prisma.siteConfig.delete({ where: { key } });
     } catch {
-      /* already absent — still a successful delete */
+      /* already absent - still a successful delete */
     }
 
     if (key === MAINTENANCE_KEY) {

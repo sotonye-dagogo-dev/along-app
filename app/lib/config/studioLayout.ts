@@ -1,5 +1,5 @@
 /**
- * Studio layout registry — single source of truth for admin Studio
+ * Studio layout registry - single source of truth for admin Studio
  * editor/preview pane geometry.
  *
  * Problem (directive): on large screens the editor column grows tall while
@@ -11,14 +11,14 @@
  * heights with independent overflow + sticky positioning so the preview
  * stays in view while the editor scrolls. Components consume `style`
  * (viewport math Tailwind cannot express) + `stickyClass` (pure Tailwind).
- * Pure constants + tiny style builders — never throws.
+ * Pure constants + tiny style builders - never throws.
  */
 
 import type { CSSProperties } from "react";
 
 export const STUDIO_LAYOUT_CONFIG = {
   /**
-   * Sticky wrapper for preview panes on desktop. `self-start` is required —
+   * Sticky wrapper for preview panes on desktop. `self-start` is required -
    * without it the grid stretches the sticky child to row height and stick
    * never engages. `items-start` must accompany it on the grid parent.
    */

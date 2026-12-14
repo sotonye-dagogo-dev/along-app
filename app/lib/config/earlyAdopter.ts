@@ -5,13 +5,13 @@
  * `earlyAdopterConfig` row (seeded from DEFAULT_EARLY_ADOPTER_CONFIG, editable
  * via /api/admin/config + the Config admin page's dedicated Early Adopters
  * card). This module holds the hardcoded fallback, the SiteConfig key, label
- * formatting, validation, and badge display metadata — zero app deps.
+ * formatting, validation, and badge display metadata - zero app deps.
  */
 
 export const EARLY_ADOPTER_CONFIG_KEY = "earlyAdopterConfig";
 
 export interface EarlyAdopterConfig {
-  /** Master switch — when false no badge is shown anywhere. */
+  /** Master switch - when false no badge is shown anywhere. */
   enabled: boolean;
   /** How many earliest-joined users qualify (ranked by User.createdAt asc). */
   limit: number;
@@ -34,7 +34,7 @@ export const EARLY_ADOPTER_LIMITS = {
   maxLabelLength: 80,
 } as const;
 
-/** Admin UI metadata (drives the Config page card — metadata-driven). */
+/** Admin UI metadata (drives the Config page card - metadata-driven). */
 export const EARLY_ADOPTER_CONFIG_META = {
   key: EARLY_ADOPTER_CONFIG_KEY,
   title: "Early Adopters Badge",

@@ -1,12 +1,12 @@
 import { DEFAULT_VALIDITY_CONFIG } from "./validityConfig";
 
 /**
- * Trust breakdown display registry — single source of truth for which rows
+ * Trust breakdown display registry - single source of truth for which rows
  * the TrustBadge tooltip renders on each surface.
  *
  * The engine always computes the SAME six components for every post
  * (see trustBreakdownService). Feed cards render the compact subset while
- * the post detail renders the full set — but the shared values are
+ * the post detail renders the full set - but the shared values are
  * identical because both surfaces read the same `validityBreakdown` object.
  * Fewer rows on the card never means different numbers.
  */
@@ -31,7 +31,7 @@ export const TRUST_BREAKDOWN_LABELS: Record<TrustBreakdownKey, string> = {
 };
 
 /**
- * What drives each metric — rendered as tooltip help on every TrustBadge
+ * What drives each metric - rendered as tooltip help on every TrustBadge
  * row (title attribute) so users can see why a value reads the way it does.
  * Corroboration blends independent agreement signals: matching routes from
  * other posts (same corridor, stops, fares, vehicles), likes vs dislikes
@@ -39,12 +39,12 @@ export const TRUST_BREAKDOWN_LABELS: Record<TrustBreakdownKey, string> = {
  */
 export const TRUST_BREAKDOWN_DESCRIPTIONS: Record<TrustBreakdownKey, string> = {
   community: "Share of likes vs dislikes on this post.",
-  detail: "How complete the route is — stops, descriptions, photos, tags, fares and vehicles.",
+  detail: "How complete the route is - stops, descriptions, photos, tags, fares and vehicles.",
   corroboration:
     "Independent agreement: matching routes from other posts (same area, stops, fares, vehicles), likes relative to views, and direct responses.",
-  recency: "How fresh the post is — decays over 30 days.",
-  reputation: "Poster credibility — followers, verification, account age.",
-  engagement: "Depth of interaction — comments, bookmarks, views, shares.",
+  recency: "How fresh the post is - decays over 30 days.",
+  reputation: "Poster credibility - followers, verification, account age.",
+  engagement: "Depth of interaction - comments, bookmarks, views, shares.",
 };
 
 export const TRUST_DISPLAY_CONFIG = {
@@ -55,7 +55,7 @@ export const TRUST_DISPLAY_CONFIG = {
   labels: TRUST_BREAKDOWN_LABELS,
   descriptions: TRUST_BREAKDOWN_DESCRIPTIONS,
   /**
-   * Breakdown tooltip geometry + behaviour (single source of truth — the
+   * Breakdown tooltip geometry + behaviour (single source of truth - the
    * TrustBadge reads every value from here, never magic numbers).
    *
    * The tooltip renders in a portal on document.body so transformed
@@ -69,7 +69,7 @@ export const TRUST_DISPLAY_CONFIG = {
   tooltipMaxHeight: 320,
   /**
    * Hover-bridge grace (ms): leaving the badge toward the (portal-rendered)
-   * tooltip crosses an 8px dead zone — the close is delayed so the tooltip
+   * tooltip crosses an 8px dead zone - the close is delayed so the tooltip
    * doesn't vanish mid-travel. Hovering the tooltip cancels the timer.
    */
   hoverCloseDelayMs: 150,

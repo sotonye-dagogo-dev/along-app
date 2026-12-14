@@ -1,7 +1,7 @@
 /**
- * Platform tour config — fully config/metadata-driven guided tour.
+ * Platform tour config - fully config/metadata-driven guided tour.
  *
- * Only sibling config imports (share-route event names) — no components, no
+ * Only sibling config imports (share-route event names) - no components, no
  * network, no storage. The steps live in code as the safe hardcoded fallback
  * (§3 fallback discipline) and the
  * operational knobs are admin-editable through the `platformTourConfig`
@@ -10,7 +10,7 @@
  * worker; when offline or unset the bundle defaults still run the tour
  * end-to-end).
  *
- * Targeting strategy: selectors may be a comma list — the first VISIBLE
+ * Targeting strategy: selectors may be a comma list - the first VISIBLE
  * match wins (desktop/mobile parity). Steps whose target cannot become
  * visible within `targetTimeoutMs` degrade gracefully: online → auto-skip
  * to the next step, offline → honest note with Skip/End (see component).
@@ -70,7 +70,7 @@ export interface TourStep {
    * = centered card step (no spotlight).
    */
   targetSelector?: string;
-  /** English fallback copy — locale keys (titleKey/bodyKey) win when set. */
+  /** English fallback copy - locale keys (titleKey/bodyKey) win when set. */
   title: string;
   body: string;
   titleKey?: string;
@@ -82,7 +82,7 @@ export interface TourStep {
   /**
    * Whether the viewer sees the labelled End-tour button on this step
    * (default true). Set false on pivotal teaching stops where the following
-   * steps are essential — Next stays available and the header X/Escape always
+   * steps are essential - Next stays available and the header X/Escape always
    * remain as escape hatches so the viewer is never trapped.
    */
   allowEnd?: boolean;
@@ -113,7 +113,7 @@ export interface PlatformTourDisplayConfig {
   /** Space between the spotlight edge and the real element bounds (px). */
   spotPadPx: number;
   /**
-   * Corner radius of the spot ring (px) — clamped to half the smaller
+   * Corner radius of the spot ring (px) - clamped to half the smaller
    * target side so small elements read as round points.
    */
   spotRadiusPx: number;
@@ -195,7 +195,7 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
   enabled: true,
   autoStart: true,
   autoStartDelayMs: 2500,
-  // Auto-start only on the dashboard feed — auth/FAQ/public pages get the
+  // Auto-start only on the dashboard feed - auth/FAQ/public pages get the
   // tour through an explicit trigger so a first-time visitor is never
   // hijacked mid-signup.
   autoStartRoutes: ["/home"],
@@ -206,7 +206,7 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
     enabled: true,
     promptDelayMs: 1200,
     autoResume: false,
-    message: "Your platform tour is paused — pick up where you left off?",
+    message: "Your platform tour is paused - pick up where you left off?",
     actionLabel: "Resume tour",
     dismissLabel: "Not now",
   },
@@ -254,7 +254,7 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
       id: "welcome",
       route: "/home",
       title: "Welcome to Along",
-      body: "A guided stroll through the app. Follow the glow — you can tap the highlighted controls as we go. Use Back and Next to move, and most stops let you Skip.",
+      body: "A guided stroll through the app. Follow the glow - you can tap the highlighted controls as we go. Use Back and Next to move, and most stops let you Skip.",
       titleKey: "tour.welcomeTitle",
       bodyKey: "tour.welcomeBody",
       audience: "all",
@@ -291,7 +291,7 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
       bodyKey: "tour.postOverviewBody",
       placement: "bottom",
       audience: "all",
-      // Feed data can still be loading when the tour arrives — give posts a
+      // Feed data can still be loading when the tour arrives - give posts a
       // full display time window before politely skipping.
       timeoutMs: 6000,
     },
@@ -324,11 +324,11 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
       route: "/home",
       targetSelector: '[data-tour="post-navigate"]',
       title: "Navigate the route",
-      body: "Tap Navigate to open the live guide — turn-by-turn stops, the map tracing, distance, time, and fare. Explore it at your own pace; press Next when you're ready for the next stop.",
+      body: "Tap Navigate to open the live guide - turn-by-turn stops, the map tracing, distance, time, and fare. Explore it at your own pace; press Next when you're ready for the next stop.",
       titleKey: "tour.postNavigateTitle",
       bodyKey: "tour.postNavigateBody",
       // Awareness-only: viewers can still tap Navigate, but the tour does not
-      // wait for it and does not offer End here — the following sharing,
+      // wait for it and does not offer End here - the following sharing,
       // request, explore and profile stops are essential walkthrough content.
       allowEnd: false,
       placement: "top",
@@ -340,12 +340,12 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
       route: "/home",
       targetSelector: '[aria-label="Share a route"]',
       title: "Share your route",
-      body: "Post a full journey with stops, fares, and vehicle details. Try tapping it — the composer opens right up and the tour waits for you.",
+      body: "Post a full journey with stops, fares, and vehicle details. Try tapping it - the composer opens right up and the tour waits for you.",
       titleKey: "tour.shareTitle",
       bodyKey: "tour.shareBody",
       interactive: true,
       // If the viewer presses Next without tapping the trigger, open the
-      // composer for them — the following steps live inside it.
+      // composer for them - the following steps live inside it.
       advanceEvent: { event: SHARE_ROUTE_OPEN_EVENT },
       placement: "bottom",
       audience: "all",
@@ -355,7 +355,7 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
       route: "/home",
       targetSelector: '[data-tour="route-origin"]',
       title: "Find any location",
-      body: "Type a place, address, landmark, coordinates, or plus code — suggestions appear as you type. Every stop uses the same field, so you can build the whole journey.",
+      body: "Type a place, address, landmark, coordinates, or plus code - suggestions appear as you type. Every stop uses the same field, so you can build the whole journey.",
       titleKey: "tour.composerLocationsTitle",
       bodyKey: "tour.composerLocationsBody",
       placement: "bottom",
@@ -367,7 +367,7 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
       route: "/home",
       targetSelector: '[data-tour="route-locate"]',
       title: "Use your current location",
-      body: "This fills a stop with your live position — handy for the origin. You can also pick a suggestion from the dropdown or place the stop on the map instead.",
+      body: "This fills a stop with your live position - handy for the origin. You can also pick a suggestion from the dropdown or place the stop on the map instead.",
       titleKey: "tour.composerLocateTitle",
       bodyKey: "tour.composerLocateBody",
       placement: "top",
@@ -422,7 +422,7 @@ export const DEFAULT_PLATFORM_TOUR_CONFIG: PlatformTourConfig = {
       route: "/explore",
       targetSelector: '[aria-label="Near me"]',
       title: "Explore around you",
-      body: "The live map surfaces community routes and places. \"Near me\" re-centers results on your location — give it a go.",
+      body: "The live map surfaces community routes and places. \"Near me\" re-centers results on your location - give it a go.",
       titleKey: "tour.exploreTitle",
       bodyKey: "tour.exploreBody",
       interactive: true,
@@ -458,7 +458,7 @@ export interface PlatformTourState {
   startedAt: number;
   /** Index in the FULL config step list (stable across audience filters). */
   stepIndex: number;
-  /** Current step id — preferred over the index when resuming. */
+  /** Current step id - preferred over the index when resuming. */
   stepId?: string;
   completedAt?: number;
   dismissedAt?: number;
@@ -559,7 +559,7 @@ export function tourStepTimeoutMs(step: TourStep | undefined, config: PlatformTo
 
 /**
  * Merge a stored/admin raw value over the shipped defaults (stored-wins,
- * field-wise; corrupt/partial rows keep working — the same discipline as
+ * field-wise; corrupt/partial rows keep working - the same discipline as
  * routeRequestAudience + mergeAdminConfigsWithDefaults).
  */
 export function normalizePlatformTourConfig(
@@ -737,7 +737,7 @@ export function normalizeTourStepEvent(value: unknown): TourStepEvent | undefine
   return detail ? { event: v.event, detail } : { event: v.event };
 }
 
-/** Admin-config validator body (string | null — null means valid). */
+/** Admin-config validator body (string | null - null means valid). */
 export function validatePlatformTourConfigValue(value: unknown): string | null {
   if (value === null || value === undefined) return null;
   if (typeof value !== "object" || Array.isArray(value)) {
@@ -895,7 +895,7 @@ export type TourTooltipPlacement = TourStepPlacement | "center";
 export interface TourTooltipLayout {
   /** Placement actually used (may differ from the step's request after flip). */
   placement: TourTooltipPlacement;
-  /** Card width in px — always explicit so copy length cannot shrink it. */
+  /** Card width in px - always explicit so copy length cannot shrink it. */
   width: number;
   left: number;
   top: number;

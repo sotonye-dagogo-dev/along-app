@@ -14,11 +14,11 @@ function formatPostDate(raw: string): string {
 }
 
 /**
- * BlogPostArticle — single source of truth for the blog reading view.
+ * BlogPostArticle - single source of truth for the blog reading view.
  * Rendered by BOTH the public `/blog/[slug]` page and the Studio live preview,
  * so the preview mirrors the published page by construction (cover, category,
  * reading-time, title, description, author/date, sanitized + interpolated body
- * with BLOG_CONTENT_PROSE_CLASSES). Server-compatible (no hooks) — the Studio
+ * with BLOG_CONTENT_PROSE_CLASSES). Server-compatible (no hooks) - the Studio
  * passes already-rendered HTML (`renderedHtml`), the public page computes it
  * server-side with the same pipeline.
  */
@@ -33,7 +33,7 @@ export default function BlogPostArticle({
   const cover = resolveBlogImageUrl(post.image);
   return (
     <div>
-      {/* Cover — resolved through the shared pipeline (fallback-safe). */}
+      {/* Cover - resolved through the shared pipeline (fallback-safe). */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={cover}

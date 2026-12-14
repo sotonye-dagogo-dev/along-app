@@ -14,7 +14,7 @@ export interface FollowStatus {
 }
 
 /**
- * Shared follow-status hook (Sprint 59) — cached read-through of
+ * Shared follow-status hook (Sprint 59) - cached read-through of
  * `GET /api/users/[id]/follow` so every post card can decide whether its
  * inline follow affordance should render.
  *
@@ -57,7 +57,7 @@ export function useFollowStatus(
           method: "GET",
           signal,
         });
-        if (!res.ok) return; // silent — safe default (show follow) stays
+        if (!res.ok) return; // silent - safe default (show follow) stays
         const data = (await res.json().catch(() => null)) as { following?: unknown } | null;
         if (seq !== seqRef.current) return;
         if (data && typeof data.following === "boolean") {
@@ -69,7 +69,7 @@ export function useFollowStatus(
           }
         }
       } catch {
-        // silent — offline/aborted keeps the safe default
+        // silent - offline/aborted keeps the safe default
       }
     },
     [shouldFetch, normalizedAuthor, viewerId],

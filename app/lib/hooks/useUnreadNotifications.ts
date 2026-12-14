@@ -3,7 +3,7 @@
 /**
  * Live unread-notification count for nav badges.
  * Polls the (60s-cached) notifications endpoint while the user is
- * authenticated; guests get 0 and no network traffic. Never throws —
+ * authenticated; guests get 0 and no network traffic. Never throws -
  * a failed poll simply keeps the last known count.
  */
 

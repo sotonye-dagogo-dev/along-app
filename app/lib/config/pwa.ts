@@ -1,13 +1,13 @@
 /**
- * PWA registry — single source of truth for installability, offline caching,
+ * PWA registry - single source of truth for installability, offline caching,
  * push, and offline UX copy. Zero app deps (config layer only).
  *
  * `public/sw.js` and `public/manifest.json` mirror these values. The service
- * worker is plain JS (no bundler), so it cannot import this file — keep the
+ * worker is plain JS (no bundler), so it cannot import this file - keep the
  * two in sync and bump PWA_CACHE_VERSION when the precache list changes.
  */
 
-export const PWA_CACHE_VERSION = "v7";
+export const PWA_CACHE_VERSION = "v8";
 
 export const PWA_CACHE_NAMES = {
   static: `along-static-${PWA_CACHE_VERSION}`,
@@ -17,7 +17,7 @@ export const PWA_CACHE_NAMES = {
   maps: `along-maps-${PWA_CACHE_VERSION}`,
 } as const;
 
-/** Cache sizes — bounded so the SW never grows storage unboundedly. */
+/** Cache sizes - bounded so the SW never grows storage unboundedly. */
 export const PWA_CACHE_LIMITS = {
   dynamic: 60,
   api: 80,
@@ -41,7 +41,7 @@ export const PWA_PRECACHE_ROUTES = [
   "/manifest.json",
   "/offline.html",
   // Config registry: locale dictionaries are fetched client-side by
-  // I18nProvider — precaching them stops raw keys (e.g. guest.signIn)
+  // I18nProvider - precaching them stops raw keys (e.g. guest.signIn)
   // leaking into the UI on first offline load.
   "/locales/en.json",
   "/locales/pcm.json",
@@ -80,7 +80,7 @@ export const PWA_NEVER_CACHE_API = [
 /** GET endpoints safe for stale-while-revalidate runtime caching. */
 export const PWA_CACHEABLE_API_PREFIXES = [
   // NOTE: bare "/api/posts" (no trailing slash) so query-form URLs
-  // ("/api/posts?limit=20&userId=…", used by profile tabs) match too —
+  // ("/api/posts?limit=20&userId=…", used by profile tabs) match too -
   // "/api/posts/" alone never matches them via startsWith.
   "/api/posts",
   "/api/posts/feed",
@@ -96,11 +96,18 @@ export const PWA_CACHEABLE_API_PREFIXES = [
   "/api/faq",
   "/api/blog",
   // Approved platform reviews back the About page; GET-only caching is safe
-  // (the SW only caches GET — review POSTs always hit the network).
+  // (the SW only caches GET - review POSTs always hit the network).
   "/api/reviews",
   // Platform-tour config (GET-only; the tour runs offline from bundled
   // defaults, this cached copy covers admin overrides while offline).
   "/api/tour",
+  // Signed-in / personal surfaces. Each is purged on logout or an identity
+  // change (CLEAR_API_CACHE) so a shared device never serves another user's
+  // cached response. See purgeApiCache in app/lib/pwa/apiCachePurge.ts.
+  "/api/suggestions",
+  "/api/analytics/user",
+  "/api/invite",
+  "/api/integrations/transact",
 ] as const;
 
 export function isNeverCacheApi(pathname: string): boolean {
@@ -132,7 +139,7 @@ export const PWA_SYNC_TAGS = {
 } as const;
 
 /**
- * Offline heartbeat — detects captive portals / flaky networks.
+ * Offline heartbeat - detects captive portals / flaky networks.
  *
  * Raised 30s → 60s and gated by `useVisibilityInterval` (paused while the
  * tab is hidden, one catch-up tick on return). Connectivity events already
@@ -147,9 +154,9 @@ export const PWA_HEARTBEAT = {
 } as const;
 
 export const PWA_TOAST_COPY = {
-  wentOffline: "You are offline. Showing cached content — changes will sync when you reconnect.",
+  wentOffline: "You are offline. Showing cached content - changes will sync when you reconnect.",
   backOnline: "Back online. Refresh to stay updated.",
-  blockedOffline: "You are offline. This needs a connection — please try again when back online.",
+  blockedOffline: "You are offline. This needs a connection - please try again when back online.",
   cachedNotice: "Cached data shown offline. Refresh when back online to stay updated.",
   // Offline banner collapse/expand (banner must never block interaction).
   collapse: "Minimize",
@@ -176,12 +183,12 @@ export const PWA_PUSH_DEFAULTS = {
 } as const;
 
 /**
- * Install-prompt registry — single source of truth for the PWA "install"
+ * Install-prompt registry - single source of truth for the PWA "install"
  * notice. Zero app deps (config layer only).
  *
  * The notice must (a) use the deferred beforeinstallprompt when the browser
  * offers it, (b) explain manual install (Add to Home Screen / address-bar
- * icon) when it doesn't (notably iOS), and (c) stay hidden once resolved —
+ * icon) when it doesn't (notably iOS), and (c) stay hidden once resolved -
  * via local flags, not server state (guests can install too).
  */
 export interface PwaInstallConfig {
@@ -219,7 +226,7 @@ export const PWA_INSTALL_CONFIG: PwaInstallConfig = {
     install: "Install app",
     installing: "Installing…",
     later: "Not now",
-    installedToast: "Along installed — see you on the home screen.",
+    installedToast: "Along installed - see you on the home screen.",
     dismissed: "Dismiss install prompt",
     iosHelp: "On iPhone: tap Share → Add to Home Screen, then open Along from your home screen.",
     manualHelp: "Open your browser menu → Install / Add to Home Screen, then open Along from there.",
@@ -231,7 +238,7 @@ export const PWA_INSTALL_CONFIG: PwaInstallConfig = {
  * FAQ deep-links for the PWA help (?) affordances. The FAQ client honors
  * `?q=` as initial search text and `#<category-id>` to open + scroll to a
  * section, so these land users on filtered, relevant answers. Single source
- * of truth — notice components must reference these, never hardcode paths.
+ * of truth - notice components must reference these, never hardcode paths.
  */
 export const PWA_FAQ_LINKS = {
   /** Install notice help → install answer inside Offline & App. */
@@ -243,7 +250,7 @@ export const PWA_FAQ_LINKS = {
 } as const;
 
 /**
- * Service-worker update registry — single source of truth for how an
+ * Service-worker update registry - single source of truth for how an
  * installed PWA picks up new versions. Zero app deps (config layer only).
  *
  * Behaviour (client + public/sw.js both honor this):
@@ -286,14 +293,14 @@ export interface PwaUpdateConfig {
 }
 
 export const PWA_UPDATE_CONFIG: PwaUpdateConfig = {
-  checkIntervalMs: 60 * 60 * 1000, // 1h — frequent enough for day-long sessions, cheap (one HEAD-scale fetch)
+  checkIntervalMs: 60 * 60 * 1000, // 1h - frequent enough for day-long sessions, cheap (one HEAD-scale fetch)
   checkOnVisible: true,
   checkOnOnline: true,
   updateReadyEvent: "along:sw-update-ready",
   storage: {
     reloadedKey: "along-sw-update-reloaded",
     dismissedAtKey: "along-sw-update-dismissed-at",
-    dismissTtlMs: 24 * 60 * 60 * 1000, // 1 day — re-prompt next day if still not updated
+    dismissTtlMs: 24 * 60 * 60 * 1000, // 1 day - re-prompt next day if still not updated
   },
   copy: {
     title: "Update available",
@@ -302,7 +309,7 @@ export const PWA_UPDATE_CONFIG: PwaUpdateConfig = {
     updating: "Updating…",
     later: "Later",
     dismissed: "Dismiss update prompt",
-    updatedToast: "Along updated — you're on the latest version.",
+    updatedToast: "Along updated - you're on the latest version.",
   },
 };
 
@@ -317,6 +324,11 @@ export const PWA_SW_MESSAGES = {
   getVersion: "GET_SW_VERSION",
   /** SW → client: answer to GET_SW_VERSION (carries `version`). */
   version: "SW_VERSION",
+  /**
+   * Client → SW: delete the API cache. Sent on logout and on an identity
+   * change so personalized GET responses cannot leak across users.
+   */
+  clearApiCache: "CLEAR_API_CACHE",
 } as const;
 
 /** True when the page already runs as an installed PWA (standalone). */

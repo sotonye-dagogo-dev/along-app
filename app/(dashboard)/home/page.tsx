@@ -91,11 +91,11 @@ interface NewPostPayload {
   endLat?: number
   endLng?: number
   waypoints?: { lat: number; lng: number }[]
-  /** Road-snapped distance (km) when available — persisted for offline views. */
+  /** Road-snapped distance (km) when available - persisted for offline views. */
   totalDistanceKm?: number
-  /** Calibrated journey duration (minutes) — persisted for offline views. */
+  /** Calibrated journey duration (minutes) - persisted for offline views. */
   estimatedMins?: number
-  /** Idempotency key for this composer session — dedups double-clicks/retries server-side. */
+  /** Idempotency key for this composer session - dedups double-clicks/retries server-side. */
   clientMutationId?: string
   /** Ephemeral request fix (ROUTE_REQUEST nearby filtering; never persisted). */
   requestLat?: number
@@ -137,7 +137,7 @@ function HomeContent() {
   const searchParams = useSearchParams()
   // Passive fix only (no prompt beyond what the hook already handles):
   // feeds the behind-the-scenes nearby boost via ?lat=&lng=. Denials stay
-  // silent — ranking simply falls back to the non-geo order.
+  // silent - ranking simply falls back to the non-geo order.
   const passiveFix = useUserLocation({ watch: false })
 
   useEffect(() => {
@@ -222,7 +222,7 @@ function HomeContent() {
     let cancelled = false
     // Tracks whether THIS effect run actually owns the in-flight initial
     // load. The one-shot guard is released on cleanup only when the load
-    // never committed (see below) — otherwise a geo-fix arriving after the
+    // never committed (see below) - otherwise a geo-fix arriving after the
     // fetch started would cancel the commit, keep the guard armed, and
     // strand the page on its skeleton until a remount.
     let started = false
@@ -230,7 +230,7 @@ function HomeContent() {
 
     // Single geo-aware first load: the passive fix resolves asynchronously
     // after mount, so the fetch waits for it up to geoWaitMs. Only one
-    // scored order ever paints — no non-geo list followed by a silent geo
+    // scored order ever paints - no non-geo list followed by a silent geo
     // re-rank (the old second loadInitial that reshuffled the feed twice).
     const viewerKey = user?.id ?? "anon"
     const startedFor = startedForRef.current
@@ -271,7 +271,7 @@ function HomeContent() {
       if (cancelled) return
       // Pre-ready hold: the stream re-emits during loadInitial (stale-cache
       // paint + background revalidation). Committing those would flash a
-      // provisional order before the settled snapshot — init commits once.
+      // provisional order before the settled snapshot - init commits once.
       if (!readyRef.current) return
       // Dedup guard: the stream already dedups, but a re-emitted identical
       // array (poll with no new rows, interaction echo) must not churn
@@ -300,7 +300,7 @@ function HomeContent() {
 
   // Fresh-post counter without re-subscribing on every render: postsRef
   // tracks the current list so the single stream subscription below never
-  // churns (the old [posts]-dep effect re-subscribed per render — glitchy).
+  // churns (the old [posts]-dep effect re-subscribed per render - glitchy).
   const postsRef = useRef<FeedPost[]>([])
   useEffect(() => {
     postsRef.current = posts
@@ -467,7 +467,7 @@ function HomeContent() {
     },
   })
 
-  /** Shared POST /api/posts handler — returns false on failure so modals stay open. */
+  /** Shared POST /api/posts handler - returns false on failure so modals stay open. */
   const submitPost = async (data: NewPostPayload): Promise<boolean> => {
     const { clientMutationId, ...body } = data
     // Second layer of double-submit protection (first layer: disabled button
@@ -495,7 +495,7 @@ function HomeContent() {
       if (res.ok) {
         // Own post pins to the top instantly (optimistic first paint) and
         // stays there until the next server refetch re-orders it into its
-        // rightful score position — no confusion about "where did it go".
+        // rightful score position - no confusion about "where did it go".
         // Falls back to a single refresh when the payload carries no row.
         try {
           const created = (payload as { post?: FeedPost }).post
@@ -545,7 +545,7 @@ function HomeContent() {
     setShowShareModal(true)
   }
 
-  /** Owner picked Edit on a card — route to the matching composer so a
+  /** Owner picked Edit on a card - route to the matching composer so a
    *  ROUTE_REQUEST stays a request (request form) and never loads in the
    *  route form. Nature is additionally enforced server-side. */
   const handleEditPost = useCallback((post: FeedPost) => {
@@ -579,7 +579,7 @@ function HomeContent() {
         body: JSON.stringify(data),
       })
       if (!res.ok) {
-        // Honest sanitized feedback (was silent false) — modal stays open.
+        // Honest sanitized feedback (was silent false) - modal stays open.
         try {
           const payload = await res.json().catch(() => null) as { message?: string; error?: string; details?: { fieldErrors?: Record<string, string[]>; formErrors?: string[] } } | null
           const { firstRouteServerMessage } = await import("@/app/lib/config/routeValidation")
@@ -619,7 +619,7 @@ function HomeContent() {
     }
   }, [])
 
-  /** Request edit submit — same PATCH path, request-shaped payload (no type). */
+  /** Request edit submit - same PATCH path, request-shaped payload (no type). */
   const handleEditRequestSubmit = useCallback(
     async (
       postId: string,
@@ -673,7 +673,7 @@ function HomeContent() {
           >
             <ClipboardList size={14} className="shrink-0" aria-hidden />
             {/* Visible label inside the button (Sprint 59): below the icon
-                on small screens, beside it on larger ones — tapping the text
+                on small screens, beside it on larger ones - tapping the text
                 performs the action as part of the button. */}
             <span className="sm:hidden text-[10px] leading-tight font-semibold whitespace-nowrap" aria-hidden>
               Request a route
@@ -697,11 +697,11 @@ function HomeContent() {
         )}
 
         {/* Suggestions carousel: own overflow container, above the feed but
-            below the share/request trigger div — never inside the feed flow. */}
+            below the share/request trigger div - never inside the feed flow. */}
         <SuggestionsRail />
 
         {/* First-load gate: the skeleton persists until the single settled
-            snapshot is ready — never a stale list that reshuffles twice. */}
+            snapshot is ready - never a stale list that reshuffles twice. */}
         {!isReady ? (
           Array.from({ length: FEED_FIRST_LOAD_CONFIG.skeletonCount }).map((_, i) => <PostCardSkeleton key={i} />)
         ) : posts.length > 0 ? (

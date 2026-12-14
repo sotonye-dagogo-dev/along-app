@@ -289,7 +289,7 @@ describe("diffSchema", () => {
     expect(diff.fatal).toEqual([]);
   });
 
-  it("reports 'partial' when only some tables exist — the dangerous case", () => {
+  it("reports 'partial' when only some tables exist - the dangerous case", () => {
     const h = header([table("User", ["id"]), table("Post", ["id"])]);
     const diff = diffSchema(h, [table("User", ["id"])], ["User"]);
     expect(diff.state).toBe("partial");

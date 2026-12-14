@@ -52,13 +52,13 @@ interface FeedOptions {
   /**
    * Ids the client already renders. Score-ordered pages are otherwise
    * unstable (cursor is createdAt-based while ranking is score-based), so
-   * previously-seen rows can resurface as "new" — the source of the
+   * previously-seen rows can resurface as "new" - the source of the
    * redundant-render glitch. Excluded server-side before scoring/slicing.
    */
   excludeIds?: string[];
 }
 
-/** Haversine distance (km) — local copy so the service stays dependency-light. */
+/** Haversine distance (km) - local copy so the service stays dependency-light. */
 function haversineKm(aLat: number, aLng: number, bLat: number, bLng: number): number {
   const toRad = (d: number) => (d * Math.PI) / 180;
   const dLat = toRad(bLat - aLat);
@@ -78,7 +78,7 @@ async function resolveFeedConfig(): Promise<typeof DEFAULT_FEED_CONFIG> {
       return { ...DEFAULT_FEED_CONFIG, ...stored };
     }
   } catch {
-    /* config store unavailable — fall through to default */
+    /* config store unavailable - fall through to default */
   }
   return DEFAULT_FEED_CONFIG;
 }
@@ -86,7 +86,7 @@ async function resolveFeedConfig(): Promise<typeof DEFAULT_FEED_CONFIG> {
 /**
  * Resolve effective feed-diversity knobs: admin-tuned SiteConfig
  * "feedDiversity" wins, hardcoded default is the fallback. Validated +
- * never throws — bad stored shapes degrade to defaults, never to a crash.
+ * never throws - bad stored shapes degrade to defaults, never to a crash.
  */
 async function resolveFeedDiversity(): Promise<FeedDiversityConfig> {
   try {
@@ -96,7 +96,7 @@ async function resolveFeedDiversity(): Promise<FeedDiversityConfig> {
       return normalizeFeedDiversityConfig(stored);
     }
   } catch {
-    /* config store unavailable — fall through to default */
+    /* config store unavailable - fall through to default */
   }
   return FEED_DIVERSITY_CONFIG;
 }
@@ -118,7 +118,7 @@ async function safeFindManyPosts(args: Parameters<typeof prisma.post.findMany>[0
     return await (prisma.post.findMany as any)(filteredArgs);
   } catch (error) {
     if (isMissingColumnError(error)) {
-      // Retry without the additive columns — production DB may not yet have
+      // Retry without the additive columns - production DB may not yet have
       // them if the moderation migration has not applied.
       const { isArchived: _drop, ...restWhere } = (filteredArgs as any)?.where ?? {};
       void _drop;
@@ -207,7 +207,7 @@ class FeedService {
     const limit = options.limit ?? config.pageSize;
     const cursor = options.cursor;
 
-    // Check Redis cache for non-cursor requests — timeout-guarded, never blocks feed.
+    // Check Redis cache for non-cursor requests - timeout-guarded, never blocks feed.
     // Cached rows are re-enriched with fresh trust below (same canonical
     // service as the detail view) so cached feeds never disagree with detail.
     if (!cursor) {
@@ -219,7 +219,7 @@ class FeedService {
           // Vercel Fluid Active CPU: the cached snapshot was ALREADY enriched
           // with live trust before it was written (see the cache write below).
           // Re-running the batched corroboration on every poll re-scored up to
-          // ~posts × candidatePool pairs in memory each request — for a 20-row
+          // ~posts × candidatePool pairs in memory each request - for a 20-row
           // feed that is ~16k similarity comparisons every 30s per viewer,
           // dwarfing the cache's benefit. Serve the enriched snapshot for its
           // TTL; only legacy/partial caches (no breakdown object) pay the
@@ -247,7 +247,7 @@ class FeedService {
           }
         }
       } catch {
-        // Redis unavailable — fall through to compute
+        // Redis unavailable - fall through to compute
       }
     }
 
@@ -276,13 +276,13 @@ class FeedService {
       ? [...new Set(options.excludeIds.filter((id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id)))].slice(0, 200)
       : [];
     const excludeFilter = seenIds.length > 0 ? { id: { notIn: seenIds } } : {};
-    // Excluded rows shrink each candidate pool — over-fetch to still fill pages.
+    // Excluded rows shrink each candidate pool - over-fetch to still fill pages.
     const backfill = Math.min(seenIds.length, limit);
 
     // Fetch posts in parallel: own, following, trending, tag-matched, plus
     // recent fallback for cold-start. Own posts are an EXPLICIT pool (Sprint 59
     // inclusion guarantee): the viewer must always see their own posts, and
-    // non-followed users' posts arrive via trending/tag/recent — no pool
+    // non-followed users' posts arrive via trending/tag/recent - no pool
     // filters by "must follow / must be followed", so neither group is ever
     // excluded. Dedup happens in the score map below (same id counted once).
     // Sprint 60 adds two EXPLICIT out-of-network discovery pools so a post
@@ -290,7 +290,7 @@ class FeedService {
     // set: quiet/older/tag-less open route requests previously fell through
     // every pool (trending is 7-day + engagement-ordered, tag needs activity
     // overlap, recent is a tiny most-recent window) while the suggestions
-    // carousel always surfaces them — the reported feed/carousel mismatch.
+    // carousel always surfaces them - the reported feed/carousel mismatch.
     const outOfNetworkFilter =
       followingIds.length > 0 ? { userId: { notIn: [...followingIds, userId] } } : { userId: { not: userId } };
     const discoveryInclude = { user: { select: { id: true, userName: true, firstName: true, lastName: true, avatar: true, avatarConfig: true } }, quotedPost: { select: { id: true, title: true, type: true, createdAt: true, user: { select: { id: true, userName: true, firstName: true, lastName: true, avatar: true, avatarConfig: true } } } } };
@@ -331,7 +331,7 @@ class FeedService {
         orderBy: { createdAt: "desc" },
         take: limit + backfill,
       }),
-      // Open route requests from out-of-network authors — feed parity with
+      // Open route requests from out-of-network authors - feed parity with
       // the suggestions carousel (which always shows recent open requests
       // regardless of follow graph). No age window, recency-ordered, so a
       // quiet older request still enters the candidate set.
@@ -341,7 +341,7 @@ class FeedService {
         orderBy: { createdAt: "desc" },
         take: limit + backfill,
       }),
-      // General out-of-network discovery — recent posts from anyone the
+      // General out-of-network discovery - recent posts from anyone the
       // viewer doesn't follow (followers-not-followed + strangers alike),
       // regardless of engagement or tags. Guarantees strangers appear even
       // when trending/tag/recent windows miss them.
@@ -372,7 +372,7 @@ class FeedService {
     const dislikedPostIds = new Set(userDislikes.map((l) => l.postId));
     const bookmarkedPostIds = new Set(userBookmarks.map((b) => b.postId));
 
-    // Merge and score posts — include recency bonus and recent fallback
+    // Merge and score posts - include recency bonus and recent fallback
     const postMap = new Map<string, { post: FeedPost; score: number }>();
 
     // Behind-the-scenes nearby boost: when a viewer fix is available
@@ -396,7 +396,7 @@ class FeedService {
           viewerFix = { lat: viewer.lastKnownLat, lng: viewer.lastKnownLng };
         }
       } catch {
-        /* geo fallback unavailable — proceed without location bonus */
+        /* geo fallback unavailable - proceed without location bonus */
       }
     }
     const locationBonusFor = (p: { startLat?: number | null; startLng?: number | null }): number => {
@@ -439,7 +439,7 @@ class FeedService {
     addWithScore(recentPosts, 0.15, 0.08);
     // Own-posts inclusion (Sprint 59): scored at following-level so self
     // posts are never buried under followed content. Non-finite stored
-    // values (legacy SiteConfig rows) fall back to followingWeight — never
+    // values (legacy SiteConfig rows) fall back to followingWeight - never
     // to zero, which would silently re-exclude them.
     const ownWeight =
       typeof config.ownPostsWeight === "number" && Number.isFinite(config.ownPostsWeight)
@@ -451,7 +451,7 @@ class FeedService {
     // strangers actually surface. Open requests earn discoveryWeight +
     // openRequestWeight (additive, matching the suggestions-carousel
     // priority). Non-finite stored values (legacy SiteConfig rows written
-    // before these knobs) fall back to the hardcoded defaults — never to
+    // before these knobs) fall back to the hardcoded defaults - never to
     // zero, which would silently re-exclude strangers.
     const discoveryWeight =
       typeof (config as { discoveryWeight?: unknown }).discoveryWeight === "number" &&
@@ -480,7 +480,7 @@ class FeedService {
       }
     }
 
-    // Sort by score, then live trust, then recency as tie-breakers — trust
+    // Sort by score, then live trust, then recency as tie-breakers - trust
     // stays display-canonical but now also breaks score ties so credible
     // posts surface first without overriding follow/tag affinity.
     const scored = Array.from(postMap.values())
@@ -490,7 +490,7 @@ class FeedService {
         const bTrust = typeof b.post.validityScore === "number" ? b.post.validityScore : 0;
         if (bTrust !== aTrust) return bTrust - aTrust;
         const timeDiff = new Date(b.post.createdAt).getTime() - new Date(a.post.createdAt).getTime();
-        // Final id tie-break keeps arrangement deterministic across pages —
+        // Final id tie-break keeps arrangement deterministic across pages -
         // without it, equal-score rows shuffle between fetches (visual glitch).
         if (timeDiff !== 0) return timeDiff;
         return String(a.post.id).localeCompare(String(b.post.id));
@@ -524,7 +524,7 @@ class FeedService {
 
     const posts = sliced.map((s) => s.post);
 
-    // Canonical live trust (same service as detail) — attached BEFORE the
+    // Canonical live trust (same service as detail) - attached BEFORE the
     // cache write so every feed card carries real components, never the
     // synthetic score±offset placeholders that disagreed with detail.
     let trustedPosts = posts;
@@ -540,7 +540,7 @@ class FeedService {
 
     const nextCursor = trustedPosts.length === limit ? trustedPosts[trustedPosts.length - 1].id : null;
 
-    // Cache non-cursor results in Redis — never blocks feed on failure
+    // Cache non-cursor results in Redis - never blocks feed on failure
     if (!cursor) {
       try {
         const { redis } = await import("@/app/lib/db/redis");

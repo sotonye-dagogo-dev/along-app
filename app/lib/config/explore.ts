@@ -10,7 +10,7 @@ export interface ExplorePinPopupConfig {
   /** Desktop placement (px from the map container). */
   desktopTop: number;
   desktopLeft: number;
-  /** Mobile side inset (px) — card stretches full-width minus insets. */
+  /** Mobile side inset (px) - card stretches full-width minus insets. */
   mobileSideInset: number;
   /** Gap (px) above the mobile bottom sheet so the card never hides behind it. */
   mobileAboveSheetGap: number;

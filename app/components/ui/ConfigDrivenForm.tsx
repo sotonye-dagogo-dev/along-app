@@ -123,7 +123,7 @@ export function ConfigDrivenForm({
       // Whitespace hygiene (config-driven forms): trim every non-password
       // input before validation so trailing spaces ("Ada ") don't persist
       // and whitespace-only entries ("   ") fail `required` instead of
-      // saving invisible values. Passwords are exempt — their exact bytes
+      // saving invisible values. Passwords are exempt - their exact bytes
       // are significant. Heavier name collapsing (internal `\s+` → " ")
       // happens server-side via `normalizeProfilePatch`.
       const byName = new Map(fields.map((f) => [f.name, f]));

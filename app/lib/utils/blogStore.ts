@@ -1,12 +1,11 @@
 /**
- * Blog store — SiteConfig-backed managed posts merged over filesystem MDX.
- * Public readers see published managed posts + filesystem seeds;
+ * Blog store - SiteConfig-backed managed posts merged over config defaults.
+ * Public readers see published managed posts + config defaults;
  * admin sees everything (drafts/archived included). All managed content is
  * sanitized on write (blog article pipeline: allowlist + inline-style strip
- * so prose classes apply) and re-sanitized defensively on read — never throws.
+ * so prose classes apply) and re-sanitized defensively on read - never throws.
  */
 import { getSiteConfig } from "@/app/lib/utils/siteConfig";
-import { getAllPosts as getSeedPosts } from "@/app/lib/utils/blog";
 import { sanitizeBlogHtml, stripTags } from "@/app/lib/utils/emailSanitize";
 import { resolveBlogImageUrl } from "@/app/lib/utils/blogImages";
 import {
@@ -40,7 +39,7 @@ function sanitizePost(p: Partial<ManagedBlogPost>): ManagedBlogPost | null {
     category: stripTags(String(p.category ?? "updates")).slice(0, 40).toLowerCase() || "updates",
     // Cover URL resolved through the shared blog-image pipeline (Cloudinary
     // https / site-relative / absolute https pass; javascript:/data: and
-    // garbage fall back to the default cover — never throws, never empty).
+    // garbage fall back to the default cover - never throws, never empty).
     image: resolveBlogImageUrl(p.image ?? BLOG_MANAGEMENT_CONFIG.defaultImage),
     readingTime,
     content: sanitizeBlogHtml(rawContent, BLOG_MANAGEMENT_CONFIG.maxContent),
@@ -64,7 +63,7 @@ export async function getManagedPosts(): Promise<ManagedBlogPost[]> {
 
 /**
  * Hardcoded default posts (config-driven fallbacks). Returned sanitized and
- * never throws — powers the admin "restore to default" rollback.
+ * never throws - powers the admin "restore to default" rollback.
  */
 export function getDefaultBlogPosts(): ManagedBlogPost[] {
   try {
@@ -90,7 +89,7 @@ export function getDefaultBlogPosts(): ManagedBlogPost[] {
 
 /**
  * Merge hardcoded defaults UNDER stored rows (stored wins per-slug, new
- * defaults backfill) — same contract as mergeEmailTemplatesWithDefaults so
+ * defaults backfill) - same contract as mergeEmailTemplatesWithDefaults so
  * config updates never overwrite DB-saved admin edits.
  */
 export function mergeBlogPostsWithDefaults(stored: ManagedBlogPost[]): ManagedBlogPost[] {
@@ -105,39 +104,17 @@ export function mergeBlogPostsWithDefaults(stored: ManagedBlogPost[]): ManagedBl
   }
 }
 
-/** Public feed: published managed posts first, then filesystem seeds. */
+/**
+ * Public feed: published managed posts merged over the shipped defaults.
+ * The former filesystem MDX seeds are now part of DEFAULT_BLOG_POSTS, so no
+ * request-time `node:fs` read remains (Workers runtime safe). No user-facing
+ * route, field, or rendering change: the same published content is served.
+ */
 export async function getPublicBlogPosts(): Promise<ManagedBlogPost[]> {
-  const [managed, seeds] = await Promise.all([
-    getManagedPosts(),
-    (async () => {
-      try {
-        return getSeedPosts();
-      } catch {
-        return [];
-      }
-    })(),
-  ]);
-  const managedSlugs = new Set(managed.map((m) => m.slug));
-  const seedMapped: ManagedBlogPost[] = seeds
-    .filter((s) => !managedSlugs.has(s.slug))
-    .map((s) => ({
-      slug: s.slug,
-      title: s.title,
-      description: s.description,
-      date: s.date,
-      author: s.author,
-      category: s.category,
-      image: s.image,
-      readingTime: s.readingTime,
-      content: s.content,
-      status: "published" as const,
-      updatedAt: s.date,
-      readonly: true,
-      featured: false,
-    }));
-  return [...managed.filter((m) => m.status === "published"), ...seedMapped].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  );
+  const managed = await getManagedPosts();
+  return mergeBlogPostsWithDefaults(managed)
+    .filter((post) => post.status === "published")
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export async function getPublicPostBySlug(slug: string): Promise<ManagedBlogPost | null> {

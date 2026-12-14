@@ -17,9 +17,9 @@ export interface LocationFeedbackConfig {
 }
 
 export const LOCATION_FEEDBACK_CONFIG: LocationFeedbackConfig = {
-  denied: "Location access denied — enable it to see your pin",
-  deniedWithTypingHint: "Location permission denied — type the location instead",
-  timeout: "Location timed out — try again",
+  denied: "Location access denied - enable it to see your pin",
+  deniedWithTypingHint: "Location permission denied - type the location instead",
+  timeout: "Location timed out - try again",
   unavailable: "Couldn't get your location",
   unsupported: "Location isn't available on this device",
   trackingDenied: "Location permission denied. Enable it to use live tracking.",

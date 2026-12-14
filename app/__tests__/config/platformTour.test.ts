@@ -1,5 +1,5 @@
 /**
- * Platform tour — config/integrity/registration contract (Sprint 82).
+ * Platform tour - config/integrity/registration contract (Sprint 82).
  * Keeps the tour config metadata sound, registered for offline caching,
  * admin-manageable, replay-wired, and FAQ/PCM documented.
  */
@@ -258,7 +258,7 @@ describe("platform tour helpers", () => {
     expect(component).toContain("allowEnd");
     expect(component).toContain("step?.allowEnd !== false");
     // The close X and Escape are always available, even on a step whose
-    // metadata hides the labelled End button — users must never be trapped.
+    // metadata hides the labelled End button - users must never be trapped.
     expect(component).not.toContain("if (!active || !allowEnd) return;");
     expect(component).toContain("Escape always exits the tour");
     expect(component.split('aria-label={tt("tour.skip", "Skip tour")}').length - 1).toBe(2);

@@ -6,11 +6,11 @@
  * from here so Email & Security and Connected Accounts can never drift.
  */
 export const AUTH_LINK_STATUS_CONFIG = {
-  bothConnected: "Both methods connected — you can sign in with Google or email & password.",
-  googleOnly: "Signed in with Google only — add a password in Connected Accounts to enable email sign-in.",
-  passwordOnly: "Email & password enabled — connect Google in Connected Accounts to sign in either way.",
+  bothConnected: "Both methods connected - you can sign in with Google or email & password.",
+  googleOnly: "Signed in with Google only - add a password in Connected Accounts to enable email sign-in.",
+  passwordOnly: "Email & password enabled - connect Google in Connected Accounts to sign in either way.",
   none: "Tip: Link both methods so you can sign in either way.",
-  googleStaysLinked: "Google sign-in stays linked — either method works.",
+  googleStaysLinked: "Google sign-in stays linked - either method works.",
   addPasswordFirst: "Add a password in Connected Accounts, then you can change it here.",
 } as const;
 

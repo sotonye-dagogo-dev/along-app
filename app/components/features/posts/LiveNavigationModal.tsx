@@ -45,7 +45,7 @@ interface LiveNavigationModalProps {
    * colors). Omit and the map self-fetches (legacy behaviour).
    */
   trafficOverride?: TrafficResult | null
-  /** Dominant vehicle — forwarded for mode-aware traffic lookups. */
+  /** Dominant vehicle - forwarded for mode-aware traffic lookups. */
   vehicle?: string | null
 }
 

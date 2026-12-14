@@ -6,7 +6,7 @@ import { ADMIN_PAGINATION_META } from "@/app/lib/config/admin";
 /**
  * Bulk-safe cursor pagination for admin tables (config-driven).
  * - APPENDS windows (never replaces) so `useBulkSelection`'s id Set survives
- *   "view more" — this is the fix for the deferred bulk-select state risk.
+ *   "view more" - this is the fix for the deferred bulk-select state risk.
  * - `reset` on filter/sort change replaces the list AND clears nothing else;
  *   callers decide whether to clear selection (filter change ⇒ stale ids).
  * - Dedupes by id so overlapping windows (concurrent writes) never duplicate.

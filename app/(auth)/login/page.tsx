@@ -14,7 +14,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [rememberMe, setRememberMe] = useState(false)
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({})
-  // Invite code (?ref=…): a brand-new user may land on login first — carry
+  // Invite code (?ref=…): a brand-new user may land on login first - carry
   // the code into Google OAuth `state` so the callback can link the inviter.
   const [refCode, setRefCode] = useState<string | null>(null)
   React.useEffect(() => {
@@ -24,7 +24,7 @@ export default function LoginPage() {
       const cleaned = raw ? raw.trim().replace(/[\s<>"]/g, "") : ""
       setRefCode(cleaned.length > 0 ? cleaned : null)
       // OAuth/API failures land here with ?error= (never a raw /api page).
-      // Sanitized map only — raw query values are never rendered.
+      // Sanitized map only - raw query values are never rendered.
       const errFlag = params.get("error")
       if (errFlag) {
         const copy: Record<string, string> = {
@@ -76,7 +76,7 @@ export default function LoginPage() {
       }
       const data = await res.json().catch(() => ({})) as { needsVerification?: boolean }
       if (data?.needsVerification) {
-        toastService.success("Signed in — please verify your email in Profile → Email & Security")
+        toastService.success("Signed in - please verify your email in Profile → Email & Security")
         setTimeout(() => { window.location.href = "/profile?tab=security" }, 300)
       } else {
         toastService.success("Signed in successfully")

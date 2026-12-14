@@ -122,7 +122,7 @@ export async function GET(request: NextRequest) {
       const token = cookieStore.get("access_token")?.value;
       if (token) {
         try {
-          const payload = verifyAccessToken(token);
+          const payload = await verifyAccessToken(token);
           const existingUser = await prisma.user.findUnique({ where: { id: payload.userId } });
           if (existingUser) {
             // Check if googleId already taken by another user
@@ -142,8 +142,8 @@ export async function GET(request: NextRequest) {
     let user = await prisma.user.findUnique({ where: { googleId } });
 
     if (user) {
-      const accessToken = signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
-      const refreshToken = signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
+      const accessToken = await signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
+      const refreshToken = await signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
 
       await setAuthCookies(accessToken, refreshToken, oauthRememberMe);
 
@@ -159,7 +159,7 @@ export async function GET(request: NextRequest) {
       }
       // Auth-type-agnostic referrals: an email user signing in with Google
       // for the first time still honours a pending invite (link-only when
-      // they have no inviter yet — never overwrites an existing link).
+      // they have no inviter yet - never overwrites an existing link).
       let referralUpdate: { invitedById?: string } = {};
       let referralInviteeCount = 0;
       if (referralCode && !user.invitedById) {
@@ -181,8 +181,8 @@ export async function GET(request: NextRequest) {
         void notifyReferralConversion(referralUpdate.invitedById, user.id, user.userName);
       }
 
-      const accessToken = signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
-      const refreshToken = signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
+      const accessToken = await signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
+      const refreshToken = await signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
 
       await setAuthCookies(accessToken, refreshToken, oauthRememberMe);
 
@@ -190,7 +190,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Derive a username that always satisfies the app's username rules
-    // (letters/numbers/underscore, min 3 chars) — raw email prefixes may
+    // (letters/numbers/underscore, min 3 chars) - raw email prefixes may
     // contain dots, hyphens, or other characters the register form rejects.
     const rawBase = email.split("@")[0].replace(/[^a-zA-Z0-9_]/g, "_").slice(0, 20) || "traveller";
     const baseUserName = rawBase.length >= 3 ? rawBase : `${rawBase}go`.slice(0, 30);
@@ -240,7 +240,7 @@ export async function GET(request: NextRequest) {
         allowSelf: true,
       });
     } catch { /* non-critical */ }
-    // Awaited (bounded) welcome dispatch — the previous detached pattern
+    // Awaited (bounded) welcome dispatch - the previous detached pattern
     // (unawaited welcome send) had the same serverless-freeze class as
     // the register bug: the redirect response returned before Resend
     // completed, so Google signups silently missed the wired-in welcome mail.
@@ -269,8 +269,8 @@ export async function GET(request: NextRequest) {
       void notifyReferralConversion(invitedById, user.id, userName);
     }
 
-    const accessToken = signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
-    const refreshToken = signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
+    const accessToken = await signAccessToken({ userId: user.id, role: user.role }, oauthRememberMe);
+    const refreshToken = await signRefreshToken({ userId: user.id, role: user.role }, oauthRememberMe);
 
     await setAuthCookies(accessToken, refreshToken, oauthRememberMe);
 

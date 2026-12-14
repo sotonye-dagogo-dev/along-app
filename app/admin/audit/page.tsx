@@ -42,14 +42,14 @@ interface AuditRow extends Record<string, unknown> {
   entry: AuditEntry;
 }
 
-/** Best-effort date label — never throws on exotic values. */
+/** Best-effort date label - never throws on exotic values. */
 function formatAuditDate(raw: unknown): string {
   try {
     const d = new Date(String(raw ?? ""));
-    if (Number.isNaN(d.getTime())) return "—";
+    if (Number.isNaN(d.getTime())) return "-";
     return d.toLocaleString();
   } catch {
-    return "—";
+    return "-";
   }
 }
 
@@ -68,7 +68,7 @@ function toRow(e: AuditEntry): AuditRow {
   };
 }
 
-/** Admin audit trail — who/what/when across platform mutations. */
+/** Admin audit trail - who/what/when across platform mutations. */
 export default function AdminAuditPage() {
   const [entries, setEntries] = useState<AuditEntry[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -164,7 +164,7 @@ export default function AdminAuditPage() {
       label: AUDIT_DISPLAY_CONFIG.columns.details,
       render: (_value, row) => {
         const { chips, overflow, fullText } = sanitizeAuditDetails(row.entry.metadata);
-        if (chips.length === 0) return <span className="text-text-muted">—</span>;
+        if (chips.length === 0) return <span className="text-text-muted">-</span>;
         return (
           <span className="flex flex-wrap items-center gap-1">
             {chips.map((c) => (

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL ?? "https://alongng.com",
   ),
   title: {
-    default: "Along — Navigate Together",
+    default: "Along - Navigate Together",
     // Single-source suffix (config): pages export bare titles; the template
     // appends " | Along" exactly once (see DEFAULT_META.titleSuffix).
     template: `%s${DEFAULT_META.titleSuffix}`,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "Along",
   },
   openGraph: {
-    title: "Along — Navigate Together",
+    title: "Along - Navigate Together",
     description:
       "Along is a social travel-intelligence platform for sharing, verifying, and discovering transport routes in West Africa.",
     url: process.env.NEXT_PUBLIC_APP_URL ?? "https://alongng.com",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Along — Navigate Together",
+        alt: "Along - Navigate Together",
       },
     ],
     type: "website",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Along — Navigate Together",
+    title: "Along - Navigate Together",
     description:
       "Along is a social travel-intelligence platform for sharing, verifying, and discovering transport routes in West Africa.",
     images: ["/og-image.png"],

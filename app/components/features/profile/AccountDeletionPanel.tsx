@@ -57,7 +57,7 @@ export function AccountDeletionPanel() {
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error((data as { error?: string }).error ?? "Request failed");
-            toastService.success("Deletion requested — check your email");
+            toastService.success("Deletion requested - check your email");
             setReason("");
             await load();
           } catch (e) {
@@ -78,7 +78,7 @@ export function AccountDeletionPanel() {
         const data = await res.json().catch(() => ({}));
         throw new Error((data as { error?: string }).error ?? "Reversal failed");
       }
-      toastService.success("Deletion request reversed — welcome back!");
+      toastService.success("Deletion request reversed - welcome back!");
       await load();
     } catch (e) {
       toastService.error(e instanceof Error ? e.message : "Reversal failed");
@@ -98,7 +98,7 @@ export function AccountDeletionPanel() {
           <div className="min-w-0 flex-1">
             <h3 className="text-sm font-semibold text-text-primary">Deletion scheduled for {due}</h3>
             <p className="text-xs text-text-secondary mt-1 leading-relaxed">
-              Your account and posts are archived and hidden. Reverse any time before {due} — after that your profile
+              Your account and posts are archived and hidden. Reverse any time before {due} - after that your profile
               becomes “Deleted User” and likes/bookmarks are removed.
             </p>
             <div className="mt-3">

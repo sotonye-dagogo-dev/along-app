@@ -9,7 +9,7 @@
  *
  * Verification runs BEFORE the commit, so a database that comes out wrong
  * is impossible to end up with: a mismatch rolls the target back to exactly
- * the state it had when the run started. The load is "all or nothing" —
+ * the state it had when the run started. The load is "all or nothing" -
  * that is the rollback guarantee the directive asks for.
  *
  * ── Cyclic foreign keys ───────────────────────────────────────────────
@@ -183,7 +183,7 @@ export function runPrismaMigrateDeploy(targetUrl: string, log: TransferLog): voi
   }
   if (result.status !== 0) {
     throw new Error(
-      `\`prisma migrate deploy\` exited with code ${result.status ?? "unknown"} — the target schema could not be prepared.`,
+      `\`prisma migrate deploy\` exited with code ${result.status ?? "unknown"} - the target schema could not be prepared.`,
     );
   }
 }
@@ -215,7 +215,7 @@ export interface EnsureSchemaParams {
   pool: Pool;
   header: BackupHeader;
   targetUrl: string;
-  /** `--replace` — permit dropping a partially-created target schema. */
+  /** `--replace` - permit dropping a partially-created target schema. */
   allowDrop: boolean;
   log: TransferLog;
 }
@@ -272,7 +272,7 @@ export async function ensureSchema(params: EnsureSchemaParams): Promise<EnsureSc
   }
 
   // Column-level incompatibility on an otherwise-complete schema still
-  // blocks the load — there is no safe default for missing NOT NULL data.
+  // blocks the load - there is no safe default for missing NOT NULL data.
   if (diff.fatal.length > 0) {
     throw new TransferSafetyError(
       `Schema is incompatible with the backup: ${diff.fatal.join("; ")}`,
@@ -283,7 +283,7 @@ export async function ensureSchema(params: EnsureSchemaParams): Promise<EnsureSc
   const bookkeepingMissing = !names.includes(bookkeeping);
   if (diff.state === "complete" && bookkeepingMissing) {
     log.warn(
-      `${bookkeeping} is absent — the target has tables but no migration history. ` +
+      `${bookkeeping} is absent - the target has tables but no migration history. ` +
       "A future \`npm run db:migrate\` would try to re-create them; run `npx prisma migrate resolve --applied <name>` if needed.",
     );
   }
@@ -292,7 +292,7 @@ export async function ensureSchema(params: EnsureSchemaParams): Promise<EnsureSc
   }
   if (diff.nullableColumnDrops.length > 0) {
     log.warn(
-      `Backup carries ${diff.nullableColumnDrops.length} column(s) the target lacks — loaded as NULL: ` +
+      `Backup carries ${diff.nullableColumnDrops.length} column(s) the target lacks - loaded as NULL: ` +
       diff.nullableColumnDrops.map((d) => `${d.table}.${d.column}`).join(", "),
     );
   }
@@ -333,7 +333,7 @@ export interface LoadOutcome {
 
 /**
  * Per-table mapping between the FILE's row array (header column order) and
- * the TARGET's column list — plus which columns must be deferred.
+ * the TARGET's column list - plus which columns must be deferred.
  */
 interface Projection {
   /** Columns that exist on the target, in header order. */
@@ -402,7 +402,7 @@ function isJsonColumn(header: BackupHeader, table: string, index: number): boole
   return column?.dataType === "json" || column?.dataType === "jsonb";
 }
 
-/** Plan for pass 2 — resolves file column indices for each deferred column. */
+/** Plan for pass 2 - resolves file column indices for each deferred column. */
 interface DeferredPlan {
   table: string;
   pkColumn: string;
@@ -648,7 +648,7 @@ async function resyncSequences(
  *
  * This is what makes a crash BETWEEN `COMMIT` and the journal write
  * harmless: the next run discovers the target already matches, records the
- * missed stages and continues — instead of demanding `--replace` to reload
+ * missed stages and continues - instead of demanding `--replace` to reload
  * data that is already there.
  */
 export async function targetAlreadyMatches(

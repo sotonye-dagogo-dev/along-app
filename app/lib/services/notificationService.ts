@@ -1,7 +1,7 @@
 /**
  * Central notification creation. All notification writes go through here so
  * fan-out shape (1 Notification + N NotificationRecipient rows) and error
- * handling stay consistent. Never throws — notifications are non-critical.
+ * handling stay consistent. Never throws - notifications are non-critical.
  */
 
 import * as Sentry from "@sentry/nextjs";
@@ -53,7 +53,7 @@ export interface CreateNotificationInput {
  * Returns the notification id, or null if creation failed / no recipients.
  *
  * Preference-gated (non-breaking): recipient ids are filtered through the
- * owners' effective notification preferences first — a missing prefs row or
+ * owners' effective notification preferences first - a missing prefs row or
  * NULL/partial JSON resolves per-key to `true` (current behaviour), so
  * existing users keep receiving everything until they opt out in the
  * Notifications settings modal. WELCOME/allowSelf bypasses the self-filter
@@ -93,7 +93,7 @@ export async function createNotification(input: CreateNotificationInput): Promis
     await invalidateNotificationCaches(recipientIds);
     // Push mirror: every in-app notification also fans out to Web Push
     // (same copy family as emailed notifications). Fire-and-forget, never
-    // throws, never delays the response — runs after the write commits.
+    // throws, never delays the response - runs after the write commits.
     void import("@/app/lib/services/pushSender")
       .then(({ fanOutPush }) =>
         fanOutPush({
@@ -119,7 +119,7 @@ export async function invalidateNotificationCaches(userIds: string[]): Promise<v
   if (userIds.length === 0) return;
   try {
     const { redis } = await import("@/app/lib/db/redis");
-    const { CACHE_KEYS } = await import("@/app/lib/config");
+    const { CACHE_KEYS } = await import("@/app/lib/config/cache");
     const keys = userIds.flatMap((id) => CACHE_KEYS.notificationsAll(id));
     await redis.del(...keys);
   } catch { /* cache invalidation is non-critical */ }
@@ -142,7 +142,7 @@ export async function getFollowerIds(userId: string): Promise<string[]> {
 /**
  * Community-wide audience for ROUTE_REQUEST notifications (config-driven).
  * Followers are guaranteed first, then the net widens to recent community
- * members up to the configured cap — so a request notifies recipients whether
+ * members up to the configured cap - so a request notifies recipients whether
  * or not any follow relationship exists. Self is always excluded; deleted
  * accounts are excluded per config. Never throws (falls back to followers).
  *
@@ -154,12 +154,12 @@ export async function getFollowerIds(userId: string): Promise<string[]> {
  *   explicit one-shot browser fix attached to the POST body with consent.
  * - Recipient proximity is derived server-side ONLY from the already-stored,
  *   consented, nullable `User.lastKnownLat/Lng` (used today for the feed
- *   nearby boost). Raw coords are never exposed — only a boolean within-radius
+ *   nearby boost). Raw coords are never exposed - only a boolean within-radius
  *   test runs in memory; no coordinates leave the server.
  * - When filtering is enabled, coords are valid, and at least
  *   `location.minNearby` recipients fall inside `location.radiusKm`, only the
  *   nearby subset is returned (capped). Otherwise the fan-out falls back
- *   gracefully to the full community audience — missing/stale location data
+ *   gracefully to the full community audience - missing/stale location data
  *   degrades to "everyone gets notified", never to silence or an error.
  * - Preference-gated: the final list excludes users who opted out of route
  *   requests (missing prefs = opted in = current behaviour).
@@ -253,7 +253,7 @@ export async function getRouteRequestAudienceIds(
         /* followers-only fallback below */
       }
     }
-    // Optimistic nearby filtering — best-effort, fails open to `ordered`.
+    // Optimistic nearby filtering - best-effort, fails open to `ordered`.
     const loc = config.location ?? { ...DEFAULT_ROUTE_REQUEST_LOCATION_FILTER };
     const fix = loc.enabled ? validRequestFix(opts?.requestLat, opts?.requestLng) : null;
     let audience = ordered;
@@ -303,7 +303,7 @@ export async function getRouteRequestAudienceIds(
 
 /**
  * Notifies the inviter that someone converted on their invite code.
- * Fire-and-forget (void at call sites) — never throws, so signup can never
+ * Fire-and-forget (void at call sites) - never throws, so signup can never
  * fail because of a notification write.
  */
 export async function notifyReferralConversion(
@@ -313,7 +313,7 @@ export async function notifyReferralConversion(
 ): Promise<string | null> {
   if (!inviterId || inviterId === newUserId) return null;
   try {
-    const { NOTIFICATION_MESSAGES } = await import("@/app/lib/config");
+    const { NOTIFICATION_MESSAGES } = await import("@/app/lib/config/notifications");
     return await createNotification({
       type: "REWARD",
       actorId: newUserId,
@@ -328,7 +328,7 @@ export async function notifyReferralConversion(
 /**
  * Thanks the user for a platform review (in-app + push mirror, never email).
  * Uses REWARD with allowSelf (self-addressed, like WELCOME) so no
- * NotificationType migration is needed. Fire-and-forget — never throws.
+ * NotificationType migration is needed. Fire-and-forget - never throws.
  */
 export async function notifyReviewThanks(userId: string): Promise<string | null> {
   if (!userId) return null;
@@ -346,7 +346,7 @@ export async function notifyReviewThanks(userId: string): Promise<string | null>
 }
 /**
  * Notifies the earner after points land (and on tier promotion).
- * Called by the rewards worker with the awardPoints result — void, never throws.
+ * Called by the rewards worker with the awardPoints result - void, never throws.
  */
 export async function notifyPointsAwarded(input: {
   userId: string;
@@ -358,7 +358,7 @@ export async function notifyPointsAwarded(input: {
 }): Promise<void> {
   if (input.pointsAwarded <= 0 && !input.tierChanged) return;
   try {
-    const { NOTIFICATION_MESSAGES } = await import("@/app/lib/config");
+    const { NOTIFICATION_MESSAGES } = await import("@/app/lib/config/notifications");
     if (input.pointsAwarded > 0) {
       await createNotification({
         type: "REWARD",

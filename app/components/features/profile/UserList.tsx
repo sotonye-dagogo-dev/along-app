@@ -16,7 +16,7 @@ interface UserSummary {
   avatarConfig: { style: string; seed?: string; flip?: boolean; backgroundColor?: string } | null
   verified: boolean
   followedAt?: string
-  /** Visibility flags (optional for legacy payloads — absent means visible). */
+  /** Visibility flags (optional for legacy payloads - absent means visible). */
   isDeleted?: boolean | null
   deletionScheduledFor?: string | Date | null
 }
@@ -63,7 +63,7 @@ export function UserList({ userId, username, type }: UserListProps) {
     return () => { cancelled = true }
   }, [userId, type])
 
-  /** Cursor "View more" — appends the next window, deduped by user id. */
+  /** Cursor "View more" - appends the next window, deduped by user id. */
   const loadMore = async () => {
     if (!nextCursor || loadingMore) return
     setLoadingMore(true)
@@ -83,7 +83,7 @@ export function UserList({ userId, username, type }: UserListProps) {
       setNextCursor(data.nextCursor ?? null)
       setHasMore(Boolean(data.nextCursor))
     } catch {
-      // Silent — the button stays so the user can retry.
+      // Silent - the button stays so the user can retry.
     } finally {
       setLoadingMore(false)
     }

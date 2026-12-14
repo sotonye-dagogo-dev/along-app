@@ -26,7 +26,7 @@ interface RankedRow extends BoardRow {
  * Standard competition ranking ("1, 2, 2, 4"): rows must already be
  * ordered by rewardPoints desc (createdAt asc breaks display ties).
  * Equal points share the same rank so placement always agrees with
- * points — the previous `rank = index + 1` gave different ranks to
+ * points - the previous `rank = index + 1` gave different ranks to
  * tied users depending on array position.
  */
 function assignCompetitionRanks(rows: BoardRow[]): RankedRow[] {
@@ -80,7 +80,7 @@ export async function GET(request: NextRequest) {
     const page = Math.max(1, Number(searchParams.get("page")) || 1);
     const limit = Math.min(50, Math.max(5, Number(searchParams.get("limit")) || 20));
 
-    // Global ranking — safe to share across viewers, 10 min TTL.
+    // Global ranking - safe to share across viewers, 10 min TTL.
     // The cache holds UNRANKED rows; ranks are recomputed on every read
     // so a stale baked rank can never disagree with the stored points.
     // Paginated slices are derived from the ranked full board.
@@ -134,7 +134,7 @@ export async function GET(request: NextRequest) {
 
     // Viewer outside the top-500 slice still gets an accurate rank:
     // rank = 1 + users strictly ahead (more points, or same points
-    // with an earlier account — the same tie-break as the ordering).
+    // with an earlier account - the same tie-break as the ordering).
     let me = leaderboard.find((e) => e.id === viewerId) ?? null;
     if (!me) {
       try {
@@ -161,7 +161,7 @@ export async function GET(request: NextRequest) {
           });
           me = { ...toBoardRow(viewer), rank: ahead + 1 };
         }
-      } catch { /* me stays null — non-critical */ }
+      } catch { /* me stays null - non-critical */ }
     }
 
     const boardTotal = total ?? leaderboard.length;

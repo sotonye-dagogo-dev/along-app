@@ -9,7 +9,7 @@
  * - share-route modal preview header
  *
  * Guarantees:
- * - never shows "0 min with traffic" — traffic-adjusted figures render only
+ * - never shows "0 min with traffic" - traffic-adjusted figures render only
  *   when both base and adjusted are finite, positive, and different
  * - distance / duration / fare each hide independently when invalid, so a
  *   missing fare never blanks the whole bar
@@ -37,7 +37,7 @@ export interface MapSummaryConfig {
   rangeSeparator: string;
   /**
    * Title tooltip for a ranged total (explains base vs with-traffic).
-   * Pure copy — no hardcoded strings in renderers.
+   * Pure copy - no hardcoded strings in renderers.
    */
   rangeTitle: string;
 }
@@ -47,7 +47,7 @@ export const MAP_SUMMARY_CONFIG: MapSummaryConfig = {
   fareLocale: "en-NG",
   distanceDecimals: 1,
   trafficLoadingText: "Calculating traffic…",
-  emptyText: "—",
+  emptyText: "-",
   rangeSeparator: "–",
   rangeTitle: "Free-flow time – with-traffic time for current conditions",
 };
@@ -67,7 +67,7 @@ export function isValidDurationMins(value: unknown): value is number {
   return isValidPositiveNumber(value);
 }
 
-/** Fare guard — zero means "no fare set", so it hides the chip. */
+/** Fare guard - zero means "no fare set", so it hides the chip. */
 export function isValidFareTotal(value: unknown): value is number {
   return isValidPositiveNumber(value);
 }
@@ -109,7 +109,7 @@ export function formatDurationRange(base: unknown, adjusted: unknown): string {
 
 /**
  * Split a minute total across legs by weight (largest-remainder, pure).
- * The returned ints always sum exactly to `total` — this is the consistency
+ * The returned ints always sum exactly to `total` - this is the consistency
  * contract: per-stretch times add up to the header total instead of drifting
  * by ±1 min per leg from independent rounding.
  */
@@ -122,7 +122,7 @@ export function splitMinsByWeights(totalMins: unknown, weights: number[] | null 
   const safe = weights.map((w) => (Number.isFinite(w) && w > 0 ? w : 0));
   const sum = safe.reduce((a, b) => a + b, 0);
   if (sum <= 0) {
-    // No signal — even split keeps the sum contract.
+    // No signal - even split keeps the sum contract.
     const each = Math.floor(total / safe.length);
     const out = safe.map(() => each);
     let rest = total - each * safe.length;

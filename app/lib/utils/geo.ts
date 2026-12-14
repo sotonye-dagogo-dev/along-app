@@ -99,11 +99,11 @@ function findOnMapCoord(
  * Pure focus-target resolver for the "Find on map" CTA (Sprint 72).
  *
  * Non-network rules only: this stop's pinned coords → the nearest previous
- * stop with coords (backwards walk — a typed stop with no pin yet should
+ * stop with coords (backwards walk - a typed stop with no pin yet should
  * open focused near what's already on the route) → the granted viewer bias.
  * The caller layers the async steps between them (geocoding this stop's
  * typed text after `coords`, GPS after `bias`) and opens the preview
- * regardless — a null target just skips the fly-to.
+ * regardless - a null target just skips the fly-to.
  */
 export function resolveFindOnMapTarget(
   steps: readonly FindOnMapStep[],
@@ -136,7 +136,7 @@ export function getCurrentPosition(timeoutMs = 8000): Promise<GeoPoint & { accur
           new Error(
             err.code === err.PERMISSION_DENIED
               ? LOCATION_FEEDBACK_CONFIG.deniedWithTypingHint
-              : `${LOCATION_FEEDBACK_CONFIG.unavailable} — type the location instead`
+              : `${LOCATION_FEEDBACK_CONFIG.unavailable} - type the location instead`
           )
         ),
       { enableHighAccuracy: false, timeout: timeoutMs, maximumAge: 60000 }

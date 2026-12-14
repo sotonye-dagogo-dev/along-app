@@ -3,7 +3,7 @@ import { prisma } from "@/app/lib/db/prisma";
 import { getUserFromRequest } from "@/app/lib/utils/auth";
 import { clampPageLimit } from "@/app/lib/config";
 
-/** GET /api/bookmarks — the authenticated user's bookmarked posts (newest first). */
+/** GET /api/bookmarks - the authenticated user's bookmarked posts (newest first). */
 export async function GET(request: NextRequest) {
   try {
     const user = await getUserFromRequest();
@@ -37,14 +37,14 @@ export async function GET(request: NextRequest) {
     // `isBookmarked` kept for backward compat; `_isBookmarked` is the
     // canonical key PostCard reads (PROFILE_POSTS_CONFIG.interactionFields).
     // bookmarkedAt preserves the save time (post createdAt is the post's own
-    // time — clients must render Saved · bookmarkedAt, not createdAt).
+    // time - clients must render Saved · bookmarkedAt, not createdAt).
     const viewerId = user.id as string;
     const posts = page.map((row) => ({
       ...row.post,
       isBookmarked: true,
       _isBookmarked: true,
       bookmarkedAt: row.createdAt,
-      // Bookmark saves imply no vote state yet — enriched below when present.
+      // Bookmark saves imply no vote state yet - enriched below when present.
       _isLiked: false,
       _isDisliked: false,
     }));

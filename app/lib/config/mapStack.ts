@@ -12,7 +12,7 @@
  *             keyless Carto basemaps (plain, NO `?apiKey=`), OSM standard,
  *             then Esri world street map.
  * - Routing → OSRM demo via SERVER proxy + Redis cache (demo policy is
- *             ~1 req/s with no SLA — never call browser-direct), then
+ *             ~1 req/s with no SLA - never call browser-direct), then
  *             env-gated ORS / Mapbox, then straight-line fallback.
  * - Geocode → `/api/maps/*` server proxy (Nominatim server-side with
  *             proper User-Agent/Referer + Photon + keyless Open-Meteo
@@ -59,7 +59,7 @@ export interface MapStackConfig {
   darkCanvasFilter: string;
   /** Keyless raster fallback chain (NO apiKey params anywhere). */
   rasterFallbacks: { light: string[]; dark: string[] };
-  /** Routing provider attempt order — `straight` must stay last. */
+  /** Routing provider attempt order - `straight` must stay last. */
   routingOrder: MapRoutingProvider[];
   /** Geocode provider attempt order. */
   geocodeOrder: MapGeocodeProvider[];
@@ -81,11 +81,11 @@ export interface MapStackConfig {
    * default-chain contract (base + default profile, byte-identical).
    */
   routingBases: { osrm: string; ors: string; mapbox: string };
-  /** Profiles for `no vehicle` / road vehicles — the legacy driving chain. */
+  /** Profiles for `no vehicle` / road vehicles - the legacy driving chain. */
   defaultRoutingProfiles: RoutingProfiles;
   /**
    * Per-vehicle profile overrides keyed by vehicle registry keys (missing
-   * key → default profiles, so road vehicles — taxi/car/bolt/bus/keke —
+   * key → default profiles, so road vehicles - taxi/car/bolt/bus/keke -
    * need no entries). `null` = provider unsupported for that mode.
    */
   routingProfiles: Record<string, RoutingProfiles>;
@@ -96,20 +96,20 @@ export interface MapStackConfig {
   /**
    * Relative path of the sanitized style proxy. Renderers load vector styles
    * through it (Redis read-through + data-driven null hardening) instead of
-   * hitting OpenFreeMap browser-direct — same origin, same MapLibre contract.
+   * hitting OpenFreeMap browser-direct - same origin, same MapLibre contract.
    */
   styleProxyPath: string;
   /**
    * Numeric fallbacks for data-driven style expressions that evaluate to
    * `null` on features missing the property (MapLibre warns
-   * "Expected value to be of type number, but found null instead" —
+   * "Expected value to be of type number, but found null instead" -
    * maplibre-gl-js#7856). The sanitizer coalesce-wraps only expressions that
    * read feature data; static values are untouched.
    */
   numericExpressionFallbacks: Record<string, number>;
   /** Attributions per tile source (rendered by the map footer). */
   attributions: { openfreemap: string; carto: string; osm: string; esri: string };
-  /** Hosts worth preconnecting (keyless only — no mapbox/api-key hosts). */
+  /** Hosts worth preconnecting (keyless only - no mapbox/api-key hosts). */
   preconnectHosts: string[];
 }
 
@@ -152,14 +152,14 @@ export const MAP_STACK_CONFIG: MapStackConfig = {
     mapbox: "https://api.mapbox.com/directions/v5/mapbox",
   },
   defaultRoutingProfiles: { osrm: "driving", ors: "driving-car", mapbox: "driving" },
-  // Non-road modes only — everything else (taxi/car/bolt/bus/keke) inherits
+  // Non-road modes only - everything else (taxi/car/bolt/bus/keke) inherits
   // the driving default. The keyless OSRM demo hosts the driving profile
   // exclusively, so walking/cycling rows set `osrm: null` and rely on the
   // keyed providers (ORS/Mapbox) when configured, else the legacy chain.
   routingProfiles: {
     trekking: { osrm: null, ors: "foot-walking", mapbox: "walking" },
     bike: { osrm: null, ors: "cycling-regular", mapbox: "cycling" },
-    // No water/rail profiles exist on the stack — legacy driving fallback
+    // No water/rail profiles exist on the stack - legacy driving fallback
     // keeps a road-shaped trace (never a bare straight line).
     boat: { osrm: null, ors: null, mapbox: null },
     train: { osrm: null, ors: null, mapbox: null },
@@ -169,7 +169,7 @@ export const MAP_STACK_CONFIG: MapStackConfig = {
     referer: "https://www.alongng.com/",
   },
   cacheTtlSec: { route: 86400, geocode: 2592000, reverse: 2592000, style: 86400 },
-  // Same-origin proxy path — renderers load vector styles through the server
+  // Same-origin proxy path - renderers load vector styles through the server
   // (Redis read-through + data-driven null hardening), never browser-direct.
   styleProxyPath: "/api/maps/style",
   // Data-driven numeric props whose `["get", …]` expressions can evaluate to
@@ -194,7 +194,7 @@ export const MAP_STACK_CONFIG: MapStackConfig = {
 };
 
 /**
- * Primary keyless vector style URL for a theme — the SAME-ORIGIN sanitized
+ * Primary keyless vector style URL for a theme - the SAME-ORIGIN sanitized
  * proxy (`/api/maps/style?name=…`). The proxy fetches the OpenFreeMap style
  * server-side (Redis-cached, data-driven null hardening) so the browser
  * never depends on OpenFreeMap availability for the style document and the
@@ -245,7 +245,7 @@ export function isDefaultRoutingProfiles(profiles: RoutingProfiles): boolean {
   const ors = profiles.ors ?? null;
   const mapbox = profiles.mapbox ?? null;
   // All-null (boat/train) → no mode-aware provider exists, the legacy chain
-  // runs either way — share its cache key instead of forking a duplicate.
+  // runs either way - share its cache key instead of forking a duplicate.
   if (osrm === null && ors === null && mapbox === null) return true;
   const d = MAP_STACK_CONFIG.defaultRoutingProfiles;
   return (
@@ -304,7 +304,7 @@ export function buildRasterMapStyle(isDark: boolean, depth = 0): MapLibreRasterS
 /**
  * Ordered style stack for a theme: keyless vector first, then each
  * raster fallback. Renderers walk down the stack on tile/error failure.
- * The style entries are `string | MapLibreRasterStyle` — pass straight
+ * The style entries are `string | MapLibreRasterStyle` - pass straight
  * to react-map-gl `mapStyle` (typed as never at the call site, as before).
  */
 export function getMapStyleStack(isDark: boolean): (string | MapLibreRasterStyle)[] {
@@ -335,11 +335,11 @@ export function hasMapboxKey(): boolean {
  * Landmark / building / address geocode tuning (config-driven, zero app deps).
  *
  * - Nominatim + Photon already index OSM named features (landmarks,
- *   buildings, streets + house numbers) — no param change needed to *enable*
+ *   buildings, streets + house numbers) - no param change needed to *enable*
  *   them, but Nominatim requests carry `addressdetails=1&dedupe=1` so full
  *   addresses survive, and Photon labels render street-level granularity.
  * - Open-Meteo only knows populated places (name/admin/country), so it can
- *   never answer a landmark/building query — Overpass (keyless OSM `name`
+ *   never answer a landmark/building query - Overpass (keyless OSM `name`
  *   search) runs LAST as the gap-closer, only for queries long enough to
  *   keep the global scan bounded. It never throws and never blocks the merge:
  *   timeouts / empty results degrade to the already-merged hits.
@@ -365,14 +365,14 @@ export const LANDMARK_GEOCODE_CONFIG: LandmarkGeocodeConfig = {
  * max-width panel) instead of a full-bleed `fixed inset-0 w-100vw` layer,
  * so it can never spill past its column into the desktop suggestions rail
  * or cause horizontal overflow (`100vw` includes the scrollbar). Design
- * tokens only — no hardcoded hex.
+ * tokens only - no hardcoded hex.
  */
 export interface MapExpandConfig {
-  /** Overlay wrapper: fixed, centered, padded — never full-bleed. */
+  /** Overlay wrapper: fixed, centered, padded - never full-bleed. */
   overlayClass: string;
   /** Clickable scrim behind the panel (closes on click when enabled). */
   backdropClass: string;
-  /** Panel width cap — keeps the dialog inside the viewport on desktop. */
+  /** Panel width cap - keeps the dialog inside the viewport on desktop. */
   panelMaxWidthClass: string;
   /** Panel height (CSS height for the map panel, e.g. "80vh"). */
   panelHeight: string;

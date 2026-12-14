@@ -26,7 +26,7 @@ export const BLOG_LAYOUT_CONFIG: BlogLayoutConfig = {
  * Single source of truth for article body styling (public post page + admin
  * Studio live preview). Body copy (paragraphs, list items, strong) uses the
  * `text-primary` design token per design-system.md (body text #1A1A1A light /
- * #F0F0F0 dark) — never `text-secondary`/`text-muted`, which are reserved for
+ * #F0F0F0 dark) - never `text-secondary`/`text-muted`, which are reserved for
  * labels, captions, and meta. Blockquotes stay secondary (supporting voice);
  * links stay primary; code keeps the elevated-surface treatment. The tokens
  * already flip under `.dark`, so no `dark:prose-invert` is needed.

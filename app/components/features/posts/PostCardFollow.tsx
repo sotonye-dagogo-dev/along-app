@@ -7,7 +7,7 @@ import { POST_FOLLOW_CONFIG } from "@/app/lib/config/postFollow"
 interface PostCardFollowProps {
   /** Post author's user id. */
   authorId: string | null | undefined
-  /** Viewer's user id (null for guests — tap then prompts sign-in). */
+  /** Viewer's user id (null for guests - tap then prompts sign-in). */
   viewerId: string | null | undefined
   className?: string
 }

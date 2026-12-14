@@ -3,7 +3,7 @@ import { mapProxyService } from "@/app/lib/services/mapProxyService";
 import { checkRateLimit } from "@/app/lib/utils/rateLimit";
 
 /**
- * GET /api/maps/reverse?lat=&lng= — reverse geocode proxy.
+ * GET /api/maps/reverse?lat=&lng= - reverse geocode proxy.
  * Nominatim reverse (server identity headers) → Photon reverse fallback,
  * Redis cached. Guest-accessible; bucket-limited.
  */

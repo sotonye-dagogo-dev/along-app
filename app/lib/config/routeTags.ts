@@ -4,7 +4,7 @@
  * Single source of truth for how many tags a composer may add, how long
  * each tag may be, and every user-facing hint/toast for the limit. Both
  * share-route and route-request modals read from here (the request form
- * previously capped at 5 — unified to 10, matching the server schema), and
+ * previously capped at 5 - unified to 10, matching the server schema), and
  * the Zod post schema enforces the same numbers as a server backstop.
  */
 export interface RouteTagConfig {
@@ -30,14 +30,14 @@ export const ROUTE_TAG_CONFIG: RouteTagConfig = {
   placeholder: "Comma-separated or press Enter to add (max 10 tags, 30 chars each)",
   label: "Tags",
   toasts: {
-    maxTagsReached: "Tag limit reached — you can add up to 10 tags",
+    maxTagsReached: "Tag limit reached - you can add up to 10 tags",
     tagTooLong: "Tags are limited to 30 characters each",
   },
 } as const;
 
 /**
  * Normalize raw composer input into candidate tags: trims, strips a
- * leading `#`, lowercases, and drops empties. Pure — safe for client +
+ * leading `#`, lowercases, and drops empties. Pure - safe for client +
  * server use.
  */
 export function parseTagInput(raw: string): string[] {

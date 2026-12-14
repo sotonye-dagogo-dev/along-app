@@ -13,7 +13,7 @@ interface RequestRouteTriggerProps {
  *
  * Sprint 59: the visible "Request a route" text lives INSIDE the button
  * (below the icon on small screens, beside it on larger ones) so the text
- * performs the action as part of the button — not a separate element.
+ * performs the action as part of the button - not a separate element.
  */
 export function RequestRouteTrigger({ onClick, className = "" }: RequestRouteTriggerProps) {
   const Icon = REQUEST_ROUTE_TRIGGER_CONFIG.icon

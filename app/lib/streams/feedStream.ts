@@ -63,7 +63,7 @@ interface CachedFeed {
 }
 
 /**
- * Order-preserving dedup by post id — the single invariant that keeps the
+ * Order-preserving dedup by post id - the single invariant that keeps the
  * feed from glitching: every merge path (initial / more / poll / refresh)
  * funnels through here, so a row can never render twice no matter how the
  * score-ordered server pages overlap.
@@ -80,7 +80,7 @@ export function dedupePosts(rows: FeedPost[]): FeedPost[] {
 }
 
 export class FeedStream {
-  /** Poll pipeline — `null` marks a transient failure (skipped by subscribers). */
+  /** Poll pipeline - `null` marks a transient failure (skipped by subscribers). */
   private polling$: Observable<FeedState | null>
   private destroy$ = new Subject<void>()
 
@@ -95,14 +95,14 @@ export class FeedStream {
 
   feedState$ = this.feedStateSubject.asObservable()
 
-  /** Cache key for the current viewer — set on first loadInitial(). */
+  /** Cache key for the current viewer - set on first loadInitial(). */
   private cacheKey: string | null = null
   /** Last viewer fix so refresh()/poll keep the nearby boost. */
   private lastViewerLocation: { lat: number; lng: number } | null = null
   /** Guards overlapping loadMore calls (observer can fire rapidly). */
   private loadingMore = false
   /**
-   * Transient-failure backoff: a failed fetch NEVER reads as end-of-list —
+   * Transient-failure backoff: a failed fetch NEVER reads as end-of-list -
    * hasMore/cursor stay untouched so infinite scroll survives one 500.
    * Failures arm `nextRetryAt` (exponential, config-capped) and chain a
    * single auto-retry timer; success resets the window.
@@ -124,13 +124,13 @@ export class FeedStream {
     )
 
     this.polling$.pipe(takeUntil(this.destroy$)).subscribe((state) => {
-      // null === transient fetch failure — skip, never merge an empty page.
+      // null === transient fetch failure - skip, never merge an empty page.
       if (state && (state.posts?.length ?? 0) > 0) {
         const current = this.feedStateSubject.value
         const existingIds = new Set(current.posts.map((p) => p.id))
         const newPosts = state.posts.filter((p) => !existingIds.has(p.id))
         if (newPosts.length > 0) {
-          // Prepend only genuinely new rows; keep the CURRENT cursor —
+          // Prepend only genuinely new rows; keep the CURRENT cursor -
           // the poll fetches page one, so its cursor would rewind
           // pagination and resurface rows as duplicates on next loadMore.
           const merged: FeedState = {
@@ -214,7 +214,7 @@ export class FeedStream {
 
   /**
    * Returns `null` on ANY transient failure (non-2xx, unparseable body,
-   * network error, error-shaped 200 payload) — callers keep their current
+   * network error, error-shaped 200 payload) - callers keep their current
    * cursor/hasMore instead of mistaking the failure for the end of the feed.
    * A genuine empty page still resolves to `posts: []` + `hasMore: false`.
    */
@@ -227,13 +227,13 @@ export class FeedStream {
       const params = new URLSearchParams()
       if (cursorVal) params.set("cursor", cursorVal)
       params.set("limit", String(LIMIT))
-      // Behind-the-scenes nearby boost — best-effort only, never required.
+      // Behind-the-scenes nearby boost - best-effort only, never required.
       const fix = viewerLocation ?? this.lastViewerLocation
       if (fix && Number.isFinite(fix.lat) && Number.isFinite(fix.lng)) {
         params.set("lat", String(fix.lat))
         params.set("lng", String(fix.lng))
       }
-      // Stable score-order pagination — server drops these before scoring.
+      // Stable score-order pagination - server drops these before scoring.
       if (excludeIds && excludeIds.length > 0) {
         params.set("exclude", excludeIds.slice(0, MAX_EXCLUDE).join(","))
       }
@@ -246,7 +246,7 @@ export class FeedStream {
       } catch {
         return null
       }
-      // Error-shaped 200 ({error}) or malformed payload — not a real page.
+      // Error-shaped 200 ({error}) or malformed payload - not a real page.
       if (!Array.isArray(data.posts)) return null
       this.clearErrorBackoff()
       return {
@@ -306,7 +306,7 @@ export class FeedStream {
   async loadMore(viewerLocation?: { lat: number; lng: number } | null) {
     const current = this.feedStateSubject.value
     if (!current.hasMore || current.loading || this.loadingMore) return
-    // Inside an armed failure window (rapid IO re-fires) — the chained
+    // Inside an armed failure window (rapid IO re-fires) - the chained
     // retry timer will fire when the backoff expires.
     if (Date.now() < this.nextRetryAt) return
     this.loadingMore = true
@@ -321,7 +321,7 @@ export class FeedStream {
       )
       if (state === null) {
         // Transient failure: keep cursor/hasMore exactly as they were so the
-        // next (backed-off) attempt resumes the SAME page — never strand
+        // next (backed-off) attempt resumes the SAME page - never strand
         // infinite scroll by flipping hasMore off.
         this.armErrorBackoff()
         this.feedStateSubject.next({ ...this.feedStateSubject.value, loading: false })
@@ -353,7 +353,7 @@ export class FeedStream {
       this.feedStateSubject.next({ ...this.feedStateSubject.value, loading: false })
       return
     }
-    // Success — apply even when genuinely empty (user may have filtered).
+    // Success - apply even when genuinely empty (user may have filtered).
     this.feedStateSubject.next({ ...state, loading: false })
     this.persist(state)
   }
@@ -398,7 +398,7 @@ export class FeedStream {
    * Pins a just-created post to the top of the feed (optimistic first
    * paint). Dedupes by id so a retry/refresh can never duplicate it; the
    * next server refresh re-orders it to its rightful score position.
-   * Never throws — falls back to a silent no-op.
+   * Never throws - falls back to a silent no-op.
    */
   prependPost(post: FeedPost) {
     try {
@@ -413,7 +413,7 @@ export class FeedStream {
       this.feedStateSubject.next(next)
       this.persist(next)
     } catch {
-      /* optimistic only — refresh heals */
+      /* optimistic only - refresh heals */
     }
   }
 

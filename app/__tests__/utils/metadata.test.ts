@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { buildMetadata, buildPostMetadata, buildProfileMetadata } from "@/app/lib/utils/metadata";
 import { DEFAULT_META } from "@/app/lib/config";
 
@@ -192,14 +194,11 @@ describe("buildProfileMetadata", () => {
 });
 
 /**
- * Source-level regression: no page/layout may hand-append the brand suffix —
+ * Source-level regression: no page/layout may hand-append the brand suffix -
  * the root `title.template` owns it. A manual suffix renders
  * "Page | Along | Along" in the browser tab and SERPs.
  */
 describe("title suffix compliance (source scan)", () => {
-  const fs = require("fs");
-  const path = require("path");
-
   function walk(dir: string, out: string[] = []): string[] {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);

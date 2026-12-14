@@ -49,7 +49,7 @@ export interface JourneyTimeConfig {
   vehicles: Record<string, JourneyVehicleMeta>;
   /** Fallback vehicle key when the mode is missing/unknown. */
   defaultVehicle: string;
-  /** Minimum displayed duration (minutes) — avoids "0 min" for short hops. */
+  /** Minimum displayed duration (minutes) - avoids "0 min" for short hops. */
   minDurationMins: number;
   /** Road-distance fudge over straight-line haversine (road ≈ 1.3× crow-flies). */
   roadFactor: number;
@@ -69,7 +69,7 @@ export interface JourneyTimeConfig {
 
 export const JOURNEY_TIME_CONFIG: JourneyTimeConfig = {
   vehicles: {
-    // Active human-powered — walking pace, pavements/paths bypass traffic.
+    // Active human-powered - walking pace, pavements/paths bypass traffic.
     trekking: {
       avgSpeedKmh: 5,
       trafficSensitivity: 0.05,
@@ -79,7 +79,7 @@ export const JOURNEY_TIME_CONFIG: JourneyTimeConfig = {
       checkpointDelayMins: 0,
       providerCalibration: 1,
     },
-    // Bicycle — lane-splitting + cycle paths dodge most jams, slower cruise.
+    // Bicycle - lane-splitting + cycle paths dodge most jams, slower cruise.
     bike: {
       avgSpeedKmh: 16,
       trafficSensitivity: 0.35,
@@ -89,7 +89,7 @@ export const JOURNEY_TIME_CONFIG: JourneyTimeConfig = {
       checkpointDelayMins: 0,
       providerCalibration: 1,
     },
-    // Motorised road modes — fully exposed to congestion at urban speeds.
+    // Motorised road modes - fully exposed to congestion at urban speeds.
     keke: {
       avgSpeedKmh: 25,
       trafficSensitivity: 0.9,
@@ -135,11 +135,11 @@ export const JOURNEY_TIME_CONFIG: JourneyTimeConfig = {
       checkpointDelayMins: 1.5,
       providerCalibration: 1.2,
     },
-    // Water / rail — segregated rights-of-way, immune to road traffic.
+    // Water / rail - segregated rights-of-way, immune to road traffic.
     boat: {
       avgSpeedKmh: 18,
       trafficSensitivity: 0,
-      note: "Ferries run on waterways — road traffic does not apply.",
+      note: "Ferries run on waterways - road traffic does not apply.",
       boardingWaitMins: 5,
       perStopDwellMins: 1,
       checkpointDelayMins: 0,
@@ -148,7 +148,7 @@ export const JOURNEY_TIME_CONFIG: JourneyTimeConfig = {
     train: {
       avgSpeedKmh: 60,
       trafficSensitivity: 0,
-      note: "Rail runs on its own corridor — road traffic does not apply.",
+      note: "Rail runs on its own corridor - road traffic does not apply.",
       boardingWaitMins: 8,
       perStopDwellMins: 1,
       checkpointDelayMins: 0,
@@ -180,7 +180,7 @@ export function speedForVehicle(vehicle: unknown): number {
   return fallback?.avgSpeedKmh ?? JOURNEY_TIME_CONFIG.fallbackSpeedKmh;
 }
 
-/** Traffic sensitivity (0..1) for a vehicle — unknown modes assume full exposure. Pure. */
+/** Traffic sensitivity (0..1) for a vehicle - unknown modes assume full exposure. Pure. */
 export function trafficSensitivityForVehicle(vehicle: unknown): number {
   const key = normalizeVehicle(vehicle);
   if (key && JOURNEY_TIME_CONFIG.vehicles[key]) {
@@ -304,7 +304,7 @@ export function adjustDurationForVehicleAndTraffic(
   if (!Number.isFinite(baseMins) || total <= 0) return Math.round(baseMins);
   const base = Math.round(baseMins);
   // Legacy traffic blend factors (mirror TRAFFIC_CONFIG delay factors without
-  // importing it — this config stays dependency-free).
+  // importing it - this config stays dependency-free).
   const blended =
     (counts.low / total) * 1 +
     (counts.moderate / total) * 1.15 +
@@ -320,7 +320,7 @@ export interface JourneyStepLike {
 
 /**
  * Dominant (most frequent) non-destination vehicle across route steps.
- * Destination is the final stop — its vehicle (if a legacy row carries one)
+ * Destination is the final stop - its vehicle (if a legacy row carries one)
  * never describes an onward leg, so it is excluded. Returns null when no
  * leg carries a vehicle (callers fall back to the default road speed).
  * Pure.
@@ -334,7 +334,7 @@ export function dominantVehicleForSteps(steps: JourneyStepLike[] | unknown): str
     const raw = (steps[i] as JourneyStepLike | null)?.vehicle;
     const key = normalizeVehicle(raw);
     if (!key) continue;
-    // Only count known vehicles — unknown strings fall back downstream.
+    // Only count known vehicles - unknown strings fall back downstream.
     if (!JOURNEY_TIME_CONFIG.vehicles[key]) continue;
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }

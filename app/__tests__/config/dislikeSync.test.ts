@@ -130,7 +130,7 @@ describe("comment composer avatar (same AppAvatar as everywhere else)", () => {
     expect(home).toContain("avatarConfig:");
     // Search renders the universal ProfilePostCard (not its own composer),
     // which forwards the useAuth viewer's avatarConfig to PostCommentsModal
-    // internally — assert that wiring instead of a stale inline literal.
+    // internally - assert that wiring instead of a stale inline literal.
     const search = read("app/(dashboard)/search/SearchPage.tsx");
     expect(search).toContain("ProfilePostCard");
     const profile = read("app/components/features/profile/ProfilePostCard.tsx");

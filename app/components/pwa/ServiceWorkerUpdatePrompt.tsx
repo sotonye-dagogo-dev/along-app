@@ -27,7 +27,7 @@ function writeLocal(key: string, value: string): void {
 }
 
 /**
- * Service-worker update prompt — global, non-interfering, config-driven.
+ * Service-worker update prompt - global, non-interfering, config-driven.
  *
  * - Listens for PWA_UPDATE_CONFIG.updateReadyEvent (dispatched by
  *   ServiceWorkerRegistrar when a waiting worker is found, periodically
@@ -147,7 +147,7 @@ export function ServiceWorkerUpdatePrompt() {
         try {
           waiting.postMessage(PWA_SW_MESSAGES.skipWaiting);
         } catch {
-          /* postMessage failed — fall back to plain reload */
+          /* postMessage failed - fall back to plain reload */
           try {
             window.location.reload();
           } catch {
@@ -171,7 +171,7 @@ export function ServiceWorkerUpdatePrompt() {
         }
         return;
       }
-      // No waiting worker (already activated) — plain refresh picks it up.
+      // No waiting worker (already activated) - plain refresh picks it up.
       try {
         window.location.reload();
       } catch {

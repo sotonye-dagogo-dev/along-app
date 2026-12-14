@@ -328,7 +328,7 @@ export default function NavigationGuide({ steps, totalDistanceKm, estimatedMins,
             </div>
 
             <div className="flex items-center gap-3 flex-wrap">
-              {/* Destination (final stop) shows no fare/vehicle — no onward leg. */}
+              {/* Destination (final stop) shows no fare/vehicle - no onward leg. */}
               {showStepVehicle(currentStepIndex, validSteps.length) && currentStep?.vehicle && VEHICLE_REGISTRY[currentStep.vehicle as VehicleType] && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 radius-pill text-xs font-medium bg-primary-muted text-primary">
                   {(() => {
@@ -374,9 +374,9 @@ export default function NavigationGuide({ steps, totalDistanceKm, estimatedMins,
 
             {!isLast && (
               <div className="flex items-center gap-2 text-xs text-text-muted">
-                <span>{stepDuration ? `${stepDuration} min` : "—"}</span>
+                <span>{stepDuration ? `${stepDuration} min` : "-"}</span>
                 <span className="w-1 h-1 rounded-circle bg-text-muted" />
-                <span>{stepDistance ? formatDistance(stepDistance) : "—"}</span>
+                <span>{stepDistance ? formatDistance(stepDistance) : "-"}</span>
               </div>
             )}
 

@@ -1,10 +1,10 @@
 /**
- * Central environment resolution — single source of truth for
+ * Central environment resolution - single source of truth for
  * PROJECT_ENV / NODE_ENV differentiation (config-driven, non-breaking).
  *
  * Rule: PROJECT_ENV wins when set (development | staging | production);
  * otherwise NODE_ENV decides. `isProduction()` is true only when the
- * effective env is "production" — so setting PROJECT_ENV=production with
+ * effective env is "production" - so setting PROJECT_ENV=production with
  * NODE_ENV=development still hardens cookies, silences dev logs, and
  * enforces strict secrets.
  */
@@ -44,10 +44,10 @@ export function getAppUrl(): string {
 /**
  * Resolve the RUNTIME DB URL (PrismaClient / app queries only).
  *
- * Precedence prefers the TRANSACTION-mode pooler (DATABASE_URL / LOCAL_DB —
+ * Precedence prefers the TRANSACTION-mode pooler (DATABASE_URL / LOCAL_DB -
  * Supavisor port 6543) over DIRECT_URL / DIRECT_LOCAL_DB (session-mode
  * pooler, port 5432). Session mode caps concurrent clients at the dashboard
- * "Pool Size" (often 15) per database-role — a serverless fleet exhausts it
+ * "Pool Size" (often 15) per database-role - a serverless fleet exhausts it
  * instantly (EMAXCONNSESSION). DIRECT_URL stays the Prisma CLI path
  * (migrations/seeds via `prisma.config.ts`, which keeps DIRECT-first on
  * purpose: DDL needs session continuity).
@@ -75,7 +75,7 @@ export function resolveDatabaseUrl(): string {
   );
 }
 
-/** Strict in production, lenient in dev — returns missing keys. */
+/** Strict in production, lenient in dev - returns missing keys. */
 export function missingEnvKeys(keys: string[]): string[] {
   return keys.filter((k) => !(process.env[k] ?? "").trim());
 }

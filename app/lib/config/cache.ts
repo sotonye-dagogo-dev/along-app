@@ -25,7 +25,7 @@ export const CACHE_TTL = {
 
 export const CACHE_KEYS = {
   feed: (userId: string, cursor?: string) => `feed:${userId}:${cursor ?? "start"}`,
-  /** Guest first page — keyed by page size so limits can never cross. */
+  /** Guest first page - keyed by page size so limits can never cross. */
   guestFeed: (limit: number) => `feed:guest:${limit}`,
   post: (postId: string) => `post:${postId}`,
   userProfile: (userId: string) => `user:${userId}:profile`,
@@ -35,7 +35,7 @@ export const CACHE_KEYS = {
   leaderboard: () => "leaderboard:invites",
   siteConfig: (key: string) => `siteConfig:${key}`,
   /**
-   * Notification list cache is per filter variant AND effective page size —
+   * Notification list cache is per filter variant AND effective page size -
    * the badge poller reads `?limit=1` (badge surface) while the page reads the
    * default, and a shared key would let the 1-item payload be served to the
    * page for the whole TTL. `limit` defaults to the notifications surface

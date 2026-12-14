@@ -4,7 +4,7 @@ import { PWA_TOAST_COPY } from "@/app/lib/config/pwa";
 /**
  * Guard for network-dependent operations. Returns true when online.
  * When offline it toasts (sanitized, contextual) and returns false so the
- * caller can bail out before hitting the network — no raw TypeErrors, no
+ * caller can bail out before hitting the network - no raw TypeErrors, no
  * "Unexpected token" feedback reaching the user.
  */
 export function requireOnline(actionLabel = "complete this action"): boolean {
@@ -12,7 +12,7 @@ export function requireOnline(actionLabel = "complete this action"): boolean {
     toastService.info(
       actionLabel === "complete this action"
         ? PWA_TOAST_COPY.blockedOffline
-        : `You are offline. ${actionLabel} needs a connection — please try again when back online.`,
+        : `You are offline. ${actionLabel} needs a connection - please try again when back online.`,
     );
     return false;
   }
@@ -35,7 +35,7 @@ export function isOfflineError(error: unknown): boolean {
 /** Sanitized message for a network-dependent failure (never raw HTML/JSON errors). */
 export function offlineFriendlyError(error: unknown, actionLabel = "complete this action"): string {
   if (isOfflineError(error)) {
-    return `You are offline. Couldn't ${actionLabel} — please try again when back online.`;
+    return `You are offline. Couldn't ${actionLabel} - please try again when back online.`;
   }
   return `Couldn't ${actionLabel}. Please try again.`;
 }

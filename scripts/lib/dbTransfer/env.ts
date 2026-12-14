@@ -2,7 +2,7 @@
  * `.env` loading for the command-line entry points.
  *
  * The Next.js dev server and `next build` load `.env` files automatically.
- * These scripts do NOT run inside Next — they are plain `tsx` processes —
+ * These scripts do NOT run inside Next - they are plain `tsx` processes -
  * so without this module every CLI would silently see an empty environment
  * and fail with "No connection URL configured for role ...", which reads
  * like a configuration problem but is really a loading one.
@@ -49,7 +49,7 @@ export interface LoadEnvOptions {
 
 /**
  * Load `.env` files into `env` without overriding keys that are already
- * set. Returns one record per file that existed — including files that
+ * set. Returns one record per file that existed - including files that
  * contributed nothing because the shell already had those values, which is
  * exactly the situation an operator needs to be able to see.
  *
@@ -85,7 +85,7 @@ export function loadEnvFiles(options: LoadEnvOptions = {}): LoadedEnvFile[] {
       });
       declared = Object.keys(result.parsed ?? {}).length;
     } catch {
-      // A file we cannot parse must not abort a migration attempt — the
+      // A file we cannot parse must not abort a migration attempt - the
       // preflight will still fail loudly if a URL ends up missing.
       declared = 0;
     }

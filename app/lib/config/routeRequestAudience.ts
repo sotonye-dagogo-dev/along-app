@@ -5,7 +5,7 @@
  * `routeRequestAudience` row (seeded from DEFAULT_ROUTE_REQUEST_AUDIENCE_CONFIG,
  * editable via /api/admin/config + the Config admin page). This module holds the
  * hardcoded fallback, the SiteConfig key, normalization, validation, and admin
- * UI metadata — zero app deps.
+ * UI metadata - zero app deps.
  *
  * Directive: route-request notifications fire for the whole community, whether
  * or not the requester is followed by / following the recipient. Followers are
@@ -22,7 +22,7 @@ export interface RouteRequestLocationFilterConfig {
    * ephemeral location (requestLat/requestLng, never persisted), recipients
    * with a known fix inside `radiusKm` are notified first. When too few
    * nearby recipients exist (< `minNearby`), the fan-out falls back to the
-   * full community audience — nobody is ever silently dropped for lack of
+   * full community audience - nobody is ever silently dropped for lack of
    * location data. Default true (optimistic, safe fallback).
    */
   enabled: boolean;
@@ -43,7 +43,7 @@ export interface RouteRequestAudienceConfig {
   maxRecipients: number;
   /** When true, soft-deleted/anonymized accounts are excluded (default true). */
   excludeDeleted: boolean;
-  /** Optimistic location filtering (optional — absent in older rows = defaults). */
+  /** Optimistic location filtering (optional - absent in older rows = defaults). */
   location?: RouteRequestLocationFilterConfig;
 }
 
@@ -69,12 +69,12 @@ export const ROUTE_REQUEST_AUDIENCE_LIMITS = {
   maxNearby: 100,
 } as const;
 
-/** Admin UI metadata (drives the Config page card — metadata-driven). */
+/** Admin UI metadata (drives the Config page card - metadata-driven). */
 export const ROUTE_REQUEST_AUDIENCE_META = {
   key: ROUTE_REQUEST_AUDIENCE_CONFIG_KEY,
   title: "Route Request Audience",
   description:
-    "Who gets notified when someone posts a route request. Community notifies followers first, then recent members up to the cap — no follow relationship needed.",
+    "Who gets notified when someone posts a route request. Community notifies followers first, then recent members up to the cap - no follow relationship needed.",
   fields: [
     {
       name: "mode",

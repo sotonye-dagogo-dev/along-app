@@ -82,7 +82,7 @@ const REQUIRED_KEYS = [
   "post.unarchive",
   "requestRoute.label",
   "requestRoute.shortLabel",
-  // Site notices (maintenance + refresh + announcement) — must never render raw keys.
+  // Site notices (maintenance + refresh + announcement) - must never render raw keys.
   "siteNotice.maintenanceTitle",
   "siteNotice.maintenanceBody",
   "siteNotice.maintenanceAdminNote",

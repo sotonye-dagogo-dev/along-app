@@ -4,11 +4,11 @@
  * Provider reality: none of the employed map providers yields traffic
  * keyless (OSRM demo has no speeds; ORS has no traffic; Mapbox congestion
  * needs a key; geocoders are not traffic sources). So the stack is:
- *   1. `mapbox` — Directions `congestion_numeric` annotations, ONLY when a
+ *   1. `mapbox` - Directions `congestion_numeric` annotations, ONLY when a
  *      Mapbox key is configured (same envs as mapStack.hasMapboxKey()).
- *   2. `tomtom` — TomTom Traffic Flow segment API, ONLY when the optional
+ *   2. `tomtom` - TomTom Traffic Flow segment API, ONLY when the optional
  *      `TOMTOM_TRAFFIC_KEY` env is set (free tier, no other integration).
- *   3. `heuristic` — ALWAYS available, keyless, deterministic estimate from
+ *   3. `heuristic` - ALWAYS available, keyless, deterministic estimate from
  *      time-of-day rush curves + weekend dampening + urban factor. Results
  *      are explicitly flagged `estimated: true` so the UI can label them
  *      honestly ("estimated traffic") instead of implying live probes.
@@ -31,7 +31,7 @@ export interface TrafficLevelMeta {
 }
 
 export interface TrafficConfig {
-  /** Provider attempt order — `heuristic` must stay last (always works). */
+  /** Provider attempt order - `heuristic` must stay last (always works). */
   providerOrder: TrafficProvider[];
   levels: Record<TrafficLevel, TrafficLevelMeta>;
   /**
@@ -40,10 +40,10 @@ export interface TrafficConfig {
    * via (1 - speed/FreeFlow) before these thresholds).
    */
   thresholds: { moderateAt: number; heavyAt: number };
-  /** Redis TTL (seconds) for traffic read-through — traffic is volatile. */
+  /** Redis TTL (seconds) for traffic read-through - traffic is volatile. */
   cacheTtlSec: number;
   /**
-   * Client cache TTL (seconds) for the traffic overlay — memory + persisted
+   * Client cache TTL (seconds) for the traffic overlay - memory + persisted
    * (localStorage) read-through. Longer than one mount so revisiting the same
    * map seconds later renders instantly from the last good result instead of
    * flashing untrafficked while the refetch flies.
@@ -96,7 +96,7 @@ export const TRAFFIC_CONFIG: TrafficConfig = {
   rushWindows: { morning: [7, 10], evening: [16, 20] },
   legend: {
     title: "Traffic",
-    estimatedNote: "Estimated from typical conditions — refresh when online for the latest.",
+    estimatedNote: "Estimated from typical conditions - refresh when online for the latest.",
     liveNote: "Live traffic for this route right now.",
     dismissLabel: "Close traffic legend",
     openLabel: "About traffic colors",
@@ -131,7 +131,7 @@ export function levelForCongestion(value: number): TrafficLevel {
 }
 
 /**
- * Deterministic 0..100 congestion score for a segment index at an hour —
+ * Deterministic 0..100 congestion score for a segment index at an hour -
  * the heuristic core. Hash-based (no Math.random) so server estimates,
  * re-renders and re-fetches agree exactly. Rush peaks (WAT morning/evening
  * on weekdays) push scores up; nights/weekends stay free-flow.
@@ -187,7 +187,7 @@ export interface RemappableTrafficSegment {
  */
 /**
  * Re-base a cached traffic result onto a new base duration without
- * re-fetching (pure). The segment levels are geometry-bound and reusable —
+ * re-fetching (pure). The segment levels are geometry-bound and reusable -
  * only the minutes change when the base estimate settles (e.g. pins estimate
  * → road-snapped trace). Keeps the overlay + header consistent across those
  * swaps and avoids a second rate-limited lookup for the same road.
@@ -224,7 +224,7 @@ export function remapTrafficSegments<T extends RemappableTrafficSegment>(
   if (!Number.isFinite(newLength) || newLength < 2) return [];
   const oldLength = Math.max(...segments.map((s) => s.to)) + 1;
   if (!Number.isFinite(oldLength) || oldLength < 2) return [];
-  // Same geometry generation — indices already agree, no work needed.
+  // Same geometry generation - indices already agree, no work needed.
   if (oldLength === Math.round(newLength)) return segments;
   const n = Math.floor(newLength);
   return segments.map((s) => {

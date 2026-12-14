@@ -9,13 +9,13 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * Public platform-tour surface — `{ tour }` (full normalized config incl.
+ * Public platform-tour surface - `{ tour }` (full normalized config incl.
  * the default step metadata shipped with the bundle).
  *
  * Deliberately unauthenticated and shape-stable: guests, the service worker
  * (`/api/tour` is on the SWR cacheable list), and the resume-when-offline
  * path can all rely on it. Stored admin row merges field-wise over the
- * shipped defaults, so a partial/corrupt row can never break the tour —
+ * shipped defaults, so a partial/corrupt row can never break the tour -
  * the code fallback always keeps every required key.
  */
 export async function GET() {
@@ -30,7 +30,7 @@ export async function GET() {
       },
     );
   } catch {
-    // Belt-and-braces normalization — getSiteConfig already never-throw.
+    // Belt-and-braces normalization - getSiteConfig already never-throw.
     return NextResponse.json(
       { tour: DEFAULT_PLATFORM_TOUR_CONFIG },
       {

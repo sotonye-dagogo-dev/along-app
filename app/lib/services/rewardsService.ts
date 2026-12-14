@@ -92,7 +92,7 @@ class RewardsService {
     ]);
 
     // Leaderboard accuracy: points changed, so the cached board (10 min
-    // TTL) is now stale. Best-effort invalidation — failure keeps the TTL
+    // TTL) is now stale. Best-effort invalidation - failure keeps the TTL
     // fallback and never blocks the award.
     try {
       const { redis } = await import("@/app/lib/db/redis");

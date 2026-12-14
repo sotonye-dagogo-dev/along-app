@@ -18,7 +18,7 @@ interface MentionUser {
 interface CommentInputProps {
   userName: string
   onSubmit: (text: string) => void
-  /** Viewer avatar — optional for backward compat; falls back to AppAvatar initial. */
+  /** Viewer avatar - optional for backward compat; falls back to AppAvatar initial. */
   avatar?: string | null
   avatarConfig?: AvatarConfig | null
   /** Full display name for the avatar alt text (defaults to userName). */

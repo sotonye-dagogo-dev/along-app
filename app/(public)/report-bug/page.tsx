@@ -25,7 +25,7 @@ function ReportBugForm() {
 
   // Prefill from error boundaries (sanitized ?title=&description=): fed into
   // the form's existing initialValues so the reporter keeps the capture and
-  // adds their own details above or below it. Query-only — never throws.
+  // adds their own details above or below it. Query-only - never throws.
   const initialValues = useMemo(() => {
     const values: Record<string, string> = {};
     try {
@@ -36,7 +36,7 @@ function ReportBugForm() {
       if (description) values.description = description.slice(0, 10000);
       if (category) values.category = category;
     } catch {
-      /* query unreadable — plain form */
+      /* query unreadable - plain form */
     }
     return values;
   }, [searchParams]);
@@ -88,7 +88,7 @@ function ReportBugForm() {
       </p>
       {hasPrefill && (
         <p className="text-xs text-text-secondary bg-bg-elevated border border-border radius-md px-3 py-2.5 mb-5" role="note">
-          We prefilled what the app captured about the error below — you can
+          We prefilled what the app captured about the error below - you can
           add your own details above or below it. Please keep the prefilled
           summary so our team has context.
         </p>

@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const session = await getUserFromRequest() as { id: string } | null;
     if (!session) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
-    // Re-read auth methods from the DB on every call (never trust — or leak —
+    // Re-read auth methods from the DB on every call (never trust - or leak -
     // the password hash via the session helper). Only booleans leave this
     // route, so linking/unlinking persists and both panels reflect reality
     // even after reloads or cross-device changes.

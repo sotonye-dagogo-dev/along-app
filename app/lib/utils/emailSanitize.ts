@@ -1,5 +1,5 @@
 /**
- * Email sanitization utilities — shared by template storage (server),
+ * Email sanitization utilities - shared by template storage (server),
  * variable interpolation (server), and preview rendering.
  * Zero dependencies, never throws.
  */
@@ -11,7 +11,7 @@ const ALLOWED_TAGS = new Set([
   "table", "tr", "td", "th", "tbody", "thead",
   "div", "span", "blockquote", "pre", "code",
   "center", "font",
-  // Inline SVG icons (EMAIL_ICONS) — required so icons render in preview
+  // Inline SVG icons (EMAIL_ICONS) - required so icons render in preview
   // AND in sent mail. Presentation attrs only; scripts/event handlers are
   // still stripped by the generic filters below.
   "svg", "path", "circle", "polygon", "rect", "line", "polyline", "g",
@@ -45,7 +45,7 @@ const ALLOWED_ATTRS: Record<string, Set<string>> = {
 
 /**
  * Class allowlist for article/blog CTA markup (`blog-cta-wrap`, `blog-cta`).
- * `class` is otherwise stripped elsewhere by value — only these exact tokens
+ * `class` is otherwise stripped elsewhere by value - only these exact tokens
  * survive, so arbitrary Tailwind/JS-hook classes cannot be injected via
  * stored HTML. Pure allowlist, never throws.
  */
@@ -165,14 +165,14 @@ export function sanitizeEmailHtml(dirty: string, maxLen = 100000): string {
 
 /**
  * Article-body sanitizer for blog posts. Runs the shared allowlist pipeline
- * (`sanitizeEmailHtml` — scripts/event-handlers/javascript: URLs dropped) then
+ * (`sanitizeEmailHtml` - scripts/event-handlers/javascript: URLs dropped) then
  * strips ALL `style="..."` attributes. Rationale: the visual builder's email
  * renderer historically emitted hardcoded light-mode inline styles
  * (`color:#444`, `color:#1a1a1a`, `background:#00A862`, `font-size:14px`) that
  * outrank Tailwind `prose-*` classes, ignore design tokens, and break dark
  * mode. Stored rows carrying those styles render wrong even though the wrapper
  * div carries the compliant classes (same failure as "classes applied but not
- * rendering"). Clean semantic tags let `BLOG_CONTENT_PROSE_CLASSES` apply —
+ * rendering"). Clean semantic tags let `BLOG_CONTENT_PROSE_CLASSES` apply -
  * the terms/privacy pattern. {{variables}} contain no `<`/`>`/`style` so they
  * survive verbatim for later interpolation. Pure, never throws.
  */
@@ -187,7 +187,7 @@ export function sanitizeBlogHtml(dirty: string, maxLen = 100000): string {
 
 /** Extract {{variable}} identifiers from subject + html + text.
  * Supports fallback syntax `{{name||fallback}}` / `{{name|fallback}}` /
- * `{{ name }}` — only the variable name is returned. */
+ * `{{ name }}` - only the variable name is returned. */
 export function extractVariables(...sources: string[]): string[] {
   try {
     const found = new Set<string>();

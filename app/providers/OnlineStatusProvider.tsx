@@ -26,7 +26,7 @@ export function useOnlineStatus() {
 
 /**
  * Returns true when a network-dependent task may proceed. When offline it
- * toasts once and returns false so callers can bail out early — no silent
+ * toasts once and returns false so callers can bail out early - no silent
  * failures, no queue-then-confusion for actions that truly need the network
  * (auth, uploads, payments).
  */
@@ -35,7 +35,7 @@ export function useRequireOnline() {
   return useCallback(
     (actionLabel = 'do that') => {
       if (isOnline) return true
-      toastService.info(`You are offline — ${actionLabel} needs a connection. Please try again when back online.`)
+      toastService.info(`You are offline - ${actionLabel} needs a connection. Please try again when back online.`)
       return false
     },
     [isOnline],
@@ -103,7 +103,7 @@ export function OnlineStatusProvider({ children }: { children: React.ReactNode }
     return ok
   }, [goOnline, goOffline])
 
-  // Passive heartbeat — visibility-aware so a backgrounded tab/PWA never
+  // Passive heartbeat - visibility-aware so a backgrounded tab/PWA never
   // burns Fluid CPU pinging /api/health. Connectivity events still fire
   // immediately, and one catch-up check runs when the tab becomes visible.
   const pollConnection = useCallback(() => {
@@ -131,7 +131,7 @@ export function OnlineStatusProvider({ children }: { children: React.ReactNode }
     navigator.serviceWorker?.addEventListener?.('message', onMessage)
 
     // Heartbeat catches captive portals / flaky networks navigator.onLine
-    // misses — cadence owned by the visibility-aware hook above.
+    // misses - cadence owned by the visibility-aware hook above.
 
     // Flush queued mutations whenever the tab regains focus while online.
     const onFocus = () => {

@@ -75,7 +75,7 @@ interface RouteMapProps {
   userLocation?: { lat: number; lng: number; accuracy?: number; heading?: number | null } | null
   followUser?: boolean
   /**
-   * Sprint 91 — live-navigation camera (non-breaking additive). When true
+   * Sprint 91 - live-navigation camera (non-breaking additive). When true
    * alongside `followUser`, the map follows the user's heading, yields to
    * gestures, auto-recentres after inactivity, and renders an on-map
    * Center/North-up toggle. Default false keeps every other RouteMap's
@@ -102,7 +102,7 @@ interface RouteMapProps {
   vehicle?: string | null
   /**
    * Expanded-map toggle (non-breaking additive). The live-navigation modal
-   * already fills the screen, so callers there may pass `false` — defaults
+   * already fills the screen, so callers there may pass `false` - defaults
    * to true everywhere else.
    */
   expandable?: boolean
@@ -121,7 +121,7 @@ interface RouteMapProps {
   navigateHref?: string | null
   postTitle?: string | null
   /**
-   * Sprint 72 — stop-assignment picker (non-breaking additive): when armed
+   * Sprint 72 - stop-assignment picker (non-breaking additive): when armed
    * (`pickOptions` + `onPickOption`), a tap on EMPTY map area (no interactive
    * route/traffic feature hit) opens a card anchored at the tap listing the
    * options; picking one calls `onPickOption(id, tappedPoint)`. Route-line
@@ -131,7 +131,7 @@ interface RouteMapProps {
   pickOptions?: MapPickOption[]
   onPickOption?: (optionId: string, point: { lat: number; lng: number }) => void
   /**
-   * Sprint 72 — explicit fly-to request ("Find on map"): bumps `nonce` to
+   * Sprint 72 - explicit fly-to request ("Find on map"): bumps `nonce` to
    * focus the camera on `lat/lng` (falls back to the live user dot). The
    * fly-to bypasses the baseline-fit deferral (it IS the user request),
    * clears any open pick card and shows an auto-hiding tap-hint pill.
@@ -193,7 +193,7 @@ function RouteMap({
   const [expanded, setExpanded] = useState(false)
   const [pickPoint, setPickPoint] = useState<{ lat: number; lng: number } | null>(null)
   const [focusHintVisible, setFocusHintVisible] = useState(false)
-  // Sprint 91 — navigation camera: `centered` follows the live fix with
+  // Sprint 91 - navigation camera: `centered` follows the live fix with
   // heading-up; `free` is the explicit true-north release. `paused` is a
   // temporary, self-healing yield while the user is gesturing.
   const [cameraMode, setCameraMode] = useState<NavigationCameraMode>("centered")
@@ -222,7 +222,7 @@ function RouteMap({
   }, [])
 
   // Keyless map stack (Sprint 19): OpenFreeMap vector primary, keyless
-  // raster fallbacks on error step-down. No API keys consulted — keyed
+  // raster fallbacks on error step-down. No API keys consulted - keyed
   // providers (Mapbox/Carto-keyed/MapTiler) are server-side overrides only.
   const [styleIdx, setStyleIdx] = useState(0)
   useEffect(() => {
@@ -282,7 +282,7 @@ function RouteMap({
     // Geometry-generation guard: chunk indices belong to the geometry the
     // lookup ran on. When the tracer swaps geometries (2-pin line →
     // 200-point road trace) the old indices would collapse onto a tiny head
-    // slice and the colors would "disappear" — fractional remapping keeps
+    // slice and the colors would "disappear" - fractional remapping keeps
     // each chunk's share of the route until the refetch lands.
     return remapTrafficSegments(moderate, routeCoords.length)
   }, [traffic, routeCoords.length])
@@ -292,7 +292,7 @@ function RouteMap({
   // covers every chunk incl. free-flow so a tap anywhere on the tracing
   // resolves to a stretch; `trafficSegments` stays the moderate/heavy-only
   // paint subset. Mini mode (feed cards) skips traffic entirely and shows
-  // a quick-link prompt instead — rate-limit friendly by design.
+  // a quick-link prompt instead - rate-limit friendly by design.
   const effectiveTooltipMode = resolveTooltipMode(tooltipMode, showTraffic)
   const allSegments = useMemo(() => {
     if (!traffic || !Array.isArray(traffic.segments)) return []
@@ -303,7 +303,7 @@ function RouteMap({
     from: number
     to: number
     level: "low" | "moderate" | "heavy"
-    /** Tap anchor — the tooltip renders where the user tapped, not at a
+    /** Tap anchor - the tooltip renders where the user tapped, not at a
      * distant segment midpoint, so it is always in view on mobile. */
     lat: number
     lng: number
@@ -436,7 +436,7 @@ function RouteMap({
     return ids
   }, [routeCoords.length, trafficSegments])
 
-  // Armed only when the parent passes BOTH pieces — every other RouteMap
+  // Armed only when the parent passes BOTH pieces - every other RouteMap
   // (post cards, detail, nav) keeps its exact tap behaviour.
   const pickArmed = (pickOptions?.length ?? 0) > 0 && typeof onPickOption === "function"
 
@@ -581,8 +581,8 @@ function RouteMap({
 
   // Pin-to-polyline snapping (same library, same data): the road-snapped
   // trace is authoritative for where the line runs, so origin/destination
-  // dots render at the trace endpoints — the snapped versions of their own
-  // coords, metres apart — and the line visibly meets the dots through
+  // dots render at the trace endpoints - the snapped versions of their own
+  // coords, metres apart - and the line visibly meets the dots through
   // pan/zoom. Intermediate stops stay at exact geocoded coords. Raw coords
   // are the fallback when no trace is on screen.
   const displayPins = useMemo(() => {
@@ -718,7 +718,7 @@ function RouteMap({
 
   // Follow-nav is an EXPLICIT camera owner: compute a boolean so GPS
   // ticks (userLocation identity changes every fix) never re-run this
-  // effect — previously each tick refit the whole route out from under a
+  // effect - previously each tick refit the whole route out from under a
   // pan on post detail.
   const followActive = followUser && !!userLocation
   const navCameraActive = navigationCamera && followActive
@@ -726,7 +726,7 @@ function RouteMap({
 
   useEffect(() => {
     if (mapLoaded && bounds) {
-      // Don't auto-fit when following user in live nav — keep user centered
+      // Don't auto-fit when following user in live nav - keep user centered
       if (followActive) return
       requestBaselineFit(fitMapToBounds)
     } else if (mapLoaded && !bounds && displayPins.length === 1) {
@@ -735,7 +735,7 @@ function RouteMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- followActive (not followUser+userLocation) is the guard: per-fix ticks must not re-trigger the fit
   }, [mapLoaded, displayPins, encodedPolyline, bounds, fitMapToBounds, followActive, requestBaselineFit])
 
-  // Sprint 72 — explicit "Find on map" focus (declared AFTER the baseline
+  // Sprint 72 - explicit "Find on map" focus (declared AFTER the baseline
   // fit effect so a focus always wins any fit queued in the same commit):
   // cancels the queued refit (it would yank back after the idle window),
   // closes any stale pick card, flies immediately and shows the tap hint.
@@ -850,7 +850,7 @@ function RouteMap({
 
   const renderMarker = useCallback(
     (pin: RoutePin, index: number) => {
-      // Numbered dot in stop order (1-based) — matches the step list so the
+      // Numbered dot in stop order (1-based) - matches the step list so the
       // user can visually map dot N to route step N on the polyline.
       return <MapRoutePin index={index} total={displayPins.length} label={pin.label} />
     },
@@ -1227,7 +1227,7 @@ function RouteMap({
           </Marker>
         )}
         {/* Sprint 72: stop-assignment card anchored at the tap (armed only
-            by the route preview — re-taps re-anchor, X/Escape dismiss,
+            by the route preview - re-taps re-anchor, X/Escape dismiss,
             picking calls onPickOption with the exact tapped point). */}
         {pickPoint && pickArmed && (
           <Marker key="pick-tip" latitude={pickPoint.lat} longitude={pickPoint.lng} anchor="bottom">
@@ -1278,7 +1278,7 @@ function RouteMap({
         )}
       </Map>
 
-      {/* Sprint 72: auto-hiding hint after a "Find on map" focus fly-to —
+      {/* Sprint 72: auto-hiding hint after a "Find on map" focus fly-to -
           first tap on the map consumes it early. */}
       {focusHintVisible && (
         <div className={MAP_PICKER_CONFIG.focusHintClass} role="status">
@@ -1293,7 +1293,7 @@ function RouteMap({
         />
       )}
 
-      {/* Sprint 91 — Center ↔ North-up camera toggle. Shown only in live
+      {/* Sprint 91 - Center ↔ North-up camera toggle. Shown only in live
           navigation once a fix exists, so every other map is untouched. */}
       {navCameraActive && (
         <button
@@ -1383,7 +1383,7 @@ function RouteMap({
   )
 
   // Expanded mode is a contained centered dialog (backdrop + max-width
-  // panel), never a full-bleed 100vw layer — so it cannot spill past its
+  // panel), never a full-bleed 100vw layer - so it cannot spill past its
   // column into the desktop suggestions rail or scroll the page sideways.
   // Portalled to document.body: `fixed` inside a transformed/filtered
   // ancestor (cards, backdrop-blur panels) positions against that ancestor

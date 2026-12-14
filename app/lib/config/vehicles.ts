@@ -2,10 +2,10 @@ import { Car, Bike, Tractor, Bus, PersonStanding, Truck, Ship, Train } from "luc
 import type { VehicleType, VehicleConfig } from "@/app/lib/types";
 
 /**
- * Vehicle flag registry — colours for the VehicleChip flags on post cards
+ * Vehicle flag registry - colours for the VehicleChip flags on post cards
  * and post details.
  *
- * Light-theme visibility contract (design-system §colour-palette, WCAG AA —
+ * Light-theme visibility contract (design-system §colour-palette, WCAG AA -
  * modelled on the route-request flag `bg-warning text-warning-text
  * border-warning-border`, which stays readable in both themes): every entry
  * pairs a *saturated* light background (`-200`, never the near-white `-50`
@@ -16,7 +16,7 @@ import type { VehicleType, VehicleConfig } from "@/app/lib/types";
  * contrast against BOTH the tinted badge wash and the surrounding app/card
  * surface in light theme. Dark variants (`-900/10` wash + `-300` label +
  * `-800` border) are unchanged in behaviour, only gaining the same border
- * for definition. Borders come from `borderClass` — the chip always renders
+ * for definition. Borders come from `borderClass` - the chip always renders
  * `border` + this class, never a bare wash.
  */
 export const VEHICLE_REGISTRY: Record<VehicleType, VehicleConfig> = {

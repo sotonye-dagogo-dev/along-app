@@ -2,7 +2,7 @@
  * Shared row readers.
  *
  * Both the writer and the verifier must produce bytes from the SAME column
- * projection, in the SAME order, with the SAME type parsers — otherwise a
+ * projection, in the SAME order, with the SAME type parsers - otherwise a
  * content hash would disagree for reasons that have nothing to do with
  * data. One implementation, used by both sides, is what makes the hash
  * comparison meaningful.

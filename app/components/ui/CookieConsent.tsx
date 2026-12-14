@@ -25,7 +25,7 @@ export function CookieConsent() {
     try {
       window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT));
     } catch {
-      /* best-effort — the prompt also re-checks on focus/visibility */
+      /* best-effort - the prompt also re-checks on focus/visibility */
     }
     setDismissed(true);
     setTimeout(() => setVisible(false), 200);

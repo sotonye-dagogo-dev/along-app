@@ -190,7 +190,7 @@ export async function PATCH(request: NextRequest) {
     const skippedDeleted = targets.length - liveTargets.length;
     if ((action === "verify" || action === "unverify" || action === "resend-verification" || role) && liveTargets.length === 0) {
       return NextResponse.json(
-        { error: "Deleted accounts are view-only — no changes applied.", skippedDeleted },
+        { error: "Deleted accounts are view-only - no changes applied.", skippedDeleted },
         { status: 422 }
       );
     }
@@ -226,69 +226,49 @@ export async function PATCH(request: NextRequest) {
     }
 
     if (action === "resend-verification") {
-      const { hashPassword } = await import("@/app/lib/utils/security");
-      const { setOtp } = await import("@/app/lib/services/otpStore");
-      const { AUTH_VERIFICATION_CONFIG } = await import("@/app/lib/config/authVerification");
-      const { getAppUrl } = await import("@/app/lib/config/env");
-      const appUrl = getAppUrl();
+      // Hashing/emailing runs in the Vercel auth service so bcrypt never
+      // executes on the Workers Free runtime. The service reads each target
+      // row itself and returns the same emailed/skipped/errors shape.
+      const authServiceUrl = (process.env.AUTH_SERVICE_URL ?? "").trim().replace(/\/$/, "");
+      const internalSecret = (process.env.INTERNAL_API_SECRET ?? "").trim();
+      if (!authServiceUrl || !internalSecret) {
+        return NextResponse.json(
+          { error: "Auth service is not configured. Set AUTH_SERVICE_URL and INTERNAL_API_SECRET." },
+          { status: 503 }
+        );
+      }
       let emailed = 0;
-      const errors: string[] = [];
-      for (const id of liveTargets) {
-        try {
-          const target = await prisma.user.findUnique({
-            where: { id },
-            select: { id: true, email: true, firstName: true, verified: true },
-          });
-          if (!target) {
-            errors.push(`${id}: not found`);
-            continue;
-          }
-          if (target.verified) continue; // already verified — nothing to send
-          const otp = Math.floor(100000 + Math.random() * 900000).toString();
-          const normalizedTargetEmail = target.email.trim().toLowerCase();
-          const otpHash = await hashPassword(otp);
-          await setOtp(`otp:${normalizedTargetEmail}`, otpHash, AUTH_VERIFICATION_CONFIG.otpTtlSeconds);
-          // Durable Postgres mirror (see verify-email): without it the code
-          // can read as "expired" on another serverless instance.
-          try {
-            const { storeEmailOtpDb, EMAIL_OTP_PURPOSES } = await import(
-              "@/app/lib/services/emailOtpStore"
-            );
-            await storeEmailOtpDb(
-              normalizedTargetEmail,
-              otpHash,
-              EMAIL_OTP_PURPOSES.verify,
-              AUTH_VERIFICATION_CONFIG.otpTtlSeconds
-            );
-          } catch { /* Redis/memory path still covers */ }
-          try {
-            const { sendVerifyEmail } = await import("@/app/lib/services/emailService");
-            const r = await sendVerifyEmail(
-              target.email,
-              target.firstName || "traveller",
-              otp,
-              `${appUrl}/verify-email?email=${encodeURIComponent(target.email)}`
-            );
-            if (r.sent) {
-              emailed += 1;
-              try {
-                const { createNotification } = await import("@/app/lib/services/notificationService");
-                void createNotification({
-                  type: "VERIFIED",
-                  actorId: user.id as string,
-                  message: "An admin re-sent your verification code. Use the newest email.",
-                  recipientIds: [target.id],
-                });
-              } catch { /* non-critical */ }
-            } else {
-              errors.push(`${target.email}: ${r.reason ?? "send failed"}`);
-            }
-          } catch {
-            errors.push(`${target.email}: send error`);
-          }
-        } catch {
-          errors.push(`${id}: failed`);
+      let errors: string[] = [];
+      try {
+        const res = await fetch(`${authServiceUrl}/api/internal/resend-verification`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-internal-secret": internalSecret,
+          },
+          body: JSON.stringify({ userIds: liveTargets, actorId: user.id }),
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          emailed?: unknown;
+          errors?: unknown;
+          error?: unknown;
+        };
+        if (!res.ok) {
+          return NextResponse.json(
+            { error: typeof data.error === "string" ? data.error : "Auth service request failed" },
+            { status: res.status }
+          );
         }
+        emailed = typeof data.emailed === "number" ? data.emailed : 0;
+        errors = Array.isArray(data.errors)
+          ? data.errors.filter((e): e is string => typeof e === "string")
+          : [];
+      } catch {
+        return NextResponse.json(
+          { error: "Auth service is unavailable. Please try again." },
+          { status: 503 }
+        );
       }
       return NextResponse.json(
         { success: true, updated: liveTargets.length, emailed, previous, action, ...(skippedDeleted ? { skippedDeleted } : {}), ...(errors.length ? { errors } : {}) },

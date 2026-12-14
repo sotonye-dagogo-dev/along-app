@@ -13,7 +13,7 @@ export default function GuestBanner() {
   const { isOnline } = useOnlineStatus()
   // Belt-and-suspenders: AuthProvider hydrates from the snapshot, but on the
   // very first offline paint the context may still be revalidating. When
-  // offline with a last-known session, the user never signed out — suppress
+  // offline with a last-known session, the user never signed out - suppress
   // the guest banner so it doesn't accuse them of browsing as a guest.
   const hasOfflineSession = useMemo(() => {
     if (isOnline) return false

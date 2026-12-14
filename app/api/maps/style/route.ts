@@ -4,7 +4,7 @@ import { checkRateLimit } from "@/app/lib/utils/rateLimit";
 import { MAP_STACK_CONFIG } from "@/app/lib/config/mapStack";
 
 /**
- * GET /api/maps/style?name= — sanitized vector-style proxy.
+ * GET /api/maps/style?name= - sanitized vector-style proxy.
  *
  * Renderers load vector styles through this same-origin endpoint (see
  * `vectorStyleUrl` in mapStack config) instead of hitting OpenFreeMap

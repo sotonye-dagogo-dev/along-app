@@ -1,10 +1,10 @@
 /**
- * Post-load verification — proves the target really holds the backup.
+ * Post-load verification - proves the target really holds the backup.
  *
  * Two levels, both driven by `DB_TRANSFER_CONFIG.verify.mode`:
  *   `full`   re-reads every row and compares per-table content hashes
  *            (order-independent), so a single flipped byte is caught;
- *   `counts` compares row counts only — the cheap escape hatch for very
+ *   `counts` compares row counts only - the cheap escape hatch for very
  *            large tables.
  *
  * The same comparison runs INSIDE the load transaction, so a mismatch
@@ -60,7 +60,7 @@ export async function verifyTargetAgainstBackup(
     try {
       actualRows = await tableRowCount(client, name);
     } catch (error) {
-      problems.push(`${name}: table missing or unreadable on target — ${(error as Error).message}`);
+      problems.push(`${name}: table missing or unreadable on target - ${(error as Error).message}`);
       results.push({
         table: name,
         rows: -1,
@@ -82,7 +82,7 @@ export async function verifyTargetAgainstBackup(
     if (mode === "full" && expectedHash !== null && actualRows === expectedRows) {
       if (actualRows > hashCap) {
         options.log?.warn(
-          `${name}: ${actualRows} rows exceeds the ${hashCap} hash cap — count-only comparison.`,
+          `${name}: ${actualRows} rows exceeds the ${hashCap} hash cap - count-only comparison.`,
         );
         hashMatched = null;
       } else {
@@ -97,7 +97,7 @@ export async function verifyTargetAgainstBackup(
             canonical.push(canonicalRowString(row));
           }
         } catch (error) {
-          problems.push(`${name}: could not re-read target rows — ${(error as Error).message}`);
+          problems.push(`${name}: could not re-read target rows - ${(error as Error).message}`);
           hashMatched = null;
           overflow = true;
         }
@@ -106,7 +106,7 @@ export async function verifyTargetAgainstBackup(
           hashMatched = hash === expectedHash;
           if (!hashMatched) {
             problems.push(
-              `${name}: content hash mismatch — row contents differ from the backup even though counts match`,
+              `${name}: content hash mismatch - row contents differ from the backup even though counts match`,
             );
           }
         }
@@ -129,7 +129,7 @@ export async function verifyTargetAgainstBackup(
   }
 
   // Rows present on the target but NOT in the backup mean the target was
-  // not actually replaced/emptied — that is a problem, not a bonus.
+  // not actually replaced/emptied - that is a problem, not a bonus.
   const expectedNames = new Set(restorableTables(header).map((t) => t.name));
   for (const [name, count] of Object.entries(footer.rowCounts)) {
     if ((DB_TRANSFER_CONFIG.bookkeepingTables as readonly string[]).includes(name)) continue;

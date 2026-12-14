@@ -87,7 +87,7 @@ function wrapLiveFragment(fragment: string, subject: string): string {
 }
 
 /**
- * Admin Email Studio — config-driven template builder + composer.
+ * Admin Email Studio - config-driven template builder + composer.
  * Builder: visual blocks (paragraph/link/image/list/heading/button/divider)
  * + variables catalog (selects + custom entries) + per-block values;
  * plain-text tab is fully in-place editable; HTML tab is raw.
@@ -110,7 +110,7 @@ export default function AdminEmailPage() {
   const [liveText, setLiveText] = useState("");
   const [dirty, setDirty] = useState(false);
 
-  // Builder draft — blocks are canonical; html/text derived + synced.
+  // Builder draft - blocks are canonical; html/text derived + synced.
   const [blocks, setBlocks] = useState<EmailBlock[]>(defaultBlocks());
   const [draftSubject, setDraftSubject] = useState("");
   const [draftHtml, setDraftHtml] = useState("");
@@ -155,7 +155,7 @@ export default function AdminEmailPage() {
   useEffect(() => { load(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sender identity — relocated from the Config page (directive: email
+  // Sender identity - relocated from the Config page (directive: email
   // management lives in the Email Studio). Backed by the `emailConfig`
   // SiteConfig row via the generic config API; shipped defaults backfill.
   const [sender, setSender] = useState({ ...DEFAULT_EMAIL_CONFIG });
@@ -246,7 +246,7 @@ export default function AdminEmailPage() {
     return blocksToHtml(blocks);
   };
 
-  // Live unsaved preview — debounced re-render from the canonical draft so
+  // Live unsaved preview - debounced re-render from the canonical draft so
   // every keystroke/block edit reflects before saving. Mirrors the server
   // pipeline (fragment auto-wrap + sample/default vars + fallbacks).
   useEffect(() => {
@@ -328,7 +328,7 @@ export default function AdminEmailPage() {
   const addBlock = (type: EmailBlockType) => {
     const base: EmailBlock = { id: newBlockId(), type };
     if (type === "heading") { base.level = 2; base.text = "New heading"; }
-    else if (type === "paragraph") base.text = "New paragraph — supports {{variables}}";
+    else if (type === "paragraph") base.text = "New paragraph - supports {{variables}}";
     else if (type === "button") { base.text = "Open Along"; base.url = "{{appUrl}}/home"; }
     else if (type === "link") { base.text = "Learn more"; base.url = "{{appUrl}}/faq"; }
     else if (type === "image") { base.src = "{{logoUrl}}"; base.text = "{{appName}}"; }
@@ -513,7 +513,7 @@ export default function AdminEmailPage() {
       <details className="bg-bg-card border border-border radius-lg px-4 py-3">
         <summary className="text-sm font-semibold cursor-pointer list-none flex items-center gap-2">
           <Send size={14} className="text-primary" /> Sender identity
-          <span className="text-[11px] font-normal text-text-muted">— From name / address on transactional mail</span>
+          <span className="text-[11px] font-normal text-text-muted">- From name / address on transactional mail</span>
         </summary>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
           {([
@@ -563,7 +563,7 @@ export default function AdminEmailPage() {
         {/* Builder */}
         <section className="bg-bg-card border border-border radius-lg p-4 flex flex-col gap-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold">{isNew ? "New custom template" : `Edit: ${selected || "—"}`}</h2>
+            <h2 className="text-sm font-semibold">{isNew ? "New custom template" : `Edit: ${selected || "-"}`}</h2>
             <div className="flex gap-1">
               {(["visual", "html", "text"] as const).map((m) => (
                 <button key={m} onClick={() => switchMode(m)}
@@ -599,14 +599,14 @@ export default function AdminEmailPage() {
               <span className="text-text-muted">Wired-in send:</span>
               <button onClick={() => handleToggle(current.name, !effectiveEnabled)}
                 className={`px-2 py-1 radius-sm font-semibold cursor-pointer border ${effectiveEnabled ? "bg-primary-muted text-primary border-primary" : "bg-bg-elevated text-text-muted border-border"}`}>
-                {effectiveEnabled ? "Enabled — click to pause" : "Paused — click to enable"}
+                {effectiveEnabled ? "Enabled - click to pause" : "Paused - click to enable"}
               </button>
             </div>
           )}
 
           {/* Variables: catalog select + custom entry + insert targets */}
           <div className="flex flex-col gap-1.5 rounded-md border border-border bg-bg-base p-2.5">
-            <span className="text-[11px] font-semibold text-text-muted uppercase tracking-wide">Variables — pick or add custom, then insert</span>
+            <span className="text-[11px] font-semibold text-text-muted uppercase tracking-wide">Variables - pick or add custom, then insert</span>
             <div className="flex gap-1 flex-wrap items-center text-xs">
               <select
                 aria-label="Variable catalog"
@@ -615,7 +615,7 @@ export default function AdminEmailPage() {
                 className="rounded-md border border-border bg-bg-card px-2 py-1.5 text-xs max-w-[220px]">
                 <option value="">Select variable…</option>
                 {EMAIL_BUILDER_CONFIG.variableCatalog.map((v) => (
-                  <option key={v.name} value={v.name}>{`{{${v.name}}}`} — {v.label}</option>
+                  <option key={v.name} value={v.name}>{`{{${v.name}}}`} - {v.label}</option>
                 ))}
                 {allVars.filter((v) => !EMAIL_BUILDER_CONFIG.variableCatalog.some((c) => c.name === v)).map((v) => (
                   <option key={v} value={v}>{`{{${v}}}`}</option>
@@ -656,7 +656,7 @@ export default function AdminEmailPage() {
               className="rounded-md border border-border bg-bg-base p-3 font-mono text-xs leading-relaxed" />
           ) : editorMode === "text" ? (
             <label className="text-xs flex flex-col gap-1">
-              <span className="text-text-muted font-medium">Plain text — type in place (blank line = new paragraph, “- ” = list, [label](url) = link/button, ![alt](src) = image, # = heading)</span>
+              <span className="text-text-muted font-medium">Plain text - type in place (blank line = new paragraph, “- ” = list, [label](url) = link/button, ![alt](src) = image, # = heading)</span>
               <textarea value={draftText} onChange={(e) => setDraftText(e.target.value)} rows={14}
                 aria-label="Template plain text (editable)"
                 className="rounded-md border border-border bg-bg-base p-3 text-sm leading-relaxed" />
@@ -722,13 +722,13 @@ export default function AdminEmailPage() {
                       className="rounded border border-border bg-bg-card p-2 text-sm w-full" />
                   )}
                   {(b.type === "divider" || b.type === "spacer") && (
-                    <span className="text-[11px] text-text-muted">No settings — rendered as {b.type}.</span>
+                    <span className="text-[11px] text-text-muted">No settings - rendered as {b.type}.</span>
                   )}
                 </div>
               ))}
               {blocks.length === 0 && (
                 <button onClick={() => setBlocks(defaultBlocks())}
-                  className="rounded-md border border-dashed border-border p-4 text-xs text-text-muted cursor-pointer">Empty — click to restore starter blocks</button>
+                  className="rounded-md border border-dashed border-border p-4 text-xs text-text-muted cursor-pointer">Empty - click to restore starter blocks</button>
               )}
             </div>
           )}
@@ -761,7 +761,7 @@ export default function AdminEmailPage() {
             <div className="flex items-center justify-between px-4 py-3 border-b border-border">
               <span className="text-sm font-semibold truncate flex items-center gap-2">Preview
                 {dirty
-                  ? <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 radius-pill bg-primary-muted text-primary">Live — unsaved changes</span>
+                  ? <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 radius-pill bg-primary-muted text-primary">Live - unsaved changes</span>
                   : <span className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 radius-pill bg-bg-elevated text-text-muted">Saved</span>}
               </span>
               <div className="flex gap-1">
@@ -783,7 +783,7 @@ export default function AdminEmailPage() {
           </section>
 
           <section className="bg-bg-card border border-border radius-lg p-4 flex flex-col gap-3">
-            <h2 className="text-sm font-semibold flex items-center gap-1.5"><Send size={14} /> Composer — send “{selected || "—"}”</h2>
+            <h2 className="text-sm font-semibold flex items-center gap-1.5"><Send size={14} /> Composer - send “{selected || "-"}”</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <label className="flex flex-col gap-1">
                 <span className="text-text-muted font-medium">Recipients</span>
@@ -865,18 +865,18 @@ export default function AdminEmailPage() {
                 </span>
                 <span className="text-[11px] text-text-muted leading-relaxed">
                   {selection.includeUnverified
-                    ? "Unverified addresses included — note: unverified emails may fail delivery since the addresses are not confirmed."
+                    ? "Unverified addresses included - note: unverified emails may fail delivery since the addresses are not confirmed."
                     : "Unverified emails are filtered out by default to avoid resource wastage."}
                 </span>
               </label>
             )}
-            {/* Per-variable value inputs — only manual-entry vars REQUIRE input.
+            {/* Per-variable value inputs - only manual-entry vars REQUIRE input.
                 Platform defaults (appUrl/logoUrl/…) + user-derived
                 (firstName/userName/email) + generated (otp/verifyLink/…)
                 resolve automatically per recipient. */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-text-muted font-medium text-xs">Values for {current?.variables.length ? `(${current.variables.length} vars)` : "(no vars declared)"} — auto vars send without input</span>
+                <span className="text-text-muted font-medium text-xs">Values for {current?.variables.length ? `(${current.variables.length} vars)` : "(no vars declared)"} - auto vars send without input</span>
                 <button onClick={() => setUseJsonVars(!useJsonVars)} className="text-[11px] text-primary cursor-pointer bg-transparent border-none">
                   {useJsonVars ? "Use field inputs" : "Use JSON instead"}
                 </button>
@@ -898,14 +898,14 @@ export default function AdminEmailPage() {
                         </span>
                         <input value={composeVars[v] ?? ""} onChange={(e) => setComposeVars((p) => ({ ...p, [v]: e.target.value }))}
                           placeholder={auto
-                            ? `Auto per recipient — override optional (${EMAIL_BUILDER_CONFIG.variableCatalog.find((c) => c.name === v)?.example ?? v})`
+                            ? `Auto per recipient - override optional (${EMAIL_BUILDER_CONFIG.variableCatalog.find((c) => c.name === v)?.example ?? v})`
                             : (EMAIL_BUILDER_CONFIG.variableCatalog.find((c) => c.name === v)?.example ?? `Value for ${v} (required for manual addresses)`)}
                           className="rounded-md border border-border bg-bg-base px-2 py-1.5 text-xs" />
                       </label>
                     );
                   })}
                   {(current?.variables ?? []).length === 0 && (
-                    <span className="text-[11px] text-text-muted">This template declares no variables — sends use shared defaults (appUrl, logoUrl, …).</span>
+                    <span className="text-[11px] text-text-muted">This template declares no variables - sends use shared defaults (appUrl, logoUrl, …).</span>
                   )}
                 </div>
               )}
@@ -918,7 +918,7 @@ export default function AdminEmailPage() {
             </div>
             <p className="text-[11px] text-text-muted leading-relaxed">
               Capped at {EMAIL_MANAGEMENT_CONFIG.maxRecipientsPerSend} recipients per send. Every send is audited in EmailLog.
-              Paused templates cannot send (toggle above). Missing values send as empty — never as {"{{name}}"}.
+              Paused templates cannot send (toggle above). Missing values send as empty - never as {"{{name}}"}.
             </p>
           </section>
         </div>

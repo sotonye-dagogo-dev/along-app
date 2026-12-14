@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) {
       const flattened = parsed.error.flatten();
       // Config-driven sanitized first message (PII-safe, capped) alongside
-      // the full flattened details (existing shape — non-breaking).
+      // the full flattened details (existing shape - non-breaking).
       const { firstRouteServerMessage } = await import("@/app/lib/config/routeValidation");
       const friendly = firstRouteServerMessage(flattened, "Validation failed");
       // Observable server log: previously only the client saw "Validation failed"
@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { title, routes: rawRoutes, images, tags, region, startLat, startLng, endLat, endLng, waypoints, totalDistanceKm, estimatedMins, type, description, quotedPostId, requestLat, requestLng } = parsed.data;
-    // Destination is the final stop — strip any fare/vehicle it carries so
+    // Destination is the final stop - strip any fare/vehicle it carries so
     // stored rows never imply a leg beyond the destination (clients already
     // hide + strip; this is the server-side backstop for old clients).
     const routes = normalizeRouteSteps(rawRoutes);
@@ -98,11 +98,11 @@ export async function POST(request: NextRequest) {
     // Canonical scorer (shared with the recompute worker) + the SAME live
     // corroboration evidence the read paths use (tag/geo/route blend over
     // ±windowDays) + author reputation at post time. A fresh post has no
-    // votes yet, so endorsement/response legs are 0 — the score matches what
+    // votes yet, so endorsement/response legs are 0 - the score matches what
     // the worker recomputes instead of flashing an optimistic value.
     // Best-effort lookups never block the post on failure (fallbacks below).
     // Detail covers the whole post (stops + photos + tags + description +
-    // vehicles/fares) — the same context the read paths derive — so rich
+    // vehicles/fares) - the same context the read paths derive - so rich
     // posts no longer freeze at the leg-text-only 42.
     let routeDetailScore = computePostDetailScore(
       routes,
@@ -194,7 +194,7 @@ export async function POST(request: NextRequest) {
         include: POST_AUTHOR_INCLUDE,
       });
     } catch (e) {
-      // Creation failed — release the key so a user retry can go through.
+      // Creation failed - release the key so a user retry can go through.
       if (claimedKey) idempotencyService.release(idempotencyKey);
       throw e;
     }
@@ -205,10 +205,10 @@ export async function POST(request: NextRequest) {
     qstashService.publishFeedInvalidation({ followersOfUserId: user.id as string, userIds: [user.id as string] });
     qstashService.publishValidityRecompute({ postId: post.id });
 
-    // Fan-out notifications for route requests/responses/uploads —
+    // Fan-out notifications for route requests/responses/uploads -
     // non-blocking, never throws.
     // - ROUTE_REQUEST → community-wide (followers first, then recent members
-    //   up to the admin-capped audience — no follow relationship required).
+    //   up to the admin-capped audience - no follow relationship required).
     // - ROUTE_RESPONSE → the request author (your request got an answer).
     // - ROUTE / ROUTE_RESPONSE → followers as NEW_ROUTE (someone you follow
     //   shared a route). The request author is excluded from the follower
@@ -267,7 +267,7 @@ export async function POST(request: NextRequest) {
       }
     } catch { /* notifications are non-critical */ }
 
-    // Optimistically clear Redis cache for author so immediate refresh sees the new post even before QStash worker runs — never blocks response
+    // Optimistically clear Redis cache for author so immediate refresh sees the new post even before QStash worker runs - never blocks response
     try {
       const { redis } = await import("@/app/lib/db/redis");
       const { CACHE_KEYS } = await import("@/app/lib/config");
@@ -293,7 +293,7 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const cursor = searchParams.get("cursor");
-    // Config-driven default (20) + max clamp — PAGINATION_CONFIG.posts.
+    // Config-driven default (20) + max clamp - PAGINATION_CONFIG.posts.
     const limit = clampPageLimit(searchParams.get("limit"), "posts");
     const userId = searchParams.get("userId");
     const typeParam = searchParams.get("type");
@@ -348,7 +348,7 @@ export async function GET(request: NextRequest) {
     if (targetIsDeleted) {
       // Generic deleted profile: show retained posts (archived or not).
       if (archivedOnly) where.isArchived = true;
-      // else: no isArchived constraint — all posts visible, attributed anonymously.
+      // else: no isArchived constraint - all posts visible, attributed anonymously.
     } else if (ownerView && archivedOnly) where.isArchived = true;
     else where.isArchived = false;
 
@@ -362,7 +362,7 @@ export async function GET(request: NextRequest) {
         },
         // Response linkage for ROUTE_RESPONSE rows so profile tabs (and any
         // card built from this list) render the "Responding to" block and
-        // edit flows can forward it. Additive — plain rows otherwise.
+        // edit flows can forward it. Additive - plain rows otherwise.
         quotedPost: {
           select: {
             id: true,
@@ -405,7 +405,7 @@ export async function GET(request: NextRequest) {
 
     // Viewer-scoped interaction enrichment (PROFILE_POSTS_CONFIG.interactionFields)
     // so profile tabs render the same like/bookmark state as the feed.
-    // Never throws — enrichment failure returns plain rows.
+    // Never throws - enrichment failure returns plain rows.
     let enriched = resultPosts;
     if (viewerId) {
       try {
@@ -432,7 +432,7 @@ export async function GET(request: NextRequest) {
     // Canonical live trust breakdowns (same service + engine as the detail
     // view) so feed cards, profile tabs, bookmarks and explore rows carry
     // the SAME corroboration/detail/community/recency values as the detail
-    // tooltip. Best-effort — failures keep the stored rows.
+    // tooltip. Best-effort - failures keep the stored rows.
     let withTrust = enriched;
     try {
       const { attachLiveBreakdownsToPosts } = await import(

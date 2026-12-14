@@ -11,13 +11,13 @@
 - **Resources (`ai-system://...`):** All Markdown files in `ai-system/`, `ai-context.md`, `program-hub-kit/`, and `integrations/adapters/`.
 - **Prompts:** Every command in `ai-system/commands/*.md` as a prompt accepting an optional `directive` argument.
 - **Tools:**
-  - `get_orientation` — returns Tier 1 core (or `small-model-profile.md` when `compact=true`) plus `index/state.md`
-  - `list_commands` / `get_command` — inspect or load command pipelines
-  - `list_skills` / `get_skill` / `get_pack` — inspect core skills and optional stack packs
-  - `search_repair_system` — search `repair-system.md` and `repair-seeds/*.md` by symptom or stack
-  - `search_docs` — search `ai-system/` docs
-  - `check_system_health` — run deterministic v4 compliance checks (Tier 1 size, line caps, command contracts, adapter shims, preflight receipts)
-  - `list_evals` / `get_eval` — inspect obedience eval transcripts
+  - `get_orientation` - returns Tier 1 core (or `small-model-profile.md` when `compact=true`) plus `index/state.md`
+  - `list_commands` / `get_command` - inspect or load command pipelines
+  - `list_skills` / `get_skill` / `get_pack` - inspect core skills and optional stack packs
+  - `search_repair_system` - search `repair-system.md` and `repair-seeds/*.md` by symptom or stack
+  - `search_docs` - search `ai-system/` docs
+  - `check_system_health` - run deterministic v4 compliance checks (Tier 1 size, line caps, command contracts, adapter shims, preflight receipts)
+  - `list_evals` / `get_eval` - inspect obedience eval transcripts
 
 ## Configuration Example
 

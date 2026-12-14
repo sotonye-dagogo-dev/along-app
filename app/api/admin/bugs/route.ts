@@ -6,7 +6,7 @@ import { MEDIA_CLEANUP_CONFIG, clampPageLimit } from "@/app/lib/config";
 /** Shared row shape for list + single-fetch (?id=) responses. */
 const BUG_INCLUDE = {
   // Email rides along for the admin modal's reporter-identification
-  // block (admin-only surface — never serialized to end users).
+  // block (admin-only surface - never serialized to end users).
   reporter: { select: { id: true, firstName: true, lastName: true, userName: true, avatar: true, email: true } },
   reviewer: { select: { id: true, firstName: true, lastName: true, userName: true } },
   post: { select: { id: true, title: true, userId: true } },
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url);
-    // ?id=<bugId> — single fetch used by the /admin/bugs?highlight= deep-link
+    // ?id=<bugId> - single fetch used by the /admin/bugs?highlight= deep-link
     // when the target row is not inside the first list page (cursor list).
     const idParam = searchParams.get("id");
     if (idParam && idParam.trim()) {
@@ -71,9 +71,9 @@ function isMissingColumnError(error: unknown): boolean {
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 const OUTCOME_COPY: Record<string, string> = {
-  DISMISS: "Thanks for reporting — our team reviewed it and found no violation.",
-  ARCHIVE_POST: "Thanks for reporting — the post was hidden from feeds while under review.",
-  REMOVE_POST: "Thanks for reporting — the post was removed for violating community standards.",
+  DISMISS: "Thanks for reporting - our team reviewed it and found no violation.",
+  ARCHIVE_POST: "Thanks for reporting - the post was hidden from feeds while under review.",
+  REMOVE_POST: "Thanks for reporting - the post was removed for violating community standards.",
 };
 
 export async function PATCH(request: NextRequest) {
@@ -128,7 +128,7 @@ export async function PATCH(request: NextRequest) {
 
       // User-facing lifecycle emails + in-app ping for status transitions the
       // reporter cares about (IN_PROGRESS / RESOLVED / CLOSED). Best-effort,
-      // never fails the PATCH — keeps admin UX snappy. An admin-entered
+      // never fails the PATCH - keeps admin UX snappy. An admin-entered
       // `statusNote` overrides the default copy (sanitized + capped here so
       // the modal input can never inject HTML or blow up email layout).
       const customNote = typeof statusNote === "string" && statusNote.trim()
@@ -251,7 +251,7 @@ export async function PATCH(request: NextRequest) {
       }
     } catch { /* non-critical */ }
 
-    // Outcome notification to the reporter (non-critical; anonymity kept —
+    // Outcome notification to the reporter (non-critical; anonymity kept -
     // message carries no admin or author identity). Admin-entered note
     // overrides the canned outcome copy when provided.
     try {

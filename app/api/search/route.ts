@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
       limit: clampPageLimit(searchParams.get("limit"), "search"),
       cursor: searchParams.get("cursor") ?? undefined,
       // Viewer-scoped like/bookmark enrichment (parity with GET /api/posts).
-      // Best-effort — guests resolve to undefined and get false flags.
+      // Best-effort - guests resolve to undefined and get false flags.
       viewerId: (await getUserFromRequest().catch(() => null))?.id as string | undefined,
     });
 

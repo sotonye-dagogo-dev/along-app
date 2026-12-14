@@ -57,7 +57,7 @@ describe("admin config defaults registry (DB-aware, rollback-capable)", () => {
       ...ADMIN_STUDIO_LINKS.flatMap((s) => [...s.keys]),
     ]);
     for (const def of ADMIN_CONFIG_DEFAULTS) {
-      // Deprecated keys intentionally have NO editor — they stay registered
+      // Deprecated keys intentionally have NO editor - they stay registered
       // for stored-value back-compat only (hidden from every admin surface).
       if ((ADMIN_DEPRECATED_CONFIG_KEYS as readonly string[]).includes(def.key))
         continue;
@@ -119,7 +119,7 @@ describe("admin config defaults registry (DB-aware, rollback-capable)", () => {
     expect(byKey.get("announcementBanner")?.value).toBe(
       getAdminConfigDefault("announcementBanner")?.defaultValue
     );
-    // Garbage input never throws — it degrades to the full default board
+    // Garbage input never throws - it degrades to the full default board
     // (fresh database still renders a fully configurable page).
     const nullMerge = mergeAdminConfigsWithDefaults(null as never);
     expect(nullMerge.length).toBe(ADMIN_CONFIG_DEFAULTS.length);
@@ -219,7 +219,7 @@ describe("reward tier shield display (light-theme visible)", () => {
 
   it("display pills never use raw metallic text on a light wash", () => {
     // SILVER #C0C0C0 / GOLD #FFD700 / PLATINUM #E5E4E2 as text on a light
-    // pill is what made shields invisible — pills must use dark-grade text.
+    // pill is what made shields invisible - pills must use dark-grade text.
     for (const tier of Object.keys(REWARD_TIERS)) {
       const pill = rewardTierPillClass(tier);
       for (const invisible of ["#C0C0C0", "#FFD700", "#E5E4E2"]) {

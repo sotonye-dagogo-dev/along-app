@@ -89,7 +89,7 @@
 - **Version Control**: Git & GitHub
 - **Code Quality**: ESLint, Prettier
 - **Package Manager**: npm
-- **Deployment**: Vercel (recommended)
+- **Deployment**: Cloudflare Workers via OpenNext (main app) + Vercel (auth service)
 
 ## ðŸš€ Getting Started
 
@@ -142,7 +142,7 @@ UPSTASH_REDIS_REST_TOKEN=replace_me
 
 | Variable      | Purpose                              | Values                                   |
 | ------------- | ------------------------------------ | ---------------------------------------- |
-| `PROJECT_ENV` | Deployment stage — **wins when set** | `development` / `staging` / `production` |
+| `PROJECT_ENV` | Deployment stage - **wins when set** | `development` / `staging` / `production` |
 | `NODE_ENV`    | Node runtime env (set by Next.js)    | `development` / `production` / `test`    |
 
 Effective env = `PROJECT_ENV` when set, else `NODE_ENV`. `isProduction()`
@@ -156,13 +156,13 @@ precedence follows the effective env (local vars in dev, `DIRECT_URL` /
 
 Admin → Email: visual block builder (paragraph, heading, CTA, image, list,
 link, divider), variable catalog with custom entries, in-place plain-text
-editing, raw HTML mode — switching modes never drops content. Every template
+editing, raw HTML mode - switching modes never drops content. Every template
 renders inside the shared wrapper (app logo from `logoUrl` default variable,
 header, body, CTA, footer) with HTML-escaped interpolation (missing values
 send as empty, never `{{name}}`). Recipient `search` mode is select-search
 against `/api/admin/users?q=`. Wired-in mails: OTP, welcome (all auth
 methods incl. Google OAuth), password reset, verify-email, change-email,
-change-password, account-deletion lifecycle, bug/contact notifications —
+change-password, account-deletion lifecycle, bug/contact notifications -
 each pausable via toggle.
 
 4. **Run the development server**
@@ -186,6 +186,9 @@ npm start
 
 ```bash
 npm run lint         # Run ESLint
+npm run cf:build      # Next build + OpenNext Cloudflare bundle
+npm run cf:preview    # Preview the Worker locally
+npm run cf:deploy     # Deploy to Cloudflare Workers
 ```
 
 ## ðŸ“š Documentation
@@ -222,6 +225,7 @@ along-app/
 â”‚   â”œâ”€â”€ assets/                # Images and icons
 â”‚   â”œâ”€â”€ manifest.json          # PWA manifest
 â”‚   â””â”€â”€ sw.js                  # Service worker
+â”œâ”€â”€ services/auth/              # Standalone auth service (Vercel)
 â”œâ”€â”€ .github/                   # GitHub configuration
 â””â”€â”€ Configuration files
 ```
@@ -269,7 +273,15 @@ backup first. Review `.env.example` for transfer settings and keep
 
 ### Current Phase
 
-- Compliance audit and remediation (design tokens, universal components, PWA prompt behavior)
+- Cloudflare migration in progress: OpenNext Workers adapter, DB-backed blog source, PWA offline allowlist, extracted auth service on Vercel with a same-origin proxy, and a Worker cron handler
+
+## Versioning
+
+The application version is tracked in `package.json` and follows Semantic
+Versioning. The current baseline is `1.0.0`, which marks the Cloudflare
+migration. Use major for breaking platform or data changes, minor for
+features, and patch for fixes. `ai-system/VERSION` tracks the separate
+framework kit version and is not the application version.
 
 ## ðŸ”’ Security
 
@@ -318,7 +330,8 @@ Offline-first: recently viewed pages (Home, Explore, Search, FAQ, About, Blog), 
 - [Next.js](https://nextjs.org/) - The React Framework
 - [Ant Design](https://ant.design/) - UI Component Library
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS
-- [Vercel](https://vercel.com/) - Deployment Platform
+- [Vercel](https://vercel.com/) - Auth service hosting
+- [Cloudflare](https://www.cloudflare.com/) - Workers hosting via OpenNext
 - [Cloudinary](https://cloudinary.com/) - Image upload and optimization
 - [Resend](https://resend.com/) - Transactional email delivery
 - [Sentry](https://sentry.io/) - Error tracking and performance monitoring
@@ -333,11 +346,11 @@ Offline-first: recently viewed pages (Home, Explore, Search, FAQ, About, Blog), 
 
 ### Maps & traffic
 
-Route maps render keyless by default (OpenFreeMap vector tiles, OSRM road tracing, no API keys required). Where traffic data is available, stretches of the route line turn yellow (medium traffic) or red (heavy traffic) and journey totals show as a range — e.g. 62–75 min (free-flow to with-traffic) — so the header total always matches the per-stretch times, which are split from the same totals. Tap the route line for a stretch's traffic level, time share, and distance; tap the “i” icon on any route map or in live navigation for the legend.
+Route maps render keyless by default (OpenFreeMap vector tiles, OSRM road tracing, no API keys required). Where traffic data is available, stretches of the route line turn yellow (medium traffic) or red (heavy traffic) and journey totals show as a range - e.g. 62–75 min (free-flow to with-traffic) - so the header total always matches the per-stretch times, which are split from the same totals. Tap the route line for a stretch's traffic level, time share, and distance; tap the “i” icon on any route map or in live navigation for the legend.
 
 - With no traffic keys configured, maps show a deterministic keyless estimate from typical rush-hour patterns (morning/evening peaks), clearly labeled as estimated.
 - When a `MAPBOX_TOKEN` (or `NEXT_PUBLIC_MAPBOX_TOKEN`) is configured, maps prefer live Mapbox congestion data; when `TOMTOM_TRAFFIC_KEY` is configured, TomTom flow segments are used next. All traffic lookups go through the cached `POST /api/maps/traffic` proxy (guest-accessible, `maps` rate-limit bucket) and fail soft to the untrafficked line when offline.
-- Caching strategy: server Redis read-through (300s, hourly bucket) + client memory and on-device cache (300s fresh, stale-while-revalidate up to ~15 min, background refresh about every 2 minutes while a map is open). Revisiting the same map renders the last good overlay instantly; a base-duration change (pins estimate → road-snapped trace) rescales minutes locally without a second lookup. Traffic lookups send route coordinates and the base travel time only — no personal information.
+- Caching strategy: server Redis read-through (300s, hourly bucket) + client memory and on-device cache (300s fresh, stale-while-revalidate up to ~15 min, background refresh about every 2 minutes while a map is open). Revisiting the same map renders the last good overlay instantly; a base-duration change (pins estimate → road-snapped trace) rescales minutes locally without a second lookup. Traffic lookups send route coordinates and the base travel time only - no personal information.
 
 ## ðŸ“§ Contact
 

@@ -1,5 +1,5 @@
 /**
- * Pagination compliance — every list route touched by this sprint parses
+ * Pagination compliance - every list route touched by this sprint parses
  * `limit` through the central clamp (no inline `Math.min(Number(...) || n, m)`
  * literals), pins a final id sort key so cursor pages stay deterministic on
  * createdAt ties, keys the notifications cache by effective page size (the
@@ -55,7 +55,7 @@ const CURSOR_LIST_SOURCES = [
 
 /**
  * `{ id: "desc" }` / `{ id: sortDir }` final sort key. Deliberately does NOT
- * match `cursor: { id: cursor }` or `select: { id: true }` — those are not
+ * match `cursor: { id: cursor }` or `select: { id: true }` - those are not
  * ordering clauses.
  */
 function hasIdTiebreaker(src: string): boolean {

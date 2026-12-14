@@ -107,7 +107,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       }
     } catch { /* notifications are non-critical */ }
 
-    // Comments feed the engagement leg of trust — recompute (fire-and-forget,
+    // Comments feed the engagement leg of trust - recompute (fire-and-forget,
     // never fails the comment).
     try {
       void qstashService.publishValidityRecompute({ postId: id });

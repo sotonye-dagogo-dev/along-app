@@ -1,19 +1,19 @@
 "use client";
 
 /**
- * Safe client refresh — clears stale caches + reboots the service worker
+ * Safe client refresh - clears stale caches + reboots the service worker
  * WITHOUT dropping the user's session, drafts, or preferences, and without
  * requiring a PWA reinstall.
  *
  * Sequence (every step try/catch fail-open; a failure never blocks the
- * reload — worst case the next load just re-fetches something extra):
+ * reload - worst case the next load just re-fetches something extra):
  * 1. Record the refresh-completed once-flag (preserve-whitelisted) so the
  *    admin "kindly refresh" strip stops nagging within its TTL.
  * 2. Clear non-protected localStorage (drafts/session/prefs survive).
  * 3. Clear sessionStorage (transient notice-dismiss state only).
  * 4. Delete every Cache Storage cache (SW-held API/page/image caches).
  * 5. Unregister every service worker (browser revalidates /sw.js fresh on
- *    the next navigation — no stale worker can serve old shells).
+ *    the next navigation - no stale worker can serve old shells).
  * 6. Reload the same URL with a cache-bust query param so the HTML itself
  *    comes from the network instead of the HTTP cache.
  *
@@ -33,7 +33,7 @@ function isProtectedKey(key: string): boolean {
 /**
  * Record that a safe refresh was completed, so the "kindly refresh" strip
  * (admin `refreshNotice`) stops nagging this browser within the TTL. Written
- * BEFORE the storage clear — the key is on the preserve whitelist so it
+ * BEFORE the storage clear - the key is on the preserve whitelist so it
  * survives the wipe below. Private-mode failures are non-fatal.
  */
 function markRefreshCompleted(): void {
@@ -43,7 +43,7 @@ function markRefreshCompleted(): void {
       String(Date.now()),
     );
   } catch {
-    /* private-mode / blocked storage — strip simply shows again next load */
+    /* private-mode / blocked storage - strip simply shows again next load */
   }
 }
 
@@ -60,7 +60,7 @@ function clearWebStorage(storage: Storage, preserve: boolean): void {
     }
     for (const key of doomed) storage.removeItem(key);
   } catch {
-    /* private-mode / blocked storage — nothing to clear */
+    /* private-mode / blocked storage - nothing to clear */
   }
 }
 
@@ -70,7 +70,7 @@ async function clearCacheStorage(): Promise<void> {
     const names = await caches.keys();
     await Promise.allSettled(names.map((name) => caches.delete(name)));
   } catch {
-    /* unsupported or blocked — the SW unregister + cache-bust still help */
+    /* unsupported or blocked - the SW unregister + cache-bust still help */
   }
 }
 
@@ -84,7 +84,7 @@ async function unregisterServiceWorkers(): Promise<void> {
       registrations.map((registration) => registration.unregister()),
     );
   } catch {
-    /* no SW / blocked — reload still busts the HTTP cache */
+    /* no SW / blocked - reload still busts the HTTP cache */
   }
 }
 
@@ -110,7 +110,7 @@ export async function safeClientRefresh(): Promise<boolean> {
   if (inFlight) return false;
   inFlight = true;
   try {
-    // Record completion first — the once-flag key is preserve-whitelisted
+    // Record completion first - the once-flag key is preserve-whitelisted
     // so it survives the localStorage sweep immediately below.
     markRefreshCompleted();
     clearWebStorage(window.localStorage, true);
@@ -130,7 +130,7 @@ export async function safeClientRefresh(): Promise<boolean> {
     try {
       window.location.reload();
     } catch {
-      /* navigation blocked — nothing more we can do client-side */
+      /* navigation blocked - nothing more we can do client-side */
     }
     return true;
   } finally {

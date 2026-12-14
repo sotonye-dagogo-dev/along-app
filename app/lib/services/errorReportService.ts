@@ -1,9 +1,9 @@
 /**
  * Client-error reporting. Sends a sanitized capture (message, stack, route,
- * digest — never raw PII/secrets) to `POST /api/bug-reports` so error
+ * digest - never raw PII/secrets) to `POST /api/bug-reports` so error
  * boundaries can truthfully say the team was notified.
  *
- * Never throws — reporting is best-effort and must not break error UI.
+ * Never throws - reporting is best-effort and must not break error UI.
  */
 
 import {
@@ -14,7 +14,7 @@ import { BUG_REPORT_DEDUP_CONFIG } from "@/app/lib/config/reportAttachments";
 
 export interface ClientErrorContext {
   digest?: string;
-  /** Route pathname at the time of the crash (no query string — may hold tokens). */
+  /** Route pathname at the time of the crash (no query string - may hold tokens). */
   path?: string;
 }
 
@@ -35,7 +35,7 @@ export function sanitizeErrorText(input: unknown, maxLength: number): string {
 /**
  * Detects stale-chunk / dynamic-import failures (deploys rotate hashed
  * chunks; an already-open tab then fails to load
- * `…/chunks/app/(auth)/login/page-ed6cf….js`). Message-only match — never
+ * `…/chunks/app/(auth)/login/page-ed6cf….js`). Message-only match - never
  * touches the error object beyond `message`, never throws.
  */
 export function isChunkLoadError(error: unknown): boolean {
@@ -60,7 +60,7 @@ export function isChunkLoadError(error: unknown): boolean {
  * One auto-reload per browser session for chunk-load failures. Returns true
  * when a reload was triggered (caller should stop and show recovering copy);
  * false when the guard is already spent, storage is unavailable, or we're
- * on the server — the caller then falls through to the normal error flow.
+ * on the server - the caller then falls through to the normal error flow.
  * `reloadImpl` exists for tests (jsdom cannot spy on location.reload).
  */
 export function attemptChunkLoadRecovery(reloadImpl?: () => void): boolean {
@@ -73,13 +73,13 @@ export function attemptChunkLoadRecovery(reloadImpl?: () => void): boolean {
     else window.location.reload();
     return true;
   } catch {
-    // Private-mode / blocked storage / reload refused — normal error flow.
+    // Private-mode / blocked storage / reload refused - normal error flow.
     return false;
   }
 }
 
 /**
- * FNV-1a (32-bit) over a stable identity string — used to build a
+ * FNV-1a (32-bit) over a stable identity string - used to build a
  * timestamp-free idempotency key per (title + path + digest) so repeated
  * captures of the SAME error collapse server-side even though each capture
  * embeds a fresh `When:` timestamp in its description.
@@ -118,7 +118,7 @@ function currentPath(fallback?: string): string {
       return window.location.pathname.slice(0, 120);
     }
   } catch {
-    // ignore — fall through to fallback label
+    // ignore - fall through to fallback label
   }
   return "unknown route";
 }
@@ -131,7 +131,7 @@ export interface ErrorReportResult {
  * Prefilled bug-report draft captured from a client error. Everything is
  * sanitized (emails/tokens/passwords redacted, path-only, capped) so the
  * prefill is safe to render in a form, put in a URL, and file as-is. Never
- * throws — failures yield an empty draft rather than breaking error UI.
+ * throws - failures yield an empty draft rather than breaking error UI.
  */
 export interface ErrorReportPrefill {
   title: string;
@@ -192,7 +192,7 @@ export function buildErrorReportPrefill(
 /**
  * Bug-report page URL carrying the sanitized prefill as query params. The
  * report-bug page reads `?title=` + `?description=` into its form's
- * initial values (editable — the reporter adds context above/below).
+ * initial values (editable - the reporter adds context above/below).
  */
 export function buildBugReportUrl(prefill: ErrorReportPrefill): string {
   try {

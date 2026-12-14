@@ -3,7 +3,7 @@
  * Every in-app notification click AND every push `notificationclick` resolve
  * through `resolveNotificationRoute` so a post notification opens the post,
  * a bug/report notification opens the right queue, a follow opens the actor
- * profile, and system notices fall back to /notifications — never to a
+ * profile, and system notices fall back to /notifications - never to a
  * wrong profile. Non-breaking: unknown types fall back to /notifications.
  */
 
@@ -22,7 +22,7 @@ function isNonEmpty(v: unknown): v is string {
 /**
  * Resolve the click target for a notification. Priority:
  * 1. REPORT/MODERATION with `metadata.bugId` → the admin queue entry
- *    (`/admin/bugs?highlight=`) — an ASSIGNMENT notification always lands the
+ *    (`/admin/bugs?highlight=`) - an ASSIGNMENT notification always lands the
  *    assigned admin on the exact report, even when the report also links a
  *    post. Only assignee-targeted notifications ever carry bugId, so
  *    reporter-facing rows keep their existing destinations.

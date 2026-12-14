@@ -1,5 +1,5 @@
 /**
- * Site notice registry — maintenance mode, refresh notice, announcements.
+ * Site notice registry - maintenance mode, refresh notice, announcements.
  *
  * Single source of truth for the platform-wide notice configs
  * (`maintenanceMode`, `refreshNotice`, `announcements`, plus the deprecated
@@ -17,7 +17,7 @@ export const SITE_NOTICE_CONFIG = {
   /** SiteConfig keys (must match the admin-site-config editor registrations). */
   siteConfigKeys: {
     maintenance: "maintenanceMode",
-    /** @deprecated Legacy single-string banner — superseded by `announcements`. Kept for API back-compat; no UI. */
+    /** @deprecated Legacy single-string banner - superseded by `announcements`. Kept for API back-compat; no UI. */
     announcement: "announcementBanner",
     /** Post-maintenance/deploy "kindly refresh" toggle (default off). */
     refresh: "refreshNotice",
@@ -38,7 +38,7 @@ export const SITE_NOTICE_CONFIG = {
      */
     completedAtKey: "along-safe-refresh-done-at",
     /**
-     * How long a completed refresh suppresses the strip (7 days — mirrors
+     * How long a completed refresh suppresses the strip (7 days - mirrors
      * the push-prompt dismiss window). After the TTL the admin toggle can
      * re-prompt; the catch-all note covers every in-between case.
      */
@@ -46,7 +46,7 @@ export const SITE_NOTICE_CONFIG = {
   },
   announcement: {
     maxChars: 500,
-    /** sessionStorage (per-tab) — dismissed notices stay gone for the session. */
+    /** sessionStorage (per-tab) - dismissed notices stay gone for the session. */
     dismissStorageKey: "along-announcement-dismissed",
     /** Per-id prefix so multiple announcements dismiss independently. */
     dismissIdPrefix: "along-announcement-dismissed:",
@@ -58,13 +58,13 @@ export const SITE_NOTICE_CONFIG = {
   copy: {
     maintenance: {
       title: "Under maintenance",
-      body: "Along is undergoing maintenance right now. Reading still works — posting and saving are paused until we're back.",
+      body: "Along is undergoing maintenance right now. Reading still works - posting and saving are paused until we're back.",
       adminNote: "Admin tools stay available to you during maintenance.",
     },
     refresh: {
       title: "Update ready",
-      body: "We've made updates — kindly refresh to get the latest version. You stay signed in and keep your drafts.",
-      /** Catch-all line — covers manual refreshes / lost-flag edge cases. */
+      body: "We've made updates - kindly refresh to get the latest version. You stay signed in and keep your drafts.",
+      /** Catch-all line - covers manual refreshes / lost-flag edge cases. */
       note: "Already refreshed or updated? You can ignore this notice.",
       action: "Refresh now",
       pending: "Refreshing…",
@@ -85,7 +85,7 @@ export const SITE_NOTICE_CONFIG = {
     dismiss: "siteNotice.dismiss",
   },
   /**
-   * Token-driven strip styles — theme-aware, no hardcoded hex. Warning
+   * Token-driven strip styles - theme-aware, no hardcoded hex. Warning
    * surfaces use the opaque `--color-warning-surface` token so the strip
    * stays readable in dark theme (translucent amber wash-out fix).
    */
@@ -111,7 +111,7 @@ export const SITE_NOTICE_CONFIG = {
     },
   },
   /**
-   * Middleware enforcement — soft maintenance: reads keep working, mutating
+   * Middleware enforcement - soft maintenance: reads keep working, mutating
    * API traffic gets a 503. Fail-open on every error path (redis down, flag
    * unreadable) so a broken cache can never take the platform offline.
    */
@@ -135,11 +135,11 @@ export const SITE_NOTICE_CONFIG = {
       "/api/auth/logout",
       "/api/cron",
     ],
-    /** Module-scope memo TTL in middleware — bounds staleness after a toggle. */
+    /** Module-scope memo TTL in middleware - bounds staleness after a toggle. */
     memoTtlMs: 15_000,
     status: 503,
     code: "MAINTENANCE",
-    message: "Along is under maintenance. Reading still works — try again shortly.",
+    message: "Along is under maintenance. Reading still works - try again shortly.",
     /** Retry hint for clients that honour it. */
     retryAfterSeconds: "60",
   },
@@ -157,7 +157,7 @@ export function normalizeMaintenanceFlag(value: unknown): boolean {
  * suppression TTL. The flag stores the epoch-ms timestamp of the last
  * safe-refresh click (`SITE_NOTICE_CONFIG.refresh.completedAtKey`); while
  * fresh, the "kindly refresh" strip stays hidden so a completed refresh
- * never nags. Never throws — garbage/missing values read as "not done".
+ * never nags. Never throws - garbage/missing values read as "not done".
  */
 export function isSafeRefreshCompleted(
   storedValue: string | null | undefined,
@@ -171,7 +171,7 @@ export function isSafeRefreshCompleted(
 /**
  * Coerce any stored SiteConfig value into display-safe announcement text:
  * non-strings collapse to "", C0/C1 control characters are stripped, and the
- * result is capped at the configured length. React escapes it on render —
+ * result is capped at the configured length. React escapes it on render -
  * this only guards shape/length.
  */
 export function normalizeAnnouncementText(value: unknown): string {
@@ -242,7 +242,7 @@ export function normalizeAnnouncements(value: unknown): NormalizedAnnouncement[]
     seenIds.add(id);
     const ctaLabel = cleanNoticeText(item.ctaLabel).slice(0, maxCtaLabelChars) || null;
     const rawHref = typeof item.ctaHref === "string" ? item.ctaHref.trim() : "";
-    // A CTA link is only kept when it has BOTH a label and a safe href —
+    // A CTA link is only kept when it has BOTH a label and a safe href -
     // a bare link without a label never renders.
     const ctaHref =
       ctaLabel && rawHref && isSafeAnnouncementHref(rawHref)

@@ -1,5 +1,5 @@
 /**
- * Audit service — unified who/what/when trail. Every admin mutation should
+ * Audit service - unified who/what/when trail. Every admin mutation should
  * `void logAudit(...)` (fire-and-forget, never throws) so the admin Audit
  * page can show a complete trail. Reads tolerate a missing table (P2022
  * during migration rollout) by returning empty results.

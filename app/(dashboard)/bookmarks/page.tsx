@@ -40,7 +40,7 @@ export default function BookmarksPage() {
     load()
   }, [])
 
-  // Client-side filter — title, description, tags, author (config-free,
+  // Client-side filter - title, description, tags, author (config-free,
   // non-breaking; server list stays the source of truth).
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()

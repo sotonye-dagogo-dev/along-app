@@ -52,7 +52,7 @@ function readFlag(key: string): boolean {
  * @deprecated Not mounted by default (see GUEST_TOUR_NOTICE_CONFIG.enabled).
  * Guests now use the permanent "Take tour" CTA in the guest banner; the
  * footer/profile/FAQ entry points remain. Re-mount explicitly to restore the
- * old prompt — it still only asks guests, and only after the cookie bar is
+ * old prompt - it still only asks guests, and only after the cookie bar is
  * accepted and the install prompt is out of the way.
  */
 export default function GuestTourNotice() {
@@ -163,7 +163,7 @@ export default function GuestTourNotice() {
     try {
       window.localStorage.setItem(GUEST_TOUR_NOTICE_CONFIG.storageKey, String(Date.now()));
     } catch {
-      // Storage blocked — close for this session anyway.
+      // Storage blocked - close for this session anyway.
     }
     setEligible(false);
   }, []);
@@ -173,7 +173,7 @@ export default function GuestTourNotice() {
     try {
       window.dispatchEvent(new CustomEvent(TOUR_START_EVENT));
     } catch {
-      // No window — nothing to start.
+      // No window - nothing to start.
     }
   }, []);
 

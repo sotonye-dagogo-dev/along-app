@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
     const user = await getUserFromRequest();
     const { searchParams } = new URL(request.url);
     const cursor = searchParams.get("cursor") ?? undefined;
-    // Config-driven default (20) + max clamp — PAGINATION_CONFIG.feed.
+    // Config-driven default (20) + max clamp - PAGINATION_CONFIG.feed.
     const limit = clampPageLimit(searchParams.get("limit"), "feed");
     // Stable pagination: client sends ids it already renders so score-ordered
     // pages never resurface them (see feedService excludeIds).
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
 
     if (user) {
       // Optional behind-the-scenes nearby boost: ?lat=&lng= are best-effort
-      // only — absent/invalid values leave ranking unchanged.
+      // only - absent/invalid values leave ranking unchanged.
       const latRaw = searchParams.get("lat");
       const lngRaw = searchParams.get("lng");
       const lat = latRaw !== null ? Number(latRaw) : NaN;
@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Guest page-1 feed is public and non-personalised → safe read-through
-    // cache. This absorbs the 30s guest poll and — critically — stops the
+    // cache. This absorbs the 30s guest poll and - critically - stops the
     // expensive batched live-trust computation from re-running on every
     // poll (Vercel Fluid Active CPU). Cursor/exclude pages stay uncached.
     const guestCacheable = !cursor && excludeSet.size === 0;
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
           return NextResponse.json(cached, { status: 200 });
         }
       } catch {
-        // Redis unavailable — fall through to compute (never fail the feed).
+        // Redis unavailable - fall through to compute (never fail the feed).
       }
     }
 
@@ -97,7 +97,7 @@ export async function GET(request: NextRequest) {
     const resultPosts = hasMore ? posts.slice(0, limit) : posts;
     const nextCursor = hasMore ? (resultPosts as { id: string }[])[resultPosts.length - 1].id : null;
 
-    // Same canonical live trust as authenticated feeds + detail — guest
+    // Same canonical live trust as authenticated feeds + detail - guest
     // cards carry identical breakdown values (best-effort, never fails).
     try {
       const { attachLiveBreakdownsToPosts } = await import(

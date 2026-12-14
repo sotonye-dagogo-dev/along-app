@@ -15,7 +15,7 @@ interface Props {
 }
 
 /**
- * EmailSecurityPanel — verify / change-email / change-password, gated by
+ * EmailSecurityPanel - verify / change-email / change-password, gated by
  * account state (config-driven availability, non-breaking additive):
  * - Verify section: only when email unverified.
  * - Change email: verified accounts, or unverified users who mistyped it.
@@ -95,7 +95,7 @@ export function EmailSecurityPanel({ onChanged }: Props) {
   const showVerify = verified === false;
   const showChangePw = status?.hasPassword === true;
   // NOTE: verified === true + passwordless (Google-only) renders only the
-  // change-email section above — no extra branch needed (previous empty
+  // change-email section above - no extra branch needed (previous empty
   // `if` removed; it also tripped TS's no-overlap comparison check).
 
   return (
@@ -111,7 +111,7 @@ export function EmailSecurityPanel({ onChanged }: Props) {
       {status && (
         <p className="text-[11px] text-text-muted mb-3">
           Connected: {[status.hasGoogle ? "Google" : null, status.hasPassword ? "Password" : null].filter(Boolean).join(" • ") || "None"}
-          {status.hasGoogle && status.hasPassword ? ` — ${AUTH_LINK_STATUS_CONFIG.bothConnected}` : ""}
+          {status.hasGoogle && status.hasPassword ? ` - ${AUTH_LINK_STATUS_CONFIG.bothConnected}` : ""}
         </p>
       )}
 
@@ -132,10 +132,10 @@ export function EmailSecurityPanel({ onChanged }: Props) {
                 onClick={() => run("resend", async () => {
                   const r = await requestCode("/api/auth/verify-email", {});
                   if (!r.ok) throw new Error(r.error ?? "Request failed");
-                  // Delivery failures still leave a valid code server-side —
+                  // Delivery failures still leave a valid code server-side -
                   // surface it instead of claiming success.
                   if (!r.sent) throw new Error(r.error ?? AUTH_VERIFICATION_CONFIG.copy.sendFailed);
-                  return "Verification code sent — use the newest email.";
+                  return "Verification code sent - use the newest email.";
                 })}
               >
                 {verifyCooldown > 0 ? `Resend in ${formatCooldown(verifyCooldown)}` : "Resend code"}

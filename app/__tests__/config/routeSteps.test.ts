@@ -1,6 +1,6 @@
 /**
  * Destination-step rule: the final route step IS the destination, so it
- * carries no fare and no vehicle — hidden in every UI surface and stripped
+ * carries no fare and no vehicle - hidden in every UI surface and stripped
  * from payloads before insert/update.
  */
 import {
@@ -53,7 +53,7 @@ describe("route destination step (no fare/vehicle at the final stop)", () => {
     expect(normalizeRouteSteps([])).toEqual([]);
     const single = [{ location: "Only", vehicle: "bus", fare: 100 }];
     const out = normalizeRouteSteps(single);
-    // A lone step is trivially the destination — still stripped.
+    // A lone step is trivially the destination - still stripped.
     expect(out[0].vehicle).toBeUndefined();
     expect(out[0].fare).toBeUndefined();
   });

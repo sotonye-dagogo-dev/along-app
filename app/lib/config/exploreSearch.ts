@@ -47,7 +47,7 @@ export const EXPLORE_SEARCH_CONFIG: ExploreSearchConfig = {
   suggestionsAriaLabel: "Search suggestions",
   recentTitle: "Recent",
   clearRecentLabel: "Clear",
-  emptySuggestionsLabel: "No matches — press Enter to filter the map",
+  emptySuggestionsLabel: "No matches - press Enter to filter the map",
   routesGroupLabel: "Routes & requests",
   peopleGroupLabel: "People",
   tagsGroupLabel: "Tags",
@@ -97,6 +97,6 @@ export function clearRecentSearches(): void {
   try {
     localStorage.removeItem(EXPLORE_SEARCH_CONFIG.recentKey);
   } catch {
-    /* storage unavailable — nothing to clear */
+    /* storage unavailable - nothing to clear */
   }
 }

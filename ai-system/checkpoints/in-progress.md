@@ -2,13 +2,50 @@
 
 > **Metadata**
 >
-> - last-updated-by: cloud-session 2026-12-10 (Sprint 95 closed)
+> - last-updated-by: resume-session 2026-12-13 (resumed interrupted WIP PR #267; verified, docs reconciled)
 > - status: No active work
 
 ## Active Work
 
-None. Sprint 95 (session integrity, prompt persistence, navigation speed, GA4 call sites) is complete and QA-gated 2026-12-10. See `checkpoints/session-log.md` for the handoff and chain ledger.
+None. The second Sprint 96 implementation slice is complete: all 10 bcrypt/OTP
+route groups moved to `services/auth` with their transitive libs, the
+same-origin `/api/auth/[...path]` proxy, the internal admin resend-verification
+endpoint, the `jose` swap with cross-issuer tests, and the Worker `scheduled`
+cron handler with `triggers.crons`. Both the root app and the auth service
+build cleanly.
+
+The first slice remains complete: OpenNext adapter scaffolding, Workers build
+exclusion, DB-backed blog source, ISR, PWA allowlist with logout purge and v8
+bump, the `services/auth` scaffold, `.gitleaks.toml`, em-dash cleanup, and the
+`1.0.0` baseline.
+
+Still pending, in order: Vercel project setup, auth CI, Worker CPU measurement,
+preview protection, deploy workflows, cutover, and the CI secret-scan job
+(needs a maintainer token with `workflows` permission). The root `vercel.json`
+cron stays until cutover. Details are in `planning/cloudflare-migration.md`
+section 10.
 
 ## Preflight Receipt
 
-(empty - populated by the next `execute-feature.md` / `plan-feature.md` run)
+- Command: `execute-feature.md`
+- Tier: 3 (multi-file feature). Target: `planning/cloudflare-migration.md` Sprint 96 auth extraction.
+- Files read: `index/state.md`, `planning/task-queue.md`, `planning/cloudflare-migration.md`, `memory/project-decisions.md`, `checkpoints/session-log.md`, `checkpoints/in-progress.md`, `package.json`, `jest.config.js`, `next.config.mjs`, auth routes and helpers, `services/auth/*`.
+- Install: `npm ci` at the root (1746 packages), then `npm install` in `services/auth` (612 packages) to create its lockfile.
+- Baseline before edits: root `npx tsc --noEmit` exit 0; targeted auth suites pass after the Jest/`jose` setup fix.
+- Files written: the auth service lib, app, Prisma, config, and lockfile. Also the auth proxy, `worker.ts`, the token helper, auth callers, the admin route, `wrangler.jsonc`, `vercel.json`, env and ignore files, tests, and the ai-system docs listed in the session log.
+- Verification: root `npx tsc --noEmit` exit 0; `npm run lint` exit 0 (warnings only); full Jest 125 suites / 1326 tests pass; `npm run build` exit 0; `npm run cf:build` exit 0; `wrangler deploy --dry-run` exit 0 (27.9 MiB uncompressed, under 64 MiB). Auth service `tsc --noEmit` exit 0 and `next build` exit 0.
+- Environment: Linux headless, Node with npm. No Cloudflare or Vercel credentials and no database. Deploy steps not attempted.
+
+### Resumption 2026-12-13 (resume-session)
+
+- Commands: `resume-session.md`, then mandatory drift check via `sync-context.md`.
+- Files read: `checkpoints/in-progress.md`, `checkpoints/session-log.md`, `planning/task-queue.md`, `index/state.md`, `system-architecture.md`, `testing/qa-profile.md`.
+- Drift check: `git status` clean; HEAD `718b87ae` is the WIP commit and no foreign commits exist. Checkpoint claims match code: the proxy, 10 service routes, `worker.ts`, internal endpoint, and Prisma schema copy are present; root `app/lib/utils/auth.ts` uses `jose`.
+- Environment: restored with root `npm ci` (dependencies were absent).
+- Verification: `npx tsc --noEmit` exit 0; targeted auth/cloudflare suites 8/8, 70/70 pass. Full run previously recorded 125/1326.
+- Drift: `minor` (documentation only). Fixed `system-architecture.md` stale "pending" list and metadata; checked the completed auth contract test row in `task-queue.md`. No code changes.
+
+## Runner Interruption (added by CI)
+- Tool: opencode. Outcome: cancelled. Time: 2026-12-13T20:39:32Z.
+- Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49154857106
+- Resume with: Execute command: resume-session.md
