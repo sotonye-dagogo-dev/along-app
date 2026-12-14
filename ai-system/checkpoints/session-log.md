@@ -4205,3 +4205,49 @@ Approve the two open sub-decisions in `planning/cloudflare-migration.md` section
 - chain: resume-session.md -> sync-context.md | ran
 - chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
 - chain: sync-context.md -> checkpoints/in-progress.md | ran
+
+## Session - 2026-12-14 (resume-session: interrupted Sprint 96 Worker Previews and Edge-safe imports WIP PR #270)
+
+**Completed:**
+- Resumed the cancelled run for #261 (PR #270). The prior `execute-feature` slice had committed the `1.0.2` version bump, the `previews: {}` block in `wrangler.jsonc`, the `jose/jwt/sign` and `jose/jwt/verify` subpath imports, the `@upstash/redis/cloudflare` import, and the regression tests as `dab8ffc3`. It was interrupted before the final verification and docs pass.
+- Ran the mandatory drift check via `sync-context.md`. `git status` was clean and the WIP artifacts match the checkpoint claims: both `package.json` and both lockfiles at `1.0.2`, the README and CHANGELOG entries, the `previews` block with the top-level production cron, the Edge-safe imports, and the three new test assertions.
+- Verified the slice end to end: `npx tsc --noEmit --incremental false` exit 0; `npx next lint` exit 0 (warnings only); full Jest 126 suites / 1335 tests pass; `DIRECT_LOCAL_DB=... NODE_ENV=production npm run cf:build` exit 0 with no Edge Runtime, `CompressionStream`, or `process.version` warnings; `npx wrangler deploy --dry-run` exit 0 (27.9 MiB); `services/auth` `npm run typecheck` exit 0.
+- Reconciled the documentation drift: refreshed `index/state.md` to `1.0.2` with the Worker Previews and Edge-safe bullets and the new QA counts, added a `1.0.2` section to `index/file-summaries.md`, updated `index/repo-map.md`, recorded the verification in `planning/cloudflare-migration.md`, and refreshed `checkpoints/in-progress.md`.
+- No production behavior changed beyond the intended config and import changes.
+
+**Drift:** minor (documentation only: stale `state.md` version and next action, missing file summaries and repo-map entries). No architecture change, so `update-ai-system.md` was not invoked.
+
+**Files Modified:**
+- `wrangler.jsonc` - required `previews: {}` block; production `triggers.crons` unchanged (WIP commit).
+- `middleware.ts`, `app/lib/utils/auth.ts` - `jose/jwt/sign` and `jose/jwt/verify` subpath imports (WIP commit).
+- `app/lib/db/redis.ts` - `@upstash/redis/cloudflare` export (WIP commit).
+- `package.json`, `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json` - version `1.0.2` (WIP commit).
+- `CHANGELOG.md`, `README.md` - `1.0.2` release notes and baseline (WIP commit).
+- `app/__tests__/config/cloudflareMigration.test.ts`, `app/__tests__/config/authCrossIssuer.test.ts` - regression assertions (WIP commit).
+- `ai-system/checkpoints/in-progress.md` - resumption preflight receipt and idle status.
+- `ai-system/checkpoints/session-log.md` - this entry.
+- `ai-system/index/state.md` - `1.0.2` status, Worker Previews and Edge-safe bullets, QA counts, next action.
+- `ai-system/index/file-summaries.md` - `1.0.2` file summaries and metadata.
+- `ai-system/index/repo-map.md` - `1.0.2` paths and metadata.
+- `ai-system/planning/cloudflare-migration.md` - resume verification note.
+- `ai-system/planning/task-queue.md` - `1.0.2` rows (WIP commit).
+
+**Next Task:**
+- Re-run Cloudflare Workers Builds to confirm the preview deploy succeeds end to end after the `previews` block. Set preview secrets first.
+- Operational items that need credentials or dashboard access: Vercel project setup (Root Directory `services/auth`, Ignored Build Step), auth CI, Worker CPU measurement, preview URL protection, deploy workflows, cutover.
+- Code-only follow-ups: Node swap implementations (Cloudinary SDK to REST, `web-push` to Web Crypto, `@sentry/nextjs` to `@sentry/cloudflare`), Phase 1 CSR shell, Phase 2 config/secrets mapping, Phase 1 Prisma engine for Workers.
+
+**Assumptions Made:**
+- The interrupted run finished its code edits before cancellation, so the WIP commit is complete work that only needed verification and docs.
+- The `jose` subpath and `@upstash/redis/cloudflare` exports resolve as expected on both Next and Jest; both the build and the full suite confirm it.
+- `wrangler deploy --dry-run` is a valid config check for the `previews` block; the external preview deploy still needs its own run.
+
+**Notes / Blockers:**
+- Cloudflare Workers Builds still needs an external re-run; the dashboard log is not available in this runner.
+- CI secret-scan job still needs a maintainer token with `workflows` permission.
+- Root `vercel.json` cron stays until cutover.
+
+**Chain Ledger:**
+- chain: resume-session.md -> sync-context.md | ran
+- chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
+- chain: sync-context.md -> checkpoints/in-progress.md | ran

@@ -1,4 +1,5 @@
-import { jwtVerify, SignJWT } from "jose";
+import { jwtVerify } from "jose/jwt/verify";
+import { SignJWT } from "jose/jwt/sign";
 import { prisma } from "@/app/lib/db/prisma";
 import { cookies } from "next/headers";
 import {

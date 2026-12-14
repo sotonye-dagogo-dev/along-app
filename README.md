@@ -278,7 +278,7 @@ backup first. Review `.env.example` for transfer settings and keep
 ## Versioning
 
 The application version is tracked in `package.json` and follows Semantic
-Versioning. The current baseline is `1.0.1`, which marks the Cloudflare
+Versioning. The current baseline is `1.0.2`, which marks the Cloudflare
 migration. Use major for breaking platform or data changes, minor for
 features, and patch for fixes. `ai-system/VERSION` tracks the separate
 framework kit version and is not the application version.

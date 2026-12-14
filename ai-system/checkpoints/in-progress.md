@@ -2,30 +2,37 @@
 
 > **Metadata**
 >
-> - last-updated-by: resume-session 2026-12-14 (resumed interrupted WIP PR #269; fixed failing CORS guard, verified)
+> - last-updated-by: resume-session 2026-12-14 (resumed interrupted WIP PR #270; verified Worker Previews and Edge-safe imports)
 > - status: No active work
 
 ## Active Work
 
-None. The interrupted 2026-12-14 slice is complete and verified: build-time
-packages are reclassified into `dependencies` for both the root app and
-`services/auth`, the auth service has an env-driven CORS fallback, and the
-guard tests pass. The second Sprint 96 implementation slice remains complete:
-all 10 bcrypt/OTP route groups live in `services/auth` with their transitive
-libs, the same-origin `/api/auth/[...path]` proxy, the internal admin
-resend-verification endpoint, the `jose` swap with cross-issuer tests, and the
-Worker `scheduled` cron handler with `triggers.crons`.
+None. The 2026-12-14 `1.0.2` slice is complete and verified: `wrangler.jsonc`
+has the required `previews: {}` block (production cron unchanged), and the
+Edge-safe imports use `jose/jwt/sign`, `jose/jwt/verify`, and
+`@upstash/redis/cloudflare`. The regression tests pass and `cf:build` logs no
+Edge Runtime warnings.
+
+The prior 2026-12-14 slice is complete and verified: build-time packages are
+reclassified into `dependencies` for both the root app and `services/auth`, the
+auth service has an env-driven CORS fallback, and the guard tests pass. The
+second Sprint 96 implementation slice remains complete: all 10 bcrypt/OTP route
+groups live in `services/auth` with their transitive libs, the same-origin
+`/api/auth/[...path]` proxy, the internal admin resend-verification endpoint,
+the `jose` swap with cross-issuer tests, and the Worker `scheduled` cron handler
+with `triggers.crons`.
 
 The first slice remains complete: OpenNext adapter scaffolding, Workers build
 exclusion, DB-backed blog source, ISR, PWA allowlist with logout purge and v8
 bump, the `services/auth` scaffold, `.gitleaks.toml`, em-dash cleanup, and the
 `1.0.0` baseline.
 
-Still pending, in order: Vercel project setup, auth CI, Worker CPU measurement,
-preview protection, deploy workflows, cutover, and the CI secret-scan job
-(needs a maintainer token with `workflows` permission). The root `vercel.json`
-cron stays until cutover. Details are in `planning/cloudflare-migration.md`
-section 10.
+Still pending, in order: re-run the Cloudflare build to confirm the preview
+deploy, Vercel project setup, auth CI, Worker CPU measurement, preview
+protection, deploy workflows, Node swap implementations (Cloudinary, web-push,
+Sentry), cutover, and the CI secret-scan job (needs a maintainer token with
+`workflows` permission). The root `vercel.json` cron stays until cutover.
+Details are in `planning/cloudflare-migration.md` section 10.
 
 ## Preflight Receipt
 
@@ -66,3 +73,18 @@ section 10.
 - Tool: opencode. Outcome: cancelled. Time: 2026-12-14T13:44:38Z.
 - Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49293444439
 - Resume with: Execute command: resume-session.md
+
+## Runner Interruption (added by CI)
+- Tool: opencode. Outcome: cancelled. Time: 2026-12-14T20:25:25Z.
+- Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49379839241
+- Resume with: Execute command: resume-session.md
+
+### Resumption 2026-12-14 (resume-session, PR #270)
+
+- Commands: `resume-session.md`, then mandatory drift check via `sync-context.md`.
+- Files read: `checkpoints/in-progress.md`, `checkpoints/session-log.md`, `planning/task-queue.md`, `index/state.md`, `planning/cloudflare-migration.md` section 10, the WIP diff (`dab8ffc3`), `wrangler.jsonc`, `middleware.ts`, `app/lib/utils/auth.ts`, `app/lib/db/redis.ts`, the two touched tests, and the `jose` / `@upstash/redis` export maps.
+- Drift check: `git status` clean at HEAD `dab8ffc3` (the interrupted WIP commit). The version `1.0.2` bump (both `package.json`, both lockfiles, README, CHANGELOG), the `previews: {}` block, the `jose` subpath imports, the `@upstash/redis/cloudflare` import, and the three new regression assertions are present. Both lockfiles match their `package.json`.
+- Drift found: documentation only. `index/state.md` still named version `1.0.1` and the old "read the Cloudflare build log" next action; `index/file-summaries.md` and `index/repo-map.md` lacked the `1.0.2` entries. No code drift.
+- Environment: restored with root `npm ci` (1746 packages) and `npm ci` in `services/auth` (612 packages); Node 24, Linux headless, no database or deploy credentials.
+- Verification: `npx tsc --noEmit --incremental false` exit 0; `npx next lint` exit 0 (warnings only); full Jest 126 suites / 1335 tests pass; `DIRECT_LOCAL_DB=... NODE_ENV=production npm run cf:build` exit 0 with no Edge Runtime / `CompressionStream` / `process.version` warnings; `npx wrangler deploy --dry-run` exit 0 (27.9 MiB); `services/auth` `npm run typecheck` exit 0.
+- Drift: `minor` (documentation only). No architecture change, so `update-ai-system.md` was not invoked.

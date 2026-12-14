@@ -1,11 +1,25 @@
 # File Summaries
 
 > **Metadata**
-> - last-updated-by: resume-session 2026-12-14 (resumed WIP PR #269; Sprint 96 build fix and auth CORS)
-> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/126 suites 1332/1332, production-install cf:build 0)
+> - last-updated-by: resume-session 2026-12-14 (resumed WIP PR #270; Worker Previews and Edge-safe imports)
+> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/126 suites 1335/1335, production-install cf:build 0, wrangler dry-run 0)
 > - staleness-policy: refresh 1–3 lines per changed file on every sync; flag entries older than the file's last git commit
 
 > **Overview:** Compact per-file summaries for recently changed files (v4 index). Auto-derivable from git - prefer `git log -1 --format=%ad -- <file>` for ground truth.
+
+---
+
+## Sprint 96 - Worker Previews config and Edge-safe imports (2026-12-14, execute-feature)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `wrangler.jsonc` | Adds the required `previews: {}` block for `wrangler preview` / Workers Builds previews; production `triggers.crons` stays top level. Comments note Previews do not support crons or inherit production secrets. | 2026-12-14 |
+| `middleware.ts`, `app/lib/utils/auth.ts` | Import `jose/jwt/sign` and `jose/jwt/verify` subpaths instead of the barrel, dropping the unused JWE decompression path from the Edge bundle. | 2026-12-14 |
+| `app/lib/db/redis.ts` | Imports `Redis` from `@upstash/redis/cloudflare`, the Workers build that does not read `process.version`. | 2026-12-14 |
+| `package.json`, `package-lock.json` | Version `1.0.2`. | 2026-12-14 |
+| `services/auth/package.json`, `services/auth/package-lock.json` | Version `1.0.2`; lockfile matches. | 2026-12-14 |
+| `app/__tests__/config/cloudflareMigration.test.ts` | New guards for the `previews` block plus production cron, the `jose` subpaths, and the `@upstash/redis/cloudflare` export. | 2026-12-14 |
+| `app/__tests__/config/authCrossIssuer.test.ts` | Accepts `jose` subpath imports while still rejecting `jsonwebtoken` in the main app. | 2026-12-14 |
 
 ---
 
