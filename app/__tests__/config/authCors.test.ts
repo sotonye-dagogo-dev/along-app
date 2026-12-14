@@ -16,6 +16,16 @@ function read(rel: string): string {
   return fs.readFileSync(path.join(root, rel), "utf8");
 }
 
+// The guard is about executable code, not explanatory comments. Strip block
+// comments and whitespace-led line comments so a doc note that names an
+// example host cannot trip the check. `https://` is left intact because it is
+// not preceded by whitespace.
+function codeOnly(source: string): string {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/(^|\s)\/\/.*$/gm, "$1");
+}
+
 describe("auth service CORS contract", () => {
   const cors = read("services/auth/lib/cors.ts");
   const middleware = read("services/auth/middleware.ts");
@@ -27,8 +37,9 @@ describe("auth service CORS contract", () => {
 
   it("does not hardcode production or Vercel domains", () => {
     for (const source of [cors, middleware]) {
-      expect(source).not.toMatch(/alongng\.com/);
-      expect(source).not.toMatch(/\.vercel\.app/);
+      const code = codeOnly(source);
+      expect(code).not.toMatch(/alongng\.com/);
+      expect(code).not.toMatch(/\.vercel\.app/);
     }
   });
 

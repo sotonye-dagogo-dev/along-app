@@ -1,11 +1,25 @@
 # File Summaries
 
 > **Metadata**
-> - last-updated-by: sync-context 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 wiring)
-> - last-verified-against-code: 2026-12-10 (tsc 0, jest 122/122 suites 1303/1303, build clean with CI fake DB URLs)
+> - last-updated-by: resume-session 2026-12-14 (resumed WIP PR #269; Sprint 96 build fix and auth CORS)
+> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/126 suites 1332/1332, production-install cf:build 0)
 > - staleness-policy: refresh 1–3 lines per changed file on every sync; flag entries older than the file's last git commit
 
 > **Overview:** Compact per-file summaries for recently changed files (v4 index). Auto-derivable from git - prefer `git log -1 --format=%ad -- <file>` for ground truth.
+
+---
+
+## Sprint 96 - Cloudflare build fix and auth CORS fallback (2026-12-14, resume-session)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `package.json`, `package-lock.json` | Build-time packages move to `dependencies` so a production-only install can build. Version `1.0.1`. | 2026-12-14 |
+| `services/auth/package.json`, `services/auth/package-lock.json` | Same dependency reclassification for the auth service; version `1.0.1`. | 2026-12-14 |
+| `services/auth/lib/cors.ts` | Env-driven origin allowlist (`AUTH_ALLOWED_ORIGINS` plus the `NEXT_PUBLIC_APP_URL` origin, localhost defaults). No production host is hardcoded. | 2026-12-14 |
+| `services/auth/middleware.ts` | Applies the allowlist to `/api/auth/:path*`: 204 preflight, echoed allowlisted origin, credentials, `Vary: Origin`. | 2026-12-14 |
+| `app/__tests__/config/authCors.test.ts` | CORS contract test; strips comments before the hardcoded-domain guard so doc copy cannot trip it. | 2026-12-14 |
+| `app/__tests__/config/cloudflareMigration.test.ts` | Adds the production-dependency guard and expects `wrangler` under `dependencies`. | 2026-12-14 |
+| `scripts/lib/dbTransfer/codec.ts` | Type-only `Buffer` cast so a fresh `tsc` passes under `@types/node` 24 with TypeScript 5.6. No runtime change. | 2026-12-14 |
 
 ---
 

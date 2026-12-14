@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: sync-context 2026-12-10 (Sprint 95: session integrity, prompt persistence, navigation speed, GA4 call sites)
-> - last-verified-against-code: 2026-12-10 (14 changed source files reviewed; tsc 0, jest 122/122 suites 1303/1303, build clean)
+> - last-updated-by: resume-session 2026-12-14 (added Sprint 96 Cloudflare and auth-service paths)
+> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/1332, production-install cf:build 0)
 > - staleness-policy: auto-regenerable - can be derived from `Get-ChildItem -Recurse` or `tree` command. Manual content only where intent cannot be derived from structure.
 
 > **Overview:** Complete folder structure of the Along monorepo with purpose descriptions for each directory. This file is **auto-regenerable** - use tool-based discovery (filesystem MCP, git ls-tree) for ground truth, and treat manual entries here as supplementary context, not primary navigation.
@@ -130,6 +130,21 @@ along-app/
 ├── package.json             → Project manifest and scripts
 └── README.md                → Project overview
 ```
+
+---
+
+## Sprint 96 additions (2026-12-13 and 2026-12-14)
+
+| Path | Purpose |
+| ---- | ------- |
+| `services/auth/` | Standalone Next.js auth service for Vercel. Owns the 10 bcrypt/OTP route groups, copied auth libs, a Prisma schema copy, `vercel.json`, and an env sample. |
+| `services/auth/middleware.ts`, `services/auth/lib/cors.ts` | Env-driven CORS fallback for direct browser calls. The same-origin proxy stays primary. |
+| `open-next.config.ts` | OpenNext Cloudflare adapter config. |
+| `wrangler.jsonc` | Worker name, `main`, `nodejs_compat`, assets, observability, and the daily cron trigger. |
+| `worker.ts` | Worker entry that wraps the generated OpenNext `fetch` handler and adds the `scheduled` deletion sweep. |
+| `.gitleaks.toml` | Current-tree secret-scan config with a fixtures-only allowlist. |
+| `app/api/auth/[...path]/route.ts` | Same-origin proxy to `AUTH_SERVICE_URL` for the moved auth paths; 503 fail-closed. |
+| `app/lib/pwa/apiCachePurge.ts` | Clears the API cache on logout and identity change through `CLEAR_API_CACHE`. |
 
 ---
 

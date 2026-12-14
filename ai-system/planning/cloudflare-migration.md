@@ -500,6 +500,12 @@ not change the phase order.
 - Added the env-driven auth-service CORS fallback (`AUTH_ALLOWED_ORIGINS`,
   `NEXT_PUBLIC_APP_URL` origin merge, localhost defaults) plus contract tests.
   The same-origin proxy remains the primary path.
+- Resume verification (2026-12-14): the CORS contract guard now strips comments
+  before its hardcoded-domain scan, so explanatory copy cannot trip it. A fresh
+  `tsc` pass also fixed a pre-existing `Buffer.toString("base64")` narrowing
+  error in `scripts/lib/dbTransfer/codec.ts` that a stale build cache had
+  hidden. Lint, full Jest (126 suites / 1332 tests), and the
+  production-install `cf:build` pass locally.
 
 **Still pending (needs a later session):**
 
@@ -507,6 +513,9 @@ not change the phase order.
   for page and category, and its work is a bounded DB read plus slicing, so it
   is acceptable on Workers Free. The client-paging move stays an optional
   follow-up, not a blocker.
+- Cloudflare Workers Builds log for the WIP commit `622e9ac`: the external
+  build is still red even though the local production-install path is green.
+  The dashboard log is needed to tell whether a new cause remains.
 - Vercel project settings, the auth CI job, deploy workflows, and cutover.
 - CPU measurement on the real Worker.
 - Preview URL protection.

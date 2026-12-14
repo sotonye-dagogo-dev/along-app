@@ -1,15 +1,15 @@
 # Development Task Queue
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-14 (build dependency fix, auth CORS fallback, preview cleanup)
-> - last-synced: 2026-12-14 (Cloudflare production-install build verified; build-time deps reclassified; auth CORS fallback added)
+> - last-updated-by: resume-session 2026-12-14 (resumed WIP PR #269; build dependency fix and auth CORS fallback verified)
+> - last-synced: 2026-12-14 (build-time deps reclassified; CORS guard test fixed; production-install cf:build green)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
 
 ## Sprint 96 - Cloudflare migration, auth service split, branch previews (2026-12-13, plan-feature) [L]
 
-> **Section summary:** Planning locked on 2026-12-13, then a first implementation slice executed the same day. Done: the OpenNext adapter with a verified local `cf:build` and Workers build exclusion. Done: DB-backed blog source, ISR, and PWA allowlist with logout purge and v8. Done: the `services/auth` scaffold, `.gitleaks.toml`, OTP decision, em-dash cleanup, and `1.0.0` baseline. Done: auth route extraction with a same-origin proxy and the internal admin OTP endpoint. Done: the `jose` swap with cross-issuer tests and the Worker `scheduled` cron handler. Pending: Vercel project setup, auth CI, Worker CPU measurement, preview protection, deploy workflows, and cutover. The full plan is in `planning/cloudflare-migration.md`.
+> **Section summary:** Planning locked on 2026-12-13, then a first implementation slice executed the same day. Done: the OpenNext adapter with a verified local `cf:build` and Workers build exclusion. Done: DB-backed blog source, ISR, and PWA allowlist with logout purge and v8. Done: the `services/auth` scaffold, `.gitleaks.toml`, OTP decision, em-dash cleanup, and `1.0.0` baseline. Done: auth route extraction with a same-origin proxy and the internal admin OTP endpoint. Done: the `jose` swap with cross-issuer tests and the Worker `scheduled` cron handler. Done on 2026-12-14: the build-time dependency reclassification and the auth-service CORS fallback, both re-verified by `resume-session` (fresh tsc, full Jest, production-install `cf:build`). Pending: Vercel project setup, auth CI, Worker CPU measurement, preview protection, deploy workflows, and cutover. The full plan is in `planning/cloudflare-migration.md`.
 
 | Size | Task | Status |
 | ---- | ---- | ------ |

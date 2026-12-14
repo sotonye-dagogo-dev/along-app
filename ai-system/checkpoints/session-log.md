@@ -4163,3 +4163,45 @@ Approve the two open sub-decisions in `planning/cloudflare-migration.md` section
 - chain: resume-session.md -> sync-context.md | ran
 - chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
 - chain: sync-context.md -> checkpoints/in-progress.md | ran
+
+## Session - 2026-12-14 (resume-session: interrupted Sprint 96 build fix and auth CORS WIP PR #269)
+
+**Completed:**
+- Resumed the cancelled run for #261 (PR #269). The prior `execute-feature` slice had committed the build-time dependency reclassification, the auth-service CORS fallback, the guard test, and the plan/changelog updates as `622e9ac7`. It was interrupted before the final verification and docs pass.
+- Ran the mandatory drift check via `sync-context.md`. `git status` was clean and the WIP artifacts match the checkpoint claims. Found two defects the WIP had not verified: the new `authCors` guard failed because it scanned doc comments containing `.vercel.app`, and a fresh `tsc` failed on a pre-existing `Buffer.toString("base64")` narrowing error in `scripts/lib/dbTransfer/codec.ts` that a stale `.tsbuildinfo` had hidden.
+- Fixed the CORS guard to strip comments before the hardcoded-domain scan, so it checks executable code rather than explanatory copy. Fixed the Buffer narrowing with a type-only cast.
+- Restored dependencies and verified: `npx tsc --noEmit --incremental false` exit 0; `npm run lint` exit 0 (warnings only); full Jest 126 suites / 1332 tests pass; `npm ci --omit=dev` then `DIRECT_LOCAL_DB=... NODE_ENV=production npm run cf:build` exit 0. The auth service also passes `npm ci --omit=dev` then `npm run typecheck`.
+- No production behavior changed. The same-origin proxy stays the primary auth path and the CORS allowlist stays env-driven.
+
+**Drift:** minor (an unverified WIP test, a pre-existing type error, and missing final docs). No architecture change, so `update-ai-system.md` was not invoked.
+
+**Files Modified:**
+- `app/__tests__/config/authCors.test.ts` - comment-stripping helper before the hardcoded-domain guard.
+- `scripts/lib/dbTransfer/codec.ts` - type-only Buffer cast, no runtime change.
+- `ai-system/checkpoints/in-progress.md` - resumption preflight receipt and idle status.
+- `ai-system/checkpoints/session-log.md` - this entry.
+- `ai-system/index/state.md` - refreshed status and QA counts.
+- `ai-system/index/file-summaries.md` - Sprint 96 build-fix and CORS file summaries.
+- `ai-system/index/repo-map.md` - Sprint 96 paths and metadata.
+- `ai-system/planning/task-queue.md` - last-updated marker and verification note.
+- `ai-system/planning/cloudflare-migration.md` - section 10 resume verification and the open Cloudflare log item.
+
+**Next Task:**
+- Operational items that need credentials or dashboard access: Vercel project setup (Root Directory `services/auth`, Ignored Build Step), auth CI, Worker CPU measurement, preview URL protection, deploy workflows, cutover.
+- Code-only follow-ups if resuming without credentials: Phase 1 CSR shell, Phase 2 config/secrets mapping in `wrangler.jsonc`, Phase 1 Prisma engine for Workers.
+- Read the Cloudflare Workers Builds log for `622e9ac`. The local production-install path is green, but the external build was still red; the dashboard log is needed to tell whether a new cause remains.
+
+**Assumptions Made:**
+- The interrupted run finished its code edits before cancellation, so the WIP commit is complete work plus two unverified defects, not a half-written slice.
+- The type-only Buffer cast does not change runtime behavior; the `codec` tests still pass.
+- A local production-only install plus `cf:build` is a valid proxy for the Cloudflare build install. The external build status still needs its own log.
+
+**Notes / Blockers:**
+- Cloudflare Workers Builds reported failure for `622e9ac`. No build log is available in this runner.
+- CI secret-scan job still needs a maintainer token with `workflows` permission.
+- Root `vercel.json` cron stays until cutover.
+
+**Chain Ledger:**
+- chain: resume-session.md -> sync-context.md | ran
+- chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
+- chain: sync-context.md -> checkpoints/in-progress.md | ran
