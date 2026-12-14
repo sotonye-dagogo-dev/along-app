@@ -1,8 +1,8 @@
 # Development Task Queue
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-14 (Worker Previews config and Edge-safe imports)
-> - last-synced: 2026-12-14 (previews block added; jose subpaths and Upstash Cloudflare export; cf:build warning-free)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix)
+> - last-synced: 2026-12-14 (npm run build now produces .open-next/worker.js; 1.0.3)
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue for the Along application rebuild. Agents execute tasks top to bottom within the current sprint.
@@ -33,6 +33,7 @@
 | [S] | Auth CORS fallback: add an env-driven `AUTH_ALLOWED_ORIGINS` allowlist to `services/auth` with credentials, preflight, and `Vary: Origin`. Keep the same-origin proxy primary and add contract tests | [x] |
 | [S] | Worker Previews config: add the required `previews: {}` block to `wrangler.jsonc` for `wrangler preview` (Workers Builds preview builds), keep production `triggers.crons` at the top level, and document that Previews do not support crons and do not inherit production secrets. Verify config with `wrangler deploy --dry-run` | [x] |
 | [S] | Edge-safe imports: switch middleware and `app/lib/utils/auth.ts` to `jose/jwt/sign` and `jose/jwt/verify` subpaths, and `app/lib/db/redis.ts` to `@upstash/redis/cloudflare`. Confirm the middleware bundle drops `CompressionStream` and `process.version` and that `cf:build` logs no Edge Runtime warnings. Add guard tests | [x] |
+| [S] | OpenNext build step: make `npm run build` run `opennextjs-cloudflare build` (the Cloudflare build command) so it emits `.open-next/worker.js`. Move the Next build to `next:build` and point `open-next.config.ts` `buildCommand` at it to avoid recursion while keeping standalone mode. Chain the build in `cf:preview`/`cf:deploy`, confirm `wrangler.jsonc` `main` resolves the output, and add a guard test | [x] |
 | [M] | Node swap implementation: Cloudinary SDK to REST, `web-push` to Web Crypto, and `@sentry/nextjs` to `@sentry/cloudflare` with the section 4 parity tests. `jsonwebtoken` to `jose` is done in the main app | [ ] |
 | [M] | Phase 0 baseline: capture current Vercel parity metrics (core routes, auth routes, p95 latency, cron behavior) into `testing/` as the acceptance reference | [ ] |
 | [M] | Phase 1 adapter: add `@opennextjs/cloudflare` + `wrangler`; create `open-next.config.ts`, `wrangler.jsonc`, `worker.ts`; scripts `cf:build`/`cf:preview`/`cf:deploy`; Prisma generator/engine for Workers; keep pages and API untouched. Adapter scaffold + local `cf:build` verified; Prisma engine and Worker CPU pending | [ ] |

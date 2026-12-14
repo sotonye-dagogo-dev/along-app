@@ -1,11 +1,23 @@
 # File Summaries
 
 > **Metadata**
-> - last-updated-by: resume-session 2026-12-14 (resumed WIP PR #270; Worker Previews and Edge-safe imports)
-> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/126 suites 1335/1335, production-install cf:build 0, wrangler dry-run 0)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
+> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/126 suites 1336/1336, npm run build 0, wrangler dry-run 0)
 > - staleness-policy: refresh 1–3 lines per changed file on every sync; flag entries older than the file's last git commit
 
 > **Overview:** Compact per-file summaries for recently changed files (v4 index). Auto-derivable from git - prefer `git log -1 --format=%ad -- <file>` for ground truth.
+
+---
+
+## Sprint 96 - OpenNext build-step fix (2026-12-14, execute-feature, 1.0.3)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `package.json` | `build` now runs `opennextjs-cloudflare build`; the Next.js build moved to `next:build` (`prisma generate && next build`). `cf:preview`/`cf:deploy` build first. `vercel-build` unchanged. Version `1.0.3`. | 2026-12-14 |
+| `open-next.config.ts` | Sets `buildCommand: "npm run next:build"` so OpenNext drives the Next build (setting standalone mode) and `npm run build` does not recurse. | 2026-12-14 |
+| `app/__tests__/config/cloudflareMigration.test.ts` | New guard: `build` invokes OpenNext, `next:build` runs Next, and the config points at `next:build`. | 2026-12-14 |
+| `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json` | Version `1.0.3`. | 2026-12-14 |
+| `README.md`, `CHANGELOG.md` | Build pipeline note and `1.0.3` release notes. | 2026-12-14 |
 
 ---
 

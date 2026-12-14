@@ -1,8 +1,8 @@
 # Cloudflare Migration Plan
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 auth extraction, proxy, cron, cross-issuer tests)
-> - last-verified-against-code: 2026-12-13 (auth routes, cookie and token code, Vercel monorepo docs, PWA cache code, `.env.example`, CI)
+> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
+> - last-verified-against-code: 2026-12-14 (build pipeline scripts, open-next config, wrangler main, guard test)
 > - staleness-policy: re-verify before Phase 1 and after any route, auth, or data-layer change
 
 > **Overview:** Planning only. No application code changed. This document records the approved Sprint 96 decisions. The main Along app stays on Cloudflare Workers Free. Password and OTP hashing move to a separate auth service on Vercel. Preview environments use the production database with no write isolation. Blog content moves to the database. The PWA allowlist gains four endpoints under a logout purge. Phase 1 code changes wait for approval of this document.
@@ -547,15 +547,54 @@ not change the phase order.
   `npx wrangler deploy --dry-run` exit 0 (27.9 MiB); `services/auth`
   `npm run typecheck` exit 0. The external preview deploy still needs a re-run.
 
+**Missing OpenNext build step (2026-12-14, flagged gap):**
+
+- Root cause of the deploy failure after the Previews fix: `wrangler preview`
+  (the Cloudflare build deploy command) could not resolve
+  `./.open-next/worker.js`. The Cloudflare build command is `npm run build`,
+  and that script was `prisma generate && next build`. `next build` only emits
+  `.next`; it never runs the OpenNext adapter transform that creates
+  `.open-next/worker.js` and the rest of the Workers bundle. The build
+  therefore "succeeded" in the narrow sense that Next compiled, while never
+  producing anything Cloudflare could run.
+- Fix: `npm run build` now runs `opennextjs-cloudflare build` (confirmed binary
+  in `@opennextjs/cloudflare@1.21.0`). The Next.js build moved to
+  `npm run next:build` (`prisma generate && next build`), and
+  `open-next.config.ts` sets `buildCommand: "npm run next:build"`.
+- Why not the literal `... && opennextjs-cloudflare build` chain: the OpenNext
+  build command invokes the `package.json` `build` script itself. Putting it in
+  `build` would recurse. It also calls `setStandaloneBuildMode`
+  (`NEXT_PRIVATE_STANDALONE`) before running the inner build, so a bare
+  `next build` followed by `--skipNextBuild` would miss standalone output. The
+  `buildCommand` indirection keeps the CLI in charge of the Next build and runs
+  it exactly once.
+- `cf:build` is now `npm run build`. `cf:preview` and `cf:deploy` run the build
+  first because the OpenNext `preview`/`deploy` commands do not build; they
+  read the compiled config that the build writes.
+- `vercel-build` is unchanged (it stays `next build`; Vercel uses it for the
+  root app until cutover and for `services/auth`).
+- `wrangler.jsonc` `main` stays `./worker.ts`; that wrapper imports
+  `./.open-next/worker.js` (it adds the cron `scheduled` handler). The path
+  matches the OpenNext output after the build. No stale path existed.
+- Pipeline audit: the full chain is now `prisma generate` (inside
+  `next:build`) -> `next build` (inside `next:build`) -> OpenNext transform
+  (inside `build`). No other required deploy step was missing. `wrangler`
+  deploy/preview only consume the built output.
+- Guard: `app/__tests__/config/cloudflareMigration.test.ts` asserts that
+  `build` invokes OpenNext, `next:build` runs the Next build, and the config
+  points at `next:build`.
+
 **Still pending (needs a later session):**
+
 
 - `/blog` list page: kept as the one SSR page for now. It reads `searchParams`
   for page and category, and its work is a bounded DB read plus slicing, so it
   is acceptable on Workers Free. The client-paging move stays an optional
   follow-up, not a blocker.
-- Cloudflare Workers Builds: re-run after the `previews` block addition and
-  confirm the preview deploy succeeds end to end, not just the build. Set the
-  preview secrets in the Cloudflare dashboard first.
+- Cloudflare Workers Builds: re-run after the OpenNext build-step fix and the
+  `previews` block addition. Confirm the build produces `.open-next/worker.js`
+  and the preview deploy succeeds end to end, not just the Next compile. Set
+  the preview secrets in the Cloudflare dashboard first.
 - Node swap implementations: `jsonwebtoken` to `jose` is done in the main app.
   Cloudinary SDK to REST, `web-push` to Web Crypto, and `@sentry/nextjs` to
   `@sentry/cloudflare` are still approved but not implemented; add each as its
