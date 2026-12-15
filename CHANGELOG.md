@@ -36,6 +36,21 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
   401 by design.
 - Added tests for cookie domain resolution, strict/lenient site-config reads,
   maintenance defaults, and the Hyperdrive/cookie-domain worker config.
+- Fix the Cloudflare Workers Builds deploy failure after the `main` merge.
+  `wrangler deploy` delegates to `opennextjs-cloudflare deploy` in OpenNext
+  projects, and OpenNext's deploy calls Wrangler `getPlatformProxy`, which
+  requires a local Hyperdrive connection string even for a remote deploy.
+  Added a non-secret `localConnectionString` placeholder (loopback Postgres)
+  to the `HYPERDRIVE` binding so the CI deploy can enumerate bindings; the
+  deployed Worker still receives only the Hyperdrive `id`. Local development
+  overrides it with `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`.
+- Enable Worker Preview URLs with `preview_urls: true`. A custom-domain route
+  otherwise disables `workers.dev`, which is why a Preview deploy reported no
+  active URL. The `previews` block now repeats every non-secret runtime var
+  (Previews do not inherit production settings) and binds the approved
+  production Hyperdrive config (no preview write isolation). Preview auth
+  cookies use the new `AUTH_COOKIE_DOMAIN=host-only` sentinel because a
+  workers.dev host cannot set a `.alongng.com` cookie.
 
 ### [1.0.4] - 2026-12-15 - Prisma Workers runtime and production custom domain
 

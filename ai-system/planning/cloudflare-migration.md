@@ -686,3 +686,43 @@ not change the phase order.
   events, all `200 outcome=ok`, with no `timeout exceeded` and no hung
   cancellations. `/api/stats` is a `404` (route not present). Redis `1016`
   cache warnings remain non-fatal.
+
+## Cloudflare CI deploy + Preview URLs (2026-12-15)
+
+- Root cause of the post-merge `main` deploy failure: `npx wrangler deploy`
+  auto-delegates to `opennextjs-cloudflare deploy` in OpenNext projects unless
+  `OPEN_NEXT_DEPLOY` is set. OpenNext's deploy calls Wrangler's
+  `getPlatformProxy`, which calls `applyHyperdriveEnvVars(config, local=true)`
+  and throws when a Hyperdrive binding has neither `localConnectionString` nor
+  `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`. The deploy is
+  remote, but the local proxy is still constructed. Wrangler `4.173.1`,
+  `@opennextjs/cloudflare` `1.21.0`.
+- Fix: added a loopback placeholder `localConnectionString`
+  (`postgresql://postgres:postgres@127.0.0.1:5432/along_local`) to the
+  production `HYPERDRIVE` binding. The env var takes precedence when present,
+  and the uploaded Worker receives only the Hyperdrive `id`; the placeholder is
+  never used by the deployed Worker. Real local development overrides it with
+  `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`.
+- Preview URL root cause: the `alongng.com` custom-domain route disables the
+  `workers.dev` hostname, and Worker Previews do not inherit production routes,
+  vars, or bindings. Without `preview_urls: true` a Preview has no host.
+  Added `"preview_urls": true`, which yields
+  `<preview>-along-app.<subdomain>.workers.dev`.
+- `previews` is now a real second environment: `previews.vars` repeats every
+  non-secret runtime var, and `previews.hyperdrive` binds the approved
+  production Hyperdrive config (section 5: previews use production data with
+  no write isolation). `AUTH_COOKIE_DOMAIN` is `"host-only"` in previews via
+  the new sentinel in `authCookieDomain()`; a workers.dev host cannot set a
+  `.alongng.com` cookie.
+- Preview limitations to keep in mind: secrets are not inherited (set them with
+  `wrangler preview base-config secret put <NAME>`), crons do not run, and
+  `AUTH_SERVICE_URL`/`NEXT_PUBLIC_APP_URL` still point at production. The auth
+  proxy passes the production `Domain=.alongng.com` `Set-Cookie` through
+  unchanged, which a workers.dev host rejects, so end-to-end preview sign-in
+  still needs a preview auth service. Protect preview URLs with Cloudflare
+  Access because preview writes reach the production database.
+- Verification: `getPlatformProxy({ configPath: "wrangler.jsonc" })` now
+  resolves `HYPERDRIVE` with the loopback placeholder; `wrangler deploy
+  --dry-run` exit 0 and reports `env.HYPERDRIVE (c978ed... )` by id only.
+  The deploy itself still has to be re-run from `main` and a preview branch to
+  confirm the Cloudflare-side result.

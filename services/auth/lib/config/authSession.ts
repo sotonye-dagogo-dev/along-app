@@ -67,6 +67,9 @@ export const AUTH_SESSION_CONFIG = {
 /** `rm` (remember-me) claim name on the refresh JWT. Legacy tokens omit it. */
 export const REFRESH_REMEMBER_CLAIM = "rm";
 
+/** Explicit `AUTH_COOKIE_DOMAIN` value for host-only cookies (workers.dev Previews). */
+export const AUTH_COOKIE_DOMAIN_HOST_ONLY = "host-only";
+
 /**
  * `Domain` attribute for the auth cookies.
  *
@@ -77,11 +80,14 @@ export const REFRESH_REMEMBER_CLAIM = "rm";
  * `401 Not authenticated` on `/api/suggestions`). Scoping to the registrable
  * domain (leading dot) keeps the session shared across every subdomain.
  *
- * `AUTH_COOKIE_DOMAIN` overrides the default; unset outside production keeps
- * host-only cookies for localhost/preview hosts that reject a domain.
+ * `AUTH_COOKIE_DOMAIN` overrides the default. Setting it to `"host-only"`
+ * explicitly omits the Domain attribute for workers.dev Preview URLs that
+ * cannot set a `.alongng.com` cookie; leaving it unset outside production
+ * also keeps host-only cookies for localhost/local preview hosts.
  */
 export function authCookieDomain(): string | undefined {
   const configured = (process.env.AUTH_COOKIE_DOMAIN ?? "").trim();
+  if (configured === AUTH_COOKIE_DOMAIN_HOST_ONLY) return undefined;
   if (configured) return configured;
   return process.env.NODE_ENV === "production" ? ".alongng.com" : undefined;
 }

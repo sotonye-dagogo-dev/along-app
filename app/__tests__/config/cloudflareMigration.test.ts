@@ -142,6 +142,24 @@ describe("cloudflare migration scaffolding", () => {
     expect(wrangler).toMatch(/"crons"\s*:\s*\[[^\]]*"0 2 \* \* \*"/);
   });
 
+  it("enables workers.dev Preview URLs and configures the Preview runtime", () => {
+    const wrangler = read("wrangler.jsonc");
+    expect(wrangler).toMatch(/"preview_urls"\s*:\s*true/);
+    expect(wrangler).toMatch(
+      /"previews"\s*:\s*\{[\s\S]*?"vars"\s*:\s*\{[\s\S]*?"AUTH_COOKIE_DOMAIN"\s*:\s*"host-only"/
+    );
+    expect(wrangler).toMatch(
+      /"previews"\s*:\s*\{[\s\S]*?"hyperdrive"\s*:\s*\[[\s\S]*?"binding"\s*:\s*"HYPERDRIVE"/
+    );
+  });
+
+  it("gives OpenNext's local platform proxy a non-production Hyperdrive string", () => {
+    const wrangler = read("wrangler.jsonc");
+    expect(wrangler).toMatch(
+      /"localConnectionString"\s*:\s*"postgresql:\/\/[^"]*127\.0\.0\.1[^"]*"/
+    );
+  });
+
   it("uses edge-safe jose subpaths instead of the full barrel", () => {
     for (const rel of ["middleware.ts", "app/lib/utils/auth.ts"]) {
       const source = read(rel);

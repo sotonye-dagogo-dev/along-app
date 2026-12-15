@@ -6,6 +6,10 @@
   "main": "./worker.ts",
   "compatibility_date": "2026-12-13",
   "compatibility_flags": ["nodejs_compat"],
+  // A custom-domain route (below) disables workers.dev by default, so a
+  // Preview build otherwise has no active URL. Enabling preview_urls gives
+  // each Preview a `<preview>-along-app.<subdomain>.workers.dev` URL.
+  "preview_urls": true,
   // Non-sensitive runtime configuration. Wrangler treats this file as the
   // source of truth: a deploy replaces plain-text vars with whatever is here.
   // Keep every value the app reads at runtime in this block, or the next
@@ -50,7 +54,16 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "c978ed7076ad4aa0947d5049e7de0d54"
+      "id": "c978ed7076ad4aa0947d5049e7de0d54",
+      // OpenNext's `deploy` command calls Wrangler's getPlatformProxy to
+      // enumerate bindings. That local-proxy path requires a Postgres
+      // connection string even though the deploy itself is remote, so a CI
+      // `wrangler deploy` failed with "When developing locally...". This
+      // placeholder is only for that local enumeration: the deployed Worker
+      // receives the Hyperdrive `id` above, never this string. For real local
+      // development, override it with
+      // CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE.
+      "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:5432/along_local"
     }
   ],
   "assets": {
@@ -67,10 +80,42 @@
   },
   // Worker Previews (npx wrangler preview, also used by Workers Builds Preview
   // Builds). The block is required even when empty. Previews do not inherit
-  // production settings, so any preview-only vars or bindings belong here.
-  // Cron triggers are not supported in Previews - the production schedule
-  // above is the only place crons run. Secrets are set per preview with
-  // `wrangler preview secret put <NAME>` because previews do not inherit
-  // production secrets.
-  "previews": {}
+  // production settings, so every runtime var and binding a Preview needs is
+  // repeated here. Cron triggers are not supported in Previews - the
+  // production schedule above is the only place crons run. Secrets are set
+  // per preview with `wrangler preview base-config secret put <NAME>` because
+  // previews do not inherit production secrets.
+  "previews": {
+    "vars": {
+      // "host-only" is an explicit sentinel for authSession.ts: a workers.dev
+      // Preview host cannot set a `.alongng.com` cookie, so omit the Domain
+      // attribute there and keep production on `.alongng.com`.
+      "AUTH_COOKIE_DOMAIN": "host-only",
+      "AUTH_SERVICE_URL": "https://auth.alongng.com",
+      "EMAIL_FROM": "mail@alongng.com",
+      "NEXT_PUBLIC_API_URL": "/api",
+      "NEXT_PUBLIC_APP_URL": "https://alongng.com",
+      "NEXT_PUBLIC_APP_VERSION": "1.0.5",
+      "NEXT_PUBLIC_ENABLE_SW_IN_DEV": "false",
+      "NODE_ENV": "production",
+      "PLATFORM_USER_EMAIL": "alongtoanywhere@gmail.com",
+      "PROJECT_ENV": "production",
+      "VAPID_MAILTO": "mailto:alongtoanywhere@gmail.com",
+      "NEXT_PUBLIC_VAPID_PUBLIC_KEY": "BGTcrlY7pKKdGFbdoAQE9R9tah8Zm0uFaaC0r9IPrQl7_JTS5ZCsFJkUwTxgpQT9aOmmGy_UopazeiWqF_b3vUU",
+      "VAPID_PUBLIC_KEY": "BGTcrlY7pKKdGFbdoAQE9R9tah8Zm0uFaaC0r9IPrQl7_JTS5ZCsFJkUwTxgpQT9aOmmGy_UopazeiWqF_b3vUU"
+    },
+    // Approved plan decision (ai-system/planning/cloudflare-migration.md
+    // section 5): Previews share the production database with no write
+    // isolation. Preview writes persist, so protect Preview URLs with
+    // Cloudflare Access before sharing them.
+    "hyperdrive": [
+      {
+        "binding": "HYPERDRIVE",
+        "id": "c978ed7076ad4aa0947d5049e7de0d54",
+        // Same local-only placeholder as the production binding: `wrangler
+        // preview` also builds a local platform proxy before it uploads.
+        "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:5432/along_local"
+      }
+    ]
+  }
 }
