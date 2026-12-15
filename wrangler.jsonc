@@ -6,6 +6,17 @@
   "main": "./worker.ts",
   "compatibility_date": "2026-12-13",
   "compatibility_flags": ["nodejs_compat"],
+  // Production custom domain. `custom_domain: true` makes Wrangler create and
+  // maintain the DNS record and managed certificate, and attach the apex to
+  // this Worker on deploy. This replaces the old manual dashboard binding so
+  // the route is reproducible from the config. Custom Domains match the exact
+  // hostname, so the pattern has no `/*` suffix.
+  "routes": [
+    {
+      "pattern": "alongng.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

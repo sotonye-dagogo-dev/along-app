@@ -7,6 +7,26 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
 
 ## Along Application Releases
 
+### [1.0.4] - 2026-12-15 - Prisma Workers runtime and production custom domain
+
+- Fix the production `/api/posts/feed` 500. Cloudflare's tail showed
+  `CompileError: WebAssembly.Module(): Wasm code generation disallowed by
+  embedder` from Prisma's query compiler: the generated client used the default
+  Node runtime, which decodes a base64 WASM string and calls
+  `new WebAssembly.Module()` at query time, and Workers forbids runtime WASM
+  compilation.
+- Set the Prisma generator `runtime = "cloudflare"` so the client imports the
+  query-compiler WASM as a static module that Wrangler bundles at build time.
+  The Vercel auth service keeps its own Node schema.
+- Build Next with Turbopack (`next:build`/`vercel-build`) so OpenNext can patch
+  Prisma's WASM chunk loading into a static import. Turbopack is also used by
+  `dev` for the same reason.
+- Bind `alongng.com` to the production Worker from `wrangler.jsonc` with a
+  `routes` custom domain, replacing the manual dashboard binding.
+- Relax the auth schema-copy guard to compare the datasource and models only,
+  since the generator block now intentionally differs per target, and add guard
+  tests for the Prisma runtime, Turbopack build, and custom domain.
+
 ### [1.0.3] - 2026-12-14 - Run the OpenNext build before the Wrangler deploy
 
 - Fix the deploy failure where `worker.ts` could not resolve

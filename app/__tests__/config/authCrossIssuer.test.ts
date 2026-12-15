@@ -115,9 +115,21 @@ describe("auth service contract copies", () => {
     }
   });
 
-  it("keeps the Prisma schema copy identical to the root schema", () => {
-    expect(read("services/auth/prisma/schema.prisma")).toBe(
-      read("prisma/schema.prisma")
+  it("keeps the Prisma schema copy identical to the root schema (models only)", () => {
+    // The generator blocks intentionally differ by deployment target: the
+    // Cloudflare Worker needs runtime="cloudflare" for static WASM, while the
+    // Vercel/Node auth service keeps the Node runtime. Everything from the
+    // datasource and models onward must stay byte-identical.
+    const stripGenerator = (schema: string): string =>
+      schema.replace(/generator client \{[\s\S]*?\}\n/, "");
+    expect(stripGenerator(read("services/auth/prisma/schema.prisma"))).toBe(
+      stripGenerator(read("prisma/schema.prisma"))
+    );
+    expect(read("prisma/schema.prisma")).toMatch(
+      /runtime\s*=\s*["']cloudflare["']/
+    );
+    expect(read("services/auth/prisma/schema.prisma")).not.toMatch(
+      /runtime\s*=\s*["']cloudflare["']/
     );
   });
 

@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
-> - last-verified-against-code: 2026-12-14 (tsc 0; Jest 126/1336; npm run build 0; wrangler dry-run 0)
+> - last-updated-by: execute-feature 2026-12-15 (Prisma Workers runtime + custom domain; 1.0.4)
+> - last-verified-against-code: 2026-12-15 (tsc 0; jest 126/1339; npm run build 0; wrangler dry-run 0)
 > - staleness-policy: re-verify before trusting if any architecture-affecting commits have been made since last-verified-against-code
 
 > **Overview:** Along is a single Next.js 15 application serving both frontend and API routes. The architecture follows a layered pattern: Next.js App Router (pages + layouts) on top of API routes, which delegate to an OOP service layer using the repository pattern, backed by PostgreSQL via Prisma and Redis for caching. The frontend uses a universal component library (App\* wrappers around Ant Design) with context-driven state management. The application is PWA-enabled with offline support and push notifications.
@@ -27,7 +27,13 @@ auth route extraction behind the same-origin proxy, the internal
 `resend-verification` endpoint, the `jose` swap with cross-issuer tests, and the
 Worker `scheduled` cron handler. The deploy build chain is
 `npm run build` -> `opennextjs-cloudflare build` -> `npm run next:build`
-(`prisma generate && next build`), so the build emits `.open-next/worker.js`.
+(`prisma generate && next build --turbopack`), so the build emits
+`.open-next/worker.js`. Turbopack is required: the Prisma generator uses
+`runtime = "cloudflare"` and imports the query compiler as a static `.wasm`
+module, and OpenNext patches Turbopack's WASM chunk loading into a deploy-time
+import (Workers forbids runtime WASM compilation; the Node runtime previously
+threw `Wasm code generation disallowed by embedder` on `/api/posts/feed`).
+`wrangler.jsonc` binds the `alongng.com` custom domain through `routes`.
 Pending: Vercel project setup and auth CI, Worker CPU measurement, preview
 protection, deploy workflows, and cutover. Runtime cost guidance below still
 describes the Vercel baseline until cutover.
