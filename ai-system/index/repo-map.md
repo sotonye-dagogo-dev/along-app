@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; full build chain documented)
-> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/1336, npm run build 0, wrangler dry-run 0)
+> - last-updated-by: execute-feature 2026-12-15 (Prisma Workers runtime + custom domain; 1.0.4)
+> - last-verified-against-code: 2026-12-15 (tsc 0, lint 0 warnings-only, jest 126/1339, npm run build 0, wrangler dry-run 0)
 > - staleness-policy: auto-regenerable - can be derived from `Get-ChildItem -Recurse` or `tree` command. Manual content only where intent cannot be derived from structure.
 
 > **Overview:** Complete folder structure of the Along monorepo with purpose descriptions for each directory. This file is **auto-regenerable** - use tool-based discovery (filesystem MCP, git ls-tree) for ground truth, and treat manual entries here as supplementary context, not primary navigation.

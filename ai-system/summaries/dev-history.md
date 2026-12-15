@@ -2173,3 +2173,27 @@ The Cloudflare build was invoking `npm run build`, which only ran `prisma genera
 **Files:**
 - Created: none.
 - Edited: `package.json`, `open-next.config.ts`, `app/__tests__/config/cloudflareMigration.test.ts`, `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json`, `README.md`, `CHANGELOG.md`, and the ai-system state/plan/queue/index/log docs.
+
+---
+
+## 2026-12-15 - Sprint 96: Prisma Workers runtime + production custom domain (1.0.4)
+
+**Summary:**
+The production `/api/posts/feed` 500 was Prisma's query compiler hitting `Wasm code generation disallowed by embedder` on Workers. The generated client used the Node runtime, which compiles WASM at query time. Setting `runtime = "cloudflare"` emits the query compiler as a static module that Wrangler bundles, and building with Turbopack lets OpenNext patch the WASM chunk load into a deploy-time import. The production domain is now bound from `wrangler.jsonc` instead of a manual dashboard step.
+
+**Completed:**
+- Root Prisma generator set to `runtime = "cloudflare"` and the client regenerated (`wasm-compiler-edge`, static `query_compiler_bg.wasm`).
+- `dev`, `next:build`, and `vercel-build` build with Turbopack; a webpack build cannot parse the `.wasm?module` import.
+- `wrangler.jsonc` gains a `routes` custom domain for `alongng.com`.
+- Auth schema-copy guard compares datasource/models only; root must use the cloudflare runtime and the auth copy must not.
+- Guard tests added for the Prisma runtime, Turbopack build, and custom domain.
+- Version bumped to `1.0.4`.
+- QA: tsc 0; lint 0 (warnings only); Jest 126 suites / 1339 tests; `npm run build` exit 0 with `.open-next/worker.js`; `wrangler deploy --dry-run` exit 0 (26.7 MiB). No live deploy from this branch; production follows the `main` cutover.
+
+**Key Changes:**
+- Prisma on Workers now uses a build-time static WASM import; runtime WASM compilation is gone.
+- Turbopack is required for the main Next build, not just dev.
+
+**Files:**
+- Created: none.
+- Edited: `prisma/schema.prisma`, `app/generated/prisma/*`, `package.json`, `wrangler.jsonc`, `app/__tests__/config/authCrossIssuer.test.ts`, `app/__tests__/config/cloudflareMigration.test.ts`, both lockfiles, `services/auth/package.json`, `README.md`, `CHANGELOG.md`, and the ai-system state/plan/queue/index/log docs.
