@@ -4300,3 +4300,52 @@ Approve the two open sub-decisions in `planning/cloudflare-migration.md` section
 **Chain Ledger:**
 - chain: execute-feature.md -> sync-context.md | ran
 - chain: execute-feature.md -> update-ai-system.md | skipped(no-architecture-impact; S-sized build-script fix; index/state/architecture/queue docs refreshed inline)
+
+---
+
+## Session - 2026-12-15 (Prisma Workers runtime + custom domain, 1.0.4; resumed PR #273)
+
+**Completed:**
+- Resumed from the interrupted WIP commit `b986e930` (`resume-session.md`) and ran the mandatory `sync-context.md` drift check. No foreign commits; checkpoint claims matched the code.
+- Root cause of the production feed 500 confirmed in the checkpoint evidence: Prisma's Node runtime compiles its query compiler WASM at runtime, and Workers forbids that (`Wasm code generation disallowed by embedder`).
+- Kept and verified the WIP fix: `prisma/schema.prisma` generator `runtime = "cloudflare"`, regenerated client on `@prisma/client/runtime/wasm-compiler-edge` with a static `query_compiler_bg.wasm`, and the `wrangler.jsonc` `routes` custom domain for `alongng.com`.
+- Determined the `--turbopack` additions (`dev`, `next:build`, `vercel-build`) are required, not incidental: a webpack build fails with `Module parse failed` on `.wasm?module`, while the Turbopack build lets OpenNext patch the WASM chunk load. Documented this in the plan, architecture, and changelog.
+- Updated the auth schema-copy guard to compare the datasource/models only (the generator now differs by target) and added guards for the Prisma runtime, the Turbopack build, and the custom domain.
+- Bumped the app to `1.0.4` (both packages, both lockfiles, README, CHANGELOG) and refreshed the ai-system state, plan, queue, indexes, architecture, history, checkpoint, and this log.
+
+**QA gate (all run in-runner):**
+- `npx tsc --noEmit --incremental false`: exit 0.
+- `npm run lint`: exit 0 (pre-existing warnings only).
+- `npx jest --ci --maxWorkers=2 --silent`: 126/126 suites, 1339/1339 tests.
+- `DIRECT_LOCAL_DB=... NODE_ENV=production npm run build`: exit 0 with Turbopack; `.open-next/worker.js` and the query-compiler `.wasm` chunks emitted.
+- `npx wrangler deploy --dry-run`: exit 0, 26.7 MiB uncompressed / 5.9 MiB gzip.
+
+**Files Modified:**
+- `prisma/schema.prisma` - generator `runtime = "cloudflare"`.
+- `app/generated/prisma/*` - regenerated client (`wasm-compiler-edge`, static `query_compiler_bg.wasm` + `.js`).
+- `package.json` - `--turbopack` on `dev`/`next:build`/`vercel-build`; version `1.0.4`.
+- `wrangler.jsonc` - `routes` custom domain for `alongng.com`.
+- `app/__tests__/config/authCrossIssuer.test.ts` - models-only schema comparison + runtime assertions.
+- `app/__tests__/config/cloudflareMigration.test.ts` - Prisma runtime, Turbopack build, custom-domain guards.
+- `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json` - version `1.0.4`.
+- `README.md`, `CHANGELOG.md` - `1.0.4` baseline and release notes.
+- `ai-system/planning/cloudflare-migration.md`, `ai-system/planning/task-queue.md`, `ai-system/system-architecture.md`, `ai-system/summaries/dev-history.md`, `ai-system/index/state.md`, `ai-system/index/file-summaries.md`, `ai-system/index/repo-map.md`, `ai-system/checkpoints/in-progress.md`, `ai-system/checkpoints/session-log.md`.
+
+**Next Task:**
+- Merge to `main`, deploy the Worker (the `routes` block binds `alongng.com`), then confirm `GET https://alongng.com/api/posts/feed` returns 200 and authenticated suggestions return 200.
+- Operational items: Vercel auth project settings, auth CI, Worker CPU measurement, preview URL protection, deploy workflows, Node swaps, cutover, CI secret-scan job.
+
+**Assumptions Made:**
+- The WIP's Turbopack changes were intentional and necessary; the webpack failure reproduces locally, so reverting them would leave the build broken.
+- No live database URL is available in this runner, so the final feed smoke test depends on the production deploy.
+- The static WASM chunk is correctly patched by OpenNext 1.21.0 for Next 15.5 Turbopack builds; the build and dry-run confirm the chunk is emitted and bundled.
+
+**Notes / Blockers:**
+- Production deploy was not run from this PR branch; the plan routes production deploys through `main`.
+- CI secret-scan job still needs a maintainer token with `workflows` permission.
+- Root `vercel.json` cron stays until cutover.
+
+**Chain Ledger:**
+- chain: resume-session.md -> sync-context.md | ran
+- chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
+- chain: sync-context.md -> checkpoints/in-progress.md | ran

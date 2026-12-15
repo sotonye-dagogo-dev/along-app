@@ -1,8 +1,8 @@
 # Cloudflare Migration Plan
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
-> - last-verified-against-code: 2026-12-14 (build pipeline scripts, open-next config, wrangler main, guard test)
+> - last-updated-by: execute-feature 2026-12-15 (Prisma Workers runtime + custom domain; 1.0.4)
+> - last-verified-against-code: 2026-12-15 (Prisma runtime, Turbopack build, wrangler routes, guard tests)
 > - staleness-policy: re-verify before Phase 1 and after any route, auth, or data-layer change
 
 > **Overview:** Planning only. No application code changed. This document records the approved Sprint 96 decisions. The main Along app stays on Cloudflare Workers Free. Password and OTP hashing move to a separate auth service on Vercel. Preview environments use the production database with no write isolation. Blog content moves to the database. The PWA allowlist gains four endpoints under a logout purge. Phase 1 code changes wait for approval of this document.
@@ -583,6 +583,32 @@ not change the phase order.
 - Guard: `app/__tests__/config/cloudflareMigration.test.ts` asserts that
   `build` invokes OpenNext, `next:build` runs the Next build, and the config
   points at `next:build`.
+
+**Prisma WASM runtime + production custom domain (2026-12-15, 1.0.4):**
+
+- Live evidence before the fix: `GET https://alongng.com/` = 200 but
+  `GET /api/posts/feed` = 500. `wrangler tail` captured
+  `CompileError: WebAssembly.Module(): Wasm code generation disallowed by
+  embedder` from Prisma's query compiler (plus a Redis 1016 warning on a guest
+  cache miss that falls through, so Redis was not the cause).
+- Root cause: the generated client used Prisma's default Node runtime, which
+  decodes the query compiler from base64 and calls `new WebAssembly.Module()`
+  at query time. Workers forbids runtime WASM compilation.
+- Fix: `prisma/schema.prisma` sets the generator `runtime = "cloudflare"`, which
+  emits a static `query_compiler_bg.wasm?module` import. The generated client
+  now imports `@prisma/client/runtime/wasm-compiler-edge` and ships the
+  query-compiler `.wasm` in `app/generated/prisma/internal/`.
+- Build requirement: the static `.wasm` import is not understood by Next's
+  webpack build. `next:build`, `vercel-build`, and `dev` pass `--turbopack`, so
+  OpenNext's Turbopack WASM patcher rewrites the chunk load into a deploy-time
+  import. A webpack build fails with `Module parse failed` on the `.wasm`.
+- Production routing: `wrangler.jsonc` gains a `routes` block with
+  `pattern: "alongng.com"` and `custom_domain: true`, so the apex is bound to
+  the production Worker from config instead of a manual dashboard step.
+- Auth service: `services/auth/prisma/schema.prisma` keeps its Node runtime; the
+  schema-copy guard now compares the datasource and models only.
+- Guards: `app/__tests__/config/cloudflareMigration.test.ts` asserts the root
+  Prisma runtime, the Turbopack build, and the custom domain route.
 
 **Still pending (needs a later session):**
 

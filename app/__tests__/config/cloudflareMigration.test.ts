@@ -156,4 +156,29 @@ describe("cloudflare migration scaffolding", () => {
     expect(source).toMatch(/from\s+["']@upstash\/redis\/cloudflare["']/);
     expect(source).not.toMatch(/from\s+["']@upstash\/redis["']/);
   });
+
+  it("generates the Prisma client with the static-WASM Cloudflare runtime", () => {
+    const rootSchema = read("prisma/schema.prisma");
+    expect(rootSchema).toMatch(/runtime\s*=\s*["']cloudflare["']/);
+    const serviceSchema = read("services/auth/prisma/schema.prisma");
+    expect(serviceSchema).not.toMatch(/runtime\s*=\s*["']cloudflare["']/);
+    expect(read("app/generated/prisma/client.ts")).toContain(
+      "@prisma/client/runtime/wasm-compiler-edge"
+    );
+    expect(read("app/generated/prisma/internal/class.ts")).toContain(
+      "query_compiler_bg.wasm?module"
+    );
+  });
+
+  it("builds with Turbopack so OpenNext can patch Prisma's WASM chunk loading", () => {
+    const pkg = JSON.parse(read("package.json"));
+    expect(pkg.scripts["next:build"]).toContain("--turbopack");
+  });
+
+  it("binds the production custom domain through config", () => {
+    const wrangler = read("wrangler.jsonc");
+    expect(wrangler).toMatch(/"routes"\s*:\s*\[/);
+    expect(wrangler).toMatch(/"pattern"\s*:\s*"alongng\.com"/);
+    expect(wrangler).toMatch(/"custom_domain"\s*:\s*true/);
+  });
 });

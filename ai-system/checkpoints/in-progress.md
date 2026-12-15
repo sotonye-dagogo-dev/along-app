@@ -2,22 +2,21 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-15 (production routing + Prisma Workers fix; 1.0.4)
-> - status: In Progress
+> - last-updated-by: resume-session 2026-12-15 (production routing + Prisma Workers fix; 1.0.4)
+> - status: No active work
 
 ## Active Work
 
-Production routing fix plus the real root cause of the feed 500. The
-`/api/posts/feed` 500 was reproduced against `https://alongng.com` and the
-Cloudflare tail shows `CompileError: WebAssembly.Module(): Wasm code
-generation disallowed by embedder` from Prisma's query compiler. The generated
-client uses the default `runtime = "nodejs"`, which decodes a base64 WASM query
-compiler and calls `new WebAssembly.Module()` at runtime. Workers forbids that.
-Fix: generate the Prisma client with `runtime = "cloudflare"` so Wrangler
-bundles the query-compiler `.wasm` as a static module.
+None. The `1.0.4` slice is complete and verified locally: the root Prisma
+generator uses `runtime = "cloudflare"` so the query compiler is a static `.wasm`
+module (fixing the Workers `Wasm code generation disallowed by embedder` 500),
+the Next build uses Turbopack so OpenNext patches the WASM chunk load,
+`wrangler.jsonc` binds `alongng.com` through a `routes` custom domain, and the
+auth schema-copy guard compares models only. QA passed (tsc 0, lint 0
+warnings-only, Jest 126/1339, OpenNext build 0, wrangler dry-run 0).
 
-Also adding a config-driven `routes` block so `alongng.com` is bound to the
-production Worker by config, not by a manual dashboard step.
+Production deploy was intentionally not run from this PR branch; it follows the
+`main` cutover, then a live smoke test of `/api/posts/feed`.
 
 ## Preflight Receipt
 
@@ -28,6 +27,12 @@ production Worker by config, not by a manual dashboard step.
 - Live evidence gathered before edits: `wrangler whoami` succeeds (account `db5ca6855c74503b131adb63993a38cd`); `wrangler deployments list` shows the production Worker `along-app`; `GET https://alongng.com/` = 200; `GET /api/posts/feed` = 500; `GET /api/suggestions` without auth = 401 (expected). `wrangler tail` captured the Prisma WASM `CompileError` and a Redis `error code: 1016` warning (guest cache miss falls through, so Redis is not the 500 cause).
 - Plan: (1) add `routes` custom domain; (2) set Prisma generator `runtime = "cloudflare"` and regenerate; (3) build and deploy to production; (4) confirm the route and re-test feed/suggestions; (5) document, bump version, log.
 - Gates: `npx tsc --noEmit`, `npm run lint`, `npm run test`, `npm run build`, `wrangler deploy --dry-run`, then a live production smoke test.
+
+### Resumption 2026-12-15 preflight
+
+- Resumed command: `resume-session.md` (PR #273). Files read: `checkpoints/in-progress.md`, `index/state.md`, `planning/task-queue.md`, `checkpoints/session-log.md`, `sync-context.md`, the WIP diff `b986e930`, `package.json`, `prisma/schema.prisma`, `wrangler.jsonc`, `next.config.mjs`, `open-next.config.ts`, `app/lib/db/prisma.ts`, `app/__tests__/config/cloudflareMigration.test.ts`, `app/__tests__/config/authCrossIssuer.test.ts`, `services/auth/prisma/schema.prisma`.
+- Environment: root `npm ci` restored dependencies; Node 24, Linux headless. `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` present. No database URL, so no live DB query.
+- Plan: resume at build/verify, keep the WIP's Turbopack build (required for Prisma's static WASM), revert nothing material, then document and log.
 
 ### Resumption 2026-12-13 (resume-session)
 
@@ -77,3 +82,14 @@ production Worker by config, not by a manual dashboard step.
 - Tool: opencode. Outcome: cancelled. Time: 2026-12-15T07:31:01Z.
 - Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49482196213
 - Resume with: Execute command: resume-session.md
+
+### Resumption 2026-12-15 (resume-session, PR #273)
+
+- Commands: `resume-session.md`, then mandatory drift check via `sync-context.md`.
+- Files read: `checkpoints/in-progress.md`, `checkpoints/session-log.md`, `planning/task-queue.md`, `index/state.md`, `planning/cloudflare-migration.md`, `system-architecture.md`, `index/file-summaries.md`, `index/repo-map.md`, the WIP diff `b986e930`, `package.json`, `prisma/schema.prisma`, `services/auth/prisma/schema.prisma`, `wrangler.jsonc`, `next.config.mjs`, `open-next.config.ts`, `app/lib/db/prisma.ts`, the two touched tests.
+- Drift check: `git status` clean at HEAD `b986e930` (the interrupted WIP commit), no foreign commits since the checkpoint. The `routes` block, Prisma `runtime = "cloudflare"`, regenerated client, and auth-schema guard update are present.
+- Drift found: the WIP also added `--turbopack` to `dev`/`next:build`/`vercel-build` without a checkpoint note. It is required: the webpack build fails on Prisma's `.wasm?module` import, while the Turbopack build succeeds and OpenNext emits `.open-next/worker.js`. Kept it and documented it. Docs still said `1.0.3` and lacked 1.0.4 rows.
+- Environment: root `npm ci`; Node 24, Linux headless. Cloudflare credentials present; no database URL.
+- Verification: `npx tsc --noEmit --incremental false` exit 0; `npm run lint` exit 0 (warnings only); full Jest 126 suites / 1339 tests pass; `DIRECT_LOCAL_DB=... NODE_ENV=production npm run build` exit 0 with `.open-next/worker.js`; `npx wrangler deploy --dry-run` exit 0 (26.7 MiB).
+- Drift: `minor` (version/metadata/documentation lag). Updated state, plan, queue, indexes, architecture, history, and bump to `1.0.4`. No architecture rewrite, so `update-ai-system.md` was not invoked.
+- Deploy: not run from this PR branch; production deploy follows the `main` cutover, then a live `/api/posts/feed` smoke test.

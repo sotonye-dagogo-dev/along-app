@@ -1,11 +1,26 @@
 # File Summaries
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix; 1.0.3)
-> - last-verified-against-code: 2026-12-14 (fresh tsc 0, lint 0, jest 126/126 suites 1336/1336, npm run build 0, wrangler dry-run 0)
+> - last-updated-by: execute-feature 2026-12-15 (Prisma Workers runtime + custom domain; 1.0.4)
+> - last-verified-against-code: 2026-12-15 (tsc 0, lint 0 warnings-only, jest 126/1339, npm run build 0, wrangler dry-run 0)
 > - staleness-policy: refresh 1–3 lines per changed file on every sync; flag entries older than the file's last git commit
 
 > **Overview:** Compact per-file summaries for recently changed files (v4 index). Auto-derivable from git - prefer `git log -1 --format=%ad -- <file>` for ground truth.
+
+---
+
+## Sprint 96 - Prisma Workers runtime + custom domain (2026-12-15, execute-feature, 1.0.4)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `prisma/schema.prisma` | Generator gains `runtime = "cloudflare"`; the query compiler is emitted as a static `.wasm` module instead of base64 + runtime `WebAssembly.Module()`, fixing the Workers feed 500. | 2026-12-15 |
+| `app/generated/prisma/*` | Regenerated for the Cloudflare runtime: imports `@prisma/client/runtime/wasm-compiler-edge`, ships `internal/query_compiler_bg.wasm` and `query_compiler_bg.js`, drops the base64 decoder. | 2026-12-15 |
+| `package.json` | `dev`, `next:build`, and `vercel-build` add `--turbopack` so OpenNext patches Prisma's WASM chunk loading. Version `1.0.4`. | 2026-12-15 |
+| `wrangler.jsonc` | New `routes` block binds `alongng.com` with `custom_domain: true`, replacing the manual dashboard binding. | 2026-12-15 |
+| `app/__tests__/config/authCrossIssuer.test.ts` | Schema-copy guard now compares the datasource and models only; root must use the cloudflare runtime and the auth copy must not. | 2026-12-15 |
+| `app/__tests__/config/cloudflareMigration.test.ts` | New guards for the Prisma cloudflare runtime, the Turbopack build, and the custom-domain route. | 2026-12-15 |
+| `package-lock.json`, `services/auth/package.json`, `services/auth/package-lock.json` | Version `1.0.4`. | 2026-12-15 |
+| `README.md`, `CHANGELOG.md` | `1.0.4` baseline and release notes. | 2026-12-15 |
 
 ---
 
