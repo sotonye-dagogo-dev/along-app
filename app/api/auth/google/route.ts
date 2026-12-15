@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { getAppUrl } from "@/app/lib/config/env";
-import { AUTH_SESSION_CONFIG } from "@/app/lib/config/authSession";
+import {
+  AUTH_SESSION_CONFIG,
+  authCookieDomain,
+} from "@/app/lib/config/authSession";
 
 /** httpOnly handshake cookie flags - mirrored by the callback reader. */
 function prefsCookieBase() {
@@ -10,6 +13,7 @@ function prefsCookieBase() {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax" as const,
     path: "/",
+    domain: authCookieDomain(),
   };
 }
 

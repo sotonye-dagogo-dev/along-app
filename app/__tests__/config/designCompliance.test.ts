@@ -129,6 +129,11 @@ describe("admin config defaults registry (DB-aware, rollback-capable)", () => {
     );
   });
 
+  it("defaults maintenance mode to ON (restore-to-default closes writes)", () => {
+    expect(getAdminConfigDefault("maintenanceMode")?.defaultValue).toBe(true);
+    expect(getAdminConfigDefault("refreshNotice")?.defaultValue).toBe(false);
+  });
+
   it("validates known keys centrally (delegates to existing validators)", () => {
     // Delegation parity: same accept/reject as the module validators.
     expect(

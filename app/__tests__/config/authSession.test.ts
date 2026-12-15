@@ -16,6 +16,7 @@ import {
   AUTH_SESSION_CONFIG,
   REFRESH_REMEMBER_CLAIM,
   accessCookieMaxAge,
+  authCookieDomain,
   refreshCookieMaxAge,
 } from "@/app/lib/config/authSession";
 import { RATE_LIMITS } from "@/app/lib/config/rateLimits";
@@ -102,6 +103,33 @@ describe("remember-me claim survives the refresh JWT", () => {
   it("round-trips through both verifiers", async () => {
     expect((await verifyRefreshToken(await signRefreshToken(payload, true))).userId).toBe("u1");
     expect((await verifyAccessToken(await signAccessToken(payload, false))).role).toBe("USER");
+  });
+});
+
+describe("authCookieDomain", () => {
+  const originalEnv = { ...process.env };
+
+  afterEach(() => {
+    process.env = { ...originalEnv };
+  });
+
+  const mutableEnv = process.env as Record<string, string | undefined>;
+
+  it("scopes auth cookies to the registrable domain in production", () => {
+    mutableEnv.NODE_ENV = "production";
+    delete process.env.AUTH_COOKIE_DOMAIN;
+    expect(authCookieDomain()).toBe(".alongng.com");
+  });
+
+  it("keeps host-only cookies outside production (localhost/previews)", () => {
+    mutableEnv.NODE_ENV = "development";
+    delete process.env.AUTH_COOKIE_DOMAIN;
+    expect(authCookieDomain()).toBeUndefined();
+  });
+
+  it("honours an explicit AUTH_COOKIE_DOMAIN override", () => {
+    process.env.AUTH_COOKIE_DOMAIN = " .example.com ";
+    expect(authCookieDomain()).toBe(".example.com");
   });
 });
 

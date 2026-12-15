@@ -1,29 +1,27 @@
 # State
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-15 (Prisma Workers runtime + custom domain; 1.0.4)
-> - last-verified-against-code: 2026-12-15 (tsc 0, lint 0 warnings-only, jest 126/1339, builds and wrangler dry-run 0)
+> - last-updated-by: execute-feature 2026-12-15 (Hyperdrive + site-config + auth cookies; 1.0.5)
+> - last-verified-against-code: 2026-12-15 (QA gate + production live verification complete)
 > - staleness-policy: regenerated on every sync-context run; <30 lines
 
 > **Overview:** Snapshot of current working state so agents can orient without re-reading the repo.
 
 ---
 
-- **Current sprint:** Sprint 96, Cloudflare migration. Auth extraction, proxy, cron, build-fix, auth-CORS, Worker Previews, Edge-safe imports, OpenNext build step, Prisma Workers runtime, and the custom-domain route are done.
-- **Checkpoint:** `checkpoints/in-progress.md` reset to idle. The `1.0.4` Prisma + routing slice is verified locally; the production deploy follows the `main` cutover.
-- **App version:** `package.json`, both lockfiles, `services/auth/package.json`/lockfile, README, and CHANGELOG at `1.0.4`.
+- **Current sprint:** Sprint 96, Cloudflare migration. Auth extraction, proxy, cron, build-fix, auth-CORS, Worker Previews, Edge-safe imports, OpenNext build step, Prisma Workers runtime, custom domain, and the production DB/notice/cookie hotfix are done and live on Worker version `4b697242-da35-4903-8c32-7aa06aad7448`.
+- **Checkpoint:** `checkpoints/in-progress.md` records the completed `1.0.5` hotfix and live evidence.
+- **App version:** `package.json`, both lockfiles, `services/auth/package.json`/lockfile, README, and CHANGELOG at `1.0.5`.
+- **DB transport:** Cloudflare Worker uses the `HYPERDRIVE` binding (`wrangler.jsonc` config `c978ed7076ad4aa0947d5049e7de0d54` against the Supabase session pooler). `worker.ts` runs each request inside `AsyncLocalStorage` (`app/lib/db/requestContext.ts`, storage on `globalThis` so the separately bundled Worker and server share it); `app/lib/db/prisma.ts` creates one `PrismaClient` per request when a Hyperdrive connection string is present and keeps the module singleton otherwise (local/Vercel/build). Streamed response bodies close the request client on end/error/cancel.
 - **Build pipeline:** `npm run build` runs `opennextjs-cloudflare build`, which invokes `npm run next:build` (`prisma generate && next build --turbopack`) via `open-next.config.ts` `buildCommand` and emits `.open-next/worker.js`. Turbopack is required for Prisma's static WASM chunk.
-- **Prisma runtime:** root generator uses `runtime = "cloudflare"` so the query compiler is a static `.wasm` module (Workers forbids runtime WASM compilation). The generated client imports `@prisma/client/runtime/wasm-compiler-edge`; `services/auth` keeps the Node runtime.
-- **Deployment target:** Cloudflare Workers via `@opennextjs/cloudflare` (main app) plus Vercel (`services/auth`). `wrangler.jsonc` binds `alongng.com` with a `routes` custom domain. Local build is about 26.7 MiB uncompressed under the 64 MiB limit.
+- **Prisma runtime:** root generator uses `runtime = "cloudflare"` so the query compiler is a static `.wasm` module. The generated client imports `@prisma/client/runtime/wasm-compiler-edge`; `services/auth` keeps the Node runtime.
+- **Site notices:** `SITE_NOTICE_CONFIG.defaults.maintenance` is `true` (admin default and restore-to-default also `true`). `/api/site-config` reads via strict `readSiteConfig` and returns `503` with `no-store` when both Redis and Postgres fail; a missing row resolves to the default. The middleware mutation gate stays Redis-only and fail-open.
+- **Auth cookies:** `authCookieDomain()` returns `.alongng.com` in production (`AUTH_COOKIE_DOMAIN` override set in `wrangler.jsonc`), used by root and auth-service cookie writers, middleware refresh grace/stale cleanup, and the Google OAuth handshake. Shared policy copies (`lib/config/authSession.ts`, `lib/utils/cookies.ts`) stay byte-identical between root and `services/auth`.
+- **Deployment target:** Cloudflare Workers via `@opennextjs/cloudflare` (main app) plus Vercel (`services/auth`). `wrangler.jsonc` binds `alongng.com` with a `routes` custom domain and the `HYPERDRIVE` binding.
 - **Worker Previews:** `wrangler.jsonc` has the required `previews: {}` block; production `triggers.crons` stays at the top level because Previews do not support crons or inherit production secrets.
 - **Edge-safe imports:** `middleware.ts` and `app/lib/utils/auth.ts` import `jose/jwt/sign` and `jose/jwt/verify`; `app/lib/db/redis.ts` imports `@upstash/redis/cloudflare`.
-- **Build fix:** build-time packages (Tailwind/PostCSS, TypeScript, Prisma, Wrangler, needed `@types`) are in `dependencies` for root and `services/auth`. `npm ci --omit=dev` then `cf:build` passes.
-- **Auth:** 10 bcrypt/OTP route groups live in `services/auth`. Root keeps `google`, `link/status`, `logout`, `me`, `refresh`. `/api/auth/[...path]` proxies same-origin with 503 fail-closed and `jose`; the service uses `jsonwebtoken`. An env-driven CORS allowlist (`AUTH_ALLOWED_ORIGINS`) is a direct-call fallback only.
+- **Auth:** 10 bcrypt/OTP route groups live in `services/auth`. Root keeps `google`, `link/status`, `logout`, `me`, `refresh`. `/api/auth/[...path]` proxies same-origin with 503 fail-closed and `jose`; the service uses `jsonwebtoken`.
 - **Cron:** `worker.ts` `scheduled` handler calls `/api/cron/process-deletions` with `CRON_SECRET`; `wrangler.jsonc` has `triggers.crons: ["0 2 * * *"]`. Root `vercel.json` cron stays until cutover.
-- **Blog:** request-time `node:fs` removed; public posts merge stored SiteConfig rows over `DEFAULT_BLOG_POSTS`. ISR `revalidate = 300` on `/` and `/blog/[slug]`; `/blog` stays SSR for searchParams paging.
-- **PWA:** cache v8; four endpoints added to both allowlists; `CLEAR_API_CACHE` purges on logout and identity change.
-- **Security:** `.gitleaks.toml` current-tree config added; CI job documented only (workflow permission). `.env.example` redacted; `AUTH_SERVICE_URL`, `INTERNAL_API_SECRET`, and `CRON_SECRET` are server-only.
-- **Em dashes:** removed from tracked text and code except `.github/workflows/opencode.yml` (workflow permission).
-- **Last green QA (2026-12-15):** tsc 0; lint exit 0 (warnings only); jest 126/126 suites 1339/1339; `npm run build` exit 0 with Turbopack and `.open-next/worker.js`; `wrangler deploy --dry-run` exit 0 (26.7 MiB).
-- **Open follow-ups:** production deploy after merge to `main` then a live smoke test of `/api/posts/feed`; Vercel project settings, auth CI, Worker CPU measurement, preview URL protection, deploy workflows, Node swap implementations, cutover, CI secret-scan job.
-- **Next action:** merge to `main`, deploy the Worker, and confirm `GET https://alongng.com/api/posts/feed` returns 200 (with auth for suggestions); then configure the Vercel auth project and auth CI.
+- **Live verification:** 12 repeated rounds over `/api/posts/feed?limit=5`, `/api/site-config`, `/api/blog`, and `/api/health` all returned `200` (0 failures); `/api/site-config` returned `maintenanceMode: true`; `/api/suggestions` without a cookie returned `401` as expected; tail capture had 40 events, all `200 outcome=ok`, no timeouts or hung cancellations. `/api/stats` is a `404` (no such route).
+- **Open follow-ups:** verify `/api/suggestions` with a real signed-in browser session; Vercel project settings, auth CI, Worker CPU measurement, preview URL protection, deploy workflows, Node swap implementations, cutover, CI secret-scan job.
+- **Next action:** commit the `1.0.5` hotfix (excluding line-ending-only `app/generated` churn), then proceed with the remaining operational follow-ups.

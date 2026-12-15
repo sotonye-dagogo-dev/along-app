@@ -14,6 +14,7 @@
   // private key, CRON_SECRET, INTERNAL_API_SECRET) must never live here; set
   // them with `wrangler secret put <NAME>` or the dashboard Secrets section.
   "vars": {
+    "AUTH_COOKIE_DOMAIN": ".alongng.com",
     "AUTH_SERVICE_URL": "https://auth.alongng.com",
     "EMAIL_FROM": "mail@alongng.com",
     "NEXT_PUBLIC_API_URL": "/api",
@@ -38,6 +39,18 @@
     {
       "pattern": "alongng.com",
       "custom_domain": true
+    }
+  ],
+  // Hyperdrive keeps the Supabase Postgres connections warm and close to the
+  // database. Workers cannot reuse a raw TCP socket across requests, and
+  // opening a fresh Supabase connection per request timed out under load
+  // (`timeout exceeded when trying to connect` -> 500s on every DB route).
+  // `worker.ts` passes the per-request Hyperdrive connection string to
+  // `app/lib/db/prisma.ts` via AsyncLocalStorage (see requestContext.ts).
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "c978ed7076ad4aa0947d5049e7de0d54"
     }
   ],
   "assets": {

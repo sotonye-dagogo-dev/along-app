@@ -4349,3 +4349,48 @@ Approve the two open sub-decisions in `planning/cloudflare-migration.md` section
 - chain: resume-session.md -> sync-context.md | ran
 - chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)
 - chain: sync-context.md -> checkpoints/in-progress.md | ran
+
+---
+
+## Session - 2026-12-15 (Production incident hotfix, 1.0.5; resumed)
+
+**Completed:**
+- Diagnosed intermittent production 500s from live `wrangler tail`: `pg` `timeout exceeded when trying to connect` on `/api/posts/feed` and `/api/site-config`, plus Workers runtime cancellations for hung requests. Redis `1016` parse warnings are non-fatal cache misses.
+- Added Cloudflare Hyperdrive binding `HYPERDRIVE` (`c978ed7076ad4aa0947d5049e7de0d54`, Supabase session pooler) in `wrangler.jsonc`; `worker.ts` runs `fetch`/`scheduled` in `runWithDbRequest`; `app/lib/db/requestContext.ts` carries the request store; `app/lib/db/prisma.ts` creates one `PrismaClient` per request behind Hyperdrive (`max: 1`, short idle timeout) and keeps the singleton fallback elsewhere.
+- Made `/api/site-config` use strict `readSiteConfig` and return `503` `no-store` when cache and DB both fail; `SiteNotices` retains last-known state. Set maintenance-mode default to `true` in `SITE_NOTICE_CONFIG.defaults`, `ADMIN_CONFIG_DEFAULTS`, and restore-to-default; middleware mutation gate remains Redis-only fail-open.
+- Added `authCookieDomain()` (`.alongng.com` in production, `AUTH_COOKIE_DOMAIN` override) and wired it through root/auth cookie writers, middleware refresh grace/stale cleanup, and Google OAuth handshake cookie; root and auth-service shared files are byte-identical.
+- First deploy `1da1f475-8f3c-44f5-a6b6-2ff6bee89ffc` still failed intermittently: OpenNext prebundles `worker.ts` and the server handler separately, so the module-scoped `AsyncLocalStorage` was not shared and Prisma fell back to raw TCP. Moved the storage instance to `globalThis` and made streamed response bodies close the request client on end/error/cancel via `ctx.waitUntil`.
+- Final production deploy succeeded as Worker version `4b697242-da35-4903-8c32-7aa06aad7448`.
+- Live verification passed: 12 repeated rounds over `/api/posts/feed?limit=5`, `/api/site-config`, `/api/blog`, and `/api/health` all returned `200` (0 failures, 1.0-12.1s); `/api/site-config` returned `maintenanceMode: true`; unauthenticated `/api/suggestions` returned `401` as expected. Fresh tail capture had 40 events, all `200 outcome=ok`, with no `timeout exceeded` and no hung cancellations. `/api/stats` is `404` (route absent).
+- Added/updated tests for request context, site config, cookie domain, maintenance default, config guards, and auth cross-issuer CRLF normalization. Version bumped to `1.0.5` across root/auth packages, lockfiles, README, and CHANGELOG; ai-system docs updated.
+
+**QA Gate:**
+- `npx tsc --noEmit --incremental false` with 4 GB heap: exit 0.
+- `npm run lint`: exit 0 (existing warnings only).
+- Full Jest (`npx jest --ci --runInBand`): 128/128 suites, 1356/1356 tests passed.
+- `npm run build` (OpenNext): exit 0, `.open-next/worker.js` emitted.
+- `wrangler deploy --dry-run` and `wrangler deploy`: final deploy succeeded; startup validation retry resolved a transient code 10021 rejection.
+- Live repeated-load + tail verification: passed as above.
+
+**Files Modified:**
+- Added: `app/lib/db/requestContext.ts`, `app/__tests__/config/requestContext.test.ts`, `app/__tests__/config/siteConfig.test.ts`.
+- Edited: `worker.ts`, `wrangler.jsonc`, `middleware.ts`, `app/lib/db/prisma.ts`, `app/lib/utils/siteConfig.ts`, `app/lib/utils/cookies.ts`, `app/lib/config/siteNotice.ts`, `app/lib/config/authSession.ts`, `app/lib/config/admin.ts`, `app/api/site-config/route.ts`, `app/api/auth/google/route.ts`, `app/api/auth/google/callback/route.ts`, `services/auth/lib/config/authSession.ts`, `services/auth/lib/utils/cookies.ts`, test files, `package.json`/`package-lock.json`, `services/auth/package.json`/`package-lock.json`, `README.md`, `CHANGELOG.md`, and ai-system docs/checkpoint/session log.
+
+**Next Task:**
+- Commit the `1.0.5` changes (excluding line-ending-only `app/generated` churn), verify `/api/suggestions` with a real signed-in browser session, then continue the remaining Sprint 96 operational items in `planning/task-queue.md`.
+
+**Assumptions Made:**
+- `/api/suggestions` 401 without a cookie is expected; the reported signed-in 401 is addressed by the shared `.alongng.com` cookie domain.
+- Hyperdrive requires the Supabase session pooler because the direct host is unreachable from Cloudflare without the IPv4 add-on.
+
+**Notes / Blockers:**
+- No live authenticated session/token was available, so the signed-in cookie path is verified by tests and code inspection only.
+- Production deploy used the stored OAuth session with `CLOUDFLARE_API_TOKEN` removed from the environment because the project `.env` token lacks Hyperdrive permission.
+- Redis `1016` parse warnings persist for cache reads/writes and remain non-fatal.
+
+**Chain Ledger:**
+- chain: execute-feature.md -> sync-context.md | ran
+- chain: execute-feature.md -> update-ai-system.md | skipped(inline docs sync; no architecture rewrite)
+- chain: sync-context.md -> checkpoints/in-progress.md | ran
+- chain: resume-session.md -> sync-context.md | ran
+- chain: resume-session.md -> update-ai-system.md | skipped(minor-drift)

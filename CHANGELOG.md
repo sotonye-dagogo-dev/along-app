@@ -7,6 +7,36 @@ Semantic versioning. Each release lists changes for projects bootstrapped from a
 
 ## Along Application Releases
 
+### [1.0.5] - 2026-12-15 - Hyperdrive DB transport, strict site-config reads, shared auth cookies
+
+- Fix the intermittent production 500s (`/api/posts/feed`, `/api/site-config`,
+  `/api/stats`). `wrangler tail` showed `Error: timeout exceeded when trying to
+  connect` from `pg` after the 5s connect timeout: Workers opened a fresh raw
+  TCP connection to Supabase per request/pool and connection setup timed out
+  under load. Added a Cloudflare Hyperdrive binding (`HYPERDRIVE`) against the
+  Supabase database and a per-request Prisma client passed through
+  `AsyncLocalStorage` in `worker.ts` (`app/lib/db/requestContext.ts`), so
+  Hyperdrive owns the warm connection pool and no request reuses another
+  request's socket. Without a Hyperdrive binding (local/Vercel/build) Prisma
+  keeps its module singleton.
+- Stop `/api/site-config` from silently publishing defaults when both Redis and
+  Postgres fail. Reads now go through `readSiteConfig` (strict) and the endpoint
+  answers `503 { error: "site_config_unavailable" }` with `no-store` so the
+  banner island keeps its last-known state and retries; a missing row still
+  resolves to the shipped default.
+- Maintenance mode now defaults to ON: `SITE_NOTICE_CONFIG.defaults.maintenance`
+  and the admin `maintenanceMode` config default (including restore-to-default)
+  are `true`; the middleware mutation gate stays Redis-only and fail-open.
+- Fix cross-subdomain session loss (the intermittent `401 Not authenticated` on
+  `/api/suggestions` for signed-in users). `authCookieDomain()` scopes auth
+  cookies to `.alongng.com` in production (override with `AUTH_COOKIE_DOMAIN`,
+  set in `wrangler.jsonc`), applied by the root and auth-service cookie
+  writers, middleware refresh grace/stale cleanup, and the Google OAuth
+  handshake cookie. Unauthenticated calls to `/api/suggestions` still return
+  401 by design.
+- Added tests for cookie domain resolution, strict/lenient site-config reads,
+  maintenance defaults, and the Hyperdrive/cookie-domain worker config.
+
 ### [1.0.4] - 2026-12-15 - Prisma Workers runtime and production custom domain
 
 - Fix the production `/api/posts/feed` 500. Cloudflare's tail showed

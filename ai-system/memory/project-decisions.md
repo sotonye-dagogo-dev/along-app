@@ -1470,3 +1470,66 @@ The extraction moves the 60 ms `bcryptjs` work off the 10 ms Workers Free budget
 - **Removing the Vercel cron now**: Deferred to cutover so the current production schedule is not interrupted.
   **Supersedes:** The open auth dependency strategy in section 9.
   **Superseded by:** None
+
+## Cloudflare Workers DB Transport via Hyperdrive (2026-12-15)
+
+**Decision:** Connect the production Worker to Supabase through a Cloudflare
+Hyperdrive binding (`HYPERDRIVE`, config `c978ed7076ad4aa0947d5049e7de0d54`)
+using the Supabase session-pooler connection string. `worker.ts` opens a
+request-scoped `AsyncLocalStorage` store carrying the Hyperdrive connection
+string; `app/lib/db/prisma.ts` builds one `PrismaClient` per request from it
+and disconnects after the response. Without a Hyperdrive binding (local dev,
+Vercel, build) Prisma keeps its module singleton.
+**Date:** 2026-12-15
+**Made by:** AI agent (production hotfix)
+**Supersedes:** The production Accelerate preference in "Prisma 7 Client
+Construction" for the Cloudflare Worker only (the `prisma://` /
+`prisma+postgres://` accelerateUrl branch stays for legacy URLs).
+**Superseded by:** None
+
+**Reason:** `wrangler tail` showed `Error: timeout exceeded when trying to
+connect` from `pg` at the 5s connect timeout on `/api/posts/feed` and
+`/api/site-config`. Raw TCP connection setup from Workers to Supabase was
+unreliable; Hyperdrive keeps pooled connections warm close to the database.
+
+**Alternatives Considered:** Prisma Accelerate (no Accelerate URL for the
+Supabase project exists in the Worker secrets; the legacy `prisma+postgres://`
+URLs point at the old Prisma Postgres tenant); Supabase direct connection
+(`db.<ref>.supabase.co` rejected by Hyperdrive with `Invalid database
+credentials` because it is not reachable from Cloudflare without IPv4 add-on);
+raising the connect timeout (hides the failure inside the Workers request
+budget).
+
+**Implications:** The Hyperdrive config must be updated if the Supabase
+password rotates. Session mode on Supabase is required because the direct
+endpoint is IPv6-only here; watch `EMAXCONNSESSION` under load. OpenNext
+bundles `worker.ts` and the server handler separately, so the
+`AsyncLocalStorage` instance must live on `globalThis` to be the same store in
+both bundles; the Worker closes the per-request client only after streamed
+response bodies finish (or error/cancel), using `ctx.waitUntil`.
+
+## Maintenance Default ON and Shared Auth Cookie Domain (2026-12-15)
+
+**Decision:** (1) The shipped `maintenanceMode` config default is `true`
+(`SITE_NOTICE_CONFIG.defaults.maintenance` and the admin config default), so
+an absent SiteConfig row and restore-to-default keep writes closed. The
+middleware mutation gate stays Redis-only and fail-open.
+(2) `/api/site-config` reads through `readSiteConfig` and answers `503` when
+both Redis and Postgres fail instead of returning defaults. (3) Auth cookies
+use `Domain=.alongng.com` in production via `authCookieDomain()`
+(`AUTH_COOKIE_DOMAIN` override, set in `wrangler.jsonc`) across root and auth
+service cookie writers, middleware refresh grace/stale cleanup, and the Google
+OAuth handshake cookie.
+**Date:** 2026-12-15
+**Made by:** AI agent (production hotfix)
+**Supersedes:** The host-only cookie clause in the Sprint 96 auth-service split decision (production cookies are now scoped to `.alongng.com`); the Accelerate preference in "Prisma 7 Client Construction" remains for legacy URLs but the Worker uses Hyperdrive.
+**Superseded by:** None
+
+**Reason:** A default `false` published during an outage told clients the
+platform was open while the DB flag was on. Host-only cookies split sessions
+between `alongng.com` and `auth.alongng.com`, explaining intermittent
+`401 Not authenticated` on `/api/suggestions` for signed-in users.
+
+**Implications:** Production `AUTH_COOKIE_DOMAIN` must stay `.alongng.com`;
+local/preview hosts keep host-only cookies. `GET /api/suggestions` without a
+session still returns 401 by design.

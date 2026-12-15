@@ -14,6 +14,16 @@
  */
 
 export const SITE_NOTICE_CONFIG = {
+  /**
+   * Defaults when the SiteConfig row is absent. Maintenance defaults to ON:
+   * an unprovisioned or freshly reset config must not silently declare the
+   * platform open for writes. An admin can turn it off from the config board.
+   */
+  defaults: {
+    maintenance: true,
+    refresh: false,
+    announcements: [] as const,
+  },
   /** SiteConfig keys (must match the admin-site-config editor registrations). */
   siteConfigKeys: {
     maintenance: "maintenanceMode",

@@ -43,6 +43,7 @@
 | `wrangler.jsonc` | Adds the required `previews: {}` block for `wrangler preview` / Workers Builds previews; production `triggers.crons` stays top level. Comments note Previews do not support crons or inherit production secrets. | 2026-12-14 |
 | `middleware.ts`, `app/lib/utils/auth.ts` | Import `jose/jwt/sign` and `jose/jwt/verify` subpaths instead of the barrel, dropping the unused JWE decompression path from the Edge bundle. | 2026-12-14 |
 | `app/lib/db/redis.ts` | Imports `Redis` from `@upstash/redis/cloudflare`, the Workers build that does not read `process.version`. | 2026-12-14 |
+| `app/lib/db/requestContext.ts` | `AsyncLocalStorage` request store (storage on `globalThis` so separately bundled Worker and server share it) carrying the `HYPERDRIVE` connection string so `worker.ts` and `prisma.ts` build one Prisma client per Workers request. | 2026-12-15 |
 | `package.json`, `package-lock.json` | Version `1.0.2`. | 2026-12-14 |
 | `services/auth/package.json`, `services/auth/package-lock.json` | Version `1.0.2`; lockfile matches. | 2026-12-14 |
 | `app/__tests__/config/cloudflareMigration.test.ts` | New guards for the `previews` block plus production cron, the `jose` subpaths, and the `@upstash/redis/cloudflare` export. | 2026-12-14 |

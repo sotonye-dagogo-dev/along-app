@@ -2,8 +2,8 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-15 (Prisma Workers runtime + custom domain; 1.0.4)
-> - last-verified-against-code: 2026-12-15 (tsc 0; jest 126/1339; npm run build 0; wrangler dry-run 0)
+> - last-updated-by: execute-feature 2026-12-15 (Hyperdrive + site-config + auth cookies; 1.0.5)
+> - last-verified-against-code: 2026-12-15 (tsc 0; lint 0 warnings-only; full Jest 128/1356; build 0; dry-run 0; live production verification passed)
 > - staleness-policy: re-verify before trusting if any architecture-affecting commits have been made since last-verified-against-code
 
 > **Overview:** Along is a single Next.js 15 application serving both frontend and API routes. The architecture follows a layered pattern: Next.js App Router (pages + layouts) on top of API routes, which delegate to an OOP service layer using the repository pattern, backed by PostgreSQL via Prisma and Redis for caching. The frontend uses a universal component library (App\* wrappers around Ant Design) with context-driven state management. The application is PWA-enabled with offline support and push notifications.
@@ -15,8 +15,10 @@
 The target topology is the main Next.js app on **Cloudflare Workers Free** via
 `@opennextjs/cloudflare`, with password and OTP hashing in a standalone auth
 service on **Vercel** (`services/auth/`). The browser keeps same-origin auth
-URLs through a server-side proxy that reads `AUTH_SERVICE_URL`; cookies stay
-host-only. The Workers build graph excludes `services/` by three mechanisms
+URLs through a server-side proxy that reads `AUTH_SERVICE_URL`; in production
+the auth cookies are scoped to `.alongng.com` (`authCookieDomain()`,
+`AUTH_COOKIE_DOMAIN`) so the app and auth hosts share one session (local and
+preview hosts stay host-only). The Workers build graph excludes `services/` by three mechanisms
 (`tsconfig` exclude, `outputFileTracingExcludes`, Jest ignore) plus a guard
 test.
 
@@ -33,6 +35,21 @@ Worker `scheduled` cron handler. The deploy build chain is
 module, and OpenNext patches Turbopack's WASM chunk loading into a deploy-time
 import (Workers forbids runtime WASM compilation; the Node runtime previously
 threw `Wasm code generation disallowed by embedder` on `/api/posts/feed`).
+
+Production database transport: the Worker binds a Cloudflare **Hyperdrive**
+configuration (`HYPERDRIVE`, id `c978ed7076ad4aa0947d5049e7de0d54`) pointing at
+the Supabase session pooler. `worker.ts` wraps every `fetch`/`scheduled`
+invocation in `runWithDbRequest(env, ...)` (`app/lib/db/requestContext.ts`,
+`AsyncLocalStorage` stored on `globalThis` because OpenNext prebundles the
+Worker entry and server handler separately), and `app/lib/db/prisma.ts` builds
+one `PrismaClient` per request from the Hyperdrive connection string
+(disconnected via `ctx.waitUntil` when the response body finishes, errors, or
+cancels). Without a Hyperdrive binding the module singleton is kept. This fixes the
+`pg` `timeout exceeded when trying to connect` 500s caused by raw TCP
+connection setup from Workers to Supabase. Maintenance mode defaults to ON
+(`SITE_NOTICE_CONFIG.defaults.maintenance` and the admin config default), and
+`/api/site-config` returns `503` (not defaults) when both Redis and Postgres
+fail.
 `wrangler.jsonc` binds the `alongng.com` custom domain through `routes`.
 Pending: Vercel project setup and auth CI, Worker CPU measurement, preview
 protection, deploy workflows, and cutover. Runtime cost guidance below still

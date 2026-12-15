@@ -4,7 +4,7 @@ import { prisma } from "@/app/lib/db/prisma";
 import { signAccessToken, signRefreshToken } from "@/app/lib/utils/auth";
 import { setAuthCookies } from "@/app/lib/utils/cookies";
 import { getAppUrl } from "@/app/lib/config/env";
-import { AUTH_SESSION_CONFIG } from "@/app/lib/config/authSession";
+import { AUTH_SESSION_CONFIG, authCookieDomain } from "@/app/lib/config/authSession";
 
 /**
  * Remember-me preference stashed by `/api/auth/google` (httpOnly, 10 min).
@@ -33,6 +33,7 @@ function redirectWithPrefsCleanup(location: string): NextResponse {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
+    domain: authCookieDomain(),
     maxAge: 0,
   });
   return response;

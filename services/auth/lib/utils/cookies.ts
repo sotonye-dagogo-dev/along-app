@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import {
   accessCookieMaxAge,
+  authCookieDomain,
   refreshCookieMaxAge,
 } from "@/app/lib/config/authSession";
 
@@ -21,6 +22,7 @@ function authCookieBase() {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax" as const,
     path: "/",
+    domain: authCookieDomain(),
   };
 }
 
