@@ -93,3 +93,8 @@ Production deploy was intentionally not run from this PR branch; it follows the
 - Verification: `npx tsc --noEmit --incremental false` exit 0; `npm run lint` exit 0 (warnings only); full Jest 126 suites / 1339 tests pass; `DIRECT_LOCAL_DB=... NODE_ENV=production npm run build` exit 0 with `.open-next/worker.js`; `npx wrangler deploy --dry-run` exit 0 (26.7 MiB).
 - Drift: `minor` (version/metadata/documentation lag). Updated state, plan, queue, indexes, architecture, history, and bump to `1.0.4`. No architecture rewrite, so `update-ai-system.md` was not invoked.
 - Deploy: not run from this PR branch; production deploy follows the `main` cutover, then a live `/api/posts/feed` smoke test.
+
+## Runner Interruption (added by CI)
+- Tool: opencode. Outcome: cancelled. Time: 2026-12-15T08:55:31Z.
+- Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49499301669
+- Resume with: Execute command: resume-session.md
