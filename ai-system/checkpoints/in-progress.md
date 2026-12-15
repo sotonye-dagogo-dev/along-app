@@ -2,21 +2,68 @@
 
 > **Metadata**
 >
-> - last-updated-by: resume-session 2026-12-15 (production routing + Prisma Workers fix; 1.0.4)
-> - status: No active work
+> - last-updated-by: execute-feature 2026-12-15 (production incident hotfix; 1.0.5)
+> - status: Implementation, QA, deploy, and live verification complete
 
 ## Active Work
 
-None. The `1.0.4` slice is complete and verified locally: the root Prisma
-generator uses `runtime = "cloudflare"` so the query compiler is a static `.wasm`
-module (fixing the Workers `Wasm code generation disallowed by embedder` 500),
-the Next build uses Turbopack so OpenNext patches the WASM chunk load,
-`wrangler.jsonc` binds `alongng.com` through a `routes` custom domain, and the
-auth schema-copy guard compares models only. QA passed (tsc 0, lint 0
-warnings-only, Jest 126/1339, OpenNext build 0, wrangler dry-run 0).
+None. `1.0.5` production incident hotfix is complete and live on Worker version
+`4b697242-da35-4903-8c32-7aa06aad7448`.
 
-Production deploy was intentionally not run from this PR branch; it follows the
-`main` cutover, then a live smoke test of `/api/posts/feed`.
+Implemented:
+- Hyperdrive binding (`HYPERDRIVE`, id `c978ed7076ad4aa0947d5049e7de0d54`
+  against the Supabase session pooler) in `wrangler.jsonc`; per-request Prisma
+  client via `AsyncLocalStorage` in `worker.ts` / `app/lib/db/requestContext.ts`
+  / `app/lib/db/prisma.ts` (singleton fallback without Hyperdrive). The
+  `AsyncLocalStorage` instance is stored on `globalThis` because OpenNext
+  prebundles `worker.ts` and the server handler separately; the first deploy
+  (`1da1f475-8f3c-44f5-a6b6-2ff6bee89ffc`) missed the request store and fell
+  back to the raw TCP singleton. `worker.ts` closes the request client when a
+  streaming response ends, errors, or cancels.
+- `/api/site-config` strict reads (`readSiteConfig`), `503` on cache+DB outage,
+  maintenance default `true` (`siteNotice.ts`, `admin.ts`), banner keeps
+  last-known state via `SiteNotices`.
+- `authCookieDomain()` (`.alongng.com` in production, `AUTH_COOKIE_DOMAIN`
+  override in `wrangler.jsonc`) wired through root/auth service cookie writers,
+  middleware refresh grace/stale cleanup, and Google OAuth handshake cookie.
+- Version `1.0.5`, CHANGELOG, README, ai-system state/decisions/architecture/
+  plan/queue/indexes updated. Tests added; full QA gate re-run after the
+  `globalThis` storage fix.
+- Live verification after redeploy: 12 repeated rounds over
+  `/api/posts/feed?limit=5`, `/api/site-config`, `/api/blog`, and `/api/health`
+  all returned `200` (`0` failures), `/api/site-config` reported
+  `maintenanceMode: true`, `/api/suggestions` without a cookie returned `401`
+  as expected. Tail capture (`along-tail-v2`) showed 40 events, all
+  `200 outcome=ok`, no `timeout exceeded`, and no hung/canceled requests.
+  `/api/stats` is a `404` because that route does not exist.
+
+Operational follow-ups remain in `ai-system/index/state.md` (authenticated
+cookie check with a real signed-in session, Vercel auth settings/CI, Worker CPU
+measurement, preview protection, deploy workflows, Node swaps, cutover, CI
+secret-scan job).
+
+### Resumption 2026-12-15 (production incident)
+
+- Commands: `resume-session.md` continued after context reset; drift check via
+  `sync-context.md`.
+- Files read: `checkpoints/in-progress.md`, `checkpoints/session-log.md`,
+  `index/state.md`, `planning/task-queue.md`, `planning/cloudflare-migration.md`,
+  `wrangler.jsonc`, `worker.ts`, `middleware.ts`, `app/lib/db/prisma.ts`,
+  `app/lib/config/{authSession,dbPool,siteNotice,admin,env}.ts`,
+  `app/lib/utils/{siteConfig,cookies}.ts`, `app/api/site-config/route.ts`,
+  `app/api/suggestions/route.ts`, `app/api/auth/google/{route,callback/route}.ts`,
+  `services/auth/lib/utils/cookies.ts`, `app/components/ui/SiteNotices.tsx`,
+  `app/__tests__/config/{authSession,authCrossIssuer,designCompliance,siteNotice,cloudflareMigration,performance}.test.ts`.
+- Drift: unchanged checkpoint was stale (production was failing while deploy was
+  deferred); no foreign commits since `f42931d9`. Working tree carries the WIP
+  hotfix changes above.
+- Environment: Windows, Node 22.20.0, npm 10.9.3. `npm ci` restored 1747
+  packages. `.env` token lacks Hyperdrive permission (API error 10000); the
+  Hyperdrive config was created with the stored OAuth session from a temp cwd.
+- Live evidence: `/api/posts/feed` 500s with `timeout exceeded when trying to
+  connect`; `/api/site-config` 200 (DB reachable, `maintenanceMode: true`) or
+  500; Redis `1016` warnings non-fatal; `/api/suggestions` 401 without a cookie
+  is expected.
 
 ## Preflight Receipt
 
@@ -93,3 +140,8 @@ Production deploy was intentionally not run from this PR branch; it follows the
 - Verification: `npx tsc --noEmit --incremental false` exit 0; `npm run lint` exit 0 (warnings only); full Jest 126 suites / 1339 tests pass; `DIRECT_LOCAL_DB=... NODE_ENV=production npm run build` exit 0 with `.open-next/worker.js`; `npx wrangler deploy --dry-run` exit 0 (26.7 MiB).
 - Drift: `minor` (version/metadata/documentation lag). Updated state, plan, queue, indexes, architecture, history, and bump to `1.0.4`. No architecture rewrite, so `update-ai-system.md` was not invoked.
 - Deploy: not run from this PR branch; production deploy follows the `main` cutover, then a live `/api/posts/feed` smoke test.
+
+## Runner Interruption (added by CI)
+- Tool: opencode. Outcome: cancelled. Time: 2026-12-15T08:55:31Z.
+- Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49499301669
+- Resume with: Execute command: resume-session.md

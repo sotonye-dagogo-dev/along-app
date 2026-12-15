@@ -20,6 +20,13 @@ import { DEFAULT_PLATFORM_TOUR_CONFIG } from "@/app/lib/config/platformTour";
 import { GUEST_TOUR_NOTICE_CONFIG } from "@/app/lib/config/guestTourNotice";
 
 describe("normalizeMaintenanceFlag", () => {
+  it("ships maintenance ON as the default config", () => {
+    // A missing SiteConfig row / restore-to-default must not silently open
+    // the platform for writes.
+    expect(SITE_NOTICE_CONFIG.defaults.maintenance).toBe(true);
+    expect(SITE_NOTICE_CONFIG.defaults.refresh).toBe(false);
+  });
+
   it("accepts boolean true and the string 'true' only", () => {
     expect(normalizeMaintenanceFlag(true)).toBe(true);
     expect(normalizeMaintenanceFlag("true")).toBe(true);

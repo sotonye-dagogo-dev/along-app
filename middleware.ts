@@ -14,6 +14,7 @@ import {
 import {
   AUTH_SESSION_CONFIG,
   REFRESH_REMEMBER_CLAIM,
+  authCookieDomain,
 } from "@/app/lib/config/authSession";
 
 function isExactPath(pathname: string, route: string): boolean {
@@ -121,6 +122,7 @@ function setAccessCookie(response: NextResponse, grace: RefreshGrace): void {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
+    domain: authCookieDomain(),
     maxAge: grace.rememberMe
       ? AUTH_SESSION_CONFIG.cookieMaxAgeSec.accessRemember
       : AUTH_SESSION_CONFIG.cookieMaxAgeSec.accessDefault,
@@ -152,6 +154,7 @@ function clearStaleAuthCookies(response: NextResponse): void {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax" as const,
     path: "/",
+    domain: authCookieDomain(),
     maxAge: 0,
   };
   response.cookies.set("access_token", "", base);
@@ -182,7 +185,10 @@ async function maintenanceEnabled(): Promise<boolean> {
     maintenanceMemo = { value, at: now };
     return value;
   } catch {
-    // Fail open - never block mutating traffic on a cache error.
+    // Fail open - never block mutating traffic on a cache error. Note that the
+    // redis wrapper returns null on failure too, so a missing key and an
+    // outage are indistinguishable here; both stay fail-open so an admin can
+    // always turn maintenance off even when the cache is down.
     return false;
   }
 }

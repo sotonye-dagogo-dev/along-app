@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSiteConfig } from "@/app/lib/utils/siteConfig";
+import { readSiteConfig } from "@/app/lib/utils/siteConfig";
 import {
   SITE_NOTICE_CONFIG,
   normalizeMaintenanceFlag,
@@ -22,50 +22,60 @@ export const dynamic = "force-dynamic";
  * service worker (`/api/site-config` is on the PWA cacheable list), and any
  * future consumer can rely on it. `no-store` so an admin toggle lands on the
  * next poll instead of a stale cache window.
+ *
+ * Failure semantics: when the cache AND the database are both unreachable the
+ * route answers `503` instead of publishing a default. A default
+ * `maintenanceMode: false` would silently tell every client the platform is
+ * open while the DB may say otherwise; a non-2xx lets `<SiteNotices />` keep
+ * its last-known strips and retry on the next poll.
  */
 export async function GET() {
-  const fallback = {
-    maintenanceMode: false,
-    refreshNotice: false,
-    announcementBanner: "",
-    announcements: [] as ReturnType<typeof normalizeAnnouncements>,
-  };
   try {
     const [maintenanceRaw, announcementRaw, refreshRaw, announcementsRaw] =
       await Promise.all([
-        getSiteConfig<unknown>(
+        readSiteConfig<unknown>(
           SITE_NOTICE_CONFIG.siteConfigKeys.maintenance,
-          // Missing config must never imply maintenance is ON - a cache/DB
-          // miss would otherwise block every mutating API for everyone.
-          false,
+          SITE_NOTICE_CONFIG.defaults.maintenance,
         ),
-        getSiteConfig<unknown>(SITE_NOTICE_CONFIG.siteConfigKeys.announcement, ""),
-        getSiteConfig<unknown>(SITE_NOTICE_CONFIG.siteConfigKeys.refresh, false),
-        getSiteConfig<unknown>(SITE_NOTICE_CONFIG.siteConfigKeys.announcements, []),
+        readSiteConfig<unknown>(SITE_NOTICE_CONFIG.siteConfigKeys.announcement, ""),
+        readSiteConfig<unknown>(
+          SITE_NOTICE_CONFIG.siteConfigKeys.refresh,
+          SITE_NOTICE_CONFIG.defaults.refresh,
+        ),
+        readSiteConfig<unknown>(
+          SITE_NOTICE_CONFIG.siteConfigKeys.announcements,
+          SITE_NOTICE_CONFIG.defaults.announcements,
+        ),
       ]);
     return NextResponse.json(
       {
-        maintenanceMode: normalizeMaintenanceFlag(maintenanceRaw),
-        refreshNotice: normalizeMaintenanceFlag(refreshRaw),
-        announcementBanner: normalizeAnnouncementText(announcementRaw),
-        announcements: normalizeAnnouncements(announcementsRaw),
+        maintenanceMode: normalizeMaintenanceFlag(maintenanceRaw.value),
+        refreshNotice: normalizeMaintenanceFlag(refreshRaw.value),
+        announcementBanner: normalizeAnnouncementText(announcementRaw.value),
+        announcements: normalizeAnnouncements(announcementsRaw.value),
       },
       {
         status: 200,
         headers: {
           // Public read polled by every client - let the Vercel edge absorb
           // the 60s cadence (short window keeps admin toggles prompt). The
-          // fallback below stays no-store so transient errors are never cached.
+          // failure branch below stays no-store so outages are never cached.
           "Cache-Control": publicReadCacheControl(PUBLIC_READ_CACHE_CONFIG.siteConfig),
         },
       },
     );
   } catch {
-    // getSiteConfig already never-throws; this is belt-and-braces so the
-    // banner island always gets a valid shape (notice simply stays hidden).
-    return NextResponse.json(fallback, {
-      status: 200,
-      headers: { "Cache-Control": "no-store" },
-    });
+    // Cache + DB both unavailable: never publish a default that may
+    // contradict the stored maintenance flag.
+    return NextResponse.json(
+      { error: "site_config_unavailable" },
+      {
+        status: 503,
+        headers: {
+          "Cache-Control": "no-store",
+          "Retry-After": SITE_NOTICE_CONFIG.enforcement.retryAfterSeconds,
+        },
+      },
+    );
   }
 }

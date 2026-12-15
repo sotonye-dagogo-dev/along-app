@@ -181,4 +181,12 @@ describe("cloudflare migration scaffolding", () => {
     expect(wrangler).toMatch(/"pattern"\s*:\s*"alongng\.com"/);
     expect(wrangler).toMatch(/"custom_domain"\s*:\s*true/);
   });
+
+  it("binds Hyperdrive for the database and shares auth cookies on .alongng.com", () => {
+    const wrangler = read("wrangler.jsonc");
+    expect(wrangler).toMatch(/"hyperdrive"\s*:\s*\[/);
+    expect(wrangler).toMatch(/"binding"\s*:\s*"HYPERDRIVE"/);
+    expect(wrangler).toMatch(/"AUTH_COOKIE_DOMAIN"\s*:\s*"\.alongng\.com"/);
+    expect(read("worker.ts")).toContain("runWithDbRequest");
+  });
 });

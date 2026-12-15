@@ -14,8 +14,12 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import handler from "./.open-next/worker.js";
+import {
+  runWithDbRequest,
+  type WorkerDbEnv,
+} from "./app/lib/db/requestContext";
 
-interface WorkerEnv {
+interface WorkerEnv extends WorkerDbEnv {
   CRON_SECRET?: string;
   [binding: string]: unknown;
 }
@@ -35,7 +39,60 @@ const CRON_PATH = "/api/cron/process-deletions";
 
 const worker = {
   fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext): Promise<Response> {
-    return handler.fetch(request, env, ctx);
+    // With a Hyperdrive binding every request gets its own Prisma client via
+    // AsyncLocalStorage (see requestContext.ts); without one the module
+    // singleton keeps pooling raw TCP connections.
+    return runWithDbRequest(env, async (close) => {
+      let response: Response;
+      try {
+        response = await handler.fetch(request, env, ctx);
+      } catch (error) {
+        ctx.waitUntil(close().catch(() => undefined));
+        throw error;
+      }
+
+      // Streaming responses (RSC pages, SSE) keep querying after fetch()
+      // resolves, so close the request's DB client only when the stream ends,
+      // errors, or the client cancels it.
+      if (!response.body) {
+        ctx.waitUntil(close().catch(() => undefined));
+        return response;
+      }
+      if (response.status === 101 || response.status === 204 || response.status === 304) {
+        ctx.waitUntil(close().catch(() => undefined));
+        return response;
+      }
+
+      const reader = response.body.getReader();
+      const finish = () => {
+        ctx.waitUntil(close().catch(() => undefined));
+      };
+      const body = new ReadableStream<Uint8Array>({
+        async pull(controller) {
+          try {
+            const { done, value } = await reader.read();
+            if (done) {
+              controller.close();
+              finish();
+            } else {
+              controller.enqueue(value);
+            }
+          } catch (error) {
+            controller.error(error);
+            finish();
+          }
+        },
+        async cancel(reason) {
+          await reader.cancel(reason).catch(() => undefined);
+          finish();
+        },
+      });
+      return new Response(body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+      });
+    });
   },
 
   async scheduled(
@@ -55,14 +112,20 @@ const worker = {
       authorization: `Bearer ${secret}`,
     };
     ctx.waitUntil(
-      handler.fetch(
-        new Request(`https://along-app.internal${CRON_PATH}`, {
-          method: "POST",
-          headers,
-        }),
-        env,
-        ctx
-      )
+      runWithDbRequest(env, async (close) => {
+        try {
+          await handler.fetch(
+            new Request(`https://along-app.internal${CRON_PATH}`, {
+              method: "POST",
+              headers,
+            }),
+            env,
+            ctx
+          );
+        } finally {
+          await close().catch(() => undefined);
+        }
+      })
     );
   },
 };

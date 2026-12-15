@@ -67,6 +67,25 @@ export const AUTH_SESSION_CONFIG = {
 /** `rm` (remember-me) claim name on the refresh JWT. Legacy tokens omit it. */
 export const REFRESH_REMEMBER_CLAIM = "rm";
 
+/**
+ * `Domain` attribute for the auth cookies.
+ *
+ * Production serves the app on `alongng.com` and the auth service on
+ * `auth.alongng.com`. A host-only cookie set by one host is invisible to the
+ * other, so a session established through the auth host looked signed-in on
+ * one surface and anonymous on the other (the intermittent
+ * `401 Not authenticated` on `/api/suggestions`). Scoping to the registrable
+ * domain (leading dot) keeps the session shared across every subdomain.
+ *
+ * `AUTH_COOKIE_DOMAIN` overrides the default; unset outside production keeps
+ * host-only cookies for localhost/preview hosts that reject a domain.
+ */
+export function authCookieDomain(): string | undefined {
+  const configured = (process.env.AUTH_COOKIE_DOMAIN ?? "").trim();
+  if (configured) return configured;
+  return process.env.NODE_ENV === "production" ? ".alongng.com" : undefined;
+}
+
 export type AuthSessionConfig = typeof AUTH_SESSION_CONFIG;
 
 /** Cookie maxAge for the access cookie, from the remember-me flag. */

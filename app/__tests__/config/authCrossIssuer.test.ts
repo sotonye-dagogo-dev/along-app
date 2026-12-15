@@ -121,7 +121,7 @@ describe("auth service contract copies", () => {
     // Vercel/Node auth service keeps the Node runtime. Everything from the
     // datasource and models onward must stay byte-identical.
     const stripGenerator = (schema: string): string =>
-      schema.replace(/generator client \{[\s\S]*?\}\n/, "");
+      schema.replace(/\r\n/g, "\n").replace(/generator client \{[\s\S]*?\}\n/, "");
     expect(stripGenerator(read("services/auth/prisma/schema.prisma"))).toBe(
       stripGenerator(read("prisma/schema.prisma"))
     );

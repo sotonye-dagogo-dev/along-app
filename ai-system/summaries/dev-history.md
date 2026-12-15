@@ -2,11 +2,75 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-14 (OpenNext build-step fix, 1.0.3)
-> - last-verified-against-code: 2026-12-14 (tsc 0, jest 126/1336, npm run build 0, wrangler dry-run 0)
+> - last-updated-by: execute-feature 2026-12-15 (Hyperdrive + site-config + auth cookies; 1.0.5)
+> - last-verified-against-code: 2026-12-15 (final QA gate + production deploy/live verification complete)
 > - staleness-policy: historical entries do not go stale
 
 > **Overview:** Chronological log of completed development work for Along. Each sprint ends with a summary entry. Agents add entries after completing tasks. Useful for understanding what has been built and when decisions were made.
+
+---
+
+## 2026-12-15 - Production incident hotfix: Hyperdrive, strict site-config, maintenance default ON, shared auth cookies (1.0.5)
+
+**Summary:**
+Diagnosed intermittent production 500s on `/api/posts/feed` and
+`/api/site-config` from live `wrangler tail` evidence and switched the Worker's
+Postgres transport to Cloudflare Hyperdrive with a per-request Prisma client.
+Made maintenance mode default to ON, made `/api/site-config` fail with 503
+instead of publishing a wrong default, and scoped auth cookies to `.alongng.com`
+so the app and auth service share one session.
+
+**Completed:**
+- Tail evidence: `pg` `timeout exceeded when trying to connect` at 5s wall time;
+  Redis `error code: 1016` warnings are non-fatal cache misses.
+- Hyperdrive config `along-app-supabase` (`c978ed7076ad4aa0947d5049e7de0d54`)
+  created against the Supabase session pooler; `HYPERDRIVE` binding added to
+  `wrangler.jsonc`. Direct Supabase host was rejected by Hyperdrive; session
+  pooler verified.
+- `worker.ts` wraps `fetch`/`scheduled` in `runWithDbRequest(env, ...)`;
+  `app/lib/db/requestContext.ts` carries the Hyperdrive connection string;
+  `app/lib/db/prisma.ts` uses a per-request client behind Hyperdrive and keeps
+  the module singleton otherwise.
+- `app/lib/utils/siteConfig.ts` exposes strict `readSiteConfig` + lenient
+  `getSiteConfig`; `/api/site-config` uses the strict reader and returns 503
+  `no-store` on total failure. Maintenance defaults to `true` in
+  `SITE_NOTICE_CONFIG.defaults` and `ADMIN_CONFIG_DEFAULTS` (including
+  restore-to-default). Middleware mutation gate stays Redis-only and fail-open.
+- `authCookieDomain()` added to `authSession.ts` (and the identical auth-service
+  copy), returning `.alongng.com` in production with an `AUTH_COOKIE_DOMAIN`
+  override (set in `wrangler.jsonc`). Wired into root/auth cookie writers,
+  middleware refresh grace/stale-cookie cleanup, and Google OAuth pref/cleanup.
+- Tests: cookie-domain cases, strict/lenient `readSiteConfig` suite, maintenance
+  defaults, Hyperdrive/cookie-domain config guards, request-context isolation
+  suite; schema-copy test normalizes CRLF for Windows.
+- First deploy `1da1f475-8f3c-44f5-a6b6-2ff6bee89ffc` still failed under load:
+  OpenNext bundles `worker.ts` and the server handler separately, so the
+  module-scoped `AsyncLocalStorage` was not shared and Prisma fell back to the
+  raw-TCP singleton. Moved the storage instance to `globalThis` and made
+  streaming response bodies close the request client on end/error/cancel.
+- Redeployed as Worker version `4b697242-da35-4903-8c32-7aa06aad7448`; live
+  verification passed: 12 repeated rounds over feed, site-config, blog, and
+  health all returned 200 (0 failures), site-config returned
+  `maintenanceMode: true`, unauthenticated `/api/suggestions` returned 401 as
+  expected, and all 40 tail-captured events were 200/ok with no timeouts or
+  hung cancellations. `/api/stats` is 404 (route does not exist).
+- QA gate: `tsc --noEmit` exit 0, lint exit 0 (warnings only), full Jest 128
+  suites / 1356 tests, `npm run build` exit 0, `wrangler deploy --dry-run` exit
+  0, production deploy and live probe/tail verification passed.
+- Version bumped to `1.0.5` (root + auth service packages/lockfiles, README,
+  CHANGELOG); ai-system state, decisions, architecture, plan, queue, indexes,
+  checkpoint and session log updated.
+
+**Key Changes:**
+- Workers no longer open raw Supabase TCP connections per request; Hyperdrive
+  pools connections close to the database, and the request store is shared
+  across OpenNext's separately bundled Worker and server code via
+  `globalThis`.
+- A failed site-config read leaves the last-known banner state instead of
+  claiming maintenance is off.
+- Unprovisioned/restored maintenance config keeps writes closed by default.
+- Auth sessions are shared across `alongng.com` and `auth.alongng.com`; an
+  unauthenticated `/api/suggestions` call still returns 401 by design.
 
 ---
 

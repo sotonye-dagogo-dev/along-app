@@ -528,7 +528,9 @@ export const ADMIN_CONFIG_DEFAULTS: AdminConfigDefault[] = [
     title: "Maintenance Mode",
     description: "Simple on/off platform flag (boolean).",
     kind: "boolean",
-    defaultValue: false,
+    // Default ON: a fresh install or a restored-to-default config must not
+    // silently open the platform. Admins turn it off from the config board.
+    defaultValue: true,
   },
   {
     key: "refreshNotice",

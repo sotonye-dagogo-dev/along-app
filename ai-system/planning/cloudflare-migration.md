@@ -630,3 +630,59 @@ not change the phase order.
 - Preview URL protection.
 - CI secret-scan job (workflow permission).
 - Disabling the root `vercel.json` cron and removing that file (cutover only).
+
+## 1.0.5 production DB transport hotfix (2026-12-15)
+
+- Live evidence: repeated `GET https://alongng.com/api/posts/feed` failed with
+  500s; `wrangler tail` captured `[error] Feed error: Error: timeout exceeded
+  when trying to connect` at wallTime ~5000ms (the `pg` connect timeout), plus
+  Workers runtime cancellations for hung requests. `/api/site-config` returned
+  mixed 200/500; on 200 with the DB reachable it reported
+  `maintenanceMode: true`. Redis `1016` parse errors are non-fatal (cache miss
+  falls through to the DB).
+- Root cause: Workers cannot reuse outbound sockets across requests and raw
+  TCP connection setup to Supabase (pooler `aws-1-eu-west-2.pooler.supabase.com`)
+  timed out under load. The runtime DB path was `@prisma/adapter-pg` with a raw
+  Postgres URL, not Prisma Accelerate.
+- Fix: added a Cloudflare Hyperdrive configuration (`along-app-supabase`, id
+  `c978ed7076ad4aa0947d5049e7de0d54`) using the Supabase session pooler URL
+  (`DIRECT_URL`). The direct `db.<ref>.supabase.co` host was rejected by
+  Hyperdrive (`Invalid database credentials`, unreachable without the IPv4
+  add-on). `wrangler.jsonc` binds `HYPERDRIVE`; `worker.ts` runs requests in
+  `runWithDbRequest(env, ...)` (`app/lib/db/requestContext.ts`); `prisma.ts`
+  creates one client per request from `store.connectionString` and keeps the
+  singleton when no Hyperdrive binding exists. Hyperdrive requires `pg` >=
+  8.16.3 (the repo has 8.16.3).
+- Site config semantics: `/api/site-config` uses strict `readSiteConfig`,
+  defaults `maintenanceMode` to `true` (`SITE_NOTICE_CONFIG.defaults` and
+  `ADMIN_CONFIG_DEFAULTS`), and returns `503 { error: "site_config_unavailable" }`
+  with `no-store` when cache + DB both fail so `SiteNotices` keeps last-known
+  state. Middleware still fails open on Redis errors or a missing key; the
+  default flag is enforced by the shipped config defaults and the admin board.
+- Auth cookies: `authCookieDomain()` returns `.alongng.com` in production
+  (`AUTH_COOKIE_DOMAIN` in `wrangler.jsonc`), wired through root and auth
+  service cookie writers, middleware, and Google OAuth prefs. This supersedes
+  the earlier "cookies stay host-only" acceptance line in the auth split
+  section: production sessions must cross `alongng.com` and
+  `auth.alongng.com`. `/api/suggestions` without a cookie returns 401 by
+  design; the bug was a signed-in session not visible across the two hosts.
+- Operational note: the `CLOUDFLARE_API_TOKEN` in `.env` lacks Hyperdrive
+  permission (API error 10000). Hyperdrive configs can be managed with the
+  stored OAuth session from outside the repo directory, or after adding the
+  Hyperdrive permission to the token.
+- Deploy follow-up (2026-12-15): the first deploy
+  (`1da1f475-8f3c-44f5-a6b6-2ff6bee89ffc`) still showed intermittent 500s and
+  hung-request cancellations. OpenNext prebundles `worker.ts` and the server
+  handler separately, so the module-scoped `AsyncLocalStorage` was two
+  different stores; Prisma inside the server bundle never saw the request store
+  and fell back to the raw-TCP singleton. Fixed by keeping the single storage
+  instance on `globalThis` in `requestContext.ts` (with a unit test) and by
+  closing the request client on stream end/error/cancel via `ctx.waitUntil`.
+- Live verification of Worker version `4b697242-da35-4903-8c32-7aa06aad7448`:
+  12 repeated rounds over `/api/posts/feed?limit=5`, `/api/site-config`,
+  `/api/blog`, and `/api/health` returned `200` every time (0 failures);
+  `/api/site-config` returned `maintenanceMode: true`; `/api/suggestions`
+  without a cookie returned `401` as expected; a fresh tail capture had 40
+  events, all `200 outcome=ok`, with no `timeout exceeded` and no hung
+  cancellations. `/api/stats` is a `404` (route not present). Redis `1016`
+  cache warnings remain non-fatal.
