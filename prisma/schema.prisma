@@ -4,6 +4,13 @@
 generator client {
   provider = "prisma-client"
   output   = "../app/generated/prisma"
+  // Cloudflare Workers forbids runtime WebAssembly compilation. The default
+  // "nodejs" runtime decodes the query compiler from base64 and calls
+  // `new WebAssembly.Module()` at query time, which throws
+  // "Wasm code generation disallowed by embedder". The "cloudflare" runtime
+  // emits a static `.wasm?module` import that Wrangler bundles at build time.
+  // The Vercel-hosted auth service keeps its own Node schema, unchanged.
+  runtime  = "cloudflare"
 }
 
 datasource db {
