@@ -67,6 +67,75 @@ Pre-seeded from production and CI incidents across prior projects (Along, Crella
 
 ---
 
+## Cloudflare deploy fails on OpenNext Hyperdrive local proxy
+
+**Symptom:**
+`npx wrangler deploy` in Cloudflare Workers Builds exits non-zero after a
+successful build with `UserError: When developing locally, you should use a
+local Postgres connection string to emulate Hyperdrive functionality...`
+
+**Root Cause:**
+In an OpenNext project `wrangler deploy` auto-delegates to
+`opennextjs-cloudflare deploy` unless `OPEN_NEXT_DEPLOY` is set. OpenNext's
+deploy calls Wrangler's `getPlatformProxy` to enumerate bindings.
+`getPlatformProxy` runs `applyHyperdriveEnvVars(config, local=true)` and throws
+when a Hyperdrive binding has no `localConnectionString` and
+`CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` is unset - even
+though the deploy itself is remote and never opens a local database.
+
+**Fix Applied:**
+Added a loopback placeholder `localConnectionString` to the `HYPERDRIVE`
+binding in `wrangler.jsonc`. It satisfies local binding enumeration only; the
+uploaded Worker receives the Hyperdrive `id`, not this string. Real local
+development overrides it with the env var.
+
+**Prevention:**
+Keep a placeholder on every Hyperdrive binding. The placeholder is not a
+secret and must never be a real connection string. Do not remove it to "clean
+up" the config: the next CI deploy will fail the same way.
+
+**Files Affected:**
+`wrangler.jsonc`, `app/__tests__/config/cloudflareMigration.test.ts`,
+`ai-system/planning/cloudflare-migration.md`.
+
+**Date:** 2026-12-15
+**Status:** Active
+
+---
+
+## Worker Preview has no active URL
+
+**Symptom:**
+Workers Builds logs `Preview: <branch> (updated)` followed by `Note: This
+Preview deployment has no active URLs`, and the pull request gets no preview
+link.
+
+**Root Cause:**
+A `routes` custom domain disables the default `workers.dev` hostname, and
+Worker Previews do not inherit production routes, vars, or bindings. Without
+`preview_urls: true` (and, for a custom-domain route, `previews_enabled: true`)
+there is no host to serve the Preview.
+
+**Fix Applied:**
+Set `preview_urls: true`. Populate `previews.vars` with every non-secret
+runtime var and `previews.hyperdrive` with the approved production Hyperdrive
+config, because Previews inherit nothing from the top level.
+
+**Prevention:**
+Treat `previews` as a second environment. Repeat non-secret vars and bindings,
+set secrets with `wrangler preview base-config secret put <NAME>`, and remember
+crons do not run in Previews.
+
+**Files Affected:**
+`wrangler.jsonc`, `app/__tests__/config/cloudflareMigration.test.ts`,
+`app/lib/config/authSession.ts`, `services/auth/lib/config/authSession.ts`,
+`ai-system/planning/cloudflare-migration.md`.
+
+**Date:** 2026-12-15
+**Status:** Active
+
+---
+
 ## Universal Known Error Patterns
 
 ### React / Next.js

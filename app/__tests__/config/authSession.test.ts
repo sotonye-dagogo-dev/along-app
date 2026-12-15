@@ -131,6 +131,12 @@ describe("authCookieDomain", () => {
     process.env.AUTH_COOKIE_DOMAIN = " .example.com ";
     expect(authCookieDomain()).toBe(".example.com");
   });
+
+  it("keeps host-only cookies when a workers.dev Preview sets the host-only sentinel", () => {
+    mutableEnv.NODE_ENV = "production";
+    process.env.AUTH_COOKIE_DOMAIN = "host-only";
+    expect(authCookieDomain()).toBeUndefined();
+  });
 });
 
 describe("setAuthCookies", () => {

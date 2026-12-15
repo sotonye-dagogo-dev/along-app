@@ -2,11 +2,51 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-15 (Hyperdrive + site-config + auth cookies; 1.0.5)
-> - last-verified-against-code: 2026-12-15 (final QA gate + production deploy/live verification complete)
+> - last-updated-by: execute-feature 2026-12-15 (Cloudflare CI deploy + Preview URL fix; 1.0.5 follow-up)
+> - last-verified-against-code: 2026-12-15 (final QA gate + production deploy/live verification complete; CI deploy fix verified through `getPlatformProxy` and a dry-run)
 > - staleness-policy: historical entries do not go stale
 
 > **Overview:** Chronological log of completed development work for Along. Each sprint ends with a summary entry. Agents add entries after completing tasks. Useful for understanding what has been built and when decisions were made.
+
+---
+
+## 2026-12-15 - Cloudflare CI deploy + Worker Preview URL fix (1.0.5 follow-up)
+
+**Summary:**
+The post-merge `main` deploy failed after a successful build because
+`wrangler deploy` delegates to `opennextjs-cloudflare deploy`, whose
+`getPlatformProxy` call demands a local Hyperdrive connection string. Added a
+loopback placeholder to the binding, enabled `preview_urls`, and populated the
+`previews` block so preview branches get an active workers.dev URL with the
+approved production DB binding.
+
+**Completed:**
+- Traced the failure through Wrangler `maybeDelegateToOpenNextDeployCommand`
+  and OpenNext `deploy` -> `getPlatformProxy` ->
+  `applyHyperdriveEnvVars(config, local=true)`.
+- Added `localConnectionString` to the `HYPERDRIVE` binding; the remote Worker
+  still receives only the config id.
+- Added `preview_urls: true`, `previews.vars` (all non-secret runtime vars,
+  `AUTH_COOKIE_DOMAIN: "host-only"`), and `previews.hyperdrive` (approved
+  production config, no write isolation).
+- Added the `host-only` sentinel to `authCookieDomain()` in both byte-identical
+  policy copies and a regression test.
+- Guard tests for `preview_urls`, the preview vars/Hyperdrive, and the local
+  placeholder.
+- QA: targeted Jest 43/43; full gate re-run before commit (see
+  `testing/test-results.md`).
+
+**Key Changes:**
+- CI deploys no longer depend on a dashboard-only local connection string.
+- Previews have a URL; they still need preview secrets and a preview auth
+  service for end-to-end sign-in.
+
+**Files:**
+- Created: none.
+- Edited: `wrangler.jsonc`, `app/lib/config/authSession.ts`,
+  `services/auth/lib/config/authSession.ts`,
+  `app/__tests__/config/{authSession,cloudflareMigration}.test.ts`,
+  `CHANGELOG.md`, and the ai-system state/plan/queue/index/log docs.
 
 ---
 

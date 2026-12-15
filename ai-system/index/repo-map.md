@@ -3,7 +3,7 @@
 > **Metadata**
 >
 > - last-updated-by: execute-feature 2026-12-15 (Prisma Workers runtime + custom domain; 1.0.4)
-> - last-verified-against-code: 2026-12-15 (tsc 0, lint 0 warnings-only, jest 126/1339, npm run build 0, wrangler dry-run 0)
+> - last-verified-against-code: 2026-12-15 (1.0.5 QA gate re-run in progress; prior gate live-verified on Worker `4b697242`)
 > - staleness-policy: auto-regenerable - can be derived from `Get-ChildItem -Recurse` or `tree` command. Manual content only where intent cannot be derived from structure.
 
 > **Overview:** Complete folder structure of the Along monorepo with purpose descriptions for each directory. This file is **auto-regenerable** - use tool-based discovery (filesystem MCP, git ls-tree) for ground truth, and treat manual entries here as supplementary context, not primary navigation.
@@ -140,7 +140,7 @@ along-app/
 | `services/auth/` | Standalone Next.js auth service for Vercel. Owns the 10 bcrypt/OTP route groups, copied auth libs, a Prisma schema copy, `vercel.json`, and an env sample. |
 | `services/auth/middleware.ts`, `services/auth/lib/cors.ts` | Env-driven CORS fallback for direct browser calls. The same-origin proxy stays primary. |
 | `open-next.config.ts` | OpenNext Cloudflare adapter config. |
-| `wrangler.jsonc` | Worker name, `main`, `nodejs_compat`, assets, observability, the daily cron trigger, and the required `previews: {}` block for Worker Previews. |
+| `wrangler.jsonc` | Worker name, `main`, `nodejs_compat`, assets, observability, the `alongng.com` custom domain, the `HYPERDRIVE` binding (with a loopback `localConnectionString` placeholder for OpenNext's CI `getPlatformProxy`), the daily cron trigger, and `preview_urls: true` plus the populated `previews` block (vars + production Hyperdrive, no write isolation). |
 | `worker.ts` | Worker entry that wraps the generated OpenNext `fetch` handler and adds the `scheduled` deletion sweep. |
 | `middleware.ts`, `app/lib/utils/auth.ts` | Edge-safe `jose/jwt/sign` and `jose/jwt/verify` subpath imports (no JWE barrel path). |
 | `app/lib/db/redis.ts` | `@upstash/redis/cloudflare` export, the Workers build without `process.version`. |

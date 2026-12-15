@@ -2,13 +2,20 @@
 
 > **Metadata**
 >
-> - last-updated-by: execute-feature 2026-12-15 (production incident hotfix; 1.0.5)
-> - status: Implementation, QA, deploy, and live verification complete
+> - last-updated-by: execute-feature 2026-12-15 (production incident hotfix + CI deploy/Preview fix; 1.0.5)
+> - status: `1.0.5` implementation, QA, deploy, and live verification complete; CI deploy/Preview config fixed and awaiting the Cloudflare-side re-run
 
 ## Active Work
 
 None. `1.0.5` production incident hotfix is complete and live on Worker version
 `4b697242-da35-4903-8c32-7aa06aad7448`.
+
+The post-merge CI deploy failure and the missing Preview URL are also fixed
+(config only; QA re-run below): OpenNext's `getPlatformProxy` needs a local
+Hyperdrive string, so the `HYPERDRIVE` binding carries a loopback
+`localConnectionString` placeholder; `preview_urls: true` plus populated
+`previews.vars`/`previews.hyperdrive` gives preview branches an active
+workers.dev URL. The Cloudflare-side deploy re-run is still pending.
 
 Implemented:
 - Hyperdrive binding (`HYPERDRIVE`, id `c978ed7076ad4aa0947d5049e7de0d54`
@@ -40,7 +47,8 @@ Implemented:
 Operational follow-ups remain in `ai-system/index/state.md` (authenticated
 cookie check with a real signed-in session, Vercel auth settings/CI, Worker CPU
 measurement, preview protection, deploy workflows, Node swaps, cutover, CI
-secret-scan job).
+secret-scan job). Next external step: re-run the production deploy from `main`
+and a preview deploy from `develop`, then confirm the preview URL is active.
 
 ### Resumption 2026-12-15 (production incident)
 
@@ -145,3 +153,20 @@ secret-scan job).
 - Tool: opencode. Outcome: cancelled. Time: 2026-12-15T08:55:31Z.
 - Work in progress was saved on this branch as a WIP commit. Run: https://github.com/sotonye-dagogo-dev/along-app/actions/runs/49499301669
 - Resume with: Execute command: resume-session.md
+
+### Resumption 2026-12-15 (CI deploy + Preview URLs)
+
+- Context: the production deploy from merged `main` failed after a successful
+  build, and the `develop` Preview reported `no active URLs`.
+- Root cause: `wrangler deploy` auto-delegates to `opennextjs-cloudflare
+  deploy`; OpenNext calls Wrangler `getPlatformProxy`, whose
+  `applyHyperdriveEnvVars(config, local=true)` requires a local Hyperdrive
+  connection string even for a remote deploy.
+- Fix: loopback `localConnectionString` on the `HYPERDRIVE` binding;
+  `preview_urls: true`; `previews.vars` (all non-secret runtime vars,
+  `AUTH_COOKIE_DOMAIN: "host-only"`) and `previews.hyperdrive`; the `host-only`
+  sentinel in `authCookieDomain()`.
+- Verification: targeted Jest 43/43; `getPlatformProxy` resolves `HYPERDRIVE`
+  with the placeholder; `wrangler deploy --dry-run` exit 0 with the binding by
+  id only. Full QA gate results are in `testing/test-results.md`.
+- Pending: Cloudflare production and preview deploy re-run.

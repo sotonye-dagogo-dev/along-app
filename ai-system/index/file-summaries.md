@@ -1,11 +1,24 @@
 # File Summaries
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-15 (Prisma Workers runtime + custom domain; 1.0.4)
-> - last-verified-against-code: 2026-12-15 (tsc 0, lint 0 warnings-only, jest 126/1339, npm run build 0, wrangler dry-run 0)
+> - last-updated-by: execute-feature 2026-12-15 (production DB hotfix + CI deploy/Preview fix; 1.0.5)
+> - last-verified-against-code: 2026-12-15 (1.0.5 QA gate re-run in progress; prior gate live-verified on Worker `4b697242`)
 > - staleness-policy: refresh 1–3 lines per changed file on every sync; flag entries older than the file's last git commit
 
 > **Overview:** Compact per-file summaries for recently changed files (v4 index). Auto-derivable from git - prefer `git log -1 --format=%ad -- <file>` for ground truth.
+
+---
+
+## Sprint 96 - Production DB hotfix + CI deploy/Preview fix (2026-12-15, execute-feature, 1.0.5)
+
+| File | Summary | last-changed |
+| ---- | ------- | ------------ |
+| `wrangler.jsonc` | Production `HYPERDRIVE` binding plus a loopback `localConnectionString` placeholder so OpenNext's CI `getPlatformProxy` succeeds without changing the remote binding; `preview_urls: true`; `previews.vars` (all non-secret vars, `AUTH_COOKIE_DOMAIN: "host-only"`) and `previews.hyperdrive` (production config, no write isolation); `alongng.com` custom domain and daily cron unchanged. | 2026-12-15 |
+| `worker.ts`, `app/lib/db/requestContext.ts`, `app/lib/db/prisma.ts` | Per-request Prisma client from the `HYPERDRIVE` connection string via a `globalThis`-shared `AsyncLocalStorage`; streaming responses close the client on end/error/cancel; singleton fallback outside Workers. | 2026-12-15 |
+| `app/api/site-config/route.ts`, `app/lib/utils/siteConfig.ts`, `app/lib/config/siteNotice.ts`, `app/lib/config/admin.ts` | Strict site-config read; `503 no-store` when cache + DB fail; maintenance default `true` (including restore-to-default). | 2026-12-15 |
+| `app/lib/config/authSession.ts`, `services/auth/lib/config/authSession.ts` | `.alongng.com` cookie domain in production plus the `host-only` sentinel for workers.dev Previews; copies stay byte-identical. | 2026-12-15 |
+| `app/__tests__/config/{authSession,cloudflareMigration,siteConfig,requestContext}.test.ts` | Guards for the cookie-domain sentinel, `preview_urls`/`previews` vars + Hyperdrive, the local placeholder, strict site-config, maintenance defaults, and request-store isolation. | 2026-12-15 |
+| `CHANGELOG.md` | `1.0.5` release notes including the CI deploy/Preview fix. | 2026-12-15 |
 
 ---
 

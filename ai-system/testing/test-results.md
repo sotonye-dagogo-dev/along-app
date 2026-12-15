@@ -1,11 +1,27 @@
 # Test Results
 
 > **Metadata**
-> - last-updated-by: execute-feature 2026-12-13 (Sprint 96 auth extraction, proxy, cron, cross-issuer tests)
-> - last-verified-against-code: 2026-12-13 (tsc 0, lint exit 0, build 0, cf:build 0, wrangler dry-run 0, jest 125/125 suites 1326/1326)
+> - last-updated-by: execute-feature 2026-12-15 (1.0.5 deploy/Preview fix QA)
+> - last-verified-against-code: 2026-12-15 (tsc 0, lint 0 warnings-only, jest 128/128 suites 1359/1359, build 0, wrangler dry-run 0)
 > - staleness-policy: overwritten on every test run - always current
 
-> **Overview:** Latest test run results for Along. Updated by agents after running the test suite. Gives a quick snapshot of current project health. 1326 tests currently exist across 125 suites (verified by a real `npx jest --ci --runInBand` run on 2026-12-13).
+> **Overview:** Latest test run results for Along. Updated by agents after running the test suite. Gives a quick snapshot of current project health. 1359 tests currently exist across 128 suites (verified by a real `npx jest --ci --runInBand` run on 2026-12-15).
+
+---
+
+## 1.0.5 follow-up QA (Cloudflare CI deploy + Preview URLs)
+
+**Date:** 2026-12-15
+**Run by:** AI agent (opencode - deploy fix)
+
+- `npx tsc --noEmit --incremental` (6 GB heap) - PASS, exit 0.
+- `npm run lint` - exit 0 (pre-existing warnings only).
+- `npx jest --ci --runInBand` - 1359/1359 passing, 128/128 suites (553s). New coverage: cookie-domain `host-only` sentinel, `preview_urls` + preview vars/Hyperdrive, and the local placeholder guard.
+- `npm run build` (OpenNext) - PASS, `.open-next/worker.js` emitted. Turbopack reported the known Windows `EINVAL` traced-copy warnings for `node:`-named chunks; the bundle and dry-run still completed.
+- `npx wrangler deploy --dry-run` - PASS, 26,695.92 KiB / 5,913.05 KiB gzip; `HYPERDRIVE` bound by id `c978ed...`, production `AUTH_COOKIE_DOMAIN` still `.alongng.com`.
+- `getPlatformProxy({ configPath: "wrangler.jsonc" })` - PASS, resolves `HYPERDRIVE` with the loopback placeholder (the exact call that failed in CI).
+- `unstable_readConfig` - `preview_urls: true`; 13 preview vars; `AUTH_COOKIE_DOMAIN: "host-only"`; preview Hyperdrive binds the production id with a local placeholder.
+- Redis `siteConfig:blogPosts` `1200ms` timeouts during prerender are non-fatal (cache fallback); the build completed.
 
 ---
 

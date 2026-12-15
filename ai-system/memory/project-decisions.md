@@ -1533,3 +1533,38 @@ between `alongng.com` and `auth.alongng.com`, explaining intermittent
 **Implications:** Production `AUTH_COOKIE_DOMAIN` must stay `.alongng.com`;
 local/preview hosts keep host-only cookies. `GET /api/suggestions` without a
 session still returns 401 by design.
+
+## Cloudflare CI Deploy Placeholder and Worker Preview URLs (2026-12-15)
+
+**Decision:** Keep a non-secret loopback `localConnectionString` placeholder
+on the production `HYPERDRIVE` binding in `wrangler.jsonc`, and enable
+`preview_urls: true` with a fully populated `previews` block
+(`previews.vars` plus `previews.hyperdrive`).
+**Date:** 2026-12-15
+**Made by:** AI agent (deploy fix)
+**Supersedes:** None
+**Superseded by:** None
+
+**Reason:** `wrangler deploy` auto-delegates to
+`opennextjs-cloudflare deploy`, whose `getPlatformProxy` call requires a local
+Hyperdrive connection string even for remote deploys; without it the CI deploy
+fails after a successful build. A custom-domain route disables workers.dev, so
+Worker Previews had no active URL until `preview_urls` was enabled. Previews do
+not inherit production vars or bindings.
+
+**Alternatives Considered:** Set `OPEN_NEXT_DEPLOY=true` in CI to skip
+OpenNext's deploy wrapper (bypasses the adapter's deploy step and future
+behavior); set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` only
+in the dashboard (not reproducible, and preview/production environments would
+need it separately); use `previews_enabled` on the custom-domain route (serves
+previews on `alongng.com` subdomains and requires DNS/cert work); leave
+previews unbound to a database (the URL loads but every DB route fails).
+
+**Implications:** The placeholder must never hold real credentials and is not
+uploaded; the remote Worker uses the Hyperdrive config id. Previews share the
+production database by the approved section 5 decision, so preview writes
+persist and preview URLs must be protected with Cloudflare Access. Preview
+secrets are not inherited; set them with
+`wrangler preview base-config secret put`. End-to-end preview sign-in still
+needs a preview auth service because the proxy forwards production
+`.alongng.com` cookies.
